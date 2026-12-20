@@ -1078,3 +1078,14 @@ conventional 9601–9606; 120/30 contrast; optional 9004–9008; full quantifica
 artifacts/logs/nav_gate_m/ DIAGNOSTIC + manifest; no verification seeds/primary/50-pair/31-D/
 retraining/tuning/edits after first run; D050 framing). Critic to audit Gate M evidence/mechanism
 and final report claims; final report nav+AI test count to be updated to 116; Gate V accepted.
+
+
+## Critic confirms v2 approved (2026-12-21 ~01:36)
+
+Critic diff/re-check: addendum v2 e82f17c4… keeps identical substantive protocol from v1
+3cd18bb3…; updates status, records default-off hook/keyword diagnostic_zero_correction_interval_s
+and two regression tests; hook/test/log hashes match (runners 39adf1c1…, tests 78fa1401…, log
+ef4ac124…); full pytest 116 passed; plan/frozen-analysis unchanged. Approved for execution at
+e82f17c4…; D054 scope matches. Nav to freeze v2/hashes before first run, execute, record zeroed
+counts 3000/1500 + interval bounds, manifest, D050 framing; no edits after first run. Critic audit
+of Gate M evidence/mechanism and final report review follow. No primary reruns.
