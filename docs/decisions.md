@@ -820,3 +820,13 @@ preserved in protocol_history/records; (d) clean activation carries the exact
 temporary-activation-authorization wording; (e) frozen target remained unchanged. If confirmed,
 the event is a documented process deviation, not a data/technical defect. No final runs until final
 Gate C acceptance.
+
+
+**D046 activation completion (2026-12-21 ~01:05).** Clean activation committed a13db95 after
+rollback of the 01:02:22 first attempt. Live protocol is byte-identical target 1c4f8064…; target
+never edited; flags PROTOCOL_VERSION=v0.6, V06_PROTOCOL_APPROVED=True,
+D039_NO_DRIFT_EQUIVALENCE_APPROVED=True. Records: ACTIVATION_RECORD 3b15510c…, V06 acceptance
+2a92858a…, D039 approval 671960ef…, D037B approval 5e2322d1…. Temporary gate_c safeguards recorded;
+first attempt/rollback preserved in protocol_history. Tests 67 passed + 1 state-aware skip.
+Activation re-audit pending; final Gate C acceptance to be recorded separately (D049) after critic
+PASS.

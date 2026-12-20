@@ -778,3 +778,19 @@ state: live v0.5, flags false, first-attempt approval JSONs present, protocol_hi
 activation_attempt_20261221T010222 + pre_activation_20261221T010222+0800 preserved, no
 ACTIVATION_RECORD.json. If confirmed: documented process deviation, not data/technical defect.
 No final runs until final Gate C acceptance.
+
+
+## Clean activation complete — critic activation re-audit (2026-12-21 ~01:05)
+
+Commit a13db95. Independently verified: live verification/protocol.md byte-identical target
+1c4f8064…; target unchanged; PROTOCOL_VERSION="v0.6"; V06_PROTOCOL_APPROVED=True;
+D039_NO_DRIFT_EQUIVALENCE_APPROVED=True. Records: ACTIVATION_RECORD SHA 3b15510c…; V06 acceptance
+2a92858a…; D039 approval 671960ef…; D037B approval 5e2322d1…. Temporary gate_c safeguard wording in
+V06 notes + ACTIVATION_RECORD.gate_c_acceptance_status (temporary activation-authorization; final
+Gate C contingent on critic re-audit; flag alone not acceptance). Ordering evidence:
+verification/reports/gate_c_ordering_event_evidence.md; first attempt/rollback in
+protocol_history/activation_attempt_20261221T010222/ (+pre_activation_20261221T010222+0800); clean
+in activation_clean_20261221T010400/ (+pre_activation_20261221T010400+0800). Tests 67 passed + 1
+state-aware skip (68 collected). No final runs/artifacts. Critic performing activation re-audit
+(lead items a-e; no runs between activation/closure); final Gate C acceptance pending PASS +
+separate D049 closure; Gate V blocked until then.
