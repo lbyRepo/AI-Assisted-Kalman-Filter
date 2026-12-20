@@ -49,7 +49,12 @@ D039 (§4.12) is separate and inactive. No final results exist.
    the fully-aided and outage runs. **v0.6 acceptance does not activate D039**; until its own
    approval, the v0.5 no-drift criterion is the gate (original CI/magnitude result always reported
    alongside the equivalence diagnostics). If not approved, run the current v0.5 criterion and
-   report honestly. No post-hoc switching.
+   report honestly. No post-hoc switching. M-1 note: the AI 6-seed positive E value was
+   estimate−truth; the frozen convention is `e = true − estimate`, and the critic's independent
+   30-D run gives learned E mean −3.966e-4 m/s, CI [−7.70e-4, −7.13e-5] (magnitudes/CI/TOST/
+   equivalence unchanged; live v0.5 learned E-axis gate still fails). Evidence:
+   `artifacts/critic/d039_analog_30d/` and `verification/reports/d039_sign_convention_note.md`.
+   The frozen target has no numeric sign claim and is unchanged.
 5. No verification seed (10 000–10 004 / 20 000–20 049) used for training, validation, selection,
    tuning or normalization. No D032/D038 retuning.
 6. Record exact commands, config/checkpoint/protocol hashes, environment (Python 3.13.9, torch

@@ -56,6 +56,16 @@ runner refuses.
 5. `--no-drift-rule equivalence` on **both** runs. v0.6 acceptance does not set this flag or
    activate §4.12.
 
+## M-1 sign-convention confirmation (non-frozen; target unchanged)
+
+The frozen target `V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`, unchanged) defines
+`e = true − estimate` and contains no positive-sign numeric slope claim. The AI 6-seed diagnostic's
+positive E value (+3.96e-4 m/s) was estimate−truth; the critic's independent 30-D frozen-convention
+run gives learned E mean −3.966e-4 m/s, trial 95 % CI [−7.70e-4, −7.13e-5] (cluster
+[−7.73e-4, −6.85e-5]), N +8.72e-5. Magnitudes/CI/TOST/equivalence are unchanged; the live v0.5
+learned E-axis gate still fails. Evidence: `artifacts/critic/d039_analog_30d/`; record:
+`verification/reports/d039_sign_convention_note.md`. No target/guard changes; D039 remains inactive.
+
 ## Gate behavior under each accepted rule
 
 | Item | v0.5 (default) | v0.6 (only after acceptance) |

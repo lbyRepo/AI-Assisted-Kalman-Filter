@@ -35,6 +35,13 @@ v0.5. Approval metadata will reference `docs/reports/gate_a_certification.md`.**
 - The 6-seed AI analog remains a diagnostic; the D-axis slope is reported descriptively, not
   added to the gate. No other threshold/seed/window/endpoint changes.
 
+**M-1 sign-convention note:** the 6-seed AI diagnostic's positive E value was estimate−truth; the
+frozen convention is `e = true − estimate`, and the critic's independent 30-D run gives learned E
+mean −3.966e-4 m/s, CI [−7.70e-4, −7.13e-5] (N +8.72e-5) with magnitudes/CI/TOST/equivalence
+unchanged; the live v0.5 learned E-axis gate still fails. The frozen target has no numeric sign
+claim and is unchanged. Evidence: `artifacts/critic/d039_analog_30d/`;
+`verification/reports/d039_sign_convention_note.md`.
+
 **Do not create the approval JSON until the critic and lead have approved the amendment before the
 formal 50-pair run.** The template has all approval booleans false and is not accepted by the
 guard.

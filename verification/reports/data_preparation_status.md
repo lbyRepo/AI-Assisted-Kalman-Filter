@@ -281,6 +281,14 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
   reviewed-draft archive hash, matching accepted protocol hash and explicit
   `--admissibility-rule v0.6` on both runs. Run metadata records protocol version/hash,
   admissibility rule, v0.6 acceptance record, reviewed draft hashes and diagnostics.
+- **D039/M-1 sign-convention note (critic MAJOR M-1):** the frozen target
+  `V06_critic_review_1c4f8064.md` (hash unchanged) contains no positive-sign numeric slope claim;
+  its §4.12 defines `e = true − estimate`. The AI 6-seed diagnostic's positive E value (+3.96e-4)
+  was estimate−truth; the critic's independent 30-D frozen-convention run gives learned E mean
+  −3.966e-4 m/s, CI [−7.70e-4, −7.13e-5] (N +8.72e-5); magnitudes/CI/TOST/equivalence unchanged,
+  and the live v0.5 learned E-axis gate still fails. Evidence:
+  `artifacts/critic/d039_analog_30d/` and `verification/reports/d039_sign_convention_note.md`;
+  non-frozen working note updated; no target edits.
 - **D039 separate/inactive:** exact reviewed draft archive
   `verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md` (ae26d1df…); flag false; no
   approval record; requires its own critic+lead approval before the formal 50-pair data, even if

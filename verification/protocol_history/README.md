@@ -77,3 +77,15 @@ D006's 31-D-primary arrangement is superseded by D040 for verification.
 - **Live accepted protocol remains v0.5** (SHA-256 `66a56262…`); v0.6 is not accepted. D039 is
   separate and inactive. **Gate C is active** (critic audit); no final 50-pair or real-pilot
   outage runs until Gate C acceptance.
+
+
+## D039/M-1 sign-convention record (2026-12-21; non-frozen)
+
+Critic MAJOR M-1: the AI 6-seed diagnostic computed estimate−truth and reported a positive E-axis
+mean (+3.96e-4 m/s); the frozen convention is `e = true − estimate`. The critic's independent 30-D
+run gives learned E mean −3.966e-4 m/s, trial CI [−7.70e-4, −7.13e-5], N +8.72e-5; magnitudes,
+CI width, TOST and equivalence are unchanged, and the live v0.5 learned E-axis gate still fails.
+The frozen v0.6 target `V06_critic_review_1c4f8064.md` (hash unchanged) contains no positive-sign
+numeric slope claim and defines `e = true − estimate`; D039 reviewed archive unchanged. The AI is
+issuing errata for its scripts/summaries/plots/docs. Evidence: `artifacts/critic/d039_analog_30d/`;
+verification record: `verification/reports/d039_sign_convention_note.md`.
