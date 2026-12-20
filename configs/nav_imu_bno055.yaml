@@ -1,0 +1,47 @@
+# Secondary consumer profile: Bosch BNO055-class (paper's real-data IMU).
+# Sources checked 2026-12-20:
+#   https://www.mouser.com/datasheet/2/621/BST_BNO055_DS000_10_Release-371197.pdf
+#   https://www.bosch-sensortec.com/products/smart-sensor-systems/bno055/
+# Datasheet values used:
+#   gyro output-noise density 0.014 deg/s/sqrt(Hz) (47 Hz bandwidth)
+#   accel output-noise density 150 ug/sqrt(Hz) (typical; 190 max)
+#   gyro offset repeatability +/-1 deg/s (typical), accel zero-g offset +/-80 mg (typical)
+# Engineering assumptions (NOT datasheet values; documented in docs/nav_imu_profiles.md):
+#   BI is not specified by Bosch; gyro BI = 36 deg/hr (0.01 deg/s) and accel BI = 500 ug
+#   are consumer-class Allan-analysis assumptions, tau_c = 50 s
+#   step bias: amplitude uniform +/-0.05 m/s^2 (accel), +/-0.001 rad/s (gyro),
+#     on U[20,90] s, off U[30,150] s, initial-on probability 0.30
+#   turn-on bias: gyro [0.4,-0.2,0.3] deg/s, accel [0.25,-0.18,0.12] m/s^2
+#     (representative values inside the datasheet offset specs)
+name: bno055_class
+notes: >-
+  Consumer secondary profile. Noise densities from the Bosch BNO055 datasheet;
+  bias instability, GM correlation time, step-bias parameters and turn-on bias
+  are engineering assumptions. Never pooled with the industrial profile.
+sources:
+  - https://www.mouser.com/datasheet/2/621/BST_BNO055_DS000_10_Release-371197.pdf
+  - https://www.bosch-sensortec.com/products/smart-sensor-systems/bno055/
+accel:
+  noise_density_ug_sqrtHz: 150.0
+  bias_instability_ug: 500.0
+  gm_tau_s: 50.0
+  turn_on_bias_m_s2: [0.25, -0.18, 0.12]
+  step_bias:
+    mode: random
+    amplitude_max: 0.05
+    amplitude_distribution: uniform
+    on_duration_s: [20.0, 90.0]
+    off_duration_s: [30.0, 150.0]
+    initial_on_probability: 0.30
+gyro:
+  rate_noise_density_deg_s_sqrtHz: 0.014
+  bias_instability_deg_per_hr: 36.0
+  gm_tau_s: 50.0
+  turn_on_bias_deg_s: [0.4, -0.2, 0.3]
+  step_bias:
+    mode: random
+    amplitude_max: 0.001
+    amplitude_distribution: uniform
+    on_duration_s: [20.0, 90.0]
+    off_duration_s: [30.0, 150.0]
+    initial_on_probability: 0.30

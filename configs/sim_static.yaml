@@ -1,0 +1,24 @@
+# Static (zero-motion) scenario for alignment/Allan-style tests and sanity runs.
+imu_profile: nav_imu_adis16465.yaml
+imu_rate_hz: 50.0
+trajectory:
+  scenario: static
+  duration_s: 60.0
+  start_time_s: 0.0
+  origin_lat_deg: 52.0
+  origin_lon_deg: 9.95
+  origin_h_m: 100.0
+  geometry_seed: null
+  initial_yaw_rad: 0.0
+  truth_rate_hz: 100.0
+  speed_scale_range: [0.85, 1.1]
+  time_jitter_s: 0.0
+gnss:
+  rate_hz: 1.0
+  pos_std_m: 0.5
+  vel_std_m_s: 0.05
+  lever_arm_body: [0.0, 0.0, 0.0]
+  outages: []
+  corr_time_s: 0.0
+  outlier_probability: 0.0
+  outlier_scale: 10.0

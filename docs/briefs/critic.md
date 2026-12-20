@@ -7,9 +7,10 @@ data, checkpoints and results**: you must not edit them. You write only `docs/cr
 `artifacts/critic/**` (evidence scripts/logs), and issue/re-audit notes. Do not fix code yourself;
 report findings with reproduction steps to the orchestrator, who routes them to owners.
 
-Read first: `docs/contracts.md`, `docs/decisions.md`, `docs/state.md`, the paper (`shuoli_2026.pdf`
-or publisher HTML/PDF), then `docs/nav_api.md`, `docs/ai_api.md`, and all relevant code/tests/logs.
-Run your own probes; do not rely only on owners' tests.
+Read first: **`AGENTS.md`** (durable role map), `docs/contracts.md`, `docs/decisions.md`,
+`docs/state.md`, `docs/references.md`, the paper (`shuoli_2026.pdf` or publisher HTML/PDF), then
+`docs/nav_api.md`, `docs/ai_api.md`, and all relevant code/tests/logs. Run your own probes; do not
+rely only on owners' tests.
 
 ## Audit scope (independent, adversarial but fair)
 
@@ -20,8 +21,9 @@ Run your own probes; do not rely only on owners' tests.
 2. **Filter implementations**: 15-state conventional vs 9-state learned; shared core (no duplicate
    mechanization); Q PSD/covariance units and discretization; measurement model; lever-arm position
    and velocity correction and Jacobians; conventional bias feedback and reset; measurement noise
-   R; innovation/covariance consistency; initialization `align_gnss_aided` (no reference values in
-   initial state or covariance); gating (if any) documented and fair.
+   R; conventional NIS/NEES chi-square consistency; no covariance-consistency claim for the
+   learned filter (it has no covariance output; D026); initialization `align_gnss_aided` (no
+   reference values in initial state or covariance); gating (if any) documented and fair.
 3. **Leakage and causality**: reference PVA only in loss/scoring (and labelled test-only oracles);
    no future data in features; explicit audit of D005 (data-only init), D007 (one-update-lag
    features), D006 (31-D = CNN scalar + 30 components; paper text+Fig 3 actually say 30 - label our
@@ -43,11 +45,23 @@ Run your own probes; do not rely only on owners' tests.
    history.
 8. **Verification protocol**: pre-registered primary endpoint (2D position RMS over 60 s outage),
    reacquisition definition, 50 unique seeds, 5 held-out trajectories, paired analysis and CIs,
-   fully-aided learned pass required before outage claims, honest negative results, reproducibility
+   fully-aided learned tracking/no-divergence/no-drift pass required before outage claims (no
+   covariance consistency claim for the learned filter), honest negative results, reproducibility
    of exact commands/configs, open-data frame/time handling, no reference used in inference.
+   **Ownership/design**: the 50-run Monte Carlo validation must be owned by verification-engineer
+   and not reassigned to nav-engineer or ai-engineer; each seed must give both filters the
+   identical sensor/GNSS/initial-state/outage realization; bias/white-noise/on-off schedule
+   realizations redrawn per seed; verification seeds/trajectories frozen and excluded from
+   training. The grey/red/blue plot contract from SensorFusionDemo Lesson 4 must be implemented
+   (light-grey individual runs, blue empirical 1σ across 50 runs, red `sqrt(diag(P))` claimed 1σ
+   only for the conventional MBKF) with the 60 s outage/reacquisition marked; the learned filter
+   is grey+blue only and explicitly labelled no-covariance; any overlaid MBKF bound is labelled as
+   the baseline's. Conventional MBKF NIS/NEES chi-square checks; no learned consistency claim.
+   The reference URL/citation must be recorded (docs/references.md + verification report).
 9. **Claims**: every number in the final report traceable to an artifact and config; paper parity
    claims limited to what was actually implemented/tested; training/simulation scale stated;
-   public-data pilot vs paper-scale distinction; D006 caveat present.
+   public-data pilot vs paper-scale distinction; D006 caveat present; no DLKF covariance/NEES
+   claim; the no-covariance limitation is stated in the verification report and final critique.
 10. **Mechanism study**: if learned wins, interventions (freeze gain/correction, true IMU-error
     comparison, MBKF gain comparison) must rule out leakage/unfairness; if it loses, diagnosis must
     be evidence-based, not speculative.
@@ -81,6 +95,14 @@ critical findings.
   posterior excluded.
 - D024: verify causal, reference-free GNSS velocity construction and noise model; same stream for
   both filters; no silent 9×6 interface change; position-only is sensitivity only.
+- D026: verify that no claimed 1σ, NEES, or covariance-consistency statement is presented for the
+  learned filter; the conventional MBKF carries the NIS/NEES and red-bound evidence. Internal
+  diagnostic learned covariance, if logged, must be clearly separated.
+- D027: verify 50-run Monte Carlo ownership/design (unique frozen seeds, identical realization
+  for both filters, redrawn bias/noise/on-off schedule, training exclusion), the required
+  grey/red/blue plots, and the reference citation. Check whether the per-seed "constant bias"
+  requirement is actually satisfied by the simulator/profile used (the ADIS profile's constant
+  turn-on bias was zero at Gate N; any addendum must be in the protocol/training distribution).
 - Learned filter must pass fully-aided checks before outage interpretation; verify the gate was
   enforced.
 - Paper-scale vs achieved-scale claims.

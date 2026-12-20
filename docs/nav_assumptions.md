@@ -1,0 +1,276 @@
+# Navigation assumptions, deviations and Gate N evidence
+
+Owner: nav-engineer.  Scope: navigation core, simulator, features, and the
+conventional baseline.  This file records what the paper leaves under-specified,
+what was chosen, how the baseline was tuned (only on seeds < 10 000), what was
+tested, and what was **not** verified at Gate N.
+
+## 1. Paper under-specification and chosen conventions
+
+| item | paper status | implementation |
+|---|---|---|
+| Initial alignment | not specified (filter initial state, initial covariance, lever arm handling) | data-only `align_gnss_aided`: first valid GNSS p/v, accelerometer levelling over a 1 s window, GNSS-velocity heading when moving else configured yaw prior, zero initial biases, P0 from config. Oracle truth init exists only in `align_oracle_truth` for labelled tests. Both filters receive the same initial state and PVA covariance. |
+| LSTM input width | text/figure say 1×30; text also concatenates CNN output | nav core returns 30 engineered features + a raw `(M,15)` CNN window. The 31-D primary (`[CNN scalar, 30]`) vs 30-D ablation is implemented in the AI policy (contract D006). |
+| Feature timing | feature names appear to use the current posterior | causal one-update lag: `[xpost_{k-1}-xpost_{k-2}, xpost_{k-1}-xpred_{k-1}, y_k-y_{k-1}, innovation_k]` (D007). In closed loop xpred=0 so groups 2 and 4 equal previous xpost and current innovation; the current xpost is never used. |
+| Missing feature history | unspecified | term-wise zero fill (literal D007). At the first active update groups 1 and 2 are zero, group 3 is the absolute `y_0`, group 4 is the innovation. AI normalization should account for this. |
+| Attitude in features | "3-D attitude" unspecified | ZYX Euler `(roll,pitch,yaw)` in radians; yaw is wrapped to `[-pi,pi]`, so long turns can show ±π jumps in the CNN window. The policy may unwrap/replace this feature if desired; the core does not silently modify it. |
+| CNN window timing | M=50 at 50 Hz, “last 1 s” | last 50 state rows ending at the mapped GNSS epoch, zero-padded at sequence start. Rows carry 50 interval IMU samples = 1.0 s of IMU, while their state timestamps span 0.98 s; sample numbering/timing is documented in `docs/nav_api.md`. |
+| Raw vs normalized features | approved contract says normalized; D009 gives normalization to the AI policy | nav core passes raw physical units (position m, velocity m/s, angles rad, accel m/s², gyro rad/s) and does no normalization. The AI owns training-derived normalization buffers. |
+| GNSS timestamp alignment | real data has gaps/irregular epochs; paper does not specify | explicit GNSS→nearest-IMU-epoch mapping with returned mapped times/timing errors; no interpolation; optional tolerance; ceil rule available via `map_gnss_to_imu`. |
+| Feedback/reset and feature snapshots | paper says error states are reset after correction | closed-loop feedback every update; `xpred=0`; `xpost` snapshots are pre-reset; features are recorded before the current gain is applied. |
+| IMU error model for simulation | paper simulation used constant biases + white noise; real data BNO055; no GM/step details | primary ADIS16465-class: white ARW/VRW, stationary first-order GM bias with σ = datasheet BI and τ_c = 100 s, on/off step bias; secondary BNO055-like. See `docs/nav_imu_profiles.md` for sources/assumptions. |
+| Bias random-walk PSD | paper real-data PSDs given but not the simulated source; no GM | GM driving-noise PSD is `2σ²/τ_c` (dimensionally correct); the tuned baseline inflates it for unmodeled steps. See Section 2. |
+| Gating | paper describes no gating | primary configs disable gating for both filters. Gating is a sensitivity with the same NIS rule for both filters; enabling learned gating requires tracked covariance (raises otherwise). |
+| Simulator GNSS | paper used Spirent RF at 100 Hz; our approved scope is loose PV at 50 Hz IMU/1 Hz GNSS | direct PV at the antenna with white/correlated noise/outliers and configurable outages; no RF/pseudorange simulation. |
+| Reference origin | unspecified | the origin is the configured trajectory datum, not truth at t0. Truth/NED measurements/features share this data-side datum; slices keep the parent datum. No truth-derived origin enters the pipeline (D005 strictness). |
+| Slice/origin | unspecified | `slice_subtrajectories` keeps the parent ReferenceFrame; position features are not re-zeroed at slice start. The AI may normalize or the caller may originate separately. |
+| Truth replay tolerance | none | interval-averaged IMU + RK2 captures Earth/transport/gravity; measured ideal replay error ~0.002 m (60 s) growing to ~0.27 m (300 s) due to 50 Hz coning/sculling discretisation. Tests assert <0.02 m over 60 s. |
+| Learned covariance | DNN gain is not a Kalman gain | 9x9 P is propagated with the shared core and updated in Joseph form with the DNN gain and lever-arm-aware H; it is diagnostic only, never used to compute the gain. NIS consistency of a learned run should be reported, not hidden. |
+
+### Position-error parameterisation approximation (requested by orchestrator)
+
+Internal position is geodetic; external `p` and `δp` are origin-NED.  Error
+injection uses local geodetic increments (`dlat=δp_N/(R_M+h)`, `dlon=...`,
+`dh=-δp_D`) while the measurement residual is the origin-NED difference, and
+`H` position rows are identity.  The frame rotation between local NED at the
+current position and NED at the origin is O(displacement/R).  For the 300 s
+trajectories, displacement reaches ~2.5 km ⇒ ~4e-4 rad; a 1 m aided position error
+is affected at the sub-millimetre level, a 100 m outage error at ~4 cm.  This is
+negligible relative to the metre-level/outage errors reported, but it is an
+approximation, not an exact coordinate transformation.  Error-state χ² tests
+(NEES/NIS) were run on the actual propagation, with the usual finite-sample
+interpretation.  The F/H finite-difference tests use the actual nonlinear
+propagation and H function.
+
+### Other conventions worth restating
+
+* `x = true − estimate`; attitude `R_true = Exp([δψ]×) R_hat`; bias errors are FRD;
+  feedback adds and resets.  All H signs follow from this (see
+  `docs/nav_conventions.md`); the lever-arm gyro-bias block is **+R[l_b]×**,
+  correcting the earlier draft minus sign (accepted by the orchestrator, D004).
+* Lever-arm antenna velocity uses the **Earth-relative** body rate
+  `ω_eb = ω_ib − C_n^b ω_ie^n` in truth, the filter correction and H; using `ω_ib`
+  would give a stationary body spurious antenna velocity.  The neglected O(Ω·l)
+  attitude dependence of ω_eb in H is documented.
+* Earth-referenced velocity convention: `v_ant = v_imu + C(ω_eb × l_b)`; there is
+  no transport-rate cross-term for Earth-referenced velocity.
+* Gauss–Markov bias: stationary initialization `b0~N(0,σ²)`; BI is interpreted as
+  the stationary 1-sigma, not a generic Allan minimum.  For a first-order GM the
+  Allan deviation peaks near 1.89τ_c at ~0.664σ; τ_c is an assumption (100 s ADIS,
+  50 s BNO055).  Sources and the recorded discrepancy (ADIS accel BI 3.6 µg, not
+  50 mGal) are in `docs/nav_imu_profiles.md`.
+* Q mapping: the GM driving-noise one-sided PSD is `q=2σ²/τ_c`; using `2σ²τ_c`
+  was dimensionally wrong and was removed.  Unit test
+  `test_gm_driving_noise_psd_mapping_and_sensitivity_config` checks the mapping
+  and the GM sensitivity config.
+* IMU sample timing: sample k≥1 is the interval average over `(t_{k-1},t_k]` and
+  propagates t_{k-1}→t_k; sample 0 is instantaneous at t0 and is only the first
+  CNN row.  This makes features causal; the interval convention is why a 1 s
+  window is 50 rows.  Simulator truth, GNSS truth and all drivers share it.
+* No hidden initial-error draw is used.  Initial errors arise from GNSS noise and
+  data-only alignment; per-trial seeds control all IMU/GNSS noise streams and
+  geometry seeds control the trajectory (seed→stream mapping in `docs/nav_api.md`).
+
+## 2. Conventional baseline tuning (seeds < 10 000 only)
+
+**Tuning seeds**: geometry seeds 9001/9002 with trial seeds 9301/9302 (all
+< 10 000).  **Disjoint validation seeds**: geometries 9004–9008 with trial seeds 9304–9308.
+No seed in 10 000–10 004 or 20 000–20 049 was used for Q/R/P0 tuning, model
+selection, or normalization.  The frozen primary config is
+`configs/nav_conventional.yaml`; the verification engineer runs it unchanged.
+
+**Setup**: 300 s mixed ADIS16465-class simulation, outage [120,180) s, data-only
+alignment, gate disabled (same for both filters), R = simulated GNSS noise
+(0.5 m position, 0.05 m/s velocity per axis), white-noise PSDs fixed to the
+ADIS-derived values, P0 from config unchanged (not tuned; no evidence it changes
+outage behaviour after the 120 s convergence period).  GM driving-noise bias PSDs
+are `q_ba=2.492736359e-11 m²/s⁵` and `q_bg=1.880354443e-12 rad²/s³`.
+
+**Grid and selection.**  We scanned bias-PSD multipliers relative to the GM
+driving-noise values.  Tuning results (mean over the two tuning sequences;
+`NIS` is the mean over all used updates; `out2d` is the 2D position RMS during the
+60 s outage; `pre` is the 3D aided RMS over 30–120 s):
+
+| q_accel_bias ×GM | q_gyro_bias ×GM | out2d [m] | NIS mean | pre [m] |
+|---:|---:|---:|---:|---:|
+| 1 | 1 | 25.44 | 17.05 | 0.239 |
+| 1 | 100 | 19.37 | 13.25 | 0.250 |
+| 100 | 100 | 18.73 | 8.06 | 0.252 |
+| 100 | 1000 | 28.71 | 7.70 | 0.257 |
+| 100 | 3000 | 33.75 | 7.49 | 0.259 |
+| 100 | 10000 | 38.76 | 7.19 | 0.260 |
+| 1000 | 100 | 17.19 | 6.59 | 0.256 |
+| 3000 | 100 | 16.40 | 6.28 | 0.259 |
+| 10000 | 100 | 15.71 | 6.05 | 0.261 |
+| 100000 | 100 | 16.12 | 5.79 | 0.265 |
+| 1000000 | 100 | 18.75 | 5.58 | 0.268 |
+| **10000** | **30** | **14.84** | **6.17** | **0.259** |
+| 10000 | 300 | 21.57 | 5.97 | 0.262 |
+
+The out2d/pre columns are means over the two tuning seeds; raw per-seed values
+and the full grid are in `artifacts/logs/nav_baseline_tuning_grid.json`.
+Although the tuning runs were launched before the gating-asymmetry correction,
+the 0.999 gate rejected zero updates in every tuning run (gate count 0 per seed),
+so the results are identical to the gate-disabled protocol now frozen.  The
+GM-derivation row (1,1) is the correct-Q sensitivity; it
+is statistically inconsistent (mean NIS ~17 for 6 dof) because the simulator adds
+large unmodelled on/off step biases that the 15-state bias random walk does not
+model.  Inflating the bias PSDs is the conventional remedy (option (ii) agreed by
+the orchestrator): the chosen values are **tuned, not GM-equivalent**, and are
+labelled so in the YAML.  The GM derivation is preserved in
+`configs/nav_conventional_gm.yaml`.
+
+**Selection criterion**: among candidates with tuning NIS mean in the
+approximately consistent range 5.5–6.5 (expected 6, finite/correlated sample), choose
+the one with the lowest mean outage 2D RMS, then confirm on the disjoint validation
+seeds.  Candidate (10000, 30) met this.  (10000, 100) was close; (10000, 30) was
+better on outage and still had NIS ≈ 6.17.  Smaller gyro-bias PSDs were not
+explored beyond the consistency boundary; reducing q_gyro_bias further would
+increase NIS above the consistent band.  The tuned values are:
+`q_accel_bias = 2.492736359e-7 m²/s⁵` (10 000 × GM), `q_gyro_bias =
+5.641063329e-11 rad²/s³` (30 × GM).
+
+**Validation evidence** (five disjoint seeds, same protocol; produced by
+`scripts/nav_validate_baseline.py` -> `artifacts/logs/nav_baseline_validation.json`):
+
+| candidate | aided pre 3D RMS [m] | outage 2D RMS [m] mean ± sd | post-outage 2D RMS [m] | NIS mean over used updates |
+|---|---:|---:|---:|---:|
+| tuned (accel 1e4×, gyro 30× GM) | 0.283 | 23.59 ± 9.62 | 0.322 | 6.63 |
+| alternative (accel 1e4×, gyro 100× GM) | 0.283 | 23.93 ± 14.62 | 0.320 | 6.45 |
+| GM-derivation sensitivity (1×, 1×) | 0.760 | 19.13 ± 8.55 | 0.522 | 62.75 |
+
+Outage error is dominated by the random on/off step-bias realizations and has a
+large seed-to-seed spread (sd 9–15 m); the tuned and alternative candidates are
+statistically indistinguishable on outage, and the GM-derivation candidate's
+apparent outage advantage is within that spread while its NIS (62.75 for 6 dof)
+is grossly inconsistent and its aided errors are much larger (0.76 m vs 0.28 m).
+The tuned candidate is therefore frozen.  The primary config's fully-aided
+NEES/NIS and bias convergence are tested in `tests/test_nav_filters.py`.
+
+Fully-aided consistency evidence for the frozen config (120 s, no outage, data-only
+init, gate disabled, seed 9601/geometry 9601, NEES sampled every 0.5 s over
+30–110 s; `artifacts/logs/nav_nees_nis_evidence.json`): NEES mean 15.44 (expected
+15 for 15 error states; median 11.65), NIS mean 5.69 (expected 6 for 6 dof; median
+4.95, max 17.67 below the 0.999 threshold 22.46), final covariance minimum
+eigenvalue 4.7e-10 > 0.  Constant-bias convergence with noiseless IMU/GNSS:
+accelerometer-bias error < 5e-3 m/s² and gyro-bias error < 5e-5 rad/s after 120 s
+(the test uses tighter observed bounds).
+
+**Not tuned**: R (matches the simulated GNSS noise), P0 (data-only alignment
+uncertainty, identical for both filters), gate (disabled in primary), update stride
+of the conventional filter (every valid GNSS epoch).  The learned filter's
+PVA-only Q is diagnostic; the AI engineer may propose a different Q for training,
+but it must not be tuned on verification seeds.
+
+**Gating sensitivity**: both primary configs have `gate_enabled: false`; the
+`FilterConfig` default is false.  If a gate-enabled sensitivity is run, the same
+NIS rule/threshold (6 dof) applies to both filters and the learned filter requires
+tracked covariance.  A gate-only-on-baseline comparison is explicitly disallowed.
+The core test constructs both cores with a 100 m outlier and confirms equal NIS and
+identical rejection.
+
+## 3. Evidence map
+
+* Test command: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` (or
+  `PYTHONPATH=src ...`; `tests/conftest.py` inserts `src` for a clean checkout).
+* Frame conventions, quaternion/Euler/ω_eb and lever-arm stationarity:
+  `tests/test_nav_frames.py`.
+* Shared mechanisation, F/H finite differences (all 15/9 columns, lever arm,
+  gyro-bias sign, l=0 reduction, high-velocity v-v and psi-v coupling blocks),
+  Earth-term activation, zero-motion and constant-velocity invariants, known-bias
+  drift, Q units, covariance PD, injection: `tests/test_nav_mechanization.py`.
+* Simulator shapes/rates/determinism, paired seed streams, outages/NaNs, motion
+  diversity, antenna lever arm truth, 60 s ideal replay, 100 Hz IMU option, origin
+  not truth-derived: `tests/test_nav_simulator.py`.
+* Conventional data-only fully-aided/outage run, NEES/NIS consistency, covariance
+  PD, constant-bias convergence, gating symmetry, true lever-arm run, GM PSD
+  mapping, shells and no-policy/no-grad path: `tests/test_nav_filters.py`.
+* Learned features/causality/CNN windows, policy-only-active and hidden freeze,
+  outage/no-call, irregular timestamps mapping, gradients (autograd + finite
+  differences), covariance optional path: `tests/test_nav_learned.py`.
+* Data-only alignment, first-valid-GNSS selection, production path does not read
+  reference arrays, identical init/mechanisation for both filters, oracle label:
+  `tests/test_nav_alignment.py`.
+* GNSS mapping, outage masks, stride scheduling, training-outage sampler, slicing,
+  NPZ round-trip/checksum, config validation: `tests/test_nav_data.py`.
+* IMU white/GM/step generation, Allan ARW/BI recovery, step visibility:
+  `tests/test_nav_imu.py`; figures/summary: `artifacts/verification/nav_allan_*`.
+* Smoke CLI: `scripts/nav_smoke.py` (writes `nav_smoke_dataset.npz`, summary and
+  checksum under `artifacts/verification/` when given `--out`).
+* Baseline tuning/validation: this file, `configs/nav_conventional*.yaml`,
+  `scripts/nav_validate_baseline.py`, `artifacts/logs/nav_baseline_tuning_grid.json`,
+  `artifacts/logs/nav_baseline_validation.json`, and
+  `artifacts/logs/nav_nees_nis_evidence.json`.
+* Exact test run at Gate N: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q`
+  from the repository root → **67 passed** (55.03 s on 2026-12-20; `tests/conftest.py`
+  puts `src` on the path, so `PYTHONPATH=src` is optional).  `scripts/nav_smoke.py`
+  was also run and its artifacts are in `artifacts/verification/`.
+
+## 4. Known limitations, assumptions and what was NOT verified
+
+Not verified at Gate N (by design/scope):
+
+* No CNN-LSTM implementation, training, ablation (31-D vs 30-D), or learned outage
+  performance.  The learned shell was exercised with dummy policies and gradient
+  finite-difference checks only.  No claim about the paper's 0.63 m / 1.43 m outage
+  results is made.
+* No open-data verification: i2Nav-Robot, UrbanNav, real BNO055 drives, and the
+  paper's proprietary 42 h/8 h/9 h datasets were not downloaded, prepared or
+  scored.  Real-data frame conversion, GNSS position-only velocity construction,
+  lever arms, sequence splits and zero-shot evaluation are verification-work.
+* No Spirent/RF/pseudorange/GNSS-constellation simulation and no tight coupling.
+* No paper-scale training or paper numeric reproduction; no claim of paper parity.
+* MPS/float32 training equivalence was not validated here; the CPU float64 path is
+  the reference.  The torch core is dtype/device-agnostic and timestamps stay on
+  CPU to avoid MPS float64 use.
+* No claim that the tuned baseline is globally optimal.  Tuning used two seeds per
+  grid point; outage error is seed-sensitive because on/off step biases are
+  random.  Validation uses three disjoint seeds and reports the aggregate.
+* The 300 s mixed template is fixed (speed/heading/turn/sign jitter by geometry
+  seed); windows can start at 0–300 s but `start_time_s + duration_s` must be
+  ≤ 300 s.  Longer training sets should use more geometry seeds and/or slicing.
+* At 50 Hz, ideal truth replay is limited by coning/sculling discretisation (~mm at
+  60 s, ~0.27 m at 300 s), not by frame/Earth model errors.  100 Hz reduces this
+  by ~4×; 50 Hz is the approved primary.
+* GNSS-antenna velocity truth uses the instantaneous true `ω_eb`; the filter uses
+  the current 50 Hz interval-averaged gyro sample for lever-arm conversion.  The
+  mismatch is small (≤~1 mm/s for 1 m lever arms and vehicle angular
+  accelerations) and is included in the finite-difference-tested H of the measurement
+  function; it is not modelled as noise.
+* The learned policy hidden state must be a nested tuple/list/dict of tensors with a
+  leading batch dimension (e.g. LSTM `(h,c)`); stateless policies may return None.
+  This matches the agreed protocol but excludes arbitrary Python state.
+* Default `store_features=True` in the drivers retains detached CNN windows and
+  30-D features for audits; use `store_features=False` for training memory.
+* The conventional primary config's bias PSDs are tuned inflations (Section 2);
+  the correct GM derivation is inconsistent under the simulator's on/off step
+  assumptions and is reported as a sensitivity, not the baseline.  The on/off
+  step amplitudes/durations themselves were chosen a priori (see
+  `docs/nav_imu_profiles.md`) and were not selected by verification results; a
+  sensitivity varying step amplitude/duration is recommended for the verification
+  report.  Results should be read with that sensitivity in mind.
+
+## 5. Corrections and contract issues recorded
+
+* D004 lever-arm gyro-bias H sign corrected to +R[l_b]× (orchestrator accepted;
+  derivation/counterexample in `docs/nav_conventions.md`).
+* D012 ADIS accelerometer bias-instability source value corrected from ≈50 mGal to
+  the vendor 3.6 µg; gyro ARW 0.15 °/√h, datasheet noise-density alternative
+  0.003 °/s/√Hz noted; τ_c = 100 s declared an assumption.
+* Q-bias derivation corrected from 2σ²τ to 2σ²/τ; default FilterConfig and GM
+  sensitivity config use the correct values; baseline inflation is tuned/labelled.
+* Gating made symmetric and disabled for both primary filters.
+* Simulator reference origin changed to the configured trajectory datum; tests
+  prove it does not depend on truth arrays and that production init/features/measurements
+  never read reference arrays.
+* Lever-arm helper parameter renamed `omega_eb_b` and docstring corrected; all
+  callers pass the Earth-relative rate.  Simulator truth antenna velocity, filter
+  correction and H use it consistently.
+* The early `np.einsum` matrix-matrix call in F was corrected to true `skew(v) @ J`
+  multiplication; F finite-difference tests pass after the fix.  (The affected terms
+  are small relative to gravity/Coriolis at terrestrial speeds; the FD test tolerance
+  was not sensitive enough to catch them before the batch-mode failure exposed the
+  bug.  A targeted high-velocity FD test now validates the v-v and psi-v
+  transport-coupling blocks at ~1e-8 (`test_error_jacobian_small_transport_coupling_blocks_tight_fd`);
+  the F_vp rotation/position coupling terms are dominated by gravity and remain
+  only covered by the nominal FD test and derivation.)

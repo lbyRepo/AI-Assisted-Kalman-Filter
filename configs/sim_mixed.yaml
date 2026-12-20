@@ -1,0 +1,25 @@
+# 300 s mixed 3-D trajectory with a 60 s GNSS outage at 120-180 s (headline setup).
+# Outage timing is data-side configuration; verification configs may override it.
+imu_profile: nav_imu_adis16465.yaml
+imu_rate_hz: 50.0
+trajectory:
+  scenario: mixed
+  duration_s: 300.0
+  start_time_s: 0.0
+  origin_lat_deg: 52.0
+  origin_lon_deg: 9.95
+  origin_h_m: 100.0
+  geometry_seed: null     # set by the caller (e.g. 10000-10004 for held-out geometries)
+  initial_yaw_rad: 0.0
+  truth_rate_hz: 100.0
+  speed_scale_range: [0.85, 1.1]
+  time_jitter_s: 1.5
+gnss:
+  rate_hz: 1.0
+  pos_std_m: 0.5
+  vel_std_m_s: 0.05
+  lever_arm_body: [0.0, 0.0, 0.0]
+  outages: [[120.0, 180.0]]
+  corr_time_s: 0.0
+  outlier_probability: 0.0
+  outlier_scale: 10.0

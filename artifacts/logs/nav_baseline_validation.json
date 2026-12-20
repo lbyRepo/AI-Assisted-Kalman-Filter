@@ -1,0 +1,336 @@
+{
+  "description": "Validation evidence for the frozen conventional baseline.\n\nAfter the initial Q-bias tuning on geometry seeds 9001/9002 with trial seeds\n9301/9302, this script compares the selected candidate and two alternatives on\nFIVE disjoint validation sequences (geometries 9004-9008, trial seeds\n9304-9308; all <10 000).  No verification seed (>=10 000) is used anywhere.\nFor each candidate and seed pair it simulates the 300 s mixed ADIS scenario with\nthe 60 s outage at 120-180 s, initialises data-only, runs run_conventional, and\nrecords aided/outage metrics.  Results go to artifacts/logs/nav_baseline_validation.json.\n",
+  "gm_driving_psd": {
+    "accel": 2.4927363590471992e-11,
+    "gyro": 1.8803544431278306e-12
+  },
+  "validation_seeds": {
+    "geometry": [
+      9004,
+      9005,
+      9006,
+      9007,
+      9008
+    ],
+    "trials": [
+      9304,
+      9305,
+      9306,
+      9307,
+      9308
+    ]
+  },
+  "initial_tuning_seeds": {
+    "geometry": [
+      9001,
+      9002
+    ],
+    "trials": [
+      9301,
+      9302
+    ]
+  },
+  "verification_seeds_used": false,
+  "configs": {
+    "tuned_accel_1e4_gyro_30": {
+      "q_accel_bias_multiplier_x_gm": 10000.0,
+      "q_gyro_bias_multiplier_x_gm": 30.0,
+      "q_accel_bias": 2.492736359047199e-07,
+      "q_gyro_bias": 5.641063329383492e-11,
+      "gate_enabled": false,
+      "rows": [
+        {
+          "geometry_seed": 9004,
+          "trial_seed": 9304,
+          "aided_pre_3d_rms_m": 0.2747991354343118,
+          "aided_pre_2d_rms_m": 0.23390953894168182,
+          "aided_pre_vel_rms_m_s": 0.056112607188715816,
+          "outage_2d_rms_m": 28.331445080861087,
+          "outage_3d_rms_m": 28.94483507631178,
+          "post_2d_rms_m": 0.40696257723366686,
+          "outage_end_2d_error_m": 0.6051167581560427,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 7.155620864272858,
+          "nis_median_used": 6.252020846409139
+        },
+        {
+          "geometry_seed": 9005,
+          "trial_seed": 9305,
+          "aided_pre_3d_rms_m": 0.30082319071249275,
+          "aided_pre_2d_rms_m": 0.25523598169423134,
+          "aided_pre_vel_rms_m_s": 0.04001349356315829,
+          "outage_2d_rms_m": 17.422925820048253,
+          "outage_3d_rms_m": 17.45057807473073,
+          "post_2d_rms_m": 0.2984858638217256,
+          "outage_end_2d_error_m": 0.3141227382309208,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 6.551614013705327,
+          "nis_median_used": 6.026054350735468
+        },
+        {
+          "geometry_seed": 9006,
+          "trial_seed": 9306,
+          "aided_pre_3d_rms_m": 0.27217256648470045,
+          "aided_pre_2d_rms_m": 0.25236008986037367,
+          "aided_pre_vel_rms_m_s": 0.058520767282565354,
+          "outage_2d_rms_m": 19.62010941537246,
+          "outage_3d_rms_m": 19.65095986889225,
+          "post_2d_rms_m": 0.4795311600367707,
+          "outage_end_2d_error_m": 1.7370061604077789,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 6.4753948990843915,
+          "nis_median_used": 5.814235287713509
+        },
+        {
+          "geometry_seed": 9007,
+          "trial_seed": 9307,
+          "aided_pre_3d_rms_m": 0.24529823116322957,
+          "aided_pre_2d_rms_m": 0.21747331702619055,
+          "aided_pre_vel_rms_m_s": 0.0515802755769184,
+          "outage_2d_rms_m": 38.093894544546174,
+          "outage_3d_rms_m": 39.317214487561145,
+          "post_2d_rms_m": 0.24526772291016471,
+          "outage_end_2d_error_m": 0.153365045579016,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 5.969417577622945,
+          "nis_median_used": 4.890377743044729
+        },
+        {
+          "geometry_seed": 9008,
+          "trial_seed": 9308,
+          "aided_pre_3d_rms_m": 0.3236924377517769,
+          "aided_pre_2d_rms_m": 0.2347575936640055,
+          "aided_pre_vel_rms_m_s": 0.07629032409963399,
+          "outage_2d_rms_m": 14.463006965317293,
+          "outage_3d_rms_m": 14.467759703414714,
+          "post_2d_rms_m": 0.17996549892868566,
+          "outage_end_2d_error_m": 0.23256064054770573,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 7.017373835944409,
+          "nis_median_used": 6.56362211464106
+        }
+      ],
+      "aggregate": {
+        "aided_pre_3d_rms_m_mean": 0.2833571123093023,
+        "aided_pre_3d_rms_m_std_across_seeds": 0.02991159407705947,
+        "aided_pre_2d_rms_m_mean": 0.23874730423729656,
+        "aided_pre_2d_rms_m_std_across_seeds": 0.015403641712847251,
+        "aided_pre_vel_rms_m_s_mean": 0.05650349354219837,
+        "aided_pre_vel_rms_m_s_std_across_seeds": 0.013151986764705727,
+        "outage_2d_rms_m_mean": 23.58627636522905,
+        "outage_2d_rms_m_std_across_seeds": 9.616899528134667,
+        "outage_3d_rms_m_mean": 23.96626944218212,
+        "outage_3d_rms_m_std_across_seeds": 10.145632650631635,
+        "post_2d_rms_m_mean": 0.32204256458620273,
+        "post_2d_rms_m_std_across_seeds": 0.121088039558183,
+        "nis_mean_used_mean": 6.633884238125987,
+        "nis_mean_used_std_across_seeds": 0.47240781694267797
+      }
+    },
+    "alternative_accel_1e4_gyro_100": {
+      "q_accel_bias_multiplier_x_gm": 10000.0,
+      "q_gyro_bias_multiplier_x_gm": 100.0,
+      "q_accel_bias": 2.492736359047199e-07,
+      "q_gyro_bias": 1.8803544431278306e-10,
+      "gate_enabled": false,
+      "rows": [
+        {
+          "geometry_seed": 9004,
+          "trial_seed": 9304,
+          "aided_pre_3d_rms_m": 0.2784616038209655,
+          "aided_pre_2d_rms_m": 0.2382700007893861,
+          "aided_pre_vel_rms_m_s": 0.054731434853606965,
+          "outage_2d_rms_m": 27.22431310885975,
+          "outage_3d_rms_m": 27.761540785464366,
+          "post_2d_rms_m": 0.39801313466682,
+          "outage_end_2d_error_m": 0.576635271465063,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 6.870199506224711,
+          "nis_median_used": 6.283960162530368
+        },
+        {
+          "geometry_seed": 9005,
+          "trial_seed": 9305,
+          "aided_pre_3d_rms_m": 0.30141504096390226,
+          "aided_pre_2d_rms_m": 0.2561438347457022,
+          "aided_pre_vel_rms_m_s": 0.04110047158218656,
+          "outage_2d_rms_m": 16.369701483908482,
+          "outage_3d_rms_m": 16.40487285489058,
+          "post_2d_rms_m": 0.2887415882696664,
+          "outage_end_2d_error_m": 0.2286883522024367,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 6.37143471091952,
+          "nis_median_used": 5.771778772766025
+        },
+        {
+          "geometry_seed": 9006,
+          "trial_seed": 9306,
+          "aided_pre_3d_rms_m": 0.2711515764966383,
+          "aided_pre_2d_rms_m": 0.2519477677718667,
+          "aided_pre_vel_rms_m_s": 0.05784675512909629,
+          "outage_2d_rms_m": 23.384054533622564,
+          "outage_3d_rms_m": 23.43717752778092,
+          "post_2d_rms_m": 0.4898252804702327,
+          "outage_end_2d_error_m": 1.7764424217838264,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 6.418715187932421,
+          "nis_median_used": 5.683692320879214
+        },
+        {
+          "geometry_seed": 9007,
+          "trial_seed": 9307,
+          "aided_pre_3d_rms_m": 0.24307026845386723,
+          "aided_pre_2d_rms_m": 0.21493126720985098,
+          "aided_pre_vel_rms_m_s": 0.04905251469706918,
+          "outage_2d_rms_m": 46.01418960532236,
+          "outage_3d_rms_m": 46.996064237992385,
+          "post_2d_rms_m": 0.24189239122951667,
+          "outage_end_2d_error_m": 0.17363678762418794,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 5.742853384194499,
+          "nis_median_used": 4.801679503114497
+        },
+        {
+          "geometry_seed": 9008,
+          "trial_seed": 9308,
+          "aided_pre_3d_rms_m": 0.3225474112541142,
+          "aided_pre_2d_rms_m": 0.23381821664008837,
+          "aided_pre_vel_rms_m_s": 0.0746376073016496,
+          "outage_2d_rms_m": 6.635764178820842,
+          "outage_3d_rms_m": 6.653364274465997,
+          "post_2d_rms_m": 0.18044168252210943,
+          "outage_end_2d_error_m": 0.2914909427556748,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 6.8563615957748825,
+          "nis_median_used": 6.257161597844872
+        }
+      ],
+      "aggregate": {
+        "aided_pre_3d_rms_m_mean": 0.28332918019789755,
+        "aided_pre_3d_rms_m_std_across_seeds": 0.030240433666408936,
+        "aided_pre_2d_rms_m_mean": 0.23902221743137889,
+        "aided_pre_2d_rms_m_std_across_seeds": 0.016341977907761037,
+        "aided_pre_vel_rms_m_s_mean": 0.05547375671272172,
+        "aided_pre_vel_rms_m_s_std_across_seeds": 0.012462533922608115,
+        "outage_2d_rms_m_mean": 23.925604582106796,
+        "outage_2d_rms_m_std_across_seeds": 14.621137058448728,
+        "outage_3d_rms_m_mean": 24.25060393611885,
+        "outage_3d_rms_m_std_across_seeds": 15.013016388575766,
+        "post_2d_rms_m_mean": 0.319782815431669,
+        "post_2d_rms_m_std_across_seeds": 0.12397666116114216,
+        "nis_mean_used_mean": 6.451912877009207,
+        "nis_mean_used_std_across_seeds": 0.46067522627647206
+      }
+    },
+    "gm_derivation_sensitivity": {
+      "q_accel_bias_multiplier_x_gm": 1.0,
+      "q_gyro_bias_multiplier_x_gm": 1.0,
+      "q_accel_bias": 2.4927363590471992e-11,
+      "q_gyro_bias": 1.8803544431278306e-12,
+      "gate_enabled": false,
+      "rows": [
+        {
+          "geometry_seed": 9004,
+          "trial_seed": 9304,
+          "aided_pre_3d_rms_m": 0.2652224102510727,
+          "aided_pre_2d_rms_m": 0.21674243744913843,
+          "aided_pre_vel_rms_m_s": 0.07470697969806143,
+          "outage_2d_rms_m": 18.489491328551182,
+          "outage_3d_rms_m": 19.66639171439501,
+          "post_2d_rms_m": 0.791380893414896,
+          "outage_end_2d_error_m": 0.8766764538633444,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 39.553034954974855,
+          "nis_median_used": 15.565847205620472
+        },
+        {
+          "geometry_seed": 9005,
+          "trial_seed": 9305,
+          "aided_pre_3d_rms_m": 0.5772089914179003,
+          "aided_pre_2d_rms_m": 0.2508012062491239,
+          "aided_pre_vel_rms_m_s": 0.0962809996470138,
+          "outage_2d_rms_m": 14.29333671817152,
+          "outage_3d_rms_m": 21.553604202222996,
+          "post_2d_rms_m": 0.39923726945659577,
+          "outage_end_2d_error_m": 0.9932600663125201,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 82.49790164328444,
+          "nis_median_used": 24.893169325540715
+        },
+        {
+          "geometry_seed": 9006,
+          "trial_seed": 9306,
+          "aided_pre_3d_rms_m": 0.9998369957547014,
+          "aided_pre_2d_rms_m": 0.26028065498840597,
+          "aided_pre_vel_rms_m_s": 0.1369428374792135,
+          "outage_2d_rms_m": 9.831004229844481,
+          "outage_3d_rms_m": 10.659791348010263,
+          "post_2d_rms_m": 0.5400736098968877,
+          "outage_end_2d_error_m": 1.4506761599215603,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 40.686692621521985,
+          "nis_median_used": 30.27517372551745
+        },
+        {
+          "geometry_seed": 9007,
+          "trial_seed": 9307,
+          "aided_pre_3d_rms_m": 0.2705030183111682,
+          "aided_pre_2d_rms_m": 0.23658464110519048,
+          "aided_pre_vel_rms_m_s": 0.06875706378165769,
+          "outage_2d_rms_m": 20.50670538528763,
+          "outage_3d_rms_m": 23.11546646922628,
+          "post_2d_rms_m": 0.33697284454835225,
+          "outage_end_2d_error_m": 0.3210297235124789,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 43.24669760524572,
+          "nis_median_used": 13.813896468444627
+        },
+        {
+          "geometry_seed": 9008,
+          "trial_seed": 9308,
+          "aided_pre_3d_rms_m": 1.6884438117522715,
+          "aided_pre_2d_rms_m": 0.27793859470008014,
+          "aided_pre_vel_rms_m_s": 0.2545350685738012,
+          "outage_2d_rms_m": 32.55139833379781,
+          "outage_3d_rms_m": 52.58320204954352,
+          "post_2d_rms_m": 0.543324666481019,
+          "outage_end_2d_error_m": 1.090616302924161,
+          "used_updates": 241,
+          "gated_updates": 0,
+          "nis_mean_used": 107.769167933397,
+          "nis_median_used": 13.61968819841838
+        }
+      ],
+      "aggregate": {
+        "aided_pre_3d_rms_m_mean": 0.7602430454974228,
+        "aided_pre_3d_rms_m_std_across_seeds": 0.5994485198865818,
+        "aided_pre_2d_rms_m_mean": 0.24846950689838782,
+        "aided_pre_2d_rms_m_std_across_seeds": 0.023244484010675626,
+        "aided_pre_vel_rms_m_s_mean": 0.12624458983594952,
+        "aided_pre_vel_rms_m_s_std_across_seeds": 0.0765370124269985,
+        "outage_2d_rms_m_mean": 19.134387199130526,
+        "outage_2d_rms_m_std_across_seeds": 8.548450738410569,
+        "outage_3d_rms_m_mean": 25.515691156679612,
+        "outage_3d_rms_m_std_across_seeds": 15.8825487612267,
+        "post_2d_rms_m_mean": 0.5221978567595501,
+        "post_2d_rms_m_std_across_seeds": 0.17510925378228398,
+        "nis_mean_used_mean": 62.7506989516848,
+        "nis_mean_used_std_across_seeds": 30.91105232099078
+      }
+    }
+  }
+}

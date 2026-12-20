@@ -1,0 +1,56 @@
+{
+  "dataset": {
+    "imu_rate_hz": 50.0,
+    "gnss_rate_hz": 1.0,
+    "outages": [
+      [
+        120.0,
+        180.0
+      ]
+    ],
+    "seed": 9501,
+    "geometry_seed": 9501
+  },
+  "init": {
+    "yaw_source": "prior",
+    "gnss_epoch": 0,
+    "imu_index": 0
+  },
+  "conventional": {
+    "aided_3d_rms_m": 0.3029158083823137,
+    "used_updates": 241,
+    "nis_mean": 6.491257073208836,
+    "outage_intervals": [
+      [
+        120.0,
+        180.0
+      ]
+    ],
+    "outage_3d_rms_m": [
+      {
+        "interval": [
+          120.0,
+          180.0
+        ],
+        "value": 43.24757506112358
+      }
+    ]
+  },
+  "learned_shell": {
+    "note": "dummy zero gain/correction policy; interface demonstration only",
+    "policy_calls": 241,
+    "policy_calls_inside_outages": 0,
+    "active_updates": 241,
+    "cnn_window_shape": [
+      1,
+      301,
+      50,
+      15
+    ],
+    "features30_shape": [
+      1,
+      301,
+      30
+    ]
+  }
+}

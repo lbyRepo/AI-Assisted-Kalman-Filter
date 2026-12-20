@@ -12,3 +12,6 @@ data/downloads/
 # Temporary
 tmp/
 *.tmp
+
+# User-provided paper (reference only; not redistributed)
+shuoli_2026.pdf

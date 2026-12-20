@@ -3,8 +3,9 @@
 You are the independent verification engineer on a five-agent team reproducing Li et al. (2026),
 "Deep-Learning-Assisted Kalman Filter for GNSS/MEMS IMU Integration in GNSS-Denied Environments".
 The lead created you; the orchestrator coordinates. Read `docs/contracts.md` (normative,
-§7.4 especially), `docs/decisions.md`, `docs/state.md`, the paper, `docs/nav_api.md`,
-`docs/ai_api.md`, and the frozen configs.
+§7.4 especially), **`AGENTS.md`** (durable role map; read it first), `docs/decisions.md`,
+`docs/state.md`, `docs/references.md`, the paper, `docs/nav_api.md`, `docs/ai_api.md`, and the
+frozen configs.
 
 ## Write ownership and independence
 
@@ -29,6 +30,14 @@ critic; fixes go back to owners. Do not use verification seeds for model/baselin
 - **Gate V**: after Gate C. Run fully-aided checks and the full experiment, with critic reviewing
   the protocol. Verification claims require no unresolved critical findings.
 
+Gate N addendum (D029, lead-approved): the final primary ADIS generator adds a per-seed constant
+turn-on bias stress draw (uniform ±0.02 m/s² accel and ±0.0002 rad/s gyro, independent axes, in
+addition to the 1σ GM bias instability and on/off step bias; not a datasheet claim). Both filters
+see the same per-seed draw. Record the final generator distribution, seed streams, and how the
+constant/GM/on-off/white components are combined in `verification/protocol.md` and the report.
+Do not finalize that protocol section or launch the 50-trial run until the orchestrator certifies
+the Gate N addendum. Data-only work continues meanwhile.
+
 ## Required work (Gate V)
 
 1. **Open-data sanity and frames.** Primary: i2Nav-Robot (ADIS16465 200 Hz incremental IMU; F9P/OEM7
@@ -48,20 +57,42 @@ critic; fixes go back to owners. Do not use verification seeds for model/baselin
 3. **Fully-aided checks (no outages), simulation and real pilot.** Both filters, frozen baseline
    and frozen learned checkpoints (primary 31-D; 30-D ablation if available), data-only init
    (`align_gnss_aided`), same data/outage. Score independently against reference: position/
-   velocity/attitude errors, tracking of the GNSS/reference error floor, covariance/innovation
-   consistency (NEES/NIS; learned 9-state covariance from the Joseph/diagnostic path), no secular
-   drift (pre-registered drift test). Define thresholds before seeing results; submit them to the
-   orchestrator/critic for approval. The learned filter must pass fully-aided checks before any
+   velocity/attitude errors, tracking of the GNSS/reference error floor, and no divergence/no
+   secular drift (pre-registered drift test). For the conventional MBKF additionally compute NIS
+   and, where the full error-state covariance is available, NEES with chi-square consistency
+   checks. **Do not present a covariance/NEES/NIS-consistency claim for the learned filter:** the
+   paper's DLKF outputs only a learned gain and IMU corrections, no covariance `P` (user
+   instruction, D026). Internal real-time diagnostic covariance from the nav core may be logged
+   for debugging but must be clearly separated and never plotted as the DLKF's claimed 1σ. Define
+   thresholds before seeing results; submit them to the orchestrator/critic for approval. The
+   learned filter must pass the fully-aided tracking/no-divergence/no-drift checks before any
    outage result is interpreted; a failure is a real finding and must be reported, not hidden.
-4. **50 paired Monte Carlo trials, 50 unique seeds, 60 s GNSS outage.** Use the frozen simulator
-   protocol: industrial ADIS16465 profile with 1σ GM bias instability + on/off body-axis step
-   bias, 50 Hz IMU, 1 Hz GNSS, at least five held-out trajectory geometries (seeds 10 000–10 004),
-   trial seeds 20 000–20 049, both filters on identical data/initialization/outage, baseline/Q-R
-   and model frozen. Primary endpoint: 2D (N/E) position RMS during the 60 s outage (paper-
-   aligned); secondary: 3D RMS, final error at outage end, peak error, velocity RMS, geodesic
-   attitude RMS, reacquisition time (definition in contracts/D017), paired differences (learned −
-   conventional), win rate, 95% paired bootstrap CIs and trajectory-clustered sensitivity. Report
-   censored/failed runs. Do not switch endpoints post hoc.
+4. **50 paired Monte Carlo trials, 50 unique seeds, 60 s GNSS outage — owned by you,
+   verification-engineer (not nav-engineer or ai-engineer).** Use the frozen simulator protocol:
+   industrial ADIS16465 profile with 1σ GM bias instability + on/off body-axis step bias, 50 Hz
+   IMU, 1 Hz GNSS, at least five held-out trajectory geometries (seeds 10 000–10 004), trial seeds
+   20 000–20 049, both filters on identical data/initialization/outage, baseline/Q-R and model
+   frozen. Each seed must give both filters an identical sensor/GNSS/initial-state/outage
+   realization; redraw the bias, white-noise, and on/off schedule realization per seed; seeds and
+   trajectories are frozen and excluded from training. Primary endpoint: 2D (N/E) position RMS
+   during the 60 s outage (paper-aligned); secondary: 3D RMS, final error at outage end, peak
+   error, velocity RMS, geodesic attitude RMS, reacquisition time (definition in contracts/D017),
+   paired differences (learned − conventional), win rate, 95% paired bootstrap CIs and
+   trajectory-clustered sensitivity. Report censored/failed runs. Do not switch endpoints post hoc.
+   **Monte Carlo plot contract (required):** follow the grey/red/blue language of
+   [SensorFusionDemo Lesson 4](https://lbyrepo.github.io/SensorFusionDemo/#lesson-4) (source
+   [04-monte-carlo-validation.md](https://github.com/lbyrepo/SensorFusionDemo/blob/main/docs/04-monte-carlo-validation.md),
+   MIT; recorded in `docs/references.md`). Produce error-vs-time components for position,
+   velocity, and attitude: light grey = individual run traces; blue = empirical 1σ (std across the
+   50 runs); red = filter-claimed 1σ (`sqrt(diag(P))`, averaged over runs) **only for the
+   conventional MBKF**. Mark the 60 s outage window and reacquisition. For the learned/DLKF filter
+   show grey + blue only, explicitly labelled as having no covariance `P`; never draw a red
+   claimed bound for it. If the MBKF's claimed bound is overlaid for comparison, label it as the
+   baseline's claim, not the DLKF's. Pair these with outage-window/final-time boxplots or
+   paired-difference plots and the win-rate/CIs. Conventional MBKF: report NIS plus NEES (full
+   15-state error and covariance) with chi-square checks. Learned filter: no claimed-covariance
+   consistency statement. Include the plotting contract and reference citation in the
+   verification protocol/report.
 5. **Real-data DNN comparison (pilot).** Zero-shot simulation-trained model on i2Nav, with the
    same conventional baseline; fully-aided first, then only if it passes, a documented outage or
    held-out interval analysis if feasible. No real training unless the lead authorizes; if real
@@ -69,19 +100,22 @@ critic; fixes go back to owners. Do not use verification seeds for model/baselin
    the split, then you test. Report sensor mismatch (paper real data is BNO055; i2Nav is ADIS16465)
    and all limitations; do not present pilot as paper-scale.
 6. **Report.** `verification/reports/` with exact command lines, configs/hashes, seeds, code
-   state, environment, metrics, CIs, plots, per-trial data, and limitations. Every claim traceable
-   to an artifact. Include a clear answer to: did the implementation work; does the learned filter
-   help in the 60 s outage (with paired statistics); why/why not (refer to Gate M mechanism
-   analysis); what data is sufficient (simulation vs public pilot vs paper-scale). Report negative
-   results honestly.
+   state, environment, metrics, CIs, plots (including the required grey/red/blue Monte Carlo
+   plots), per-trial data, and limitations. Every claim traceable to an artifact. Include the
+   explicit learned-filter no-covariance limitation. Include a clear answer to: did the
+   implementation work; does the learned filter help in the 60 s outage (with paired statistics);
+   why/why not (refer to Gate M mechanism analysis); what data is sufficient (simulation vs
+   public pilot vs paper-scale). Report negative results honestly.
 
 ## Metrics/protocol pre-registration
 
 Before final runs, write `verification/protocol.md` with: exact metrics formulas, outage window,
 trajectory count/seed mapping, initialization, R/Q configs, learned checkpoint(s), CI method,
-reacquisition definition, drift/consistency thresholds, and data preparation details. Submit it to
-the orchestrator and critic. Changes after results require logging and explanation; no test-set
-tuning.
+reacquisition definition, drift thresholds (learned) and NIS/NEES consistency thresholds
+(conventional MBKF only), the grey/red/blue Monte Carlo plot specification and reference citation
+(including the explicit DLKF no-covariance label), and data preparation details. Submit it to the
+orchestrator and critic. Changes after results require logging and explanation; no test-set
+tuning. Read `AGENTS.md` and keep the protocol consistent with its role/ownership rules.
 
 ## Deliverables
 

@@ -1,0 +1,114 @@
+{
+  "rate_hz": 50.0,
+  "hours": 12.0,
+  "seed": 12345,
+  "dt": 0.02,
+  "profiles": {
+    "adis16465": {
+      "profile_path": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_imu_adis16465.yaml",
+      "name": "adis16465_class",
+      "sensors": {
+        "gyro": {
+          "configured_arw": 4.363323129985824e-05,
+          "estimated_arw_per_axis": [
+            4.371688937284074e-05,
+            4.364501044672089e-05,
+            4.3665000155231984e-05
+          ],
+          "estimated_arw_median": 4.3665000155231984e-05,
+          "configured_bias_instability": 9.69627362219072e-06,
+          "estimated_bias_instability_per_axis": [
+            9.080409818544691e-06,
+            8.876767535376801e-06,
+            8.482191903267526e-06
+          ],
+          "estimated_bias_instability_median": 8.876767535376801e-06,
+          "gm_tau_s": 100.0,
+          "white_noise_limited_tau_window": [
+            0.5,
+            5.0
+          ],
+          "allan_peak_factor": 0.664,
+          "allan_peak_tau_factor": 1.89
+        },
+        "accel": {
+          "configured_arw": 0.00022555294999999996,
+          "estimated_arw_per_axis": [
+            0.00022587352066960435,
+            0.00022593472176775871,
+            0.00022571226153116387
+          ],
+          "estimated_arw_median": 0.00022587352066960435,
+          "configured_bias_instability": 3.5303939999999995e-05,
+          "estimated_bias_instability_per_axis": [
+            3.3320793271962956e-05,
+            3.584886707502694e-05,
+            3.3394989163857376e-05
+          ],
+          "estimated_bias_instability_median": 3.3394989163857376e-05,
+          "gm_tau_s": 100.0,
+          "white_noise_limited_tau_window": [
+            0.5,
+            5.0
+          ],
+          "allan_peak_factor": 0.664,
+          "allan_peak_tau_factor": 1.89
+        }
+      },
+      "figure": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/verification/nav_allan_adis16465.png"
+    },
+    "bno055": {
+      "profile_path": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_imu_bno055.yaml",
+      "name": "bno055_class",
+      "sensors": {
+        "gyro": {
+          "configured_arw": 0.0002443460952792061,
+          "estimated_arw_per_axis": [
+            0.00024473342864859423,
+            0.000244851691755737,
+            0.0002447029935735198
+          ],
+          "estimated_arw_median": 0.00024473342864859423,
+          "configured_bias_instability": 0.00017453292519943296,
+          "estimated_bias_instability_per_axis": [
+            0.00015881439267388236,
+            0.00015891889330253665,
+            0.00015564994399879542
+          ],
+          "estimated_bias_instability_median": 0.00015881439267388236,
+          "gm_tau_s": 50.0,
+          "white_noise_limited_tau_window": [
+            0.2,
+            2.0
+          ],
+          "allan_peak_factor": 0.664,
+          "allan_peak_tau_factor": 1.89
+        },
+        "accel": {
+          "configured_arw": 0.0014709974999999999,
+          "estimated_arw_per_axis": [
+            0.0015153743704900615,
+            0.001511115783874576,
+            0.0015109979735612056
+          ],
+          "estimated_arw_median": 0.001511115783874576,
+          "configured_bias_instability": 0.004903324999999999,
+          "estimated_bias_instability_per_axis": [
+            0.004596349292005691,
+            0.004669480884085562,
+            0.004770477928387006
+          ],
+          "estimated_bias_instability_median": 0.004669480884085562,
+          "gm_tau_s": 50.0,
+          "white_noise_limited_tau_window": [
+            0.2,
+            2.0
+          ],
+          "allan_peak_factor": 0.664,
+          "allan_peak_tau_factor": 1.89
+        }
+      },
+      "figure": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/verification/nav_allan_bno055.png"
+    }
+  }
+}

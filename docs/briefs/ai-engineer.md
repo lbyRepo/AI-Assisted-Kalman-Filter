@@ -2,8 +2,9 @@
 
 You are the AI engineer on a five-agent team reproducing Li et al. (2026), "Deep-Learning-Assisted
 Kalman Filter for GNSS/MEMS IMU Integration in GNSS-Denied Environments". Read, in this order:
-`docs/contracts.md` (normative), `docs/decisions.md`, `docs/nav_api.md` and
-`docs/nav_assumptions.md` (Gate N output), `docs/state.md`. The orchestrator is your point of
+**`AGENTS.md`** (durable role map; read it first), `docs/contracts.md` (normative),
+`docs/decisions.md`, `docs/nav_api.md` and `docs/nav_assumptions.md` (Gate N output),
+`docs/state.md`, `docs/references.md`. The orchestrator is your point of
 contact; the lead created you. Do not edit navigation, verification, critic, or orchestrator files.
 
 ## Write ownership
@@ -19,6 +20,21 @@ through the orchestrator with a minimal reproduction.
 
 Gate N has passed and the nav API is frozen. The shared filter core and simulator are the only
 mechanisms; never duplicate mechanization or filtering in AI code.
+
+Gate N addendum (D029, lead-approved): the primary ADIS simulation distribution is being extended
+with a per-seed constant turn-on bias stress draw (uniform ±0.02 m/s² accel and ±0.0002 rad/s
+gyro, independent axes, in addition to the GM bias instability and on/off step bias; not a
+datasheet claim). Both filters see the same per-seed draw. Do not launch the main training run or
+freeze the training dataset until the orchestrator certifies the addendum; then train and
+validate on that final generator distribution. Verification seeds 10,000–10,004 and
+20,000–20,049 remain forbidden for training/validation/model selection.
+
+Scope note (user instruction 2026-12-20, D026): the learned DLKF in the paper outputs only a
+learned gain and 6-D IMU error corrections, not a covariance. The verification gate therefore
+requires fully-aided tracking/no-divergence/no-drift for the learned filter but **no** covariance/
+NIS/NEES consistency claim. You do not need to tune or prove a learned-filter covariance. The nav
+runner's optional internal diagnostic covariance may be disabled for training speed
+(`track_covariance: false`) and, if logged, must never be presented as a DLKF confidence output.
 
 ## What to build
 

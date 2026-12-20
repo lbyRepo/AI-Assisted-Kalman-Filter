@@ -171,8 +171,11 @@ Discrepancies / adaptations (each recorded in `docs/decisions.md`):
 - During a GNSS outage there must be **no DNN call and no gain/correction update**; the last
   correction and the LSTM hidden state are frozen. This is checked by instrumentation/call-count
   tests and a code audit.
-- Covariance may be propagated/updated with the DNN gain (Joseph form) for diagnostics; this must
-  be documented. Features and the applied correction must not depend on reference data.
+- The paper's DLKF outputs only a learned gain and IMU error estimates; it has no covariance
+  `P` output. Internal diagnostic covariance may be propagated/updated with the DNN gain (Joseph
+  form) for debugging, but it is not part of the DLKF definition and must never be presented as
+  the learned filter's claimed 1σ, NEES, or consistency evidence. Features and the applied
+  correction must not depend on reference data.
 - The learned filter must pass the fully-aided checks in Section 7 before outage performance is
   interpreted.
 
@@ -296,9 +299,14 @@ is documented in the AI report.
   was rejected), accelerometer noise density ≈23 µg/√Hz (consistent with VRW ≈0.012 m/s/√h).
   White noise is derived from ARW/VRW at the configured sample rate. Bias
   instability is simulated as a stationary first-order Gauss–Markov process in each body axis with
-  a documented stationary 1σ equal to the stated BI and a documented correlation time. Constant
-  turn-on bias (if used) and an **on/off step bias** in body axes (independent axes, stochastic on
-  and off durations, documented amplitude distribution) are added. All parameters and seed
+  a documented stationary 1σ equal to the stated BI and a documented correlation time. An
+  **on/off step bias** in body axes (independent axes, stochastic on and off durations,
+  documented amplitude distribution) is added. Per D029, the primary profile also adds a
+  **per-seed constant turn-on bias stress draw**: independent axes, uniform on ±0.02 m/s²
+  (accelerometer) and ±0.0002 rad/s (gyroscope), **in addition to** the GM and on/off terms. It
+  is an explicit stress assumption, not a datasheet claim; both filters see the same per-seed
+  draw; it is deterministic from the trial seed, independent of geometry seed, recorded in the
+  dataset and metadata, and reported as a separate bias component. All parameters and seed
   streams are config-driven.
 - **Consumer secondary profile:** BNO055-like (paper real IMU), clearly labeled secondary; not
   pooled with industrial data in training or testing.
@@ -355,9 +363,12 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
 2. Gradient checks (finite differences on small inputs) and a reduced smoke training run that
    reduces loss and produces finite outputs, including a version with outages where no DNN call
    occurs during the outage.
-3. Training data policy: simulator-only training data, industrial profile, split seeds disjoint
-   from validation/test; per-epoch random 10–30 s outages, reduced update stride, warm-up ramp,
-   batch/optimizer/scheduler as specified; leakage audit (no reference features, no test seeds).
+3. Training data policy: simulator-only training data, final industrial profile including the
+   D029 per-seed constant turn-on bias stress draw (after the Gate N addendum is certified),
+   split seeds disjoint from validation/test; per-epoch random 10–30 s outages, reduced update
+   stride, warm-up ramp, batch/optimizer/scheduler as specified; leakage audit (no reference
+   features, no test seeds). Training/validation must use the same generator distribution as
+   Gate V verification.
 4. The largest feasible paper-faithful run; checkpoints + logs + configs; report scale honestly.
 5. Integration: checkpoint loads in the verification environment; policy matches nav API; CPU
    float64 (and float32 if used) reproducible; hidden-state carry and freeze tested.
@@ -380,12 +391,19 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
    convention, GNSS lever arm, local-frame origin; sanity plots/checks; manifest/checksums.
    Explicitly document anything unavailable (e.g. GNSS velocity, lever arm).
 2. **Fully-aided playback, both filters** on simulation and real data with no simulated outages:
-   tracks an independent reference/GNSS error floor, covariance/innovation consistency, no
-   secular drift. Learned filter must pass before outage results are interpreted. Report failure
-   honestly.
+   both track an independent reference/GNSS error floor and show no divergence or secular drift.
+   For the conventional MBKF additionally require covariance/innovation consistency (NEES/NIS
+   chi-square checks). The learned filter has no covariance output; do **not** make a covariance/
+   NIS/NEES consistency claim for it (user instruction 2026-12-20; see D026). The learned filter
+   must pass the tracking/divergence/drift checks before outage results are interpreted. Report
+   failure honestly.
 3. **50 paired Monte Carlo trials, 50 unique seeds**, at least five held-out trajectories,
    industrial IMU with 1σ GM bias instability + on/off bias, disjoint training/test seeds, 60 s
-   GNSS outage, identical data/init for both filters. Report:
+   GNSS outage, identical data/init for both filters. **Ownership: the 50-run Monte Carlo
+   validation belongs to verification-engineer and must not be reassigned to nav-engineer or
+   ai-engineer.** Each seed must give both filters an identical sensor/GNSS/initial-state/outage
+   realization, with the constant bias, white noise, and on/off step schedule redrawn per seed;
+   seeds and trajectories are frozen and excluded from training. Report:
    - primary: 2D (N/E) position RMS during the outage (paper-aligned); also 3D RMS, final error
      at outage end, peak error;
    - velocity and attitude RMS (3D/geodesic) during outage;
@@ -397,6 +415,24 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
    Reacquisition time: time from first GNSS epoch after outage until 2D position error ≤
    `max(1.0 m, 2× pre-outage aided 2D RMS)` for 5 consecutive GNSS epochs; censored at 60 s after
    reacquisition; both filters scored the same way. Report censored cases.
+   **Monte Carlo plot contract** (user instruction 2026-12-20, adapted from
+   [SensorFusionDemo Lesson 4](https://lbyrepo.github.io/SensorFusionDemo/#lesson-4), source
+   [04-monte-carlo-validation.md](https://github.com/lbyrepo/SensorFusionDemo/blob/main/docs/04-monte-carlo-validation.md),
+   MIT; see `docs/references.md`):
+   - Error-vs-time components for position, velocity, and attitude: **light grey** = every
+     individual run; **blue** = empirical 1σ (std of the error across the 50 runs); **red** =
+     filter-claimed 1σ (`sqrt(diag(P))`, averaged over runs) **only for the conventional MBKF**.
+     Mark the 60 s outage window and reacquisition on each plot.
+   - For the **learned/DLKF** filter show grey + blue only and explicitly label that it has no
+     covariance `P` (the paper's DLKF outputs only a learned gain and IMU errors). Do not draw a
+     red claimed bound for it. If the MBKF's claimed bound is overlaid for comparison, label it
+     as the conventional baseline's claim, not the DLKF's.
+   - Conventional MBKF: compute/report NIS (6-D) with chi-square checks and, where the full
+     error-state covariance is available, NEES (15-D) with chi-square consistency checks.
+     Learned filter: no claimed-covariance consistency statement.
+   - Pair the traces with outage-window/final-time boxplots or paired-difference plots and the
+     win-rate/paired-CI analysis already required.
+   - Record the plotting contract and reference citation in the verification report and docs.
 4. **Real-data pilot** on i2Nav-Robot primary (zero-shot simulation-trained model), and UrbanNav
    secondary if accessible/processing feasible; no pooling IMUs; document position-only GNSS
    and derived-velocity handling. Both filters must consume exactly the same GNSS-derived
@@ -409,7 +445,8 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
    retrains, critic audits split, verification tests. Report honest limitations; paper-scale real
    training is not claimed.
 5. Exact commands, configs, seeds, metrics, environment, artifact paths, and limitations in the
-   verification report (`verification/reports/`). Plots optional but useful.
+   verification report (`verification/reports/`). The Monte Carlo plots above are required;
+   additional plots are useful.
 
 ### 7.5 Gate M — mechanism and explanation (after Gate V)
 
@@ -430,6 +467,10 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
 - Outage experiment: 60 s GNSS outage; 300 s total trajectories (suggested: outage at 120–180 s,
   with ≥60 s convergence before it; at least 60 s recovery after). 50 trials = 5 held-out
   trajectory geometries × 10 trial seeds.
+- Per-seed bias realization for trials: constant turn-on bias (uniform ±0.02 m/s² accel,
+  ±0.0002 rad/s gyro; D029) + stationary GM draw + on/off step amplitudes/schedule + white noise.
+  Each seed gives both filters the identical realization. Freeze the final generator and seed
+  mapping in `verification/protocol.md`.
 - Seed ranges:
   - training data/geometry: seeds `< 10_000`; training trial seeds `< 10_000`;
   - validation: `9_000–9_999` (disjoint from training, still `<10_000`);

@@ -1,0 +1,222 @@
+{
+  "note": "Tuning grid (not verification). The 0.999 gate rejected zero updates in these runs (gate counts 0 per seed); results equal the gate-disabled protocol now frozen. Bias PSD multipliers are relative to the GM driving-noise PSD q=2*sigma^2/tau: accel 2.492736359e-11 m^2/s^5, gyro 1.880354443e-12 rad^2/s^3. Seeds: geometry 9001/9002, trials 9301/9302 (both <10000). Scenario: 300 s mixed ADIS, outage [120,180) s, data-only init, gate disabled, R = simulated GNSS noise. NIS is mean over used updates throughout the scenario (includes post-outage reacquisition).",
+  "gm_psd": {
+    "accel": 2.4927363590471992e-11,
+    "gyro": 1.8803544431278306e-12
+  },
+  "tuning_seeds": {
+    "geometry": [
+      9001,
+      9002
+    ],
+    "trials": [
+      9301,
+      9302
+    ]
+  },
+  "selected": {
+    "q_accel_bias_x_gm": 10000,
+    "q_gyro_bias_x_gm": 30,
+    "q_accel_bias": 2.492736359047199e-07,
+    "q_gyro_bias": 5.641063329e-11,
+    "selection_criterion": "mean NIS near 6 on tuning seeds; lowest mean outage 2D RMS; confirmed on disjoint validation seeds 9004-9006/9304-9306"
+  },
+  "results": [
+    {
+      "q_accel_bias_x_gm": 1,
+      "q_gyro_bias_x_gm": 1,
+      "outage_2d_rms_m_tuning_mean": 25.443959219982233,
+      "outage_3d_rms_m_tuning_mean": 26.598788707724353,
+      "aided_pre_3d_rms_m_tuning_mean": 0.23929736326787843,
+      "nis_mean_used_updates": 17.054143062562463,
+      "nis_per_dof_mean": 2.842357177093744,
+      "per_seed_outage_2d_rms_m": [
+        25.195135978177603,
+        25.69278246178686
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 1,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 19.36722898618006,
+      "outage_3d_rms_m_tuning_mean": 22.130903856165855,
+      "aided_pre_3d_rms_m_tuning_mean": 0.2501202998708732,
+      "nis_mean_used_updates": 13.24921843166982,
+      "nis_per_dof_mean": 2.20820307194497,
+      "per_seed_outage_2d_rms_m": [
+        6.449439068538793,
+        32.285018903821324
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 100,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 18.72588494602466,
+      "outage_3d_rms_m_tuning_mean": 21.793228218268705,
+      "aided_pre_3d_rms_m_tuning_mean": 0.25161948191129935,
+      "nis_mean_used_updates": 8.063608017604626,
+      "nis_per_dof_mean": 1.3439346696007708,
+      "per_seed_outage_2d_rms_m": [
+        5.965298454296973,
+        31.486471437752346
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 100,
+      "q_gyro_bias_x_gm": 1000,
+      "outage_2d_rms_m_tuning_mean": 28.70931443836662,
+      "outage_3d_rms_m_tuning_mean": 29.93308444367693,
+      "aided_pre_3d_rms_m_tuning_mean": 0.2568949543185015,
+      "nis_mean_used_updates": 7.703163431701034,
+      "nis_per_dof_mean": 1.2838605719501723,
+      "per_seed_outage_2d_rms_m": [
+        19.727996557784753,
+        37.69063231894848
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 100,
+      "q_gyro_bias_x_gm": 3000,
+      "outage_2d_rms_m_tuning_mean": 33.75445325006352,
+      "outage_3d_rms_m_tuning_mean": 34.580371609870205,
+      "aided_pre_3d_rms_m_tuning_mean": 0.2586847861541502,
+      "nis_mean_used_updates": 7.493634441259637,
+      "nis_per_dof_mean": 1.2489390735432728,
+      "per_seed_outage_2d_rms_m": [
+        30.257208904332852,
+        37.251697595794184
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 100,
+      "q_gyro_bias_x_gm": 10000,
+      "outage_2d_rms_m_tuning_mean": 38.75534702869689,
+      "outage_3d_rms_m_tuning_mean": 39.36361746781742,
+      "aided_pre_3d_rms_m_tuning_mean": 0.25953345687239593,
+      "nis_mean_used_updates": 7.194139345146533,
+      "nis_per_dof_mean": 1.199023224191089,
+      "per_seed_outage_2d_rms_m": [
+        43.10878942612095,
+        34.401904631272835
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 1000,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 17.186162681277068,
+      "outage_3d_rms_m_tuning_mean": 20.615841614735018,
+      "aided_pre_3d_rms_m_tuning_mean": 0.25612600183369105,
+      "nis_mean_used_updates": 6.588854313958575,
+      "nis_per_dof_mean": 1.0981423856597625,
+      "per_seed_outage_2d_rms_m": [
+        5.43836717984226,
+        28.93395818271188
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    },
+    {
+      "q_accel_bias_x_gm": 3000,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 16.399634642349874,
+      "outage_3d_rms_m_tuning_mean": 19.95820261542399,
+      "aided_pre_3d_rms_m_tuning_mean": 0.25870356817499923,
+      "nis_mean_used_updates": 6.2750651733707405,
+      "nis_per_dof_mean": 1.04584419556179,
+      "per_seed_outage_2d_rms_m": [
+        5.01192951351175,
+        27.787339771187998
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    },
+    {
+      "q_accel_bias_x_gm": 10000,
+      "q_gyro_bias_x_gm": 30,
+      "outage_2d_rms_m_tuning_mean": 14.842636310489066,
+      "outage_3d_rms_m_tuning_mean": 18.500868571569697,
+      "aided_pre_3d_rms_m_tuning_mean": 0.2594888616515276,
+      "nis_mean_used_updates": 6.1688301455202375,
+      "nis_per_dof_mean": 1.0281383575867062,
+      "per_seed_outage_2d_rms_m": [
+        4.109249601436803,
+        25.57602301954133
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    },
+    {
+      "q_accel_bias_x_gm": 10000,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 15.709284098775237,
+      "outage_3d_rms_m_tuning_mean": 19.45314916665065,
+      "aided_pre_3d_rms_m_tuning_mean": 0.26128417259416953,
+      "nis_mean_used_updates": 6.050235078525312,
+      "nis_per_dof_mean": 1.008372513087552,
+      "per_seed_outage_2d_rms_m": [
+        4.001511256991141,
+        27.417056940559334
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    },
+    {
+      "q_accel_bias_x_gm": 10000,
+      "q_gyro_bias_x_gm": 300,
+      "outage_2d_rms_m_tuning_mean": 21.568512585528325,
+      "outage_3d_rms_m_tuning_mean": 23.755866952197977,
+      "aided_pre_3d_rms_m_tuning_mean": 0.26249313449181794,
+      "nis_mean_used_updates": 5.970554322054906,
+      "nis_per_dof_mean": 0.995092387009151,
+      "per_seed_outage_2d_rms_m": [
+        11.157552942817684,
+        31.97947222823897
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    },
+    {
+      "q_accel_bias_x_gm": 10000,
+      "q_gyro_bias_x_gm": 10000,
+      "outage_2d_rms_m_tuning_mean": 39.06558660436725,
+      "outage_3d_rms_m_tuning_mean": 39.702505719449576,
+      "aided_pre_3d_rms_m_tuning_mean": 0.2648264897053755,
+      "nis_mean_used_updates": 5.803224649144857,
+      "nis_per_dof_mean": 0.9672041081908096,
+      "per_seed_outage_2d_rms_m": [
+        42.79607987864124,
+        35.33509333009326
+      ],
+      "source_log": ".cache/tune_probe2.log"
+    },
+    {
+      "q_accel_bias_x_gm": 100000,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 16.123399206255087,
+      "outage_3d_rms_m_tuning_mean": 18.850511828866694,
+      "aided_pre_3d_rms_m_tuning_mean": 0.26515520303499673,
+      "nis_mean_used_updates": 5.788517693898592,
+      "nis_per_dof_mean": 0.9647529489830986,
+      "per_seed_outage_2d_rms_m": [
+        4.329083414459495,
+        27.917714998050677
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    },
+    {
+      "q_accel_bias_x_gm": 1000000,
+      "q_gyro_bias_x_gm": 100,
+      "outage_2d_rms_m_tuning_mean": 18.754930951537574,
+      "outage_3d_rms_m_tuning_mean": 18.934425089426913,
+      "aided_pre_3d_rms_m_tuning_mean": 0.2675820118971361,
+      "nis_mean_used_updates": 5.58052959526488,
+      "nis_per_dof_mean": 0.9300882658774801,
+      "per_seed_outage_2d_rms_m": [
+        11.91629288335401,
+        25.593569019721137
+      ],
+      "source_log": ".cache/tune_probe3.log"
+    }
+  ]
+}

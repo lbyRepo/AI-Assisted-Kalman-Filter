@@ -21,11 +21,15 @@ updated as gates complete; no claim is final until `docs/final_report.md` is com
 
 ## Repository map
 
+See [AGENTS.md](AGENTS.md) for the durable five-role map (ownership, gates, handoffs, Monte Carlo ownership). The authoritative technical contract is [docs/contracts.md](docs/contracts.md).
+
 | Path | Contents |
 |---|---|
 | [`docs/contracts.md`](docs/contracts.md) | frozen conventions, interfaces, acceptance gates, scope |
 | [`docs/decisions.md`](docs/decisions.md) | decision log with rationale |
 | [`docs/state.md`](docs/state.md) | live gate status, risks, handovers |
+| [`AGENTS.md`](AGENTS.md) | durable five-role map, ownership, gates, Monte Carlo/plot ownership |
+| [`docs/references.md`](docs/references.md) | external references, including the SensorFusionDemo Monte Carlo plotting contract |
 | `docs/nav_api.md`, `docs/ai_api.md` | exact public APIs and assumptions |
 | `src/dlkf/nav/` | frames, mechanization, shared PyTorch error-state core, simulator, features |
 | `src/dlkf/nn/` | CNN-LSTM policy, losses, training, inference |

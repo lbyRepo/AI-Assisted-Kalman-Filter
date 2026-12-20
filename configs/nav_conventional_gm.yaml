@@ -1,0 +1,31 @@
+# Correct GM-derivation sensitivity baseline (NOT the tuned primary baseline).
+# Bias random-walk PSDs equal the driving-noise PSD of the simulated stationary
+# Gauss-Markov bias: q = 2*sigma_BI^2/tau_c.  For the ADIS16465-class profile:
+#   accel: sigma=3.6 ug=3.5304e-5 m/s^2, tau_c=100 s -> 2.4927e-11 m^2/s^5
+#   gyro : sigma=2 deg/hr=9.6963e-6 rad/s, tau_c=100 s -> 1.8804e-12 rad^2/s^3
+# This config models only the GM bias and ignores on/off step bias; it is used
+# as the derivation/sensitivity reference. Gating disabled (same as primary).
+name: conventional_15_gm_sensitivity
+q_accel: 5.087e-8
+q_accel_bias: 2.492736359e-11
+q_gyro: 1.9038e-9
+q_gyro_bias: 1.880354443e-12
+gnss_pos_std_m: 0.5
+gnss_vel_std_m_s: 0.05
+R: null
+gate_enabled: false
+gate_probability: 0.999
+lever_arm_body: [0.0, 0.0, 0.0]
+p0_diag: [9.0, 9.0, 9.0, 0.25, 0.25, 0.25,
+          0.001218, 0.001218, 0.12187,
+          0.0025, 0.0025, 0.0025,
+          2.5e-5, 2.5e-5, 2.5e-5]
+update_stride_s: 1.0
+window_samples: 50
+track_covariance: true
+gnss_nominal_rate_hz: 1.0
+gnss_time_tolerance_s: null
+alignment_static_window_s: 1.0
+alignment_yaw_prior_rad: 0.0
+alignment_yaw_speed_threshold_m_s: 1.0
+initial_imu_correction: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

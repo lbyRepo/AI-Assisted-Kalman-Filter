@@ -1,0 +1,50 @@
+# Primary industrial IMU profile: Analog Devices ADIS16465-class (source-verified).
+# Sources (checked 2026-12-20):
+#   https://www.analog.com/en/products/ADIS16465.html
+#   https://www.analog.com/media/en/technical-documentation/data-sheets/ADIS16465.pdf
+# Datasheet facts used:
+#   gyro in-run bias stability 2 deg/hr (ADIS16465-1)
+#   gyro angular random walk 0.15 deg/sqrt(hr) (ADIS16465-1 and -2) -> 0.0025 deg/s/sqrt(Hz)
+#     (datasheet output-noise-density alternative 0.003 deg/s/sqrt(Hz) is noted in docs)
+#   accelerometer in-run bias stability 3.6 ug (= 3.53e-5 m/s^2)
+#   accelerometer noise density ~23 ug/sqrt(Hz) (= 2.255e-4 m/s^2/sqrt(Hz))
+# Engineering assumptions (NOT datasheet values; documented in docs/nav_imu_profiles.md):
+#   GM correlation time tau_c = 100 s for both sensors (datasheet gives no correlation time)
+#   on/off step bias: amplitude uniform in +/-0.02 m/s^2 (accel), +/-0.0002 rad/s (gyro);
+#     on duration U[20,90] s, off duration U[30,150] s, initial-on probability 0.25
+#   turn-on bias = 0 (optional per-run constant bias can be set in a derived config)
+# Units in keys: ug/sqrt(Hz), deg/s/sqrt(Hz), deg/hr, deg/s.
+name: adis16465_class
+notes: >-
+  Industrial primary profile. Datasheet values for white noise and in-run bias
+  stability; Gauss-Markov correlation time, on/off step bias amplitude/timing
+  and zero turn-on bias are documented engineering assumptions (not tuned on
+  verification data).
+sources:
+  - https://www.analog.com/en/products/ADIS16465.html
+  - https://www.analog.com/media/en/technical-documentation/data-sheets/ADIS16465.pdf
+accel:
+  noise_density_ug_sqrtHz: 23.0
+  bias_instability_ug: 3.6
+  gm_tau_s: 100.0
+  turn_on_bias_m_s2: [0.0, 0.0, 0.0]
+  step_bias:
+    mode: random
+    amplitude_max: 0.02
+    amplitude_distribution: uniform
+    on_duration_s: [20.0, 90.0]
+    off_duration_s: [30.0, 150.0]
+    initial_on_probability: 0.25
+gyro:
+  # 0.15 deg/sqrt(hr) / 60 = 0.0025 deg/s/sqrt(Hz)
+  rate_noise_density_deg_s_sqrtHz: 0.0025
+  bias_instability_deg_per_hr: 2.0
+  gm_tau_s: 100.0
+  turn_on_bias_deg_s: [0.0, 0.0, 0.0]
+  step_bias:
+    mode: random
+    amplitude_max: 0.0002
+    amplitude_distribution: uniform
+    on_duration_s: [20.0, 90.0]
+    off_duration_s: [30.0, 150.0]
+    initial_on_probability: 0.25

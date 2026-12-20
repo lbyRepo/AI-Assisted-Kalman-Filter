@@ -175,11 +175,13 @@ equivalence/numerical checks. Performance runs and final CIs must run in the sam
 for both filters.
 
 ## D019 — Gate order: fully-aided before outage interpretation
-2026-12-20. Status: Accepted.
-The learned filter must pass fully-aided playback (tracks reference/GNSS error floor, covariance/
-innovation consistency, no secular drift) before its outage performance is interpreted. If it
-fails, report failure and fix or document; outage wins cannot be claimed from a broken estimator.
-No unresolved critical critic findings may precede verification.
+2026-12-20. Status: Accepted as revised (user clarification 2026-12-20; see D026).
+The learned filter must pass fully-aided playback (tracks the reference/GNSS error floor, no
+divergence, no secular drift) before its outage performance is interpreted. Covariance/innovation
+consistency (NIS/NEES chi-square) is required for the conventional MBKF but is **not** a claim
+for the learned filter, which has no covariance output in the paper's DLKF. If the learned filter
+fails fully-aided tracking, report failure and fix or document; outage wins cannot be claimed
+from a broken estimator. No unresolved critical critic findings may precede verification.
 
 ## D020 — Data sufficiency conclusion (pre-registered)
 2026-12-20. Status: Accepted.
@@ -197,7 +199,7 @@ outages/stride skips there is no policy call; correction and LSTM hidden are unc
 is called only for active samples; batch gather/scatter must leave skipped hidden intact.
 
 ## D022 — Learned-filter covariance diagnostics
-2026-12-20. Status: Accepted.
+2026-12-20. Status: Superseded by D026 (user clarification, 2026-12-20).
 The learned filter's 9×9 covariance is propagated with the shared core and updated in Joseph form
 using the DNN gain and the lever-arm-aware H; it is used for consistency diagnostics, not to
 compute the gain. Report innovation/NIS consistency for both filters. If the DNN gain makes the
@@ -232,3 +234,73 @@ Paper Q/R PSD values (Eqs. 10–11), IMU bias/noise tables, and reported RMS num
 reference values for sensitivity and discussion, not silently used for the industrial profile or
 for verification tests. The paper's code/data are unavailable; no attempt to obtain proprietary
 data.
+
+## D026 — The learned DLKF has no covariance claim (user instruction)
+2026-12-20. Status: Accepted. Supersedes D022 and narrows D019.
+The paper's DLKF outputs only a learned 9×6 gain and 6-D IMU errors; it does not output a
+covariance `P`. Verification must not present a claimed 1σ, NEES, NIS-consistency, or other
+stated-uncertainty consistency claim for the learned filter. In Monte Carlo plots the learned
+filter gets grey individual runs + blue empirical 1σ only, explicitly labelled as lacking a
+covariance; if the conventional MBKF's claimed bound is overlaid, it must be labelled as the
+baseline's claim, not the DLKF's. The nav core's internal learned-mode covariance is a diagnostic
+implementation extra; it is not a DLKF output and must not be used as evidence of consistency.
+The conventional MBKF still gets NIS and (where the full error-state covariance is available)
+NEES chi-square checks. This limitation goes in the verification report and the final
+data-sufficiency/critique. The verification-engineer may log internal diagnostic covariance for
+debugging but must keep it clearly separate.
+
+## D027 — Monte Carlo validation ownership and grey/red/blue plot contract
+2026-12-20. Status: Accepted (user instruction).
+The 50-run Monte Carlo validation is owned by verification-engineer and must not be reassigned to
+nav-engineer or ai-engineer. Required adaptation of
+Sensor Fusion with Extended Kalman Filters (lbyrepo), Lesson 4 "Monte Carlo Validation"
+(https://lbyrepo.github.io/SensorFusionDemo/#lesson-4; source
+https://github.com/lbyrepo/SensorFusionDemo/blob/main/docs/04-monte-carlo-validation.md; MIT):
+* 50 paired runs; each seed gives an identical sensor/GNSS/initial-state/outage realization to
+  both filters; constant bias, white noise, and on/off step schedule are redrawn per seed;
+  seeds and trajectories are frozen and excluded from training.
+* Error-vs-time plots for position, velocity, and attitude components: light-grey individual
+  runs, red filter-claimed 1σ (`sqrt(diag(P))`, averaged over runs) **only for the conventional
+  MBKF**, blue empirical 1σ (std across the 50 runs). Mark the 60 s outage window and
+  reacquisition. For the learned filter: grey + blue only with an explicit "no covariance"
+  label; never draw its red bound; if the MBKF bound is overlaid, label it as the baseline's.
+* Pair with outage-window/final-time boxplots or paired-difference plots and the required
+  win-rate/paired-CI analysis.
+* Conventional MBKF: NIS and, where the full error-state covariance is available, NEES with
+  chi-square checks. Learned filter: no consistency claim.
+* Record the plotting contract and reference URL/citation in the verification report and docs
+  (`docs/references.md`). The primary 60 s-outage comparison remains simulation; i2Nav is the
+  limited real pilot.
+
+## D028 — AGENTS.md alignment and removal of residual learned-covariance wording
+2026-12-20. Status: Accepted (lead-approved).
+AGENTS.md was initialized by the lead at the repository root as the durable five-role map (the
+lead is sponsor, not a sixth working role; the five working roles remain orchestrator,
+nav-engineer, ai-engineer, critic, verification-engineer). The orchestrator corrected the one
+leftover sentence in the verification-engineer section that required a "covariance-consistency
+gate" for the learned filter; it now states the no-covariance gate exactly as D026. The
+verification brief was checked and its residual "learned 9-state covariance from the
+Joseph/diagnostic path" wording was removed: the learned filter is gated on tracking/no-
+divergence/no-drift only, and the conventional MBKF carries NIS/NEES chi-square checks. README
+and the specialist briefs link to AGENTS.md and docs/references.md. AGENTS.md is included in the
+next coordination commit. No role or ownership boundary changed, so no lead approval of a role
+change was needed beyond the explicit approval of this correction; the lead approved the edit.
+
+## D029 — Per-seed constant turn-on bias addendum (Gate N addendum)
+2026-12-20. Status: Accepted (lead-approved, user instruction).
+The user's Monte Carlo adaptation requires the constant bias (as well as white noise and the
+on/off schedule) to be redrawn per seed. The primary ADIS profile previously had a zero constant
+turn-on bias, with per-seed variation only from the GM initial state and on/off events. The lead
+approved adding, in addition to the 1σ GM bias instability and on/off bias, an independent
+per-axis **constant turn-on bias stress draw**: uniform on ±0.02 m/s² for the accelerometer and
+±0.0002 rad/s for the gyroscope. This is an explicit stress assumption, **not** a datasheet
+claim. The draw is deterministic from the trial seed, independent of the geometry seed, recorded
+in the dataset/metadata, and identical for both filters. nav-engineer implements it with
+distribution/seed-determinism tests, updates the profile/API/assumption docs, and re-runs the
+conventional baseline validation on seeds < 10 000 (retuning Q/R only if needed and only on those
+seeds). Verification seeds 10 000–10 004 and 20 000–20 049 remain untouched and excluded from
+training/tuning. AI must train and validate on the same final distribution after the Gate N
+addendum is certified; the orchestrator certifies the addendum before AI launches its main
+training run. Verification records the final generator distribution and seed mapping in its
+protocol. The earlier Gate N certification covers the nav core; this addendum is a profile-level
+extension, not a re-opening of the accepted conventions.
