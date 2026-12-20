@@ -112,7 +112,7 @@ Sibling-to-sibling messaging works (orchestrator ↔ nav-engineer verified).
 | Contracts v1 | frames/interfaces/scope frozen | **done (updated through D032)** | `docs/contracts.md`, `docs/decisions.md` |
 | Gate N | nav core + simulator + tests + API | **certified**; addendum (D029) certified | 67 tests passed; orchestrator review 2026-12-20 |
 | Gate N addendum | per-seed constant bias distribution/tests/baseline revalidation | **certified** 2026-12-20 | 71 tests passed; constant-bias dataset/tests/validation evidence; AI main training unblocked |
-| Gate A | DNN + training + integration | in progress: tests + pilot (80 epochs); 8 h/500 run not started | — |
+| Gate A | DNN + training + integration | **certified** 2026-12-21 (30-D primary; 31-D ablation/sensitivity; pilot-scale only) | docs/reports/gate_a_certification.md; 114 tests; 30-D checkpoint SHA 611d1e98...; 31-D SHA 1042e59d... |
 | Data gate (data-only pre-work) | i2Nav mirror subset, audit/manifest/checksums/license, causal GNSS stream + full 6x6 R, calibration/lever arm, protocol v0.3, 18 verification tests | **accepted** 2026-12-20 | verification/reports/data_preparation_status.md; data/manifests/i2nav_robot_manifest.json; protocol v0.4; 18 passed (orchestrator re-run); v0.4 clarifications complete (SHA-256 ca084b6d...fba72a) |
 | Gate C | independent audit, no critical findings; includes D032 baseline fairness audit | not started (critic not yet created) | — |
 | Gate V | open data, fully-aided, 50-trial 60 s outage, real pilot | data gate accepted; D032 baseline frozen; waits for Gate C + AI checkpoint | — |
@@ -445,3 +445,40 @@ Final hashes: pre-reg 0ca9f2e3...; tuning JSON 3b864407...; result record 2a673a
 x10 21.529 m; x30 27.559 m. 15-D NEES tail was binding; no candidate passed. Fallback option (2)
 confirmed; v0.6 diagnostic-gate protocol authorized for critic review; D039 equivalence inactive.
 No validation artifacts. Standby for task-7/30-D, Gate A certification and critic.
+
+
+## D040 architecture selection (lead, pre-verification, 2026-12-21)
+
+30-D (paper-consistent 1×30) is now the PRIMARY verification candidate; 31-D (CNN-scalar extension)
+is retained only as reported ablation/sensitivity with no separate 50-pair run. Rationale: paper
+text+Figure 3 state 30-D; controlled identical-protocol pilots (100×60 s, 80 epochs, batch 50, CPU
+float64, same dev seeds) are statistically indistinguishable on validation loss (31-D−30-D mean
+−4.5e-4, 95% CI [−0.0783, 0.0604]) and all primary aided/outage CIs include 0; 31-D adds 2,593
+params. Both results/checkpoints preserved. 30-D checkpoint primary:
+artifacts/checkpoints/ai/pilot_30d/best.pt SHA 611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779;
+31-D ablation SHA 1042e59d... . Selection used dev/validation only; no verification seeds.
+D006 superseded. AGENTS/contracts/README/briefs updated; AI docs/gate report/pilot comparison and
+verification v0.6 protocol/final_run_plan must be updated by owners (messages sent). The primary
+50-run will use 30-D; 31-D sensitivity only.
+
+
+## Gate A CERTIFIED (2026-12-21)
+
+Gate A is certified by the orchestrator using the 30-D model as the frozen primary verification
+candidate (D040; checkpoint artifacts/checkpoints/ai/pilot_30d/best.pt SHA-256
+611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779) and 31-D as reported
+ablation/sensitivity (SHA 1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757; no
+separate 50-pair run). Evidence: independent full tests 114 passed in 63.57 s; verification tests
+47 passed; 30-D checkpoint loaded via API (input_mode 30, no CNN, 2,152,252 params, eval/CPU
+float64, finite forward); 31-D loaded (input_mode 31, CNN present, 2,154,845 params); seed audit
+clean (training 2000–2099/4000–4099; validation 9601–9606/9701–9706; no verification seed used;
+forbidden ranges only in metadata); no reference-in-policy-inputs (truth-mutation test); no
+policy call during outages/hidden freeze; deterministic/resume parity. Both pilots: 100×60 s
+zero-start windows (1.667 h sim), 80 epochs, 160 steps, batch 50, CPU float64; 30-D wall 1355.5 s,
+31-D 1171.4 s; paper-scale 8 h/500-epoch unexecuted. D040 selection on dev/validation data only;
+D006 superseded. Certification record: docs/reports/gate_a_certification.md. Accepted limitations
+persist: pilot scale, 60 s t=0 windows and OOD 300 s/60 s-outage verification, late manoeuvres
+unseen, outage augmentation from epoch 40, no learned covariance/NIS/NEES claim, 6-seed E-slope
+CI diagnostic, D032 final baseline/D038 failed, D039 inactive. Gate V waits for Gate C/critic
+review; no final 50-pair/real-pilot outage runs before Gate C. Requested critic creation from the
+lead; task-3 to be completed.

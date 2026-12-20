@@ -56,11 +56,14 @@ Paper facts (frozen as reference behaviour):
 
 Discrepancies / adaptations (each recorded in `docs/decisions.md`):
 
-1. **LSTM input width.** Published text and Figure 3 both say 30-D. The approved plan requires a
-   **31-D primary with a 30-D ablation**; we implement the primary as
-   `[CNN scalar (1), 30 engineered features]` (justified by the sentence that the CNN outputs are
-   concatenated with the four components) and the ablation as the 30 engineered features with the
-   CNN bypassed. Both configurations must be trained/evaluated and reported.
+1. **LSTM input width.** Published text and Figure 3 both say 30-D. The initial approved plan
+   required a 31-D primary with a 30-D ablation. Both variants were implemented and trained under
+   an identical controlled pilot; they are statistically indistinguishable (validation loss CI
+   includes 0; outage/aided CIs include 0), and 31-D adds 2,593 parameters. Per D040 (lead,
+   pre-verification), the **paper-consistent 30-D input is the primary verification model** and
+   the 31-D `[CNN scalar, 30 features]` extension is retained/reported as an ablation/sensitivity
+   with no separate 50-pair run. Both configurations are trained/evaluated and reported; D006 is
+   superseded by D040.
 2. **IMU profile.** The approved primary profile is **ADIS16465-class industrial**. The paper's
    real BNO055 is consumer-grade; we provide a BNO055-like profile as secondary, not primary.
 3. **Sampling.** Approved default is **50 Hz IMU, 1 Hz GNSS** (paper real data 50 Hz; paper
@@ -293,10 +296,11 @@ after an outage, `y_k − y_{k-1}` spans the outage. No reference values are use
 
 ### 5.4 LSTM input width
 
-Primary (31): `[CNN scalar, 30 features]`. Ablation (30): 30 features only (CNN bypassed /
-output ignored). Identity of the extra feature is fixed by this contract as the CNN scalar, not an
-arbitrary engineered feature. Exact handling of the 30-D ablation (whether CNN is still trained)
-is documented in the AI report.
+Primary (30, paper-consistent; D040): 30 features only (CNN bypassed). Ablation/sensitivity (31):
+`[CNN scalar, 30 features]`, with the extra channel fixed by this contract as the CNN scalar (not
+an arbitrary engineered feature). Both were trained under the identical pilot protocol; 30-D is
+the frozen verification candidate, 31-D is reported as ablation/sensitivity only (no separate
+50-pair run), and both results are preserved. See D040.
 
 ## 6. Simulator contract
 

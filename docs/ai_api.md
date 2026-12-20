@@ -10,9 +10,11 @@ schedule; all of those are used through `src/dlkf/nav/**`.  Reference PVA is use
 in the loss and validation metrics; it never enters policy inputs, features, or the
 filter.
 
-Gate status: **Gate A implementation and 31-D pilot evidence complete; awaiting orchestrator
-certification; critic audit (Gate C) follows.**  Paper-scale training was not run and the
-30-D ablation pilot has not been started (see §9–§10).
+Gate status: **Gate A implementation, 31-D pilot, and 30-D ablation pilot (task-7)
+complete; awaiting orchestrator certification; critic audit (Gate C) follows.**
+Paper-scale training was not run (see §9–§10).  The 30-D ablation pilot was run after
+the initial Gate A report on the same protocol/data seeds; it does not show a meaningful
+advantage for the 31-D extension (see §9.2A).
 
 ---
 
@@ -28,9 +30,16 @@ MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
   --config configs/ai_smoke.yaml --run-id smoke_31d --overwrite
 
-# Reduced 31-D pilot (100 x 60 s windows = 1.67 h simulated, 80 epochs)
+# Reduced 31-D primary pilot (100 x 60 s windows = 1.67 h simulated, 80 epochs)
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
   --config configs/ai_pilot_31d.yaml --run-id pilot_31d --overwrite
+
+# Reduced 30-D ablation pilot (task-7; same data/seeds/protocol; CNN bypassed)
+PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
+  --config configs/ai_pilot_30d.yaml --run-id pilot_30d --overwrite
+
+# Paired 31-D vs 30-D comparison analysis (pilot_comparison.json/.md)
+PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 artifacts/logs/ai/compare_pilots.py
 
 # Unexecuted full-scale configs (8 h pool, 500 epochs, batch 50); NOT run (see §9).
 # They retain the D035 60 s-window/t=0 deviations, so they are not paper-faithful either.
@@ -410,14 +419,18 @@ The float64 CPU loop is the reference for training and verification.
 | smoke 31-D | `configs/ai_smoke.yaml` | 4 × 8 s | 0.0089 h | 3 | 6 | 2 | 8.5 s | 0.140887 (epoch 2) |
 | pilot 31-D (primary) | `configs/ai_pilot_31d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1171.4 s (≈19.5 min) | 0.828322 (epoch 79) |
 | full-scale 31-D / 30-D (unexecuted; retains D035 60 s/t=0 deviations, not paper-faithful) | `configs/ai_train_31d.yaml`, `ai_train_30d.yaml` | 480 × 60 s planned | 8 h planned | 500 planned | 5000 planned | 50 | not run | — |
-| 30-D ablation pilot | `configs/ai_pilot_30d.yaml` | 100 × 60 s planned | 1.667 h planned | 80 planned | 160 planned | 50 | not started | — |
+| pilot 30-D (ablation, task-7) | `configs/ai_pilot_30d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1355.5 s (≈22.6 min) | 0.828773 (epoch 69) |
 
 * All runs used **CPU float64** (Apple M4, 24 GB; 4 PyTorch threads), data-only
   `align_gnss_aided`, dropout 0.5 in training only, Adam lr 1e-3 / weight decay 1e-5,
-  cosine annealing, global gradient-norm clipping 1.0, batch 50 for the pilot and the
-  unexecuted paper configs.  The pilot's `paper_scale` field is **false**.
-* Pilot wall time is the training loop + initial/final validation (1171.4 s); data
-  generation took 2.90 s and the normalisation pass 5.0 s.  The pilot was run with
+  cosine annealing, global gradient-norm clipping 1.0, batch 50 for the pilots and the
+  unexecuted paper configs.  Both pilots' `paper_scale` fields are **false**.
+* 31-D pilot wall time is the training loop + initial/final validation (1171.4 s); data
+  generation took 2.90 s and the normalisation pass 5.0 s.  The 30-D pilot wall was
+  1355.5 s (22.6 min) training+validation, plus 4.7 s data generation and 7.1 s
+  normalisation; it ran under concurrent machine load (other agents' jobs), so the wall
+  difference is not an architectural timing comparison.  The 30-D run met the ≤25 min
+  task-7 budget.  The 31-D pilot was run with
   `PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train --config
   configs/ai_pilot_31d.yaml --run-id pilot_31d --overwrite` (stdout:
   `artifacts/logs/ai/pilot_31d_stdout.log`).  The smoke run used the same command with
@@ -434,8 +447,18 @@ The float64 CPU loop is the reference for training and verification.
     SHA-256 `1d32e2517bcbc3f8c473f033bb388439ca4c663863770d6f40539c9b795857a8`.
   * Smoke best: `artifacts/checkpoints/ai/smoke_31d/best.pt`, SHA-256
     `a531b91963c95115bd546e0ca3ffadcb778db2c7d14504f2489585364890c138`.
-  * All artifact hashes are listed in
-    `artifacts/logs/ai/pilot_31d/artifact_hashes.txt`.
+  * 30-D ablation pilot (task-7): verification candidate
+    `artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
+    `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`;
+    last `artifacts/checkpoints/ai/pilot_30d/last.pt`, SHA-256
+    `2333e5986703717f23a8466882d5d6276007cfac2b96846e12edb65404942356`;
+    initial `artifacts/checkpoints/ai/pilot_30d/initial.pt`, SHA-256
+    `39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5`.
+    Config hash `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`;
+    same AI code SHA `b1fbb69b...`; git HEAD `97f8552c...` (`git_dirty=true`).
+  * All 31-D artifact hashes are in
+    `artifacts/logs/ai/pilot_31d/artifact_hashes.txt`; 30-D/comparison hashes are in
+    `artifacts/logs/ai/pilot_30d/artifact_hashes.txt`.
 * Pilot run metadata: config hash
   `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`; AI source
   SHA-256 `b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46`;
@@ -532,12 +555,62 @@ validation seeds:
 * Confidence/consistency: the learned filter has no covariance output; no NIS/NEES claim
   (D026).  `track_covariance: false` was used for training and the Gate A evaluations.
 
+### 9.2A 30-D ablation pilot and 31-D vs 30-D comparison (task-7)
+
+The authorized 30-D ablation (`configs/ai_pilot_30d.yaml`, CNN bypassed/no CNN
+parameters) was trained on the identical 100×60 s windows, seeds, validation pool,
+optimizer/schedule, and CPU float64 path.  Its D029 per-window turn-on draws are
+identical to the 31-D run because the trial seeds are identical (the profile draw
+depends only on the trial seed); `artifacts/logs/ai/pilot_30d/d029_turn_on_draws.json`
+is therefore a copy of the shared draw manifest.  It completed 80 epochs/160 steps in 1355.5 s
+(22.6 min; ≤25 min task budget; wall inflated by concurrent machine load) with best
+validation loss 0.828773 at epoch 69 versus 0.828322 at epoch 79 for 31-D (a 0.05%
+difference).  Both initial policies are behaviourally identical (zero head weights,
+K_init, zero correction; maximum per-seed validation-loss difference 0.0).  Best
+pre-registered 120 s validation results:
+
+| metric (validation seeds 9601–9606/9701–9706) | 31-D best | 30-D best | paired 31-D − 30-D mean | 31-D better | 95% paired bootstrap CI |
+|---|---:|---:|---:|---:|---:|
+| unweighted validation loss | 0.828322 | 0.828773 | −0.000451 | 3/6 | [−0.078329, 0.060411] |
+| outage 2D RMS [m] | 9.11361 | 9.43244 | −0.002662 | 3/6 | [−0.839822, 0.763518] |
+| aided 2D RMS [m] | 0.67301 | 0.67627 | −0.00291 | 2/6 | [−0.015228, 0.005835] |
+| loss position / velocity / attitude | 0.79155 / 0.03673 / 4.44e-5 | 0.79114 / 0.03759 / 4.48e-5 | +0.000414 / −0.000865 / ≈0 | 3/6 each | all include 0 |
+
+All primary paired CIs include zero.  Other 120 s metrics: 30-D outage 3D 9.82917 m,
+velocity 0.98928 m/s, attitude 0.01071 rad; aided 3D 0.81104 m, velocity 0.09933 m/s,
+attitude 0.00902 rad (31-D corresponding values: 9.52693 m, 0.96653 m/s, 0.00909 rad,
+0.80857 m, 0.09852 m/s, 0.00954 rad).  On the 300 s validation-seed analog, 31-D was
+slightly lower on fully-aided [60,300) metrics (2D 0.63819 vs 0.63966 m; 3D 0.77475 vs
+0.77556 m; velocity 0.08912 vs 0.08970 m/s; attitude 0.01726 vs 0.02040 rad) and on
+the 300 s/60 s-outage 2D RMS (39.843 vs 40.848 m), but paired differences are negligible
+or uncertain: aided 2D difference −0.001039 m (6/6 seeds, CI [−0.001227, −0.000874] —
+a ≈1 mm effect); outage 2D difference −0.8463 m (4/6 seeds, CI [−2.146, +0.441],
+includes 0).  Both best models pass the fully-aided magnitude thresholds and both fail
+the E-slope CI condition on these 6 validation seeds.
+
+**Conclusion on the 31-D extension.**  The pilot does **not** justify the D006 31-D
+extension empirically: 31-D and 30-D are statistically indistinguishable on the
+pre-registered validation loss and the outage/aided metrics, the only paired CI
+excluding zero is a practically negligible ≈1 mm 300 s aided 2D difference, and 31-D
+adds 2,593 parameters (≈0.12%) for no meaningful gain.  The 30-D configuration matches
+the paper's stated 1×30 LSTM input and is the simpler, paper-consistent choice.  This is
+limited to one run per architecture, six validation seeds used for selection for both
+runs (not an independent test), 60 s t=0 windows, and pilot scale (D035); it does not
+rule out a small paper-scale advantage, but the burden of proof is not met here.  Both
+checkpoints are delivered; the 31-D remains the approved primary per D006 and the
+current verification candidate unless the lead/orchestrator chooses the 30-D checkpoint
+as the paper-consistent configuration.  Machine-readable details:
+`artifacts/logs/ai/pilot_comparison.json`; concise summary:
+`artifacts/logs/ai/pilot_comparison.md`; per-seed 120 s metrics:
+`artifacts/logs/ai/pilot_{31d,30d}/validation_per_seed_120s.json`.
+
 ### 9.3 What was not achieved / limitations
 
 * **No paper-scale training.**  The 8 h × 500-epoch schedule was not run; the pilot is
   100 × 60 s windows (1.667 h), 80 epochs, 160 optimizer steps, batch 50, CPU float64.
   The 31-D input is the D006 implementation extension; the paper's stated 30-D input
-  corresponds to the unrun ablation.  No paper numeric claim is made.
+  corresponds to the 30-D ablation now run as a pilot (task-7, §9.2A).  No paper
+  numeric claim is made.
 * **Pilot deviations (D035).**  60 s windows and t=0-only training starts; outages from
   epoch 40 (warm-up including ramp) rather than the literal first-20 reading; all
   training windows start at the static t=0 template point.  Mid-trajectory windows were
@@ -547,9 +620,9 @@ validation seeds:
   late figure-eight/altitude manoeuvres that the 60 s t=0 training windows never see.
   The pilot 300 s outage analog shows large residual error (39.8 m 2D RMS); the 50-run
   comparison is a pilot test of this checkpoint, not a paper-scale verdict.
-* **Fully-aided marginality.**  On the 6-seed 300 s analog the pilot best's E-slope 95%
-  CI excludes 0 despite all magnitude thresholds passing; the formal gate must be run
-  on the verification seeds.  If it fails, outage results are not gate-qualified (D019).
+* **Fully-aided marginality.**  On the 6-seed 300 s analog the pilot bests' E-slope 95%
+  CIs exclude 0 for both 31-D and 30-D despite all magnitude thresholds passing; the
+  formal gate must be run on the verification seeds.  If it fails, outage results are not gate-qualified (D019).
 * **Adaptive-weight/clip issue (reported; not altered mid-run).**  See the
   "Adaptive-weight diagnostic" block: the inverse-EMA raw attitude weight is far above
   the upper clip 50, so the attitude term is underweighted by roughly 60× in the
@@ -558,7 +631,10 @@ validation seeds:
   and 0.0173 rad (300 s analog), but a future pre-registered run should consider a
   larger/removed upper clip and/or a selection constraint including the fully-aided
   attitude/no-drift gates.  This was not changed in the pilot.
-* **30-D ablation not trained.**  `configs/ai_pilot_30d.yaml` is prepared; not started.
+* **30-D ablation is pilot-scale only and does not justify 31-D.**  It was trained
+  after the initial Gate A report (task-7; 80 epochs, 1.667 h, one run) and performs
+  equivalently to 31-D within paired-seed uncertainty; no paper-scale or independent
+  architecture claim is made.
 * **No real-data training** (per repository policy).
 
 
@@ -630,8 +706,8 @@ and is not used by any shipped config.
 checkpoint is a **pilot-scale** model: 100 × 60 s training windows (1.67 h simulated),
 80 epochs, batch 50, CPU float64; the paper's 8 h × 500-epoch model is not reproduced
 and is not run (lead compute decision).  The 31-D input is the approved D006 extension,
-not the paper's stated 30-D; the 30-D ablation pilot is prepared but not run (see
-§10).  The comparison must be against the final conventional baseline frozen at Gate C
+not the paper's stated 30-D; the 30-D ablation pilot was run under task-7 (see
+§9.2A) and did not show a meaningful 31-D advantage.  The comparison must be against the final conventional baseline frozen at Gate C
 (currently D032, `configs/nav_conventional.yaml`, SHA-256
 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; a D038 conventional
 baseline consistency regrid is in progress and may supersede it before Gate C), on the
@@ -644,7 +720,10 @@ paper-scale conclusion.  The learned filter must pass the fully-aided tracking/n
 gate (300 s runs, scored after 60 s burn-in, aggregate attitude RMS ≤0.03 rad, 2D RMS
 ≤1.0 m, 3D RMS ≤1.5 m, velocity RMS ≤0.20 m/s, per-run 2D ≤2.0 m, max 2D error ≤5.0 m)
 before the outage comparison is interpreted (D019); if it fails, the failure is
-reported and the outage result is labelled not gate-qualified.  No covariance, NIS, or
+reported and the outage result is labelled not gate-qualified.  On the 6-run
+validation-seed analog both 31-D and 30-D best checkpoints pass all fully-aided
+magnitude thresholds but both fail the E-slope CI; this is a warning, not the formal
+50-pair gate.  No covariance, NIS, or
 NEES claim is made for the learned filter (D026).  No retuning on verification seeds is
 permitted.
 
@@ -659,31 +738,27 @@ with component EMA losses (P, V, H) ≈ (0.141, 0.0017, 1.5e-5), the raw inverse
 attitude contribution is ~60× smaller than position/velocity, not balanced.  The
 pre-registered selection metric is the unweighted sum, which is position-dominated and
 does not enforce the verification attitude threshold.  This is an explicit engineering
-limitation of the pilot's adaptive-weight/clip choice, recorded for the critic; the
-running pilot's config and selection rule are not changed mid-run.  See §9 for the
-burn-in validation numbers and §10 for a bounded proposal (e.g. raising the upper clip
-and/or a pre-registered selection that includes the fully-aided attitude constraint).
+limitation of both pilots' adaptive-weight/clip choice, recorded for the critic; the
+pilots' configs and selection rule were not changed mid-run.  See §9 for the burn-in
+validation numbers; the final 31-D/30-D aided attitudes were 0.0095/0.0090 rad at 120 s
+and 0.0173/0.0204 rad on the 300 s analog (both below the 0.03 rad threshold).  A future
+pre-registered run could raise the upper clip and/or include the fully-aided
+attitude/no-drift constraints in selection; no further training is proposed here.
 
 ---
 
 ## 10. Open items / bounded next steps
 
-* **30-D ablation** (approved-plan requirement): a bounded pilot with the same data,
-  seeds, batch, epochs, and schedule as the 31-D pilot, but `input_mode: "30"` (CNN
-  bypassed, no CNN parameters), is prepared (`configs/ai_pilot_30d.yaml`; same 100
-  windows × 60 s, 80 epochs, batch 50, validation 9601–9606/9701–9706, expected
-  **≈20 min, bounded ≤25 min** on CPU float64 — the 31-D pilot took 19.5 min and the
-  ablation has less CNN work).  Expected output: a verification-usable 30-D pilot
-  checkpoint and the D006 primary-vs-ablation comparison under the identical protocol.
-  It must be run only after an explicit lead decision; it is **not started** here.
-* **Optional bounded 31-D extensions (not started; lead decision required; no
-  automatic multi-hour extension)**: (a) resume the 31-D pilot from `last.pt` for 40
-  additional full-length epochs on the same 100 windows with a fresh cosine cycle —
-  ≈15–18 min, 80 more optimizer steps; tests underfitting vs data/OOD but does not fix
-  the 60 s-outage/300 s-horizon out-of-distribution problem; (b) a 100 × 120 s-window,
-  80-epoch 31-D retrain — ≈60–75 min; includes more of the template but still not the
-  figure-eight (t=0-only windows) or 60 s outages, so expected value is modest and it
-  is not recommended under the current compute decision.  Neither is launched.
+* **30-D ablation (task-7) — completed.**  `configs/ai_pilot_30d.yaml` was trained on
+  the same protocol/data/seeds (100×60 s, 80 epochs, batch 50, CPU float64; wall
+  1355.5 s / 22.6 min under concurrent load) and delivered
+  `artifacts/checkpoints/ai/pilot_30d/best.pt`.  The comparison (§9.2A,
+  `artifacts/logs/ai/pilot_comparison.md`) shows no meaningful advantage for the 31-D
+  CNN-scalar extension; the 30-D matches the paper's stated input and is at least as
+  good within paired-seed uncertainty.  No 31-D-specific extension is justified at
+  pilot scale.  No further training is proposed here; any further training (e.g.
+  more/longer windows or revised weighting) would be a new pre-registered experiment
+  requiring explicit lead approval and is not launched.
 * **30-D/main 8 h × 500-epoch configs** (`configs/ai_train_31d.yaml`,
   `configs/ai_train_30d.yaml`) are prepared but unexecuted; the lead's compute decision
   is that the 8 h/500-epoch schedule is GPU-class and is not run in this session.  They

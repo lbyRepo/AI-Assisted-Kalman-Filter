@@ -59,8 +59,10 @@ interpretation limits. No 30-D ablation launch yet; include a bounded plan/ETA a
   scalar (default: global average over time; document kernel sizes, padding, activation placement,
   and pooling as assumptions; the paper does not specify them). Raw input; normalization buffers
   are yours and must be computed from training data only and stored in the checkpoint.
-- `LSTM`: 4 stacked layers, hidden size 256; input 31-D primary (`[CNN scalar, 30 features]`) and
-  30-D ablation (features only, CNN bypassed). Zero initial hidden; hidden carried across valid
+- `LSTM`: 4 stacked layers, hidden size 256; per D040 the paper-consistent 30-D input (features only,
+  CNN bypassed) is the primary, with the 31-D `[CNN scalar, 30 features]` extension as the
+  ablation/sensitivity. Both were trained in the controlled pilot; 30-D is the frozen verification
+  candidate, 31-D has no separate 50-pair run. Zero initial hidden; hidden carried across valid
   GNSS updates and untouched for skipped/outage updates (the nav runner guarantees this, test it).
 - `FC`: 256→512→256 with LeakyReLU; dropout 0.5 between FC layers (document placement); three
   linear heads 256→54 (gain, row-major 9×6), 256→3 (accel IMU error), 256→3 (gyro IMU error).

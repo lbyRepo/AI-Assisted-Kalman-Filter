@@ -26,8 +26,8 @@ rely only on owners' tests.
    reference values in initial state or covariance); gating (if any) documented and fair.
 3. **Leakage and causality**: reference PVA only in loss/scoring (and labelled test-only oracles);
    no future data in features; explicit audit of D005 (data-only init), D007 (one-update-lag
-   features), D006 (31-D = CNN scalar + 30 components; paper text+Fig 3 actually say 30 - label our
-   31-D as an implementation extension, not a paper contradiction), D024 (i2Nav position-only GNSS,
+   features), D040/D006 (30-D paper-consistent input is primary; 31-D CNN-scalar extension is
+   retained only as a reported ablation/sensitivity; D006 superseded), D024 (i2Nav position-only GNSS,
    causal derived velocity, same measurement stream, noise in R; no reference velocity).
 4. **Outage semantics**: no DNN/policy call and no gain/correction update during outages; LSTM
    hidden frozen; held correction; tests/instrumentation prove it; no leakage across outage.
@@ -60,7 +60,7 @@ rely only on owners' tests.
    The reference URL/citation must be recorded (docs/references.md + verification report).
 9. **Claims**: every number in the final report traceable to an artifact and config; paper parity
    claims limited to what was actually implemented/tested; training/simulation scale stated;
-   public-data pilot vs paper-scale distinction; D006 caveat present; no DLKF covariance/NEES
+   public-data pilot vs paper-scale distinction; D040 (30-D primary, 31-D ablation) stated; no DLKF covariance/NEES
    claim; the no-covariance limitation is stated in the verification report and final critique.
 10. **Mechanism study**: if learned wins, interventions (freeze gain/correction, true IMU-error
     comparison, MBKF gain comparison) must rule out leakage/unfairness; if it loses, diagnosis must
@@ -90,7 +90,12 @@ critical findings.
 
 - D005: production init must not use reference PVA; verify by instrumentation/mutation, not only
   code reading. Initial covariance must not encode truth.
-- D006: verify 31-D = CNN scalar + 30 components and 30-D ablation bypasses CNN; report both.
+- D006/D040: verify the 30-D model (CNN bypassed, paper's stated 1×30) is the frozen primary
+  verification candidate and the 31-D CNN-scalar extension is reported only as ablation/sensitivity
+  with no separate 50-pair run. Verify both pilot checkpoints/results, their hashes, the
+  paired comparison evidence, the pre-verification selection on dev/validation seeds only, no
+  verification-seed consultation, the statistical-indistinguishability rationale, and D006
+  supersession. Report both; do not treat 31-D as primary.
 - D007: verify feature timing and absence of future/current-posterior circularity; current
   posterior excluded.
 - D024: verify causal, reference-free GNSS velocity construction and noise model; same stream for

@@ -55,7 +55,8 @@ the Gate N addendum. Data-only work continues meanwhile.
    possible, report i2Nav as a limited pilot and keep simulation as the primary claim. Log the
    exact construction and verify causality with a unit/instrumentation check.
 3. **Fully-aided checks (no outages), simulation and real pilot.** Both filters, frozen baseline
-   and frozen learned checkpoints (primary 31-D; 30-D ablation if available), data-only init
+   and frozen learned checkpoint (primary 30-D per D040, SHA 611d1e98...; 31-D sensitivity
+   only, no separate 50-pair run), data-only init
    (`align_gnss_aided`), same data/outage. Score independently against reference: position/
    velocity/attitude errors, tracking of the GNSS/reference error floor, and no divergence/no
    secular drift (pre-registered drift test). For the conventional MBKF additionally compute NIS

@@ -101,11 +101,11 @@ through the orchestrator and implemented by the owner; no agent patches another 
 - Audits frames and kinematics, covariance/measurement units, Jacobians and signs, lever arms,
   initialization, outage semantics, temporal causality, train/inference parity, seed leakage,
   baseline fairness, simulator/IMU fidelity, and claim traceability.
-- Must explicitly audit the approved deviations: D005 (data-only initialization), D006 (31-D
-  primary = CNN scalar + 30 features, with 30-D ablation; paper text/Figure 3 state 30-D, so this
-  is an implementation extension), D007 (causal one-update-lag features), and D024 (i2Nav
-  positions-only GNSS handling: causal, reference-free derived velocity, same stream for both
-  filters, noise represented in R/equivalent).
+- Must explicitly audit the approved deviations: D005 (data-only initialization), D007 (causal
+  one-update-lag features), D024 (i2Nav positions-only GNSS handling: causal, reference-free
+  derived velocity, same stream for both filters, noise represented in R/equivalent), and D040
+  (30-D primary is paper-consistent; 31-D CNN-scalar extension retained as ablation/sensitivity
+  after the controlled pilot found the two statistically indistinguishable; D006 superseded).
 - Reports findings by severity with reproduction steps. Critical findings block the next gate.
   Reviews the Gate M mechanism explanation and the final claim/limit statements.
 - Does not fix code, retune the baseline or DNN, or accept “tests pass” without checking what the
@@ -175,7 +175,7 @@ orchestrator records every gate decision in `docs/state.md`.
 - Conventional 15 states `[δp, δv, δψ, δb_a, δb_g]`; learned 9 states `[δp, δv, δψ]`, learned
   9×6 gain and 6-D body-axis IMU correction. Do not silently change the interface.
 - Loosely coupled GNSS PV only; no raw pseudorange/RF path. 50 Hz IMU and 1 Hz GNSS are the
-  primary defaults; 31-D LSTM input is the primary with a 30-D ablation.
+  primary defaults; the 30-D LSTM input (paper-consistent) is primary, with the 31-D CNN-scalar extension as a reported ablation/sensitivity (D040; D006 superseded).
 - i2Nav-Robot GNSS has positions only. Any derived velocity must be causal (current and earlier
   GNSS epochs), reference-free, identical for both filters, and noise-modeled; never use reference
   velocity. UrbanNav RINEX needs a documented PV solution or is a stated limitation.

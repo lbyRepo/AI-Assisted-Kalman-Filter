@@ -54,7 +54,7 @@ reference PVA in inference/features; a truth-at-t0 initializer would weaken that
 flatter both filters. Verified by instrumentation/test that production init never reads reference.
 
 ## D006 — LSTM input width: 31 primary / 30 ablation, and what the 31st channel is
-2026-12-20. Status: Accepted (follows the lead's approved plan; paper evidence recorded).
+2026-12-20. Status: **Superseded by D040 (2026-12-21)** (see D040; historical text retained).
 The approved plan requires a 31-D primary LSTM input with a 30-D ablation. However, the
 publisher text and Figure 3 both state/display a `1×30` LSTM input, while the text also says the
 CNN outputs are concatenated with four 30-D components. We implement primary 31 = `[CNN scalar,
@@ -631,3 +631,23 @@ exists; nav tests 71 passed (D038 did not change code/config). Tuning outage deg
 incumbent mean 14.693 m; q_bias_a15_g3 16.447 m (1.119×), a10g3 15.895 m (1.082×), x10 21.529 m
 (1.465×), x30 27.559 m (1.876×). The 15-D NEES tail ≤0.5% was the binding constraint. Full
 details in artifacts/logs/nav_d038_{prereg,tuning,result}.json and docs/nav_assumptions.md.
+
+
+## D040 — 30-D model selected as primary verification candidate; 31-D retained as ablation/sensitivity
+2026-12-21. Status: Accepted (lead decision, pre-verification; supersedes D006's 31-D primary).
+Rationale: the paper states a 1×30 LSTM input in both the text and Figure 3; the 31-D input was our
+interpretation of the sentence saying CNN outputs are concatenated with the four 30-D state/GNSS
+components. The controlled, identical-protocol pilot trained both variants (100×60 s windows,
+80 epochs, batch 50, CPU float64; same dev seeds; validation seeds 9601–9606/9701–9706): their
+validation-loss difference is statistically indistinguishable (paired 31-D−30-D mean −4.5e-4,
+95% CI [−0.0783, 0.0604]; 31-D better on 3/6 seeds), as are aided/outage metrics (all primary CIs
+include 0); 31-D adds 2,593 parameters (~0.12%). The 30-D model is simpler and paper-consistent,
+so it becomes the PRIMARY verification candidate; 31-D is retained as a reported ablation/
+sensitivity (no separate 50-pair run). Both pilot results are preserved; this is a
+pre-verification selection using only dev/validation data, with no verification seeds consulted.
+Gate A is certified using 30-D as the frozen verification candidate (SHA-256
+611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779); 31-D checkpoint SHA-256
+1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757 remains available for the
+ablation. All docs (AGENTS.md, contracts/D006, state, AI docs/gate report, verification protocol
+v0.6, critic brief) are updated to 30-D primary + 31-D ablation/sensitivity. Critic audits the
+selection and both checkpoints.

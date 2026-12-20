@@ -1,0 +1,101 @@
+<frozen runpy>:128: RuntimeWarning: 'dlkf.nn.evaluate' found in sys.modules after import of package 'dlkf.nn', but prior to execution of 'dlkf.nn.evaluate'; this may result in unpredictable behaviour
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/ai/pilot_30d/best_validation_120s.json
+{
+  "active_updates": 546,
+  "batches": [
+    {
+      "active_updates": 546,
+      "loss_components": {
+        "attitude": 4.48219462416186e-05,
+        "position": 0.7911359574795671,
+        "total_unweighted": 0.8287730209029315,
+        "velocity": 0.03759224147712271
+      },
+      "loss_total_unweighted": 0.8287730209029315,
+      "metrics": {
+        "aided": {
+          "att_geodesic_rms_rad": 0.009017464466806116,
+          "pos2d_final_m": 0.6406994086538585,
+          "pos2d_rms_m": 0.6762746684928654,
+          "pos3d_rms_m": 0.8110441842260805,
+          "vel3d_rms_m_s": 0.09932686208051011
+        },
+        "all": {
+          "att_geodesic_rms_rad": 0.009468045864022692,
+          "pos2d_final_m": 0.6406994086538585,
+          "pos2d_rms_m": 4.752059590953997,
+          "pos3d_rms_m": 4.964122493778803,
+          "vel3d_rms_m_s": 0.5020225626758478
+        },
+        "outage": {
+          "att_geodesic_rms_rad": 0.010706872863757414,
+          "pos2d_final_m": 21.06735261865308,
+          "pos2d_rms_m": 9.432443424556645,
+          "pos3d_rms_m": 9.829173939840429,
+          "vel3d_rms_m_s": 0.9892778061303894
+        }
+      },
+      "num_samples": 6,
+      "policy_call_count": 91
+    }
+  ],
+  "checkpoint": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/pilot_30d/best.pt",
+  "geometry_seeds": [
+    9601,
+    9602,
+    9603,
+    9604,
+    9605,
+    9606
+  ],
+  "length_s": 120.0,
+  "loss_components": {
+    "attitude": 4.48219462416186e-05,
+    "position": 0.7911359574795671,
+    "total_unweighted": 0.8287730209029315,
+    "velocity": 0.03759224147712271
+  },
+  "loss_total_unweighted": 0.8287730209029315,
+  "metrics": {
+    "aided": {
+      "att_geodesic_rms_rad": 0.009017464466806116,
+      "pos2d_final_m": 0.6406994086538585,
+      "pos2d_rms_m": 0.6762746684928654,
+      "pos3d_rms_m": 0.8110441842260805,
+      "vel3d_rms_m_s": 0.09932686208051011
+    },
+    "all": {
+      "att_geodesic_rms_rad": 0.009468045864022692,
+      "pos2d_final_m": 0.6406994086538585,
+      "pos2d_rms_m": 4.752059590953997,
+      "pos3d_rms_m": 4.964122493778803,
+      "vel3d_rms_m_s": 0.5020225626758478
+    },
+    "outage": {
+      "att_geodesic_rms_rad": 0.010706872863757414,
+      "pos2d_final_m": 21.06735261865308,
+      "pos2d_rms_m": 9.432443424556645,
+      "pos3d_rms_m": 9.829173939840429,
+      "vel3d_rms_m_s": 0.9892778061303894
+    }
+  },
+  "mode": "validation_pool",
+  "num_samples": 6,
+  "outage_intervals_s": [
+    [
+      60.0,
+      90.0
+    ]
+  ],
+  "policy_call_count": 91,
+  "stride_s": 1.0,
+  "trial_seeds": [
+    9701,
+    9702,
+    9703,
+    9704,
+    9705,
+    9706
+  ],
+  "validation_seed_check": "validate_seed_policy applied by pool builder"
+}

@@ -1,0 +1,15 @@
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/ai/pilot_comparison.json
+pilot_31d mode 31 params 2154845 wall 1171.4 best epoch 79 best loss 0.828322
+  120s back-check best loss 0.828322 initial 2.370885
+pilot_30d mode 30 params 2152252 wall 1355.5 best epoch 69 best loss 0.828773
+  120s back-check best loss 0.828773 initial 2.370885
+120s_loss_total_unweighted mean_diff -0.000451 31 better 3 / 6 CI [-0.078329, 0.060411]
+120s_outage_pos2d_rms_m mean_diff -0.002662 31 better 3 / 6 CI [-0.839822, 0.763518]
+120s_aided_pos2d_rms_m mean_diff -0.00291 31 better 2 / 6 CI [-0.015228, 0.005835]
+120s_loss_position mean_diff 0.000414 31 better 3 / 6 CI [-0.071919, 0.057288]
+120s_loss_velocity mean_diff -0.000865 31 better 3 / 6 CI [-0.006404, 0.003227]
+120s_loss_attitude mean_diff -0.0 31 better 3 / 6 CI [-1.3e-05, 1.3e-05]
+300s_best_aided_pos2d_rms_m mean_diff -0.001039 31 better 6 / 6 CI [-0.001227, -0.000874]
+300s_best_outage_pos2d_rms_m mean_diff -0.846282 31 better 4 / 6 CI [-2.146066, 0.441406]
+300s_initial_aided_pos2d_rms_m mean_diff 0.0 31 better 0 / 6 CI [0.0, 0.0]
+300s_initial_outage_pos2d_rms_m mean_diff 0.0 31 better 0 / 6 CI [0.0, 0.0]

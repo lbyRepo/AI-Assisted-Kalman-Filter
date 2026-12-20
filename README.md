@@ -45,8 +45,8 @@ See [AGENTS.md](AGENTS.md) for the durable five-role map (ownership, gates, hand
 - Error state `x = true − estimate`; attitude `R_true = Exp([δψ]×) R_hat`; feedback then reset.
 - Conventional: 15 states `[δp, δv, δψ, δb_a, δb_g]`; learned: 9 states `[δp, δv, δψ]` with
   DNN K(9×6) and IMU correction(6); no DNN call and held correction during GNSS outages.
-- 50 Hz IMU, 1 Hz GNSS, 1 s (M=50) windows, LSTM input 31-D primary (CNN scalar + 30 causal
-  features) with 30-D ablation; see contracts for the paper ambiguity and timing decisions.
+- 50 Hz IMU, 1 Hz GNSS, 1 s (M=50) windows; the 30-D LSTM input (paper-consistent) is primary,
+  with the 31-D CNN-scalar extension reported as an ablation/sensitivity (D040; D006 superseded).
 - Production initialization is data-only (`align_gnss_aided`); reference PVA is used only for
   loss/scoring (or labelled test-only oracles).
 

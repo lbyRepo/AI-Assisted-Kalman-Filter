@@ -1,0 +1,8 @@
+{
+  "config_hash": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+  "max_wall_seconds": null,
+  "plan_epochs": 80,
+  "resume": null,
+  "run_id": "pilot_30d",
+  "time_utc": "2026-12-20T16:03:03Z"
+}

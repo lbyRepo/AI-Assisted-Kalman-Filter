@@ -1,0 +1,128 @@
+{
+  "batch_size": 50,
+  "best_epoch": 69,
+  "best_metric": 0.82877302934576,
+  "best_validation": {
+    "active_updates": 546,
+    "epoch": 69,
+    "event": "validation",
+    "loss_components": {
+      "attitude": 4.4821946688127775e-05,
+      "position": 0.7911359653526175,
+      "total_unweighted": 0.82877302934576,
+      "velocity": 0.037592242046454366
+    },
+    "metric_name": "validation_total_unweighted_loss",
+    "metric_value": 0.82877302934576,
+    "metrics": {
+      "aided": {
+        "att_geodesic_rms_rad": 0.00901746451811112,
+        "pos2d_final_m": 0.6406994246992846,
+        "pos2d_rms_m": 0.6762746641327905,
+        "pos3d_rms_m": 0.81104418622429,
+        "vel3d_rms_m_s": 0.0993268618369867
+      },
+      "all": {
+        "att_geodesic_rms_rad": 0.009468045911182284,
+        "pos2d_final_m": 0.6406994246992846,
+        "pos2d_rms_m": 4.7520596498142105,
+        "pos3d_rms_m": 4.964122550770365,
+        "vel3d_rms_m_s": 0.5020225676789168
+      },
+      "outage": {
+        "att_geodesic_rms_rad": 0.010706872900939399,
+        "pos2d_final_m": 21.067352777537515,
+        "pos2d_rms_m": 9.432443544129399,
+        "pos3d_rms_m": 9.82917405449686,
+        "vel3d_rms_m_s": 0.9892778163609537
+      }
+    },
+    "num_samples": 6,
+    "outage_intervals_s": [
+      [
+        60.0,
+        90.0
+      ]
+    ],
+    "policy_call_count": 91,
+    "stride_s": 1.0,
+    "validation_geometry_seeds": [
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606
+    ],
+    "validation_trial_seeds": [
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706
+    ]
+  },
+  "checkpoint_best": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+  "checkpoint_last": "artifacts/checkpoints/ai/pilot_30d/last.pt",
+  "config_hash": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+  "data_generation_seconds": 4.692144870758057,
+  "dataset_simulated_hours": 1.6666666666666667,
+  "dataset_trajectories": 100,
+  "device": "cpu",
+  "dtype": "float64",
+  "environment": {
+    "ai_code_files": [
+      "src/dlkf/nn/__init__.py",
+      "src/dlkf/nn/checkpoints.py",
+      "src/dlkf/nn/config.py",
+      "src/dlkf/nn/data.py",
+      "src/dlkf/nn/evaluate.py",
+      "src/dlkf/nn/losses.py",
+      "src/dlkf/nn/model.py",
+      "src/dlkf/nn/train.py"
+    ],
+    "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
+    "argv": [
+      "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/src/dlkf/nn/train.py",
+      "--config",
+      "configs/ai_pilot_30d.yaml",
+      "--run-id",
+      "pilot_30d",
+      "--overwrite"
+    ],
+    "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+    "device_requested": "cpu",
+    "dtype_requested": "float64",
+    "git_commit": "97f8552cf01170ebecd3535d7e91b375d1de716d",
+    "git_dirty": true,
+    "machine": "arm64",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "torch_num_threads": 4
+  },
+  "epochs_completed": 80,
+  "finalized": true,
+  "global_steps": 160,
+  "last_val_epoch": 79,
+  "log_dir": "artifacts/logs/ai/pilot_30d",
+  "normalization_pass_seconds": 7.095995187759399,
+  "notes": [
+    "Reduced pilot/main runs are not the paper-scale result unless paper_scale is true.",
+    "Training used CPU float64; float32/MPS were checked and diverge from the float64 navigation reference.",
+    "Reference PVA appears only in the loss/validation metrics; policy inputs are raw nav windows/features.",
+    "Validation seeds 9000-9999 only; verification seeds 10000-10004/20000-20049 never used."
+  ],
+  "paper_reference_scale": "8 h simulated training data, 500 epochs, batch 50, RTX 2080 Ti (~2.5 h)",
+  "paper_scale": false,
+  "planned_epochs": 80,
+  "run_id": "pilot_30d",
+  "samples_seen_approx": 8000,
+  "scheduler_epochs": 80,
+  "selection_metric": "validation_total_unweighted_loss",
+  "status": "complete",
+  "torch_num_threads": 4,
+  "trajectory_length_s": 60.0,
+  "wall_seconds_total": 1355.5473091602325
+}
