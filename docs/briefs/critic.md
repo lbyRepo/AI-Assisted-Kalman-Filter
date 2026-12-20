@@ -155,9 +155,10 @@ critical findings.
   inactive now, and cannot be applied after final results; if not approved, the current criterion
   applies. Audit the approval-flag gating and both original and equivalence results.
 - D039: audit the learned-filter no-drift criterion. The 6-seed 300 s fully-aided analog
-  (validation seeds) showed a tiny E-axis slope (mean +3.96e-4 m/s, 95% run-bootstrap CI
-  [6.95e-5, 7.70e-4], excluding zero) despite being far below the 2e-3 m/s effect-size bound and
-  passing the half-split test. This is a diagnostic, not the formal 50-run gate result. The lead
+  (validation seeds) showed a tiny E-axis slope (frozen convention `e = true − estimate`: 30-D
+  mean −3.97e-4 m/s, 95% run-bootstrap CI [−7.70e-4, −7.13e-5]; 31-D −3.96e-4; original AI
+  estimate−truth output had the opposite sign — M-1 errata, D042), excluding zero despite being
+  far below the 2e-3 m/s effect-size bound and passing the half-split test. This is a diagnostic, not the formal 50-run gate result. The lead
   directed that the criterion not be changed now; assess whether the pre-registered combination of
   effect-size and CI criteria is statistically and practically appropriate, and any clarification
   would require a documented pre-registered amendment before the 50-run verification with

@@ -667,3 +667,22 @@ primary. Verification tests: 50 passed. No edits to the target after freeze with
 decision and critic recheck. Live accepted protocol remains v0.5 (SHA 66a56262…). The draft's
 status text saying Gate A awaits certification predates Gate A certification; approval metadata
 will reference docs/reports/gate_a_certification.md and no technical content changes are needed.
+
+## D042 — D039 sign-convention errata (critic M-1; reporting only)
+2026-12-21. Status: Accepted correction (lead classified M-1 Major, reporting-only).
+Critic M-1 found the AI 6-seed 300 s analog computed position errors as estimate − truth
+(`p_err = p_ned − truth_p` in `analyze_pilot.py` and `compare_pilots.py`), opposite the frozen
+convention `e = true − estimate` (D003, contracts §3, verification §4.4); this affected reported
+slope signs and any signed-error outputs, not any filter, gate, or verification code. Original
+AI analog raw values (estimate − truth): 30-D E +3.97e-4 m/s (CI [7.13e-5, 7.70e-4]); 31-D E
++3.96e-4 m/s (CI [6.95e-5, 7.70e-4]). Frozen-convention values: 30-D N +8.717e-5 m/s (CI
+[−1.963e-4, 3.568e-4]), E −3.9658e-4 m/s (CI [−7.700e-4, −7.125e-5]); 31-D N +8.812e-5 m/s (CI
+[−1.959e-4, 3.573e-4]), E −3.9585e-4 m/s (CI [−7.696e-4, −6.954e-5]). Critic independent 30-D
+run: N mean +8.72e-5; E mean −3.966e-4, trial CI [−7.70e-4, −7.13e-5], trajectory-cluster CI
+[−7.73e-4, −6.85e-5]. Magnitudes, CI containment, TOST/equivalence outcomes and the live v0.5
+learned E-axis gate result are unchanged; under proposed D039 §4.12 equivalence both axes pass
+(TOST p≈1e-4), under live v0.5 E fails (CI excludes 0). The frozen v0.6 target
+(V06_critic_review_1c4f8064.md, SHA 1c4f8064…) and D039 archive ae26d1df define true−estimate and
+contain no positive 3.96e-4 value; they are unchanged. AI-engineer must correct scripts, saved
+summaries, plots and docs, preserve original evidence with hashes and an explicit errata, and
+audit all AI-derived slope/error artifacts; critic re-audits. No final runs.

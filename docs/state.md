@@ -528,3 +528,18 @@ artifacts/verification/batch_crosscheck/primary30d_b2_vs_b1.json,
 verification/reports/batch_runner_crosscheck.md. No final 50-pair/real-pilot outage runs.
 Frozen v0.6 target untouched; live v0.5; flags false; 50 verification tests pass. Gate C
 active; critic auditing. data_preparation_status now records Gate A certified and D041.
+
+
+## Critic finding M-1 and D039 sign errata (2026-12-21)
+
+Critic M-1 (Major, reporting-only): AI 6-seed analog computed estimate−truth instead of frozen
+true−estimate. Frozen-convention slopes: 30-D E −3.9658e-4 m/s CI [−7.700e-4, −7.125e-5], N
++8.717e-5 CI [−1.963e-4, 3.568e-4]; 31-D E −3.9585e-4 CI [−7.696e-4, −6.954e-5], N +8.812e-5 CI
+[−1.959e-4, 3.573e-4]. Critic independent 30-D: E −3.966e-4 trial CI [−7.70e-4, −7.13e-5],
+cluster CI [−7.73e-4, −6.85e-5], N +8.72e-5; D039 equivalence would pass both axes (TOST
+~1e-4), live v0.5 fails E. Magnitudes/TOST/equivalence/v0.5 result unchanged. AI is correcting
+scripts/summaries/plots/docs and preserving originals; critic re-audits all AI error artifacts.
+Frozen v0.6 target 1c4f8064… confirmed correct/no numeric sign and unchanged; D039 archive
+unchanged. Other critic probes so far green. Critic dev-smoke 300 s outage (pair 9001:9301, not
+Gate V): conv 2D 3.980 m vs learned 41.45 m, 0 policy calls inside outage; report as OOD/dev-smoke
+context only. See D042.

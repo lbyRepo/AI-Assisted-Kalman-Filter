@@ -108,8 +108,9 @@ Documented pilot deviations/limits: 60 s windows starting at t=0 (mid-trajectory
 dropped after data-only alignment failed badly; reference truth was not substituted), outage
 augmentation from epoch 40, verification 300 s/60 s outage and late manoeuvres out of
 distribution, no paper-scale model, no learned covariance claim. The 6-seed 300 s analog passes
-tracking magnitude but its E-axis slope CI excludes zero (tiny slope); D039 equivalence wording
-is separate and inactive pending critic/lead review.
+tracking magnitude but its E-axis slope CI excludes zero (tiny slope; frozen-convention 30-D E
+mean −3.97e-4 m/s, CI [−7.70e-4, −7.13e-5]; the original AI positive values were estimate−truth,
+M-1 errata D042); D039 equivalence wording is separate and inactive pending critic/lead review.
 
 ## 4. Verification design (pre-registered; subject to Gate C)
 

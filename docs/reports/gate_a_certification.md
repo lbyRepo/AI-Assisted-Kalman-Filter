@@ -105,3 +105,16 @@ once created. Gate C must audit the D040 selection and both checkpoints, D038 fa
 protocol v0.6 (including D039 inactive), the no-drift diagnostic, the 6-seed analog, and the
 general conventions/leakage/baseline fairness. Gate V waits for Gate C; no final 50-pair or
 real-pilot outage runs may start before it.
+
+
+## Addendum — M-1 sign-convention errata (2026-12-21; critic finding, reporting only)
+
+Critic M-1 found that the AI's 6-seed 300 s analog scripts computed errors as estimate−truth,
+opposite the frozen `e = true − estimate` convention. The frozen-convention 6-seed slopes are:
+30-D E mean −3.9658e-4 m/s (CI [−7.700e-4, −7.125e-5]), N mean +8.717e-5 (CI [−1.963e-4,
+3.568e-4]); 31-D E mean −3.9585e-4 (CI [−7.696e-4, −6.954e-5]), N +8.812e-5. The original positive
+AI analog values (+3.97e-4 / +3.96e-4) are retained as estimate−truth history. Magnitudes, CI
+containment, TOST/equivalence conclusions, and the live v0.5 learned E-axis gate failure are
+unchanged; the proposed D039 equivalence would pass both axes. No production/filter/gate code was
+wrong. AI-engineer is correcting scripts/summaries/plots/docs and preserving originals; the critic
+re-audits all AI-derived error artifacts. The frozen v0.6 target is unchanged. See D042.
