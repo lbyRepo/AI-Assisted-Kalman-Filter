@@ -145,10 +145,10 @@ artifacts/verification/    verification predictions/metrics/figures
 2. ai-engineer: build model/training code and smoke tests; wait for addendum certification
    before final data generation/main training; document loss weighting, CNN kernel/pooling,
    dropout placement, gain-head init/clipping, normalization buffers, 31- vs 30-D ablation.
-3. verification-engineer: data-only work (i2Nav download/manifests, timestamp/unit/frame audits,
-   causal reference-free GNSS-velocity construction, protocol draft). Do not run final DNN outage
-   comparisons before Gate C. Record final generator distribution (D029) and grey/red/blue plot
-   contract in protocol.
+3. verification-engineer: data-only work (i2Nav mirror subset download/manifests, timestamp/unit/
+   frame audits, causal reference-free GNSS-velocity construction with within-epoch R
+   cross-covariance, protocol draft). Do not run final DNN outage comparisons before Gate C.
+   Record final generator distribution (D029) and grey/red/blue plot contract in protocol.
 4. critic (not yet created by lead): after Gate A, audit D005/D006/D007/D024/D026/D027/D029 and
    the AI/verification evidence; critical findings block Gate V.
 5. AGENTS.md is the durable role map; role/ownership changes require lead approval, a decision
@@ -161,8 +161,10 @@ artifacts/verification/    verification predictions/metrics/figures
 - The D029 addendum changes the simulation distribution; baseline Q tuning and AI training must
   be revalidated on the final distribution before main runs. There is a risk of schedule pressure;
   do not skip the addendum validation or claim paper-scale results.
-- i2Nav download is via OneDrive/Baidu (~large); only text files should be fetched. If access is
-  blocked, verification must document and use whatever subset is obtainable.
+- Official i2Nav access (OneDrive/Baidu) is login-blocked. The approved fallback (D030) is an
+  independent mirror's six-sequence/~2.6 h subset (OEM7 positions only; upstream GPLv3
+  academic-only terms; raw data stays gitignored and is not redistributed). The official
+  calibration file may be missing; the lever arm then defaults to zero and is reported.
 - UrbanNav GNSS is RINEX without precomputed PV; obtaining PV needs RTKLIB or equivalent. If not
   feasible, UrbanNav is a documented limitation; i2Nav remains the pilot.
 - i2Nav F9P positions have no velocity; derived velocity or position-only adaptation needed (D024).

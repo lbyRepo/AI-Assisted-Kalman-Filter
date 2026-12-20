@@ -72,10 +72,17 @@ Discrepancies / adaptations (each recorded in `docs/decisions.md`):
    end-to-end pilot, the largest feasible paper-faithful training run, and the full 50-trial
    verification. A reduced training scale must be reported explicitly; a reduced model may not be
    presented as the paper-scale result.
-6. **Public data.** i2Nav-Robot (~3.95 h over 10 sequences; ADIS16465 at 200 Hz, F9P 1 Hz positions,
-   reference PVA at the IMU centre, 10 sequences) is the primary open-data source; UrbanNav
-   (Xsens MTi-10, 400 Hz, SPAN-CPT truth, RINEX GNSS) is secondary. The paper's 42 h / 8 h / 9 h
-   datasets and code are not public. Public data support a pilot, not the paper's headline scale.
+6. **Public data.** The official i2Nav-Robot portal was login-blocked at acquisition time (D030).
+   The verified accessible pilot subset is **six sequences, ~2.6 h** (building00, building02,
+   playground00, street00, street01, street02; 9,377 s) from an independent academic mirror:
+   ADIS16465 200 Hz incremental IMU, OEM7 1 Hz GNSS positions with std (no velocity), reference
+   PVA at the IMU centre; GPLv3 academic-only upstream terms; six of the ten upstream sequences
+   are available, not the full 3.95 h set. The mirror is not the official portal; attribution,
+   license, provenance, checksums, and missing official calibration (if applicable) are recorded
+   in the manifest/report. UrbanNav (Xsens MTi-10, 400 Hz, SPAN-CPT truth, RINEX GNSS) is
+   secondary; its RINEX needs a documented PV solution or is a limitation. The paper's 42 h /
+   8 h / 9 h datasets and code are not public. Public data support a pilot, not the paper's
+   headline scale.
 7. **LSTM feature timing.** The paper's feature names involve the current posterior, which depends
    on the gain being predicted. We use a causal one-update-lagged definition (Section 5.4) and
    test its sensitivity.
@@ -457,8 +464,10 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
   profile/on-off bias, baseline already optimal, distribution shift, etc.). Report negative
   results honestly; no post-hoc test tuning.
 - Data-sufficiency conclusion: simulation supports the 50-run experiment and mechanism test;
-  public i2Nav (~4 h) and UrbanNav (~1.7 h) support a pilot, not the paper's 9 h/2 h real headline
-  budget; paper's 42 h raw data and code are not public. State this in the final report.
+  the accessible public data (six i2Nav sequences, ~2.6 h of the 10-sequence/3.95 h upstream set,
+  plus UrbanNav if its RINEX yields a PV solution) support a pilot, not the paper's 9 h/2 h real
+  headline budget; the paper's 42 h raw data and code are not public. State this in the final
+  report.
 
 ## 8. Experiment constants (freeze before final runs)
 

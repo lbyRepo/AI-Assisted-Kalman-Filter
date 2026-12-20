@@ -126,15 +126,17 @@ loose-coupling mechanism. Real-data GNSS ingestion must document how PV were obt
 
 ## D014 — Open data: i2Nav-Robot primary, UrbanNav secondary, no IMU pooling
 2026-12-20. Status: Accepted.
-i2Nav-Robot: ~3.95 h (10 sequences, 1060–2110 s), ADIS16465 at 200 Hz, F9P/OEM7 1 Hz positions,
-reference PVA at IMU centre, GPS SOW timestamps. Only text files (IMU, GNSS, truth, odometry,
-calibration) are to be downloaded; no bags. F9P `.pos` files provide position and std only, no
-velocity: verification must document the velocity construction (e.g. differencing the GNSS
-positions, with noise accounting) and apply it identically to both filters; reference velocity must
-not be used. UrbanNav (Xsens 400 Hz, SPAN-CPT 1 Hz truth, GNSS RINEX 1 Hz) is secondary; obtaining
-PV requires a GNSS processor (e.g. RTKLIB), and feasibility is pending. Different IMUs are never
-pooled in one model; sensor-specific retraining requires a frozen sequence-level split audited by
-the critic. Public data support a pilot; the paper's 42 h/9 h/2 h real budget is not available.
+Upstream i2Nav-Robot is 10 sequences/3.95 h, but the official portal was login-blocked at
+acquisition time. The accessible verification subset (D030) is six sequences, ~2.6 h
+(9,377 s), ADIS16465 at 200 Hz, OEM7 1 Hz positions, reference PVA at IMU centre, GPS SOW
+timestamps. Only text files (IMU, GNSS, truth, odometry, calibration) are downloaded; no bags.
+OEM7 `.pos` files provide position and std only, no velocity: verification must document the
+velocity construction (causal backward differencing, with noise accounting) and apply it
+identically to both filters; reference velocity must not be used. UrbanNav (Xsens 400 Hz,
+SPAN-CPT 1 Hz truth, GNSS RINEX 1 Hz) is secondary; obtaining PV requires a GNSS processor
+(e.g. RTKLIB), and feasibility is pending. Different IMUs are never pooled in one model;
+sensor-specific retraining requires a frozen sequence-level split audited by the critic. Public
+data support a pilot; the paper's 42 h/9 h/2 h real budget is not available.
 
 ## D015 — Honest training scale; pilot + largest feasible run
 2026-12-20. Status: Accepted.
@@ -185,10 +187,11 @@ from a broken estimator. No unresolved critical critic findings may precede veri
 
 ## D020 — Data sufficiency conclusion (pre-registered)
 2026-12-20. Status: Accepted.
-Simulation supports the 50-run experiment and mechanism tests. Public i2Nav-Robot (~4 h) and
-UrbanNav (~1.7 h) support a pilot, not the paper's 9 h training / 2 h test headline budget. The
-paper's 42 h of real data and its code are not public. The final report must state this and all
-achieved scales. This conclusion may not be weakened to fit results.
+Simulation supports the 50-run experiment and mechanism tests. The accessible public data (six
+i2Nav sequences, ~2.6 h of the upstream 10-sequence/3.95 h set; D030) and UrbanNav (`~1.7 h` if
+its RINEX yields a PV solution) support a pilot, not the paper's 9 h training / 2 h test headline
+budget. The paper's 42 h of real data and its code are not public. The final report must state
+this and all achieved scales. This conclusion may not be weakened to fit results.
 
 ## D021 — Learned correction timing and freeze semantics
 2026-12-20. Status: Accepted.
@@ -304,3 +307,55 @@ addendum is certified; the orchestrator certifies the addendum before AI launche
 training run. Verification records the final generator distribution and seed mapping in its
 protocol. The earlier Gate N certification covers the nav core; this addendum is a profile-level
 extension, not a re-opening of the accepted conventions.
+
+## D030 — i2Nav-Robot access fallback and pilot subset
+2026-12-20. Status: Accepted (orchestrator; lead approved with conditions).
+Lead conditions (2026-12-20) recorded: use the six-sequence mirror subset only for
+non-commercial academic verification; retain the upstream attribution and GPLv3 academic-only
+terms; state plainly that this is an independent mirror, not the official portal; prefer the
+official data and document any switch if access becomes available; keep raw downloaded data under
+gitignored `data/raw` and do not redistribute it in the repo or deliverables — publish only
+derived results, checksums, and manifests; update every reference from the full 10-sequence/
+3.95 h set to this six-sequence/~2.6 h subset; and note the missing official calibration if it is
+not obtained.
+The official i2Nav-Robot OneDrive folder link now redirects to a Microsoft login (anonymous
+access denied) and the Baidu link requires login/client; there is no GitHub dataset release or
+official mirror. verification-engineer found an independent academic mirror,
+`hsuhernandez/Robust-MHE-Huber` at commit `a37d981`, which redistributes raw text files for six
+of the ten sequences: building00, building02, playground00, street00, street01, street02
+(9,377 s total, ≈2.6 h). Each has ADIS16465 200 Hz incremental IMU, OEM7 1 Hz GNSS positions
+with std (not F9P; no velocity), RANGER odometry, and `groundtruth.nav`. The upstream dataset
+data carry GPLv3 academic-only terms; the mirror's code is MIT. The pilot uses these six
+sequences, never pools the ADIS16465 with another IMU, and documents the official-portal access
+limitation, mirror URL/commit, upstream license, acquisition date, our own SHA-256 checksums,
+and the ground-truth type per sequence (building00 is MM/INS; building02, playground00, street00,
+street01, street02 are GNSS/INS per the upstream README). Raw data stays under gitignored
+`data/` and is not redistributed. Mirror files are cross-checked against the upstream
+sequence_detail/sha256sum where feasible. The accessible subset is ~2.6 h, not the full
+~3.95 h; this further limits the real data claim (with D020). Opportunistic attempts for more
+sequences continue without blocking. The 50-trial simulation remains the primary claim.
+
+## D031 — i2Nav pilot GNSS measurement stream and R treatment
+2026-12-20. Status: Accepted (orchestrator; lead notified).
+i2Nav GNSS is positions-only (OEM7 `.pos` with std). Use a causal backward difference of GNSS
+positions for velocity (current and previous GNSS epochs only; no future GNSS; never reference
+velocity), applied to both filters. For the pilot use one constant conservative 6×6 R: position
+sigma from the GNSS `.pos` std metadata, velocity sigma = sqrt(2)·sigma_p/dt from the differencing,
+identical for both filters; do not derive R from reference errors or tune it against reference.
+Lead conditions recorded: the R must document whether the 6×6 includes the within-epoch
+position–velocity cross-covariance created by backward differencing; if it omits that cross term,
+either include the full covariance or explicitly justify the constant conservative choice with an
+error-bound argument and report diagonal-R and position-only sensitivities. The stream, causal
+construction, and R must be reference-free and identical for both filters; the learned 9×6
+interface may not be changed. Include the within-epoch p_k–v_k cross-covariance in the 6×6 R for
+the primary pilot if the implementation allows (nav `FilterConfig.R` accepts a full 6×6 matrix);
+document the residual cross-time correlation between v_k and v_{k+1}/p_{k-1} that a static R cannot
+capture, and report diagonal-R and position-only sensitivities. Keep the 6-D update / 9×6
+learned interface as primary; a velocity-inflated/position-only variant is a sensitivity only.
+The frozen simulation baseline R/Q config is used unchanged for the 50-trial simulation; the
+i2Nav pilot's R comes from GNSS quality metadata because its measurement construction differs,
+and is applied identically to both filters. The simulation-trained learned model is zero-shot and
+out-of-distribution on i2Nav; label it accordingly. For the local frame origin (D023), use only
+the first valid GNSS epoch for a constant evaluation-frame alignment; reference truth must not
+enter production initialization or features. Try to obtain the official i2Nav calibration for the
+ADIS-to-antenna lever arm; if unavailable use zero lever arm and report it.

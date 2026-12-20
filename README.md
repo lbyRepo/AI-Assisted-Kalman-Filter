@@ -58,11 +58,14 @@ metrics.
 
 ## Data
 
-Open data sources: [i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot) (primary; only
-IMU/GNSS/truth text files are used) and
-[UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset) (secondary). Raw datasets are not
-redistributed here; download/preparation scripts and manifests live in `verification/` and
-`data/manifests/`. The paper's proprietary 42 h real data and code are not public.
+Open data: [i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot) is the primary source, but its
+official portal was login-blocked at acquisition time. The verified pilot subset is six sequences
+(~2.6 h) from the independent academic mirror documented in D030, using the ADIS16465 IMU and
+OEM7 1 Hz positions; the six-of-ten-sequence subset, upstream GPLv3 academic-only terms, and the
+mirror provenance are recorded in the verification manifest/report. [UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset)
+is secondary. Raw datasets are not redistributed here; download/preparation scripts, manifests,
+and checksums live in `verification/` and `data/manifests/`. The paper's proprietary 42 h real
+data and code are not public; public data support a pilot, not the paper's headline scale.
 
 ## Governance
 
