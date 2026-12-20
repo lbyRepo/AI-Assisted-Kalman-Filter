@@ -581,3 +581,19 @@ Status: m-7 nav doc arithmetic fixed (nav-engineer; committed); m-2 brief/final-
 (orchestrator); M-1 fix/errata (AI, incl. float32 signed vectors and full AI error audit),
 M-2/M-3/m-1/m-5/m-6 (verification), m-2 config comments/m-8 (AI) in progress. Critic full report
 and re-audits pending.
+
+
+## Gate C fixes in progress (2026-12-21 ~00:52)
+
+Verification-engineer disposition/ETA (~40–50 min; non-frozen, target unchanged, no final runs):
+M-2 refuse final-like `--mode both` + guard test (~10 min); M-3 add `--sensitivity
+{none,s1_diag_r,s2_pos_only}` + `--conventional-r-mode` (S1 = R_metadata_diagonal; S2 = primary
+full R with velocity block inflated, conventional-only, learned 9×6 unchanged; separate
+outdirs/labels; tests/dry-run; schedule in final_run_plan) (~25 min); m-1 stale D038 metadata
+(~5 min); m-5 conventional-P PD/min-eigenvalue check in simulation aided gate (~15 min); m-6
+caption (~5 min). S3 optional; orchestrator recommends omission with documented rationale; lead
+confirmation pending. AI M-1: analyze_pilot/compare_pilots now use truth−estimate; burnin
+summaries regenerated in frozen convention (30-D N +8.717e-5/E −3.9658e-4; 31-D N +8.812e-5/E
+−3.9585e-4); float32 signed vectors flipped; originals archived in
+artifacts/logs/ai/errata_M1_estimate_minus_truth/originals; docs/hashes/errata finishing. m-7
+closed. Critic full report/re-audits pending. D043 bar: zero unresolved Critical+Major.
