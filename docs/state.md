@@ -926,3 +926,18 @@ freeze_gain (K_init gain + learned correction), zero_correction (learned gain + 
 conventional; primary seeds 9601–9606/9701–9706, optional 9004–9008/9304–9308; no verification
 seeds; same-seed 120 s/30 s contrast; reproduce 40.85 m; no retrain/tuning/production edits;
 critic review; D050 framing. Verification S1/S2/final Gate V report pending.
+
+
+## Critic Gate V audit / Gate M plan review (2026-12-21 ~01:25)
+
+Gate V simulation MC 54/54 independent checks pass; real-pilot primary independently audited:
+conv tracking 4/5 (playground00 fails attitude; S2 velocity-R inflation makes all five conv pass,
+att 0.0159 vs 0.8289 — velocity-R sensitivity limitation, not retune); learned 0/5 attitude;
+conventional consistency fail; D037-B not run (precondition unmet); S1/S2 conventional-only,
+S3 omitted, no learned covariance claim; no findings on primary results, no post-hoc changes.
+Pending verification final Gate V report + m-13/status headers; then critic consolidated Gate V
+audit report; task-5 completion; lead task-6 assignment. Gate M plan approved in principle with
+additions (D052): outage-only zero-held-correction diagnostic hook+test, same-seed conventional
+control, 15→9 gain caveat, pre-declared optional seeds, 120 s/30 s contrast + analog
+reproductions, full quantifications, labels/limits; nav-engineer updating plan/addendum; no
+execution/claim before task-6.

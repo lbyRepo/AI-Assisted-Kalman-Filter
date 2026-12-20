@@ -885,3 +885,17 @@ correction), frozen 30-D/D032/v0.6+D039, data-only init, gate disabled. Seeds: p
 production/checkpoint/verification/AI edits; primary result frozen. Deliver final mechanism
 report/evidence under D050 framing, with critic review. Task-6 assignment pending lead after
 task-5.
+
+## D052 — Gate M plan approved in principle with critic additions
+2026-12-21. Status: Accepted (for plan update; execution only after task-6 assignment).
+Critic independently reproduced Gate M frozen window statistics/primary aggregates and approved
+the plan in principle, adding pre-task-6 requirements: outage-only zero-held-correction
+intervention (default-unchanged diagnostic hook + test) to separate held-correction harm from
+aided-phase correction; same-seed conventional control (9601–9606) rather than cross-seed D032
+means; explicit 15→9 gain caveat; pre-declared optional seeds; same-seed 120 s/30 s contrast and
+reproduction of 40.85/9.43/0.6397 analogs; required quantifications (true IMU bias components vs
+learned correction/conventional bias, attitude-growth mechanism, gain comparison, outage
+decomposition, training adequacy/OOD, leakage/reproduction); separate diagnostic outputs/labels;
+no retraining/tuning/31-D/50-pair/verification seeds; claims/data-sufficiency wording; critic
+pre-execution review and post-execution audit. No execution/claim until lead assigns task-6 after
+task-5.
