@@ -957,3 +957,16 @@ qualified 0/5 attitude; conv 4/5 (playground00 R limitation); consistency fail (
 0.790)/consistency fail; S2 gate pass all five/consistency fail; S3 omitted D044. Tests 69
 collected (68 passed + 1 state-aware skip); nav+AI 114. Critic consolidated Gate V audit pending;
 lead asked to assign task-6 to nav-engineer for Gate M. Final-report draft updated with results.
+
+
+## Task-6 assigned (Gate M) and Gate V acceptance pending critic consolidation (2026-12-21)
+
+Lead assigned task-6 (Gate M) to nav-engineer (in_progress); nav to update plan/addendum with
+critic's pre-task-6 additions (outage-only zero-held-correction diagnostic hook+test; same-seed
+conventional control; 15→9 gain caveat; pre-declared optional seeds; 120 s/30 s contrast + analog
+reproductions; full quantifications; separate labels), send to critic/me for pre-execution review,
+then execute under dev/validation seeds only; preserve primary negative and real-pilot results; no
+retraining/tuning/architecture swap/31-D/50-pair/primary reruns. Critic to deliver consolidated
+Gate V audit/recommendation, review Gate M plan/evidence and final claims; verification on standby;
+final report to lead after Gate M + critic review. Tests 69 collected (68 pass + 1 skip); 114
+nav+AI.
