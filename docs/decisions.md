@@ -807,3 +807,16 @@ re-audit; no final-like or verification-seed runs occurred between activation an
 the flag alone must not be cited as Gate C acceptance. After the activation re-audit, final Gate C
 acceptance is recorded separately, citing the report SHA and closure; only then is Gate V
 authorized.
+
+
+**Activation-ordering audit item (lead, 2026-12-21).** The first activation at 01:02:22 occurred
+before the lead's safeguard HOLD arrived; no final-like or verification-seed runs occurred.
+Verification is rolling back to v0.5/flags false, preserving the first attempt and rollback, adding
+the exact temporary-activation-authorization wording to approval record/activation metadata/
+script/tests, and re-activating cleanly. Critic must explicitly verify in the activation re-audit:
+(a) no final-like or verification-seed runs during the first activation/rollback interval; (b)
+rollback restored v0.5/flags false before the clean attempt; (c) first attempt and rollback
+preserved in protocol_history/records; (d) clean activation carries the exact
+temporary-activation-authorization wording; (e) frozen target remained unchanged. If confirmed,
+the event is a documented process deviation, not a data/technical defect. No final runs until final
+Gate C acceptance.

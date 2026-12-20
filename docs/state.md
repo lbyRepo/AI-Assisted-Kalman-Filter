@@ -766,3 +766,15 @@ script/validation and tests, then re-activating cleanly and rerunning tests. Tar
 never edited. Critic to audit the first attempt/rollback/re-activation and confirm no runs between
 initial activation and final closure. No Gate V/final runs. This interval will be documented in
 the final report.
+
+
+## Activation-ordering explicit Gate C audit item (lead, 2026-12-21)
+
+Lead requires critic activation re-audit to verify: (a) no final-like or verification-seed runs
+during first activation/rollback; (b) rollback restored v0.5/flags false before clean attempt;
+(c) first attempt + rollback preserved in protocol_history/records; (d) clean activation carries
+exact temporary-activation-authorization wording; (e) frozen target unchanged. Current rollback
+state: live v0.5, flags false, first-attempt approval JSONs present, protocol_history/
+activation_attempt_20261221T010222 + pre_activation_20261221T010222+0800 preserved, no
+ACTIVATION_RECORD.json. If confirmed: documented process deviation, not data/technical defect.
+No final runs until final Gate C acceptance.
