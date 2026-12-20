@@ -1,0 +1,11 @@
+building00 fully_aided conventional: 2D=1.909 m 3D=1.995 m
+building02 fully_aided conventional: 2D=0.127 m 3D=0.222 m
+playground00 fully_aided conventional: 2D=0.028 m 3D=0.041 m
+street00 fully_aided conventional: 2D=0.108 m 3D=0.197 m
+street01 fully_aided conventional: 2D=0.146 m 3D=0.190 m
+street02 fully_aided conventional: 2D=0.124 m 3D=0.284 m
+SENSITIVITY (not primary; conventional-only; learned not run): s2_pos_only
+qualified conventional gate pass: True
+conventional consistency pass: False
+wrote artifacts/verification/real_pilot_s2_pos_only/real_fully_aided_sensitivity_s2_pos_only_summary.json
+wrote artifacts/verification/real_pilot_s2_pos_only/real_fully_aided_sensitivity_s2_pos_only_metrics.csv

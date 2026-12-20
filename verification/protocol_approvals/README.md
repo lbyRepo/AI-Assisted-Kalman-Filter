@@ -100,3 +100,20 @@ guard.
   (`s3_omission`, `d031_sensitivities`), run_info/summary and the Gate V report.
 - Implementation worknote: `verification/protocol_drafts/M3_real_pilot_sensitivities_worknote.md`.
 - Frozen v0.6 target 1c4f8064… unchanged; no final runs before Gate C acceptance.
+
+
+## D049 final acceptance and Gate V status (2026-12-21)
+
+- **D049 final Gate C acceptance** (commit 11999f0; critic report `591bdb55…`; activation re-audit
+  addendum `6ed8e622…`) supersedes the temporary `gate_c_accepted` activation-authorization
+  status and the “final Gate C pending” wording in the V06 approval/activation records, which are
+  preserved unedited; final closure is recorded separately by the orchestrator in D049.
+- **Gate V executed 2026-12-21** under the activated records: simulation primary negative for the
+  pilot-scale 30-D model (conventional 19.96 m vs learned 36.14 m outage 2D RMS, paired +16.19 m,
+  trial CI [10.56, 21.87], 13/50 wins; D050 framing); fully-aided gates PASS both; conventional
+  NIS/NEES failure prominent; real-pilot primary qualified gates FAIL and consistency FAIL;
+  no gate-qualified real-pilot outage; **D037-B NOT run** because the learned real tracking-only
+  gate failed (conditional approval 5e2322d1… remains unexecuted); S1/S2 conventional-only
+  sensitivities completed (S1 gate fail; S2 gate pass, consistency fail); S3 omitted D044; no
+  learned covariance claim. Evidence: `verification/reports/verification_report.md`,
+  `artifacts/verification/gate_v_summary.json`.

@@ -129,3 +129,20 @@ verification record: `verification/reports/d039_sign_convention_note.md`.
 - Approval records, activation record and run metadata are authoritative; live target historical
   status is covered by D041/activation metadata. Final Gate C acceptance still PENDING critic
   activation re-audit; no final 50-pair or real-pilot outage runs.
+
+
+## D049 final Gate C acceptance and Gate V completion (2026-12-21)
+
+- D049 records final Gate C acceptance (commit 11999f0) based on critic report `591bdb55…` and
+  activation re-audit addendum `6ed8e622…`; this supersedes the temporary “final Gate C pending”
+  status in the V06 approval/activation records, which remain unedited historical records. The
+  first-activation/rollback ordering event is audited and classified as a documented process
+  deviation, not a data/technical defect.
+- Gate V executed 2026-12-21 under v0.6 + D039: simulation fully-aided gate PASS both filters;
+  50-pair outage primary negative for pilot-scale 30-D (conventional 19.96 m vs learned 36.14 m;
+  paired +16.19 m, trial CI [10.56, 21.87], 13/50 wins); conventional NIS/NEES failure prominent;
+  real-pilot primary qualified gates FAIL (learned attitude 0/5; conventional playground00) and
+  consistency FAIL; no gate-qualified real-pilot outage; D037-B NOT run (conditions not met);
+  S1/S2 conventional-only sensitivities completed; S3 omitted D044. Evidence:
+  `verification/reports/verification_report.md`, `artifacts/verification/gate_v_summary.json`.
+- No final-like/verification-seed runs occurred before D049; no reruns/tuning/post-hoc changes.

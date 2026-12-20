@@ -1,28 +1,17 @@
 # Data-preparation status — verification-engineer
 
-Date: 2026-12-21 (Asia/Singapore), late update. Phase: data-only pre-work after Gate N and the
-certified D029 addendum; **Gate A CERTIFIED (2026-12-21; 30-D primary per D040; evidence
-`docs/reports/gate_a_certification.md`)** and Gate C active (**final Gate C acceptance PENDING the
-critic's activation re-audit + orchestrator closure; no final runs**). **Protocol v0.6 is ACTIVE**
-after clean activation at 2026-12-21T01:04:00+08:00: live `verification/protocol.md` is
-byte-identical to the frozen target `V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`);
-`V06_PROTOCOL_APPROVED=True`, `D039_NO_DRIFT_EQUIVALENCE_APPROVED=True`; approval records/activation
-record authoritative (D041; temporary-gate_c safeguards; see
-`verification/reports/gate_c_ordering_event_evidence.md`). v0.5 snapshot/hash preserved. **D038 failed at its pre-registered tuning stage and is closed; D032
-remains the final frozen baseline** (SHA-256 `62ef439f…`; configs unchanged; no validation run).
-**D040 freezes the 30-D checkpoint (SHA-256 `611d1e98…`) as the primary learned verification
-checkpoint; 31-D (`1042e59d…`) is reported only as an ablation/sensitivity, with no separate
-31-D 50-pair run; D006 is superseded for verification.** The v0.6 acceptance target is
-**frozen for critic review (D041; `V06_critic_review_1c4f8064.md`, SHA-256 `1c4f8064…`) but not
-accepted/in force**; it includes D036 split reporting/early smoke, D037
-A/B, D038 failure/D032 final and the fallback diagnostic-gate amendment (tracking/no-divergence/
-no-drift admissibility for both filters; conventional-MBKF NIS/NEES mandatory diagnostics;
-original NEES failure/thresholds and D038 evidence preserved), D040 30-D primary, and the D039
-no-drift equivalence wording as a **separate, inactive** §4.12. D039 is active under its own approval record; S3 is omitted per D044; D037-B is conditionally
-approved (pending Gate C closure + learned real tracking-only gate) and has not been run. No final
-DNN or real-pilot outage runs. This report
-covers data acquisition, audit, choice of i2Nav measurement stream/R, the data-side protocol
-status, and the D038 failure record; it does **not** contain final learned-filter results.
+Date: 2026-12-21 (Asia/Singapore), final Gate V update. Phase: **Gate A CERTIFIED; Gate C ACCEPTED
+(D049, commit 11999f0); Gate V COMPLETE**; v0.6 + D039 active (live byte-identical target
+`1c4f8064…`; activation record `3b15510c…`; temporary-gate_c safeguards superseded by D049); D032
+final baseline; D038 failed/closed; D040 30-D primary; S3 omitted per D044; D037-B conditionally
+approved but **not run** (learned real tracking-only gate failed). **Gate V outcome:** simulation
+fully-aided gate PASS both filters; 50-pair outage primary conventional 19.96 m vs learned 36.14 m
+(paired diff +16.19 m, trial 95% CI [10.56, 21.87], 13/50 wins) — negative for the pilot-scale
+30-D model under OOD 60 s outage (D050); real-pilot qualified gates FAIL (learned attitude 0/5;
+conventional playground00) and consistency FAILS; no gate-qualified real-pilot outage; S1/S2
+conventional-only sensitivities completed (S1 gate fail; S2 gate pass, consistency fail); no
+learned covariance claim. Full results/hashes/commands: `verification/reports/verification_report.md`
+and `artifacts/verification/gate_v_summary.json`. No further runs/tuning; Gate M (task-6) follows.
 
 ## 1. Files delivered
 
@@ -198,7 +187,7 @@ PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --outdir artifacts/verification/smoke_sim
 ```
 
-Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 68 collected (activated state: 67 passed, 1 state-aware skip; pre-acceptance refusal test not applicable once v0.6+D039 are active), including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair, M-2 runner guards, M-3 S1/S2, m-5 covariance PD, m-6 caption, temporary-gate_c safeguards and activation-procedure tests.
+Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 69 collected (activated state: 68 passed, 1 state-aware skip; pre-acceptance refusal test not applicable once v0.6+D039 are active), including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair, M-2 runner guards, M-3 S1/S2, m-5 covariance PD, m-6 caption, temporary-gate_c safeguards and activation-procedure tests.
 
 ## 8. Open items / blockers
 
@@ -313,10 +302,12 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
   `verification/protocol_history/activation_attempt_20261221T010222/`; clean attempt:
   `verification/protocol_history/activation_clean_20261221T010400/`; ordering evidence:
   `verification/reports/gate_c_ordering_event_evidence.md`.
-- **Pending work:** final Gate C acceptance after critic activation re-audit. **No final
-  50-pair/DNN or real-pilot outage runs until then**; D037-B conditional approval recorded in
-  `verification/protocol_approvals/D037B_exploratory_approval.json` and not yet run. The labelled
-  zero-policy smoke is preserved as D036 evidence and is not a Gate V result.
+- **Gate V executed (2026-12-21):** simulation 50-pair fully-aided + outage, consistency windows,
+  grey/red/blue plots, real-pilot primary + S1/S2, and `verification_report.md` complete. D037-B
+  not run (conditions not met); no gate-qualified real-pilot outage; no further runs/tuning.
+  **Pending work:** critic Gate V audit (simulation 54/54 independent checks pass; real/S1/S2
+  audited); Gate M (task-6, nav-engineer + critic) mechanism explanation and final synthesis.
+  The labelled zero-policy smoke is preserved as D036 evidence and is not a Gate V result.
 
 
 ## 11. Gate C batch-2 findings closure (non-frozen; frozen v0.6 target 1c4f8064… unchanged)

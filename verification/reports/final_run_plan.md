@@ -1,17 +1,21 @@
-# Final Gate V run plan (post-clean-activation; Gate C final closure pending critic activation re-audit; NO runs yet)
+# Final Gate V run plan and outcome (Gate C accepted D049; Gate V executed 2026-12-21; no further runs)
 
-Status: **v0.6 and D039 are ACTIVE** after clean activation 2026-12-21T01:04:00+08:00 (live
-`verification/protocol.md` byte-identical to frozen target `V06_critic_review_1c4f8064.md`, SHA-256
-`1c4f8064…`; flags true; approval/activation records and pre-activation snapshots present; target
-never edited; temporary-gate_c safeguards in V06 approval record and ACTIVATION_RECORD — see
-`verification/reports/gate_c_ordering_event_evidence.md`). Gate A is CERTIFIED (30-D primary).
-**Final Gate C acceptance is PENDING the critic's activation re-audit and separate orchestrator
-closure; do NOT execute final 50-pair/DNN or real-pilot outage runs before Gate C acceptance.**
-D038 failed/closed; **D032 remains final**; **D040 30-D primary** (31-D ablation/sensitivity only,
-no separate 31-D 50-pair run); D039 equivalence active; S3 omitted per D044; D037-B conditionally
-approved (not yet run). Final-like `--mode both` is refused (M-2); final runs are two-step only
-(`--mode fully_aided`, review gate, then `--mode outage --confirm-aided-gate`); dev-pair geometry
-and trial seeds must be <10000; zero policy allowed only with dev pairs. No final results exist.
+Status: **Gate C accepted (D049, commit 11999f0); v0.6 and D039 active; Gate V executed 2026-12-21
+under this plan; results frozen in `verification/reports/verification_report.md` and artifacts. No
+reruns/tuning/post-hoc changes.** v0.6 target `1c4f8064…` never edited; live is byte-identical;
+approval/activation records (V06 2a92858a…, D039 671960ef…, activation 3b15510c…, D037-B 5e2322d1…)
+and temporary-gate_c safeguards superseded by D049 final acceptance (order event evidence
+`verification/reports/gate_c_ordering_event_evidence.md`). Gate A certified; D038 failed/closed;
+D032 final; D040 30-D primary (31-D ablation/sensitivity only, no separate 31-D 50-pair run); D039
+equivalence active; S3 omitted per D044; D037-B conditionally approved and **not run** (learned
+real tracking-only gate failed). No final-like `--mode both`; final runs two-step only; dev pairs
+<10000; zero policy only with dev pairs. **Actual outcome:** simulation fully-aided gate PASS both
+filters; 50-pair outage primary conventional mean 19.96 m vs learned 36.14 m (paired diff +16.19 m,
+trial CI [10.56, 21.87], 13/50 wins) — negative for the pilot-scale 30-D model under OOD 60 s
+outage (D050); real-pilot primary qualified gates FAIL (learned attitude 0/5; conventional
+playground00) and consistency FAILS; no gate-qualified real-pilot outage; S1/S2 conventional-only
+sensitivities completed (S1 gate fail; S2 gate pass, consistency fail); no learned covariance
+claim.
 
 ## Preconditions and freezes (record before any run)
 
@@ -202,19 +206,22 @@ sensitivity does not change primary claims.
 
 ## 5. Final report and claim qualification
 
-- `verification/reports/verification_report.md` (after the runs) with exact commands/seeds/
-  configs/checkpoint hashes, metrics, plots, per-trial data, limitations, data sufficiency, and
-  the claim-qualification table:
+- `verification/reports/verification_report.md` (**written; Gate V complete**) with exact commands/
+  seeds/configs/checkpoint hashes, metrics, plots, per-trial data, limitations, data sufficiency,
+  and the claim-qualification table:
   - Gate-qualified simulation primary under accepted v0.6 using the frozen 30-D primary model
     (D040; if admissibility gates pass); original stronger-gate NIS/NEES result and D032→D038
     failure history prominent; no covariance-consistency claim; 31-D reported only as a
     sensitivity from the controlled pilot comparison/validation evidence, with no separate
     50-pair run.
-  - Real-pilot tracking-pass + pre-registered consistency-fail (D036/D037) as a labeled partial
-    result; no covariance validation.
+  - Real-pilot actual outcome: qualified tracking gates FAIL (learned attitude 0/5; conventional
+    playground00 attitude — pre-registered R limitation; S2 sensitivity fixes it but is not
+    primary), conventional consistency FAIL (NIS 61.60; NEES 4394.77), building00 descriptive
+    stress; **no gate-qualified real-pilot outage; D037-B NOT run** (conditions not met); no
+    covariance validation. (The pre-run expectation of a tracking-pass/consistency-fail partial
+    result was not met; actual outcome reported unchanged.)
   - D039 original vs equivalence no-drift results if approved (and original result always).
   - D037 B exploratory label if run.
-- Submit to orchestrator/critic; no Gate V claim before final Gate C acceptance (after critic
-  activation re-audit), active v0.6/D039 records and frozen inputs. Record the activation ordering
-  event/safeguards and the temporary-gate_c status in the final report; final Gate C acceptance is
-  the separate orchestrator closure record, not the temporary flag.
+- Submitted to orchestrator/critic for Gate V audit/Gate M; Gate C accepted D049, so Gate V
+  claims are authorized. Activation ordering event/safeguards and temporary-gate_c status are
+  recorded in the report/evidence and superseded by D049 final acceptance. No further runs.

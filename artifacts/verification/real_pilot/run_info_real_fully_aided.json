@@ -1,31 +1,16 @@
 {
-  "created_local": "2026-12-20T23:49:44+08:00",
-  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --dry-run --outdir artifacts/verification/real_pilot",
+  "created_local": "2026-12-21T01:19:08+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --mode fully_aided --policy checkpoint --checkpoint artifacts/checkpoints/ai/pilot_30d/best.pt --outdir artifacts/verification/real_pilot",
   "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
   "git": {
-    "commit": "141a108936bc4749a3d8c6211b8c1b918e5d0157",
+    "commit": "3c63dd61e06d7649d4729039a4be73d0f817662f",
     "dirty": true,
     "status_lines": [
-      "M verification/scripts/mc_metrics.py",
-      " M verification/scripts/run_sim_verification.py",
-      "?? artifacts/checkpoints/",
-      "?? artifacts/logs/ai/",
-      "?? artifacts/logs/ai_smoke_31d_stdout.log",
-      "?? artifacts/verification/real_pilot/",
-      "?? configs/ai_pilot_30d.yaml",
-      "?? configs/ai_pilot_31d.yaml",
-      "?? configs/ai_sim_train.yaml",
-      "?? configs/ai_smoke.yaml",
-      "?? configs/ai_train_30d.yaml",
-      "?? configs/ai_train_31d.yaml",
-      "?? docs/ai_api.md",
-      "?? src/dlkf/nn/",
-      "?? tests/test_nn_config.py",
-      "?? tests/test_nn_helpers.py",
-      "?? tests/test_nn_losses.py",
-      "?? tests/test_nn_model.py",
-      "?? tests/test_nn_training.py",
-      "?? verification/scripts/run_real_pilot.py"
+      "?? artifacts/critic/probe_gate_v_audit.py",
+      "?? artifacts/verification/mc/",
+      "?? artifacts/verification/mc_fully_aided_stdout.log",
+      "?? artifacts/verification/mc_outage_stdout.log",
+      "?? artifacts/verification/real_pilot_primary_stdout.log"
     ]
   },
   "environment": {
@@ -37,7 +22,46 @@
     "dtype": "float64"
   },
   "mode": "fully_aided",
-  "dry_run": true,
+  "dry_run": false,
+  "analysis_status": "real_pilot_fully_aided_primary_Gate_C_accepted_D049",
+  "sensitivity": "none",
+  "sensitivity_label": "primary (D031 full 6x6 R, both filters)",
+  "learned_filter_run": true,
+  "primary_claim": true,
+  "conventional_only": false,
+  "s2_velocity_variance_inflation_factor": null,
+  "scheduled_d031_sensitivities": [
+    "s1_diag_r",
+    "s2_pos_only"
+  ],
+  "s3_quality_screened_gnss": "omitted_per_D044",
+  "s3_omission_rationale": "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044: raw GNSS remains the primary stream; S3 is optional and would introduce a new causal, reference-free quality-screening rule and scope. D031-required sensitivities are S1 diagonal R and S2 conventional-only position-only/velocity-inflated; S1/S2 are implemented/scheduled for Gate V.",
+  "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+  "ai_config_hash_trace": {
+    "primary_30d": {
+      "path": "configs/ai_pilot_30d.yaml",
+      "run_recorded_sha256": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+      "current_file_sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+      "current_file_equals_run_recorded": false,
+      "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "checkpoint_sha256_authoritative": true,
+      "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+    },
+    "ablation_31d": {
+      "path": "configs/ai_pilot_31d.yaml",
+      "run_recorded_sha256": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+      "current_file_sha256": "9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413",
+      "current_file_equals_run_recorded": false,
+      "checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+      "checkpoint_sha256_authoritative": true,
+      "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+    }
+  },
+  "zero_policy_smoke": false,
+  "gate_qualified_real_pilot_outage_under_current_protocol": false,
+  "exploratory_d037_b": false,
+  "d038_baseline_consistency_status": "D038 failed/closed at pre-registered tuning (no validation); D032 remains final",
+  "d038_result_sha256": "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab",
   "sequences": [
     "building00",
     "building02",
@@ -56,15 +80,55 @@
   "stress_sequence": "building00",
   "pilot_duration_s": 300.0,
   "burnin_s": 60.0,
-  "protocol_version": "v0.5",
-  "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+  "protocol_version": "v0.6",
+  "protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
   "config_hashes": {
     "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
     "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
   },
   "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
   "policy": {
-    "policy_mode": "dry_run"
+    "policy_mode": "checkpoint",
+    "checkpoint": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+    "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "checkpoint_created_utc": "2026-12-20T16:22:44Z",
+    "training": {
+      "epoch": 69,
+      "global_step": 140,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "selection_metric": "validation_total_unweighted_loss",
+    "best_epoch": 69,
+    "best_metric": 0.82877302934576,
+    "run_config_name": "ai_pilot_30d",
+    "model_config": {
+      "input_mode": "30",
+      "window_samples": 50,
+      "cnn_in_channels": 15,
+      "cnn_channels": [
+        32,
+        1
+      ],
+      "cnn_kernel_sizes": [
+        3,
+        3
+      ],
+      "cnn_pool": "global_avg",
+      "feature_dim": 30,
+      "lstm_hidden": 256,
+      "lstm_layers": 4,
+      "lstm_dropout": 0.0,
+      "fc_sizes": [
+        512,
+        256
+      ],
+      "dropout": 0.5,
+      "leaky_relu_slope": 0.01,
+      "normalize_cnn": true,
+      "normalize_features": true,
+      "norm_eps": 1e-06
+    }
   },
   "learned_config_overrides": {
     "track_covariance": false
@@ -75,6 +139,9 @@
     "building00 is descriptive stress-only; not part of the pass/fail gate.",
     "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
     "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
-    "No final run before Gate C, frozen pilot checkpoint and frozen D032 baseline."
+    "Gate C accepted (D049); Gate V authorized. Frozen primary 30-D pilot checkpoint (611d1e98\u2026), frozen D032 baseline (62ef439f\u2026), active v0.6 diagnostic-gate/D039 equivalence; D038 failed/closed, D032 final; no tuning.",
+    "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified).",
+    "D031/M-3 sensitivities: S1 diagonal R (R_pv=0) and S2 conventional-only position-only/velocity-inflated (R_vv x1e6, R_pp/R_pv retained) are scheduled for Gate V; learned 9x6 interface unchanged and learned filter not run for S1/S2.",
+    "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044 (raw GNSS remains primary; optional causal screening would add a new rule/scope)."
   ]
 }

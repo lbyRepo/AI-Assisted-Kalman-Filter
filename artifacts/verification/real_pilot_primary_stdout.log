@@ -1,0 +1,17 @@
+building00 fully_aided conventional: 2D=2.042 m 3D=2.132 m
+building00 fully_aided learned: 2D=3.651 m 3D=3.867 m
+building02 fully_aided conventional: 2D=0.140 m 3D=0.229 m
+building02 fully_aided learned: 2D=0.166 m 3D=0.250 m
+playground00 fully_aided conventional: 2D=0.127 m 3D=0.131 m
+playground00 fully_aided learned: 2D=0.070 m 3D=0.079 m
+street00 fully_aided conventional: 2D=0.119 m 3D=0.203 m
+street00 fully_aided learned: 2D=0.111 m 3D=0.197 m
+street01 fully_aided conventional: 2D=0.156 m 3D=0.198 m
+street01 fully_aided learned: 2D=0.189 m 3D=0.225 m
+street02 fully_aided conventional: 2D=0.141 m 3D=0.292 m
+street02 fully_aided learned: 2D=0.139 m 3D=0.292 m
+qualified learned gate pass: False
+qualified conventional gate pass: False
+conventional consistency pass: False
+wrote artifacts/verification/real_pilot/real_fully_aided_summary.json
+wrote artifacts/verification/real_pilot/real_fully_aided_metrics.csv

@@ -1,11 +1,13 @@
 # v0.6 diagnostic-gate and D039 approval guards — implementation note for critic review
 
-Date: 2026-12-21. Owner: verification-engineer. Status: **v0.6 and D039 are ACTIVE** after clean
-activation 2026-12-21T01:04:00+08:00 (live byte-identical target SHA `1c4f8064…`; flags true;
-approval/activation records present); **Gate A certified; Gate C active — final Gate C acceptance
-PENDING critic activation re-audit + orchestrator closure; no final 50-pair/DNN runs.** See
-`gate_c_ordering_event_evidence.md` for the transparent first-attempt/rollback/clean-activation
-ordering event and temporary-gate_c safeguards.
+Date: 2026-12-21. Owner: verification-engineer. Status: **v0.6 and D039 ACTIVE** (live
+byte-identical target `1c4f8064…`; flags true; approval/activation records present); **Gate A
+certified; Gate C ACCEPTED (D049, commit 11999f0); Gate V EXECUTED 2026-12-21** (simulation
+fully-aided PASS both; 50-pair outage negative for pilot-scale 30-D model 19.96 m vs 36.14 m;
+real-pilot qualified gates/consistency FAIL; D037-B not run; S1/S2 completed; S3 omitted D044).
+Temporary-gate_c safeguards are superseded by D049 final acceptance. See
+`verification/reports/verification_report.md`, `gate_c_ordering_event_evidence.md`, and
+`artifacts/verification/gate_v_summary.json`.
 
 ## Current state (activated cleanly 2026-12-21T01:04:00+08:00)
 
@@ -97,7 +99,7 @@ The gate summary records the same fields plus `conventional_consistency` (origin
   `refusing --admissibility-rule v0.6: v0.6 protocol approval flag is not set ...`.
 - `--no-drift-rule equivalence` currently exits with
   `refusing --no-drift-rule equivalence: D039 equivalence flag is not set ...`.
-- Tests (`verification/tests`, 68 collected; activated 67 passed + 1 state-aware skip): `test_d039_approval.py` covers archive/defaults, D039
+- Tests (`verification/tests`, 69 collected; activated 68 passed + 1 state-aware skip; nav+AI 114 passed): `test_d039_approval.py` covers archive/defaults, D039
   and v0.6 guard accept/reject cases, missing approval/Gate C/hash mismatches, and runner
   refusals; `test_d040_primary_model.py` covers D040 hashes/frozen primary/no-31-D-50-pair and
   the runner refusal; `test_no_drift.py` covers original/equivalence and D-axis diagnostic;

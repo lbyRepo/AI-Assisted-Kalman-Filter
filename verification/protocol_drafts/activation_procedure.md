@@ -106,3 +106,15 @@ Prepared by verification-engineer; not activated. No final 50-pair or real-pilot
 - Tests: activated state 67 passed, 1 state-aware skip (68 collected). No verification
   seeds/data/results consumed; no final 50-pair/real-pilot runs; Gate V waits for final Gate C
   acceptance after critic activation re-audit.
+
+
+## Post-activation closure (D049; Gate V executed)
+
+D049 (2026-12-21; commit 11999f0) records final Gate C acceptance after the critic activation
+re-audit (critic report `591bdb55…` + addendum `6ed8e622…`), superseding the temporary
+“final Gate C pending” status in the V06 approval/activation records (kept unedited as historical
+metadata; `gate_c_accepted=true` alone was never cited as final acceptance). Gate V was then
+executed under these records: simulation 50-pair fully-aided + outage, consistency windows, plots,
+real-pilot primary + S1/S2; results and artifact hashes are in
+`verification/reports/verification_report.md` and `artifacts/verification/gate_v_summary.json`.
+No further runs/tuning; D037-B not run (conditions not met); S3 omitted D044.

@@ -1,0 +1,1975 @@
+{
+  "run_info": {
+    "created_local": "2026-12-21T01:24:27+08:00",
+    "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --mode fully_aided --sensitivity s2_pos_only --outdir artifacts/verification/real_pilot_s2_pos_only",
+    "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+    "git": {
+      "commit": "39d379b21dcef99ffde060383a686965abfccbf2",
+      "dirty": true,
+      "status_lines": [
+        "M artifacts/verification/real_pilot/run_info_real_fully_aided.json",
+        "?? artifacts/critic/probe_gate_v_audit.log",
+        "?? artifacts/critic/probe_gate_v_audit.py",
+        "?? artifacts/critic/probe_gate_v_audit_summary.json",
+        "?? artifacts/logs/nav_gate_m_frozen_analysis.json",
+        "?? artifacts/verification/mc/",
+        "?? artifacts/verification/mc_fully_aided_stdout.log",
+        "?? artifacts/verification/mc_outage_stdout.log",
+        "?? artifacts/verification/real_pilot/figdata/",
+        "?? artifacts/verification/real_pilot/real_fully_aided_metrics.csv",
+        "?? artifacts/verification/real_pilot/real_fully_aided_summary.json",
+        "?? artifacts/verification/real_pilot_primary_stdout.log",
+        "?? artifacts/verification/real_pilot_s1_diag_r/",
+        "?? artifacts/verification/real_pilot_s1_stdout.log",
+        "?? artifacts/verification/real_pilot_s2_stdout.log",
+        "?? scripts/nav_gate_m_frozen_analysis.py"
+      ]
+    },
+    "environment": {
+      "python": "3.13.9",
+      "torch": "2.10.0",
+      "numpy": "2.3.5",
+      "torch_threads": 4,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "mode": "fully_aided",
+    "dry_run": false,
+    "analysis_status": "real_pilot_conventional_sensitivity_s2_pos_only_NOT_PRIMARY",
+    "sensitivity": "s2_pos_only",
+    "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+    "learned_filter_run": false,
+    "primary_claim": false,
+    "conventional_only": true,
+    "s2_velocity_variance_inflation_factor": 1000000.0,
+    "scheduled_d031_sensitivities": [
+      "s1_diag_r",
+      "s2_pos_only"
+    ],
+    "s3_quality_screened_gnss": "omitted_per_D044",
+    "s3_omission_rationale": "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044: raw GNSS remains the primary stream; S3 is optional and would introduce a new causal, reference-free quality-screening rule and scope. D031-required sensitivities are S1 diagonal R and S2 conventional-only position-only/velocity-inflated; S1/S2 are implemented/scheduled for Gate V.",
+    "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "ai_config_hash_trace": {
+      "primary_30d": {
+        "path": "configs/ai_pilot_30d.yaml",
+        "run_recorded_sha256": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+        "current_file_sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+        "current_file_equals_run_recorded": false,
+        "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+        "checkpoint_sha256_authoritative": true,
+        "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+      },
+      "ablation_31d": {
+        "path": "configs/ai_pilot_31d.yaml",
+        "run_recorded_sha256": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+        "current_file_sha256": "9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413",
+        "current_file_equals_run_recorded": false,
+        "checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+        "checkpoint_sha256_authoritative": true,
+        "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+      }
+    },
+    "zero_policy_smoke": false,
+    "gate_qualified_real_pilot_outage_under_current_protocol": false,
+    "exploratory_d037_b": false,
+    "d038_baseline_consistency_status": "D038 failed/closed at pre-registered tuning (no validation); D032 remains final",
+    "d038_result_sha256": "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab",
+    "sequences": [
+      "building00",
+      "building02",
+      "playground00",
+      "street00",
+      "street01",
+      "street02"
+    ],
+    "qualified_sequences": [
+      "building02",
+      "playground00",
+      "street00",
+      "street01",
+      "street02"
+    ],
+    "stress_sequence": "building00",
+    "pilot_duration_s": 300.0,
+    "burnin_s": 60.0,
+    "protocol_version": "v0.6",
+    "protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+    "config_hashes": {
+      "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+    },
+    "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "policy": {
+      "policy_mode": "conventional_sensitivity_only",
+      "checkpoint": null,
+      "learned_filter_run": false,
+      "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "note": "D031/M-3 conventional-only sensitivity; learned filter not run; learned 9x6 interface unchanged"
+    },
+    "learned_config_overrides": {
+      "track_covariance": false
+    },
+    "notes": [
+      "Real pilot is secondary/limited; the 50-run simulation is the primary claim.",
+      "Qualified five use the same OEM7 receiver for test GNSS and reference truth (correlated-reference caveat).",
+      "building00 is descriptive stress-only; not part of the pass/fail gate.",
+      "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
+      "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
+      "Gate C accepted (D049); Gate V authorized. Frozen primary 30-D pilot checkpoint (611d1e98\u2026), frozen D032 baseline (62ef439f\u2026), active v0.6 diagnostic-gate/D039 equivalence; D038 failed/closed, D032 final; no tuning.",
+      "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified).",
+      "D031/M-3 sensitivities: S1 diagonal R (R_pv=0) and S2 conventional-only position-only/velocity-inflated (R_vv x1e6, R_pp/R_pv retained) are scheduled for Gate V; learned 9x6 interface unchanged and learned filter not run for S1/S2.",
+      "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044 (raw GNSS remains primary; optional causal screening would add a new rule/scope)."
+    ]
+  },
+  "analysis_status": "real_pilot_conventional_sensitivity_s2_pos_only_NOT_PRIMARY",
+  "sensitivity": "s2_pos_only",
+  "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+  "learned_filter_run": false,
+  "primary_claim": false,
+  "conventional_only": true,
+  "s2_velocity_variance_inflation_factor": 1000000.0,
+  "scheduled_d031_sensitivities": [
+    "s1_diag_r",
+    "s2_pos_only"
+  ],
+  "s3_quality_screened_gnss": "omitted_per_D044",
+  "s3_omission_rationale": "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044: raw GNSS remains the primary stream; S3 is optional and would introduce a new causal, reference-free quality-screening rule and scope. D031-required sensitivities are S1 diagonal R and S2 conventional-only position-only/velocity-inflated; S1/S2 are implemented/scheduled for Gate V.",
+  "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+  "ai_config_hash_trace": {
+    "primary_30d": {
+      "path": "configs/ai_pilot_30d.yaml",
+      "run_recorded_sha256": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+      "current_file_sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+      "current_file_equals_run_recorded": false,
+      "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "checkpoint_sha256_authoritative": true,
+      "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+    },
+    "ablation_31d": {
+      "path": "configs/ai_pilot_31d.yaml",
+      "run_recorded_sha256": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+      "current_file_sha256": "9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413",
+      "current_file_equals_run_recorded": false,
+      "checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+      "checkpoint_sha256_authoritative": true,
+      "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+    }
+  },
+  "zero_policy_smoke": false,
+  "gate_qualified_real_pilot_outage_under_current_protocol": false,
+  "exploratory_d037_b": false,
+  "per_sequence": [
+    {
+      "sequence": "building00",
+      "truth_type": "MM/INS",
+      "qualified": false,
+      "descriptive_only": true,
+      "mode": "fully_aided",
+      "sensitivity": "s2_pos_only",
+      "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+      "learned_filter_run": false,
+      "primary_claim": false,
+      "t0": 28.760833000000275,
+      "t1": 328.7608330000003,
+      "outage_window": null,
+      "scoring_window": [
+        88.76083300000028,
+        328.7608330000003
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 9065.0,
+        "pilot_end_abs_sow_s": 9365.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 61001,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12003,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48801,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1244,
+        "n_truth_total": 244171,
+        "n_imu50_total": 62232,
+        "full_common_overlap_s": 1200.9806000000008
+      },
+      "R": [
+        [
+          0.14907707102499998,
+          0.0,
+          0.0,
+          0.14907707102499998,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.016797456025,
+          0.0,
+          0.0,
+          0.016797456025,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5356922480999999,
+          0.0,
+          0.0,
+          0.5356922480999999
+        ],
+        [
+          0.14907707102499998,
+          0.0,
+          0.0,
+          298154.14204999997,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.016797456025,
+          0.0,
+          0.0,
+          33594.91205,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5356922480999999,
+          0.0,
+          0.0,
+          1071384.4962
+        ]
+      ],
+      "R_metadata": {
+        "R": [
+          [
+            0.14907707102499998,
+            0.0,
+            0.0,
+            0.14907707102499998,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.016797456025,
+            0.0,
+            0.0,
+            0.016797456025,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5356922480999999,
+            0.0,
+            0.0,
+            0.5356922480999999
+          ],
+          [
+            0.14907707102499998,
+            0.0,
+            0.0,
+            298154.14204999997,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.016797456025,
+            0.0,
+            0.0,
+            33594.91205,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5356922480999999,
+            0.0,
+            0.0,
+            1071384.4962
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.386105,
+          0.129605,
+          0.73191
+        ],
+        "sigma_vel_ned_m_s": [
+          0.5460349275000639,
+          0.18328914875136498,
+          1.035077048436492
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.016797447560289835,
+        "construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R",
+        "velocity_variance_inflation_factor": 1000000.0,
+        "sensitivity": "s2_pos_only",
+        "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+      },
+      "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+      "R_min_eigenvalue": 0.016797447560289835,
+      "R_sigma_pos_ned_m": [
+        0.386105,
+        0.129605,
+        0.73191
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.5460349275000639,
+        0.18328914875136498,
+        1.035077048436492
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 28.760833000000275,
+        "imu_index": 99,
+        "imu_time": 28.7521799999995,
+        "mapping_time_error": -0.008653000000776956,
+        "alignment_samples": 50,
+        "roll_rad": -0.0026126585798331562,
+        "pitch_rad": 0.035701901725804105,
+        "yaw_rad": 1.6624266013975622,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.0543116287487935,
+        "accel_mean_m_s2": [
+          0.34818155481869056,
+          0.02546900626964401,
+          -9.748288014308294
+        ],
+        "gyro_mean_rad_s": [
+          -0.006305100146303331,
+          -0.04929791952613174,
+          0.008098665485027003
+        ]
+      },
+      "init_sha256": "1c9656844810cc7f01d2477fca2bf679fda96ff0d876be3ab1a72bb3c2f816de",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 0,
+      "filters": {
+        "conventional": {
+          "mse_2d": 3.6454489128710494,
+          "rms_2d_m": 1.9093058720045486,
+          "mse_3d": 3.9780719145767875,
+          "rms_3d_m": 1.9945104448402338,
+          "velocity_mse_3d": 0.18003452444798143,
+          "velocity_rms_m_s": 0.4243047542132676,
+          "attitude_mse": 0.12829323287803118,
+          "attitude_rms_rad": 0.35818044736980154,
+          "max_2d_error_m": 12.76999244235618,
+          "peak_2d_error_m": 12.76999244235618,
+          "half1_2d_rms_m": 2.5817478346899567,
+          "half2_2d_rms_m": 0.7911884130367592,
+          "half1_mse_2d": 6.665421881926281,
+          "half2_mse_2d": 0.6259791049236255,
+          "slope_n_m_s": -0.001006883163221928,
+          "slope_e_m_s": 0.004286631762333817,
+          "slope_d_m_s": 0.0006084968289684511,
+          "gate": {
+            "checks": {
+              "rms_2d_m": false,
+              "rms_3d_m": false,
+              "velocity_rms_m_s": false,
+              "attitude_rms_rad": false,
+              "max_2d_error_m": false,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": false,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "building00",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 190.57618143829313,
+            "median": 4.710745853406591,
+            "fraction_above_0p95": 0.29583333333333334,
+            "fraction_above_0p999": 0.21666666666666667,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12003,
+            "mean": 1045.6211685710155,
+            "median": 584.5734268545709,
+            "p95": 4133.6500474925815,
+            "dim": 9,
+            "fraction_above_0p999": 0.9995001249687578,
+            "fraction_within_0p95": 0.0,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        }
+      },
+      "figdata_dir": "artifacts/verification/real_pilot_s2_pos_only/figdata/fully_aided_sensitivity_s2_pos_only"
+    },
+    {
+      "sequence": "building02",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "descriptive_only": false,
+      "mode": "fully_aided",
+      "sensitivity": "s2_pos_only",
+      "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+      "learned_filter_run": false,
+      "primary_claim": false,
+      "t0": 68.288321,
+      "t1": 368.288321,
+      "outage_window": null,
+      "scoring_window": [
+        128.288321,
+        368.288321
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 181364.0,
+        "pilot_end_abs_sow_s": 181664.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60000,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12003,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48000,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1872,
+        "n_truth_total": 422001,
+        "n_imu50_total": 93603,
+        "full_common_overlap_s": 1871.0
+      },
+      "R": [
+        [
+          0.005756256900000003,
+          0.0,
+          0.0,
+          0.005756256900000003,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.006972250000000008,
+          0.0,
+          0.0,
+          0.006972250000000008,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.04913980562500004,
+          0.0,
+          0.0,
+          0.04913980562500004
+        ],
+        [
+          0.005756256900000003,
+          0.0,
+          0.0,
+          11512.513800000006,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.006972250000000008,
+          0.0,
+          0.0,
+          13944.500000000016,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.04913980562500004,
+          0.0,
+          0.0,
+          98279.61125000007
+        ]
+      ],
+      "R_metadata": {
+        "R": [
+          [
+            0.005756256900000003,
+            0.0,
+            0.0,
+            0.005756256900000003,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.006972250000000008,
+            0.0,
+            0.0,
+            0.006972250000000008,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.04913980562500004,
+            0.0,
+            0.0,
+            0.04913980562500004
+          ],
+          [
+            0.005756256900000003,
+            0.0,
+            0.0,
+            11512.513800000006,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.006972250000000008,
+            0.0,
+            0.0,
+            13944.500000000016,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.04913980562500004,
+            0.0,
+            0.0,
+            98279.61125000007
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.07587000000000002,
+          0.08350000000000005,
+          0.2216750000000001
+        ],
+        "sigma_vel_ned_m_s": [
+          0.10729638297724675,
+          0.1180868324581535,
+          0.313495791439056
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.005756254021870114,
+        "construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R",
+        "velocity_variance_inflation_factor": 1000000.0,
+        "sensitivity": "s2_pos_only",
+        "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+      },
+      "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+      "R_min_eigenvalue": 0.005756254021870114,
+      "R_sigma_pos_ned_m": [
+        0.07587000000000002,
+        0.08350000000000005,
+        0.2216750000000001
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.10729638297724675,
+        0.1180868324581535,
+        0.313495791439056
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 68.288321,
+        "imu_index": 99,
+        "imu_time": 68.28129799998715,
+        "mapping_time_error": -0.007023000012850389,
+        "alignment_samples": 50,
+        "roll_rad": 0.0002909314369047288,
+        "pitch_rad": -0.01793968487689174,
+        "yaw_rad": 0.011873942805986387,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.0143784327466026,
+        "accel_mean_m_s2": [
+          -0.17558434077281806,
+          -0.0028471806510475582,
+          -9.786431473372955
+        ],
+        "gyro_mean_rad_s": [
+          -0.002822034307244549,
+          -0.0027763519950821853,
+          -0.00046588679342863984
+        ]
+      },
+      "init_sha256": "20fae88978b7af8cc433fb9d9f091853b27df70d897cb6df3b4899876d9a116c",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 0,
+      "filters": {
+        "conventional": {
+          "mse_2d": 0.01614331381814951,
+          "rms_2d_m": 0.12705634111743305,
+          "mse_3d": 0.049160908104871,
+          "rms_3d_m": 0.22172259268029273,
+          "velocity_mse_3d": 0.00565117733338826,
+          "velocity_rms_m_s": 0.07517431298913387,
+          "attitude_mse": 0.0002734721554816652,
+          "attitude_rms_rad": 0.01653699354422276,
+          "max_2d_error_m": 0.4310064795735477,
+          "peak_2d_error_m": 0.4310064795735477,
+          "half1_2d_rms_m": 0.1078492485182425,
+          "half2_2d_rms_m": 0.14371644131885425,
+          "half1_mse_2d": 0.011631460405949631,
+          "half2_mse_2d": 0.02065441550535568,
+          "slope_n_m_s": 0.0002570785429624768,
+          "slope_e_m_s": -1.0688892229446285e-05,
+          "slope_d_m_s": -0.0002545288413745305,
+          "gate": {
+            "checks": {
+              "rms_2d_m": true,
+              "rms_3d_m": true,
+              "velocity_rms_m_s": true,
+              "attitude_rms_rad": true,
+              "max_2d_error_m": true,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": true,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "building02",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 0.4175311617097525,
+            "median": 0.22829868743574702,
+            "fraction_above_0p95": 0.0,
+            "fraction_above_0p999": 0.0,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12003,
+            "mean": 109.42077426224172,
+            "median": 48.72006080884712,
+            "p95": 395.493839675496,
+            "dim": 9,
+            "fraction_above_0p999": 0.6747479796717487,
+            "fraction_within_0p95": 0.21786220111638757,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        }
+      },
+      "figdata_dir": "artifacts/verification/real_pilot_s2_pos_only/figdata/fully_aided_sensitivity_s2_pos_only"
+    },
+    {
+      "sequence": "playground00",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "descriptive_only": false,
+      "mode": "fully_aided",
+      "sensitivity": "s2_pos_only",
+      "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+      "learned_filter_run": false,
+      "primary_claim": false,
+      "t0": 29.854893000010634,
+      "t1": 329.85489300001063,
+      "outage_window": null,
+      "scoring_window": [
+        89.85489300001063,
+        329.85489300001063
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 198899.0,
+        "pilot_end_abs_sow_s": 199199.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60000,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12000,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48000,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1326,
+        "n_truth_total": 357201,
+        "n_imu50_total": 66333,
+        "full_common_overlap_s": 1325.0
+      },
+      "R": [
+        [
+          7.568999999999999e-05,
+          0.0,
+          0.0,
+          7.568999999999999e-05,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          8.099999999999999e-05,
+          0.0,
+          0.0,
+          8.099999999999999e-05,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.000702515025,
+          0.0,
+          0.0,
+          0.000702515025
+        ],
+        [
+          7.568999999999999e-05,
+          0.0,
+          0.0,
+          151.37999999999997,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          8.099999999999999e-05,
+          0.0,
+          0.0,
+          161.99999999999997,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.000702515025,
+          0.0,
+          0.0,
+          1405.03005
+        ]
+      ],
+      "R_metadata": {
+        "R": [
+          [
+            7.568999999999999e-05,
+            0.0,
+            0.0,
+            7.568999999999999e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.099999999999999e-05,
+            0.0,
+            0.0,
+            8.099999999999999e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.000702515025,
+            0.0,
+            0.0,
+            0.000702515025
+          ],
+          [
+            7.568999999999999e-05,
+            0.0,
+            0.0,
+            151.37999999999997,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.099999999999999e-05,
+            0.0,
+            0.0,
+            161.99999999999997,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.000702515025,
+            0.0,
+            0.0,
+            1405.03005
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.0087,
+          0.009,
+          0.026505
+        ],
+        "sigma_vel_ned_m_s": [
+          0.012303657992645926,
+          0.012727922061357855,
+          0.03748373047069889
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 7.568996215498107e-05,
+        "construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R",
+        "velocity_variance_inflation_factor": 1000000.0,
+        "sensitivity": "s2_pos_only",
+        "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+      },
+      "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+      "R_min_eigenvalue": 7.568996215498107e-05,
+      "R_sigma_pos_ned_m": [
+        0.0087,
+        0.009,
+        0.026505
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.012303657992645926,
+        0.012727922061357855,
+        0.03748373047069889
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 29.854893000010634,
+        "imu_index": 100,
+        "imu_time": 29.857654999999795,
+        "mapping_time_error": 0.002761999989161268,
+        "alignment_samples": 50,
+        "roll_rad": -0.0016532971580300213,
+        "pitch_rad": 0.05882040113521306,
+        "yaw_rad": -3.108784723874261,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.1024029222181384,
+        "accel_mean_m_s2": [
+          0.5781451479514681,
+          0.01623148881478345,
+          -9.817638618042999
+        ],
+        "gyro_mean_rad_s": [
+          0.008953131617765222,
+          -0.00187522349894461,
+          0.003373382285850674
+        ]
+      },
+      "init_sha256": "b7cf0f84693633b5d907307b0beee8c4bc7a0f56543ea9323730bcdab5ce888c",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 0,
+      "filters": {
+        "conventional": {
+          "mse_2d": 0.0007841148117322444,
+          "rms_2d_m": 0.02800205013444988,
+          "mse_3d": 0.0017122222249705689,
+          "rms_3d_m": 0.04137900705636336,
+          "velocity_mse_3d": 0.003997643664410402,
+          "velocity_rms_m_s": 0.06322692199063941,
+          "attitude_mse": 0.00025319691667378226,
+          "attitude_rms_rad": 0.015912162539195678,
+          "max_2d_error_m": 0.06699596278359196,
+          "peak_2d_error_m": 0.06699596278359196,
+          "half1_2d_rms_m": 0.02411603009194374,
+          "half2_2d_rms_m": 0.03141093306587617,
+          "half1_mse_2d": 0.0005815829073955361,
+          "half2_mse_2d": 0.0009866467160689527,
+          "slope_n_m_s": -2.4218674987237105e-05,
+          "slope_e_m_s": -0.00010526652993979892,
+          "slope_d_m_s": 1.3342874373566376e-05,
+          "gate": {
+            "checks": {
+              "rms_2d_m": true,
+              "rms_3d_m": true,
+              "velocity_rms_m_s": true,
+              "attitude_rms_rad": true,
+              "max_2d_error_m": true,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": true,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "playground00",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 0.7018159144927835,
+            "median": 0.45851949639943296,
+            "fraction_above_0p95": 0.0,
+            "fraction_above_0p999": 0.0,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12000,
+            "mean": 600.8491191133513,
+            "median": 274.2517190812872,
+            "p95": 1933.2028568215035,
+            "dim": 9,
+            "fraction_above_0p999": 0.9778333333333333,
+            "fraction_within_0p95": 0.009666666666666667,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        }
+      },
+      "figdata_dir": "artifacts/verification/real_pilot_s2_pos_only/figdata/fully_aided_sensitivity_s2_pos_only"
+    },
+    {
+      "sequence": "street00",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "descriptive_only": false,
+      "mode": "fully_aided",
+      "sensitivity": "s2_pos_only",
+      "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+      "learned_filter_run": false,
+      "primary_claim": false,
+      "t0": 32.31910599999537,
+      "t1": 332.3191059999954,
+      "outage_window": null,
+      "scoring_window": [
+        92.31910599999537,
+        332.3191059999954
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 96825.0,
+        "pilot_end_abs_sow_s": 97125.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60267,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12002,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48227,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1401,
+        "n_truth_total": 277082,
+        "n_imu50_total": 70074,
+        "full_common_overlap_s": 1372.991399999999
+      },
+      "R": [
+        [
+          0.0036996806250000004,
+          0.0,
+          0.0,
+          0.0036996806250000004,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.003005232400000001,
+          0.0,
+          0.0,
+          0.003005232400000001,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.016787089225000003,
+          0.0,
+          0.0,
+          0.016787089225000003
+        ],
+        [
+          0.0036996806250000004,
+          0.0,
+          0.0,
+          7399.361250000001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.003005232400000001,
+          0.0,
+          0.0,
+          6010.4648000000025,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.016787089225000003,
+          0.0,
+          0.0,
+          33574.17845000001
+        ]
+      ],
+      "R_metadata": {
+        "R": [
+          [
+            0.0036996806250000004,
+            0.0,
+            0.0,
+            0.0036996806250000004,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.003005232400000001,
+            0.0,
+            0.0,
+            0.003005232400000001,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.016787089225000003,
+            0.0,
+            0.0,
+            0.016787089225000003
+          ],
+          [
+            0.0036996806250000004,
+            0.0,
+            0.0,
+            7399.361250000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.003005232400000001,
+            0.0,
+            0.0,
+            6010.4648000000025,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.016787089225000003,
+            0.0,
+            0.0,
+            33574.17845000001
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.060825000000000004,
+          0.05482000000000001,
+          0.129565
+        ],
+        "sigma_vel_ned_m_s": [
+          0.08601953993134352,
+          0.07752718748929309,
+          0.1832325802088701
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.003005230897411083,
+        "construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R",
+        "velocity_variance_inflation_factor": 1000000.0,
+        "sensitivity": "s2_pos_only",
+        "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+      },
+      "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+      "R_min_eigenvalue": 0.003005230897411083,
+      "R_sigma_pos_ned_m": [
+        0.060825000000000004,
+        0.05482000000000001,
+        0.129565
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.08601953993134352,
+        0.07752718748929309,
+        0.1832325802088701
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 32.31910599999537,
+        "imu_index": 99,
+        "imu_time": 32.31504099999438,
+        "mapping_time_error": -0.0040650000009918585,
+        "alignment_samples": 50,
+        "roll_rad": 0.0006724088079314382,
+        "pitch_rad": 0.040466027256725476,
+        "yaw_rad": 1.554355620896062,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.1592030629461192,
+        "accel_mean_m_s2": [
+          0.39784141777272725,
+          -0.006607172449472696,
+          -9.826122703573304
+        ],
+        "gyro_mean_rad_s": [
+          -0.0008661986007099465,
+          -0.0007685599846843287,
+          0.0030771631581623265
+        ]
+      },
+      "init_sha256": "2bd6ed151cc4fecee4a1cb5d40e513cb3339341dcfa3d1ca6414e4d510d0439f",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 0,
+      "filters": {
+        "conventional": {
+          "mse_2d": 0.011619703935478919,
+          "rms_2d_m": 0.10779473055524987,
+          "mse_3d": 0.03875964781702859,
+          "rms_3d_m": 0.19687470080492464,
+          "velocity_mse_3d": 0.0016496351119454904,
+          "velocity_rms_m_s": 0.04061570031337008,
+          "attitude_mse": 0.0002585976843798372,
+          "attitude_rms_rad": 0.016080972743582313,
+          "max_2d_error_m": 0.22762907116615702,
+          "peak_2d_error_m": 0.22762907116615702,
+          "half1_2d_rms_m": 0.11151878658951994,
+          "half2_2d_rms_m": 0.10393732779208317,
+          "half1_mse_2d": 0.012436439762398893,
+          "half2_mse_2d": 0.010802968108558946,
+          "slope_n_m_s": 0.00011345132330788236,
+          "slope_e_m_s": 0.0005887644522932317,
+          "slope_d_m_s": -0.0019236040244520716,
+          "gate": {
+            "checks": {
+              "rms_2d_m": true,
+              "rms_3d_m": true,
+              "velocity_rms_m_s": true,
+              "attitude_rms_rad": true,
+              "max_2d_error_m": true,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": true,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "street00",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 0.22053725535527166,
+            "median": 0.1299811384053793,
+            "fraction_above_0p95": 0.0,
+            "fraction_above_0p999": 0.0,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12002,
+            "mean": 68.76992085142561,
+            "median": 44.1547867317183,
+            "p95": 175.13840511122675,
+            "dim": 9,
+            "fraction_above_0p999": 0.7015497417097151,
+            "fraction_within_0p95": 0.16238960173304448,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        }
+      },
+      "figdata_dir": "artifacts/verification/real_pilot_s2_pos_only/figdata/fully_aided_sensitivity_s2_pos_only"
+    },
+    {
+      "sequence": "street01",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "descriptive_only": false,
+      "mode": "fully_aided",
+      "sensitivity": "s2_pos_only",
+      "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+      "learned_filter_run": false,
+      "primary_claim": false,
+      "t0": 27.769578999999794,
+      "t1": 327.7695789999998,
+      "outage_window": null,
+      "scoring_window": [
+        87.7695789999998,
+        327.7695789999998
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 109747.0,
+        "pilot_end_abs_sow_s": 110047.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60000,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12003,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48000,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1248,
+        "n_truth_total": 304001,
+        "n_imu50_total": 62431,
+        "full_common_overlap_s": 1247.0
+      },
+      "R": [
+        [
+          0.003935052900000001,
+          0.0,
+          0.0,
+          0.003935052900000001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0029084449000000012,
+          0.0,
+          0.0,
+          0.0029084449000000012,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.025152374025000004,
+          0.0,
+          0.0,
+          0.025152374025000004
+        ],
+        [
+          0.003935052900000001,
+          0.0,
+          0.0,
+          7870.105800000002,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0029084449000000012,
+          0.0,
+          0.0,
+          5816.889800000003,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.025152374025000004,
+          0.0,
+          0.0,
+          50304.74805000001
+        ]
+      ],
+      "R_metadata": {
+        "R": [
+          [
+            0.003935052900000001,
+            0.0,
+            0.0,
+            0.003935052900000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0029084449000000012,
+            0.0,
+            0.0,
+            0.0029084449000000012,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.025152374025000004,
+            0.0,
+            0.0,
+            0.025152374025000004
+          ],
+          [
+            0.003935052900000001,
+            0.0,
+            0.0,
+            7870.105800000002,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0029084449000000012,
+            0.0,
+            0.0,
+            5816.889800000003,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.025152374025000004,
+            0.0,
+            0.0,
+            50304.74805000001
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.06273000000000001,
+          0.05393000000000001,
+          0.158595
+        ],
+        "sigma_vel_ned_m_s": [
+          0.08871361676766427,
+          0.07626853741878103,
+          0.22428719992456103
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.0029084434454489383,
+        "construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R",
+        "velocity_variance_inflation_factor": 1000000.0,
+        "sensitivity": "s2_pos_only",
+        "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+      },
+      "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+      "R_min_eigenvalue": 0.0029084434454489383,
+      "R_sigma_pos_ned_m": [
+        0.06273000000000001,
+        0.05393000000000001,
+        0.158595
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.08871361676766427,
+        0.07626853741878103,
+        0.22428719992456103
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 27.769578999999794,
+        "imu_index": 100,
+        "imu_time": 27.772817999997642,
+        "mapping_time_error": 0.0032389999978477135,
+        "alignment_samples": 50,
+        "roll_rad": 0.00012745719366873354,
+        "pitch_rad": -0.0360556532298811,
+        "yaw_rad": 0.35622194626880527,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.0945047358987838,
+        "accel_mean_m_s2": [
+          -0.35287028299263307,
+          -0.0012468603525829058,
+          -9.782581194056872
+        ],
+        "gyro_mean_rad_s": [
+          0.013051919244719665,
+          -0.007344913675539655,
+          0.0029599111123682032
+        ]
+      },
+      "init_sha256": "b1656d2719744b4dba0cd31afbace6e8b9e945ee51824f5a5aef9745b9dfcbbc",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 0,
+      "filters": {
+        "conventional": {
+          "mse_2d": 0.02130319058137162,
+          "rms_2d_m": 0.1459561255356267,
+          "mse_3d": 0.03604441459021658,
+          "rms_3d_m": 0.18985366625434597,
+          "velocity_mse_3d": 0.0026178083341403505,
+          "velocity_rms_m_s": 0.05116452222136302,
+          "attitude_mse": 0.0006864581627051034,
+          "attitude_rms_rad": 0.026200346614216833,
+          "max_2d_error_m": 0.33483771457263345,
+          "peak_2d_error_m": 0.33483771457263345,
+          "half1_2d_rms_m": 0.15091575999096016,
+          "half2_2d_rms_m": 0.14082105380226811,
+          "half1_mse_2d": 0.02277556661364909,
+          "half2_mse_2d": 0.01983056919398129,
+          "slope_n_m_s": -0.00026195080420435724,
+          "slope_e_m_s": 0.0007070231544843977,
+          "slope_d_m_s": 2.0020559941720708e-05,
+          "gate": {
+            "checks": {
+              "rms_2d_m": true,
+              "rms_3d_m": true,
+              "velocity_rms_m_s": true,
+              "attitude_rms_rad": true,
+              "max_2d_error_m": true,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": true,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "street01",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 0.8204358478715198,
+            "median": 0.5778566140892469,
+            "fraction_above_0p95": 0.0,
+            "fraction_above_0p999": 0.0,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12003,
+            "mean": 91.16113823493895,
+            "median": 58.424930382506766,
+            "p95": 259.4884574162875,
+            "dim": 9,
+            "fraction_above_0p999": 0.7762226110139132,
+            "fraction_within_0p95": 0.11705406981587936,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        }
+      },
+      "figdata_dir": "artifacts/verification/real_pilot_s2_pos_only/figdata/fully_aided_sensitivity_s2_pos_only"
+    },
+    {
+      "sequence": "street02",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "descriptive_only": false,
+      "mode": "fully_aided",
+      "sensitivity": "s2_pos_only",
+      "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+      "learned_filter_run": false,
+      "primary_claim": false,
+      "t0": 39.525657000005594,
+      "t1": 339.5256570000056,
+      "outage_window": null,
+      "scoring_window": [
+        99.5256570000056,
+        339.5256570000056
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 111914.0,
+        "pilot_end_abs_sow_s": 112214.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60238,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12002,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48194,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1487,
+        "n_truth_total": 277102,
+        "n_imu50_total": 74391,
+        "full_common_overlap_s": 1379.9806000000099
+      },
+      "R": [
+        [
+          0.005611508099999998,
+          0.0,
+          0.0,
+          0.005611508099999998,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0036614601,
+          0.0,
+          0.0,
+          0.0036614601,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.044318670399999996,
+          0.0,
+          0.0,
+          0.044318670399999996
+        ],
+        [
+          0.005611508099999998,
+          0.0,
+          0.0,
+          11223.016199999996,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0036614601,
+          0.0,
+          0.0,
+          7322.9202000000005,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.044318670399999996,
+          0.0,
+          0.0,
+          88637.34079999999
+        ]
+      ],
+      "R_metadata": {
+        "R": [
+          [
+            0.005611508099999998,
+            0.0,
+            0.0,
+            0.005611508099999998,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0036614601,
+            0.0,
+            0.0,
+            0.0036614601,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.044318670399999996,
+            0.0,
+            0.0,
+            0.044318670399999996
+          ],
+          [
+            0.005611508099999998,
+            0.0,
+            0.0,
+            11223.016199999996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0036614601,
+            0.0,
+            0.0,
+            7322.9202000000005,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.044318670399999996,
+            0.0,
+            0.0,
+            88637.34079999999
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.07490999999999999,
+          0.06051,
+          0.21051999999999998
+        ],
+        "sigma_vel_ned_m_s": [
+          0.10593873795736855,
+          0.085574062659196,
+          0.297720239150784
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.0036614582677430008,
+        "construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R",
+        "velocity_variance_inflation_factor": 1000000.0,
+        "sensitivity": "s2_pos_only",
+        "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+      },
+      "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity",
+      "R_min_eigenvalue": 0.0036614582677430008,
+      "R_sigma_pos_ned_m": [
+        0.07490999999999999,
+        0.06051,
+        0.21051999999999998
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.10593873795736855,
+        0.085574062659196,
+        0.297720239150784
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 39.525657000005594,
+        "imu_index": 100,
+        "imu_time": 39.53131099999882,
+        "mapping_time_error": 0.0056539999932283536,
+        "alignment_samples": 50,
+        "roll_rad": -5.0943404366202255e-05,
+        "pitch_rad": 0.006024191353433364,
+        "yaw_rad": 0.5519948859368661,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.00244064939705,
+        "accel_mean_m_s2": [
+          0.05901630582486352,
+          0.0004990636891579392,
+          -9.796433806008224
+        ],
+        "gyro_mean_rad_s": [
+          -0.0010132412610295962,
+          -0.009000981391642154,
+          0.04043038863335458
+        ]
+      },
+      "init_sha256": "348fbe7a3de096cd5b2eee7355b2248ccddb7987bd5c8ff3f9ca60c0c8d126b7",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 0,
+      "filters": {
+        "conventional": {
+          "mse_2d": 0.01543861252156459,
+          "rms_2d_m": 0.1242522133467432,
+          "mse_3d": 0.08053115216041125,
+          "rms_3d_m": 0.28378011234124784,
+          "velocity_mse_3d": 0.001948109223410532,
+          "velocity_rms_m_s": 0.04413739031037667,
+          "attitude_mse": 0.00012203313217813357,
+          "attitude_rms_rad": 0.011046860738605044,
+          "max_2d_error_m": 0.242707197750479,
+          "peak_2d_error_m": 0.242707197750479,
+          "half1_2d_rms_m": 0.14424197367986927,
+          "half2_2d_rms_m": 0.10035675399326681,
+          "half1_mse_2d": 0.020805746971064097,
+          "half2_mse_2d": 0.010071478072065074,
+          "slope_n_m_s": 0.000637489925625581,
+          "slope_e_m_s": 0.0011549684416464923,
+          "slope_d_m_s": -0.00151408873870837,
+          "gate": {
+            "checks": {
+              "rms_2d_m": true,
+              "rms_3d_m": true,
+              "velocity_rms_m_s": true,
+              "attitude_rms_rad": true,
+              "max_2d_error_m": true,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": true,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "street02",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 0.2744923712107385,
+            "median": 0.16356235534018138,
+            "fraction_above_0p95": 0.0,
+            "fraction_above_0p999": 0.0,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12002,
+            "mean": 73.09733434321666,
+            "median": 60.398197247372295,
+            "p95": 185.22885093787147,
+            "dim": 9,
+            "fraction_above_0p999": 0.7017163806032328,
+            "fraction_within_0p95": 0.21671388101983002,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        }
+      },
+      "figdata_dir": "artifacts/verification/real_pilot_s2_pos_only/figdata/fully_aided_sensitivity_s2_pos_only"
+    }
+  ],
+  "qualified_sequences": [
+    "building02",
+    "playground00",
+    "street00",
+    "street01",
+    "street02"
+  ],
+  "stress_sequences": [
+    "building00"
+  ],
+  "primary_independent_evidence": false,
+  "note": "Real pilot is secondary/limited (correlated-reference caveat); simulation is the primary independent evidence. D037: no gate-qualified real-pilot outage; exploratory B only after Gate C + critic approval. D038 failed/closed; D032 final; conventional NIS/NEES are mandatory diagnostics/no covariance-validation claim (original v0.5 stronger-gate failure preserved). D031/M-3: S1/S2 are conventional-only secondary sensitivities; S3 omitted per lead-approved D044.",
+  "label": "SECONDARY SENSITIVITY (not primary; conventional MBKF only; S2 position-only/velocity-inflated (conventional only; velocity variance block inflated); learned 9x6 interface unchanged and learned filter not run; S3 omitted per D044)",
+  "qualified_learned_gate_pass": null,
+  "learned_filter_note": "not run (conventional-only D031/M-3 sensitivity; learned 9x6 interface unchanged)",
+  "qualified_conventional_gate_pass": true,
+  "all_conventional_gates": {
+    "building00": {
+      "checks": {
+        "rms_2d_m": false,
+        "rms_3d_m": false,
+        "velocity_rms_m_s": false,
+        "attitude_rms_rad": false,
+        "max_2d_error_m": false,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": false,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    },
+    "building02": {
+      "checks": {
+        "rms_2d_m": true,
+        "rms_3d_m": true,
+        "velocity_rms_m_s": true,
+        "attitude_rms_rad": true,
+        "max_2d_error_m": true,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": true,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    },
+    "playground00": {
+      "checks": {
+        "rms_2d_m": true,
+        "rms_3d_m": true,
+        "velocity_rms_m_s": true,
+        "attitude_rms_rad": true,
+        "max_2d_error_m": true,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": true,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    },
+    "street00": {
+      "checks": {
+        "rms_2d_m": true,
+        "rms_3d_m": true,
+        "velocity_rms_m_s": true,
+        "attitude_rms_rad": true,
+        "max_2d_error_m": true,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": true,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    },
+    "street01": {
+      "checks": {
+        "rms_2d_m": true,
+        "rms_3d_m": true,
+        "velocity_rms_m_s": true,
+        "attitude_rms_rad": true,
+        "max_2d_error_m": true,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": true,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    },
+    "street02": {
+      "checks": {
+        "rms_2d_m": true,
+        "rms_3d_m": true,
+        "velocity_rms_m_s": true,
+        "attitude_rms_rad": true,
+        "max_2d_error_m": true,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": true,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    }
+  },
+  "conventional_consistency": {
+    "nis_n": 1200,
+    "nees_n": 60010,
+    "nees_dim": 9,
+    "nis_mean": 0.48696251012801317,
+    "nis_fraction_above_0p95": 0.0,
+    "nis_fraction_above_0p999": 0.0,
+    "nis_mean_range": [
+      4.5,
+      7.5
+    ],
+    "nis_pass_mean": false,
+    "nis_pass_tail": true,
+    "nees_mean": 188.64297486935462,
+    "nees_fraction_above_0p999": 0.7664055990668222,
+    "nees_fraction_within_0p95": 0.14474254290951508,
+    "nees_mean_range": [
+      6.75,
+      11.25
+    ],
+    "nees_pass_mean": false,
+    "nees_pass_tail": false
+  },
+  "conventional_consistency_pass": false
+}

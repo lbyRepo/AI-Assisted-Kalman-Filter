@@ -103,3 +103,18 @@ Recorded in `verification/protocol_history/activation_attempt_20261221T010222/ro
   absence; they were corrected to tolerate pending records (flags/live state authoritative), and
   the activated suite passes. The critic activation re-audit should confirm activated state and
   guards; no final runs.
+
+
+## D049 final acceptance resolution
+
+D049 (orchestrator, 2026-12-21; commit 11999f0) records **final Gate C acceptance** based on critic
+report `docs/critic_report.md` (SHA `591bdb55…`) and activation re-audit addendum
+`docs/critic_report_activation_addendum.md` (SHA `6ed8e622…`), after the critic's activation
+re-audit (55/55 probe checks). The ordering event above is audited there and classified as a
+documented process deviation, not a data/technical defect; D049 confirms no final-like/
+verification-seed runs or data occurred in the first-activation/rollback interval, rollback
+restored v0.5/flags false before clean activation, first attempt/rollback are preserved, clean
+activation carries the required temporary-gate_c safeguards, and target `1c4f8064…` was never
+edited. The temporary “final Gate C pending” wording in V06 approval/activation records is
+superseded by D049 and remains unedited as historical metadata. Gate V was then authorized and
+executed; see `verification/reports/verification_report.md`.
