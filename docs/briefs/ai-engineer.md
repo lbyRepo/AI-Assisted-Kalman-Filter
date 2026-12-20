@@ -36,6 +36,14 @@ NIS/NEES consistency claim. You do not need to tune or prove a learned-filter co
 runner's optional internal diagnostic covariance may be disabled for training speed
 (`track_covariance: false`) and, if logged, must never be presented as a DLKF confidence output.
 
+Compute/numerics decision (D033/D034, lead-confirmed): CPU float64 is mandatory for training and
+validation; the float32-vs-float64 divergence (zero-policy 20 s: ~2 m vs ~30 m final position
+error; loss ~1.3 vs ~51.6) must be documented for the critic. No precision-optimization detour now.
+Gate A certifies mechanics, reproducibility, causality/leakage, and integration; the pilot
+checkpoint is not a paper-scale result. Do not start the 8 h/500-epoch run. After the pilot, send
+learning diagnostics and, only if needed, a bounded extension proposal (wall-clock cap + expected
+value) to the orchestrator for lead decision; no automatic multi-hour extension.
+
 ## What to build
 
 ### Model (paper-faithful, assumptions explicit)

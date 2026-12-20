@@ -106,6 +106,12 @@ the Gate N addendum. Data-only work continues meanwhile.
    implementation work; does the learned filter help in the 60 s outage (with paired statistics);
    why/why not (refer to Gate M mechanism analysis); what data is sufficient (simulation vs
    public pilot vs paper-scale). Report negative results honestly.
+   Per D034, label the learned comparison pilot-scale and keep the final report's two claims
+   separate: (i) implementation verified (Gate A/C evidence, mechanics/leakage/reproducibility),
+   vs (ii) the paper's learned-gain claim tested (requires a trained model adequate for the
+   comparison; the critic audits sufficiency). Do not launch any multi-hour training extension;
+   any extension requires a lead-approved bounded proposal. The official i2Nav lever arm
+   [0, -0.07, -0.365] m FRD is available (D030); apply it identically to both filters.
 
 ## Metrics/protocol pre-registration
 

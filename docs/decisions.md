@@ -318,6 +318,12 @@ gitignored `data/raw` and do not redistribute it in the repo or deliverables —
 derived results, checksums, and manifests; update every reference from the full 10-sequence/
 3.95 h set to this six-sequence/~2.6 h subset; and note the missing official calibration if it is
 not obtained.
+Calibration update (2026-12-20): the upstream calibration file was obtained via the mirror
+(`_upstream/calibration.yaml`, upstream attribution) and gives the antenna lever arm in the IMU
+FRD frame: `gnss_lever = [0, -0.07, -0.365] m`. The verification audit supports its sign/axes
+(clean median GNSS-minus-truth Down residual with the lever arm vs a ~0.37 m bias without it).
+The missing-calibration caveat is therefore resolved for the six sequences; the official portal
+itself remains inaccessible and this file is sourced with the mirror/upstream provenance.
 The official i2Nav-Robot OneDrive folder link now redirects to a Microsoft login (anonymous
 access denied) and the Baidu link requires login/client; there is no GitHub dataset release or
 official mirror. verification-engineer found an independent academic mirror,
@@ -357,8 +363,9 @@ i2Nav pilot's R comes from GNSS quality metadata because its measurement constru
 and is applied identically to both filters. The simulation-trained learned model is zero-shot and
 out-of-distribution on i2Nav; label it accordingly. For the local frame origin (D023), use only
 the first valid GNSS epoch for a constant evaluation-frame alignment; reference truth must not
-enter production initialization or features. Try to obtain the official i2Nav calibration for the
-ADIS-to-antenna lever arm; if unavailable use zero lever arm and report it.
+enter production initialization or features. The official i2Nav calibration was obtained
+(see D030): antenna lever arm `[0, -0.07, -0.365] m` in ADIS16465 FRD, passed identically to
+both filters; the zero-lever-arm fallback is not used.
 
 ## D032 — Conventional-baseline fairness under the D029 distribution
 2026-12-20. Status: Accepted (lead instruction and approval).
@@ -375,3 +382,30 @@ per-seed outage metrics, not just NIS/NEES. The critic explicitly audits this de
 seeds, pre-registration, selection, validation, and frozen baseline. D029 amplitudes remain an
 a-priori stress assumption; the 0.5x/2x step-bias sensitivity is useful if cheap but does not
 block Gate A. D032 does not block AI training.
+
+
+## D033 — CPU float64 required for training; float32 divergence evidence
+2026-12-20. Status: Accepted.
+The AI engineer's zero-policy 20 s comparison on the geodetic mechanization showed that CPU
+float32 training is not numerically equivalent to the float64 CPU reference: final position
+error ~2 m (float64) vs ~30 m (float32); loss ~1.3 vs ~51.6. This is a numerical-integration/
+precision effect in the shared core, not a tuning issue. Per D018 and this evidence, all AI
+training, validation, checkpoint selection, and verification comparisons use CPU float64; no
+precision-optimization detour is taken now. The exact reproduction commands/logs and the
+comparison details are to be recorded by ai-engineer in docs/ai_api.md/artifacts and audited by
+the critic. MPS/float32 is not used for reported results.
+
+
+## D034 — Pilot-scale learned model and separation of implementation vs paper-claim claims
+2026-12-20. Status: Accepted (lead compute decision).
+Given the measured CPU float64 training cost (~8.6 s/optimizer step; the 8 h/500-epoch config
+would take ~11.5 h), the lead directed: proceed with Gate A tests and the reduced pilot
+checkpoint, do not start the 8 h × 500-epoch run, and run the 50-pair verification with the pilot
+checkpoint. The learned comparison must be labelled pilot-scale; Gate A certifies mechanics,
+reproducibility, causality/leakage, and integration, not a paper-scale learned-gain result. The
+critic must audit whether the achieved training is sufficient to support any performance
+conclusion, and the final report must separate "implementation verified" from "the paper's
+learned-gain claim tested." No automatic multi-hour extension: after Gate A the orchestrator
+must send the lead the pilot learning diagnostics and, if warranted, a bounded proposal with a
+wall-clock cap and expected value; the lead decides. The D032 baseline regrid continues on
+development seeds only and must be frozen before Gate C.

@@ -113,6 +113,17 @@ critical findings.
   50-run outage results; final config hash/evidence frozen before Gate C; per-seed outage metrics
   (not NIS/NEES alone) support fairness. A learned win must not depend on an avoidably
   mis-tuned conventional baseline.
+- D033: verify the float32-vs-float64 divergence evidence and that all reported AI training,
+  validation, checkpoint selection, and verification use CPU float64 (no MPS/float32 results
+  presented as equivalent).
+- D034: verify the learned comparison is labelled pilot-scale, Gate A is presented as a
+  mechanics/reproducibility/leakage/integration gate (not a paper-scale learned-gain result),
+  the final report separates "implementation verified" from "the paper's learned-gain claim
+  tested", and no multi-hour extension was launched without a lead-approved bounded proposal.
+  Audit whether the achieved training is sufficient to support any performance conclusion.
+- D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
+  calibration/lever-arm provenance and sign audit, and that all data references use the
+  six-sequence/~2.6 h subset.
 - Learned filter must pass fully-aided checks before outage interpretation; verify the gate was
   enforced.
 - Paper-scale vs achieved-scale claims.
