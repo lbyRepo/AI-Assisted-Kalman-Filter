@@ -867,3 +867,18 @@ mc_metrics.py no_drift_diagnostics note embedded in already-written fully-aided 
 post-run; update code note for future and document D039 supersession via active records + original
 v0.5 result), and final_run_plan/data_preparation_status headers (update at Gate V finalization).
 Critic will report all Gate V findings together after outage/consistency/plots/real-pilot audit.
+
+
+## GATE V PRIMARY OUTAGE RESULT (2026-12-21 ~01:19; gate-qualified, negative)
+
+50 paired verification trials under activated v0.6 + D039 equivalence, frozen 30-D primary vs D032
+final baseline; fully-aided 50-pair passed both filters' v0.6 admissibility. PRIMARY ENDPOINT:
+conventional mean 2D RMS 19.96 m vs learned 36.14 m; paired mean diff learned−conv +16.19 m
+(trial 95% CI [10.56, 21.87]; trajectory-cluster [9.64, 22.97]); win rate 0.26 (13/50); learned
+WORSE. 0 policy calls inside outage; 0 censored; reacquisition median +1.0 s later for learned;
+secondary metrics favor conventional. Conventional NIS 6.55 in band; NEES 43.67/tail 0.412 fails
+(outage-window NEES 65.16) — mandatory diagnostic; baseline NEES failure prominent; no learned
+covariance claim. Artifacts artifacts/verification/mc/{mc_outage_summary.json,run_info_outage.json,
+outage_trials.csv,mc_paired_trials.csv,consistency_windows_*.json,plots/}. m-13 closed. Real-pilot
+primary running (30-D), S1/S2 next; D037-B only if conditions. Gate M mechanism prep initiated with
+nav-engineer; official task-6 after Gate V report. Honest negative answer to "does DNN help?"
