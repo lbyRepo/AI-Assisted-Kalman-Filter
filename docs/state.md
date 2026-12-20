@@ -1161,3 +1161,17 @@ docs/final_report.md SHA e5dab9fc…; status RELEASE CANDIDATE (NOT FINAL); awai
 approval (D056). Nav to mark task-6 complete. Critic to verify final report SHA/claims; after lead
 approval mark FINAL, update README/final links, and release. Gate V accepted/frozen; primary
 negative preserved; no retraining/tuning/primary reruns.
+
+
+## FINAL REPORT RELEASED (2026-12-21; D056)
+
+Lead final approval recorded (D056). Final report: docs/final_report.md SHA-256
+b8b0f9a825c2d3b62aaf127629ed6876d7408d0aa99f178ed4c21cd0c43fba38 (FINAL; metadata-only status/D056 edit from verified RC e5dab9fc…). Critic verified RC
+(all 14 cited hashes, claims/limits, D055 consistency, gate framing); m-15/m-16 closed; task-6
+completed; all tasks complete. Gate C/V/M accepted (D049/D053/D055); D050 framing, frozen primary
+negative, real-pilot/no-outage limits and data-sufficiency limits preserved; no result changes/
+reruns after D055. 116 nav+AI tests passed; verification 68 passed + 1 state-aware skip. README
+updated with final links and headline. Release headline: 50-pair primary conventional mean 2D
+outage RMS 19.96 m vs learned 36.14 m; paired +16.19 m (trial CI [10.56,21.87], cluster
+[9.64,22.97]); 13/50 wins; negative for pilot-scale 30-D under OOD 60 s outage/300 s, not a
+paper-scale refutation; real pilot limited/negative, no real outage, D037-B not run.

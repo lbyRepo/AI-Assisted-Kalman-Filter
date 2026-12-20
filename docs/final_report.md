@@ -1,7 +1,7 @@
 # Deep-Learning-Assisted Kalman Filter for GNSS/MEMS IMU Integration — reproduction testbed and verification report
 
-**Status: RELEASE CANDIDATE — Gate C, Gate V and Gate M accepted (D049/D053/D055); awaiting lead final approval. Not yet FINAL or released.** This report is owned by
-the orchestrator; all gate evidence has been independently audited and accepted, and lead final approval (to be recorded as D056) is the remaining release step. Frozen contracts:
+**Status: FINAL — Gate C, Gate V and Gate M accepted (D049/D053/D055); lead final approval recorded (D056, 2026-12-21).** This report is owned by
+the orchestrator; all gate evidence has been independently audited and accepted, and lead final approval is recorded. Frozen contracts:
 [`contracts.md`](contracts.md), decisions [`decisions.md`](decisions.md), live state
 [`state.md`](state.md), role map [`../AGENTS.md`](../AGENTS.md).
 
@@ -495,5 +495,5 @@ protocol is byte-identical to the frozen v0.6 target (`1c4f8064…`); approval/a
 are under `verification/protocol_approvals/`. Gate V was authorized to start under the activated
 v0.6 protocol and D039 equivalence rule after task-4 closure.
 
-**RELEASE CANDIDATE END — Gate C, Gate V and Gate M are accepted (D049/D053/D055); lead final
-approval (D056) is the remaining release step before this report is marked FINAL and released.**
+**FINAL — Gate C, Gate V and Gate M are accepted (D049/D053/D055); lead final approval is recorded
+(D056, 2026-12-21); this report is released. No result changes or reruns occurred after D055.**

@@ -1006,3 +1006,22 @@ retraining/tuning/architecture swap/31-D/50-pair/primary reruns; D050 framing pr
 Final report release candidate `docs/final_report.md` SHA-256
 `e5dab9fc3ad776a850a4b90b49adf79a3f1d20ce607427bf9d5242d1a3bb4d30`; lead final approval (D056)
 pending. Task-6 to be marked completed by nav-engineer.
+
+## D056 — Lead final approval and release of the final report
+2026-12-21. Status: Accepted and released.
+The lead reviewed and approved the release candidate `docs/final_report.md` SHA-256
+`e5dab9fc3ad776a850a4b90b49adf79a3f1d20ce607427bf9d5242d1a3bb4d30` as FINAL. The critic
+verified that release candidate (no issues; all 14 cited hashes match actual bytes; claims/limits,
+D055 consistency and gate framing pass; m-15/m-16 closed; task-6 completed). The report was then
+marked FINAL by a metadata-only status/D056-citation edit; final SHA-256 is
+`b8b0f9a825c2d3b62aaf127629ed6876d7408d0aa99f178ed4c21cd0c43fba38`. No result, evidence, threshold, seed, configuration or checkpoint changed; no
+reruns occurred. Gate C, Gate V and Gate M remain accepted (D049/D053/D055); D050 framing, frozen
+primary negative, real-pilot/no-outage limitations and data-sufficiency limits are preserved.
+Release headline: gate-qualified 50-pair simulation primary is an honest negative for this
+pilot-scale 30-D model under the OOD 60 s outage/300 s horizon (conventional mean 2D outage RMS
+19.96 m vs learned 36.14 m; paired +16.19 m, trial 95% CI [10.56, 21.87], cluster [9.64, 22.97];
+13/50 wins), not a refutation of the paper's paper-scale claim; real pilot limited/negative (no
+gate-qualified real outage; D037-B not run); mechanism predominantly structural no-bias-state/
+static-policy plus pilot-training/objective, with OOD amplification; no implementation/leakage
+defect; implementation and all gates independently verified (116 nav+AI tests; 69 verification
+collected, 68 passed + 1 state-aware skip).
