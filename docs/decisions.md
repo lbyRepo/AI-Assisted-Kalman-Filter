@@ -852,3 +852,19 @@ D048 D037-B conditional; D032 final baseline, D040 30-D primary. No final 50-pai
 outage runs occurred before this record. Gate V/task-5 is authorized; verification may claim/start
 task-5 once task-4 is completed (critic marking final closure). Gate V must follow
 final_run_plan.md under the activated v0.6 + D039 equivalence protocol; no tuning.
+
+## D050 — Framing of the Gate V negative result and Gate M mechanism scope (lead)
+2026-12-21. Status: Accepted.
+The gate-qualified primary result is preserved exactly: conventional mean 2D outage RMS 19.96 m vs
+learned pilot 30-D 36.14 m; paired mean difference learned−conventional +16.19 m (trial 95% CI
+[10.56, 21.87]; cluster [9.64, 22.97]); 13/50 wins. No rerun, retuning, architecture swap or
+post-hoc threshold change; no longer retrain as a reaction without a separate lead-approved,
+pre-registered follow-up proposal after Gate M. The final framing is precise: this is a negative
+result for this pilot-scale 30-D model under the OOD 60 s outage / 300 s horizon (80 epochs,
+t=0-only 60 s training, D035), not a refutation of the paper's paper-scale claim. Gate M mechanism
+must quantify training adequacy/OOD, learned-vs-true IMU errors, learned gain vs MBKF/K_init,
+baseline/known limitations (D032 NEES failure, high bias Q, no learned bias states), rule out
+implementation/leakage causes, and explain why fully-aided learned error is also worse (2D 0.638 m
+vs 0.223 m; att 0.028 vs 0.00456 rad). Verification finishes real-pilot primary/S1/S2, report and
+task-5; critic audits Gate V and reviews Gate M/final claims; lead assigns task-6 to nav-engineer.
+No 31-D 50-pair run; D037-B remains conditional.

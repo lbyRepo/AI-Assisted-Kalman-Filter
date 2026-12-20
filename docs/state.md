@@ -882,3 +882,16 @@ covariance claim. Artifacts artifacts/verification/mc/{mc_outage_summary.json,ru
 outage_trials.csv,mc_paired_trials.csv,consistency_windows_*.json,plots/}. m-13 closed. Real-pilot
 primary running (30-D), S1/S2 next; D037-B only if conditions. Gate M mechanism prep initiated with
 nav-engineer; official task-6 after Gate V report. Honest negative answer to "does DNN help?"
+
+
+## Lead framing/scope decision for negative result and Gate M (2026-12-21, D050)
+
+Primary negative preserved exactly; no rerun/retune/architecture swap/post-hoc change; no longer
+retrain without separate lead-approved pre-registered follow-up after Gate M. Framing: negative
+for this pilot-scale 30-D model under OOD 60 s outage/300 s horizon (80 epochs, t=0-only 60 s
+training, D035), not a refutation of paper's paper-scale claim. Gate M must quantify training
+adequacy/OOD, learned-vs-true IMU errors, gain vs MBKF/K_init, baseline/known limitations (D032
+NEES failure, high bias Q, no learned bias states), rule out implementation/leakage, and explain
+fully-aided 0.638 vs 0.223 m. Requirements relayed to nav-engineer, verification, critic.
+Verification finishing real pilot/S1/S2/report + task-5; critic audits; lead assigns task-6.
+No 31-D 50-pair; D037-B conditional.
