@@ -201,3 +201,20 @@ def test_activated_state_records_and_ordering_evidence_are_consistent():
     assert (att / "first_activation_evidence.json").exists()
     assert (att / "ACTIVATION_RECORD.json").exists()
     assert (att / "README.md").exists()
+
+
+def test_m13_script_notes_reflect_active_gate_c_and_rules():
+    import consistency_windows as C
+    import mc_metrics as M
+    import run_real_pilot as RP
+
+    src_rp = pathlib.Path(RP.__file__).read_text(encoding="utf-8")
+    assert "pending_Gate_C" not in src_rp
+    assert "D049" in src_rp
+    assert pc.REAL_PILOT_PRIMARY_STATUS.endswith("D049")
+    src_cw = pathlib.Path(C.__file__).read_text(encoding="utf-8")
+    assert "not in force" not in src_cw
+    assert "active v0.6" in src_cw
+    src_mm = pathlib.Path(M.__file__).read_text(encoding="utf-8")
+    assert "proposed D039" not in src_mm
+    assert "D039 equivalence rule is active" in src_mm

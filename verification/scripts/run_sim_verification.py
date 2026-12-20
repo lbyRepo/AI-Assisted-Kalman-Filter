@@ -529,7 +529,7 @@ def main() -> int:
     ap.add_argument("--dev-pairs", default=None, help="comma-separated GEOMETRY:SEED dev pairs (<10000)")
     ap.add_argument("--batch-size", type=int, default=10)
     ap.add_argument("--no-drift-rule", choices=["v0.5", "equivalence"], default="v0.5",
-                    help="no-drift slope rule; 'equivalence' is the proposed D039 v0.6 amendment and is refused unless approved in protocol_constants")
+                    help="no-drift slope rule; 'equivalence' is the active D039 rule (approved/activated 2026-12-21; Gate C accepted D049) and still requires the approval flag/record; default v0.5 remains for non-final/dev runs")
     ap.add_argument("--admissibility-rule", choices=["v0.5", "v0.6"], default="v0.5",
                     help="v0.5 accepts the stronger conventional NIS/NEES gate; v0.6 uses the D038 fallback diagnostic-gate rule and is refused unless v0.6 is accepted in protocol_constants")
     ap.add_argument("--confirm-aided-gate", action="store_true",

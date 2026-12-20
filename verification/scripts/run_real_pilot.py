@@ -522,7 +522,7 @@ def main() -> int:
              if args.sensitivity != "none" else
              ("zero_policy_smoke_NOT_A_GATE_V_RESULT" if args.policy == "zero" else
               ("EXPLORATORY_NOT_GATE_QUALIFIED_D037_B" if args.mode == "outage" else
-               "candidate_real_pilot_fully_aided_pending_Gate_C")))
+               pc.REAL_PILOT_PRIMARY_STATUS)))
         ),
         "sensitivity": args.sensitivity,
         "sensitivity_label": SENSITIVITY_LABELS[args.sensitivity],
@@ -562,7 +562,7 @@ def main() -> int:
             "building00 is descriptive stress-only; not part of the pass/fail gate.",
             "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
             "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
-            "No final run before Gate C, frozen primary 30-D pilot checkpoint, frozen D032 baseline, and v0.6 acceptance/approval as applicable; D038 failed/closed, D032 final.",
+            "Gate C accepted (D049); Gate V authorized. Frozen primary 30-D pilot checkpoint (611d1e98…), frozen D032 baseline (62ef439f…), active v0.6 diagnostic-gate/D039 equivalence; D038 failed/closed, D032 final; no tuning.",
             "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified).",
             "D031/M-3 sensitivities: S1 diagonal R (R_pv=0) and S2 conventional-only position-only/velocity-inflated (R_vv x1e6, R_pp/R_pv retained) are scheduled for Gate V; learned 9x6 interface unchanged and learned filter not run for S1/S2.",
             "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044 (raw GNSS remains primary; optional causal screening would add a new rule/scope).",

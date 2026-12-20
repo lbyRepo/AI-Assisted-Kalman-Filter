@@ -532,7 +532,7 @@ def no_drift_diagnostics(
     seed_cluster: int = pc.CLUSTER_BOOTSTRAP_SEED,
     n_boot: int = pc.BOOTSTRAP_RESAMPLES,
 ) -> Dict[str, Any]:
-    """Original v0.5 slope-CI result and the proposed D039 equivalence result.
+    """Original v0.5 slope-CI result and the active D039 equivalence result.
 
     Per-run OLS slopes (N/E axes) are aggregated with equal weight over the 50
     trials.  Trial-level bootstrap: 50 trial indices resampled with replacement
@@ -540,9 +540,10 @@ def no_drift_diagnostics(
     resampled with replacement (seed_cluster), each selected cluster keeping all
     of its trials.  The original v0.5 criterion is |mean| <= bound AND the
     trial-level 95% CI contains 0.  The proposed conservative equivalence
-    criterion (NOT in force unless approved) is |mean| <= bound AND BOTH the
-    trial-level and cluster-level 95% CIs lie entirely within ±bound.  TOST
-    one-sided bootstrap p-values are reported for both schemes.
+    criterion (D039 active: approved by critic+lead and activated with v0.6 on
+    2026-12-21; Gate C accepted D049; original v0.5 criterion/result always reported) is
+    |mean| <= bound AND BOTH the trial-level and cluster-level 95% CIs lie entirely within
+    ±bound.  TOST one-sided bootstrap p-values are reported for both schemes.
     """
     n_in = len(slopes_n)
     if len(slopes_e) != n_in or len(clusters) != n_in:
@@ -559,7 +560,14 @@ def no_drift_diagnostics(
         "bound_m_s": float(bound_m_s),
         "trial_bootstrap": {"resamples": int(n_boot), "seed": int(seed_trial), "unit": "trial"},
         "cluster_bootstrap": {"resamples": int(n_boot), "seed": int(seed_cluster), "unit": "geometry cluster"},
-        "note": "the equivalence criterion is a proposed D039 pre-data amendment; the v0.5 criterion remains in force unless approved",
+        "note": (
+            "D039 equivalence rule is active (approved by critic+lead and activated with v0.6 on "
+            "2026-12-21; Gate C accepted D049); original v0.5 criterion/result is always reported. "
+            "Result artifacts written before activation may contain earlier 'proposed/unless approved/not "
+            "in force' note wording embedded in metadata; that wording is superseded by the D039 approval "
+            "record (671960ef…), activation record and D049 final Gate C acceptance; no result values "
+            "were changed."
+        ),
     }
     if n < 1:
         out.update({"n_axis": {}, "e_axis": {}, "original_v05_pass": False, "proposed_equivalence_pass": False})
@@ -722,8 +730,8 @@ def simulation_aided_gate(
     """Evaluate Section 4.6 thresholds from per-run fully-aided metrics.
 
     ``no_drift_rule='v0.5'`` (default) applies the accepted pre-registered
-    criterion.  ``'equivalence'`` applies the proposed D039 rule; it must only
-    be used after critic/lead approval of the v0.6 amendment.
+    criterion.  ``'equivalence'`` applies the active D039 rule (approved/activated
+    2026-12-21; Gate C accepted D049); the original v0.5 result is always reported alongside.
     """
     if no_drift_rule not in ("v0.5", "equivalence"):
         raise ValueError("no_drift_rule must be 'v0.5' or 'equivalence'")

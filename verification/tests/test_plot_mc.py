@@ -69,7 +69,7 @@ def test_reacquisition_caption_uses_run_count_not_hardcoded_50(tmp_path, monkeyp
     paths = plot_mc.plot_reacquisition(tmp_path, csv_path)
     assert paths and paths[0].exists()
     fig = plot_mc.plt.gcf()
-    texts = [t.get_text() for t in fig.axes[0].texts]
+    texts = [fig.axes[0].get_title()] + [t.get_text() for t in fig.axes[0].texts]
     assert any("conventional 1/3" in t and "learned 1/3" in t for t in texts), texts
     assert all("/50" not in t for t in texts)
     plot_mc.plt.close(fig)

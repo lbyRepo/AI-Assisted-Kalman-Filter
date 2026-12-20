@@ -125,8 +125,10 @@ S3_OMISSION_RATIONALE = (
     "screening rule and scope. D031-required sensitivities are S1 diagonal R and S2 conventional-"
     "only position-only/velocity-inflated; S1/S2 are implemented/scheduled for Gate V."
 )
-CONVENTIONAL_BASELINE_STATUS = "D032 frozen final after D038 failed/closed; NIS/NEES mandatory conventional-only diagnostics under v0.6 draft (not in force); original v0.5 stronger-gate failure preserved; no baseline covariance-consistency claim"
+CONVENTIONAL_BASELINE_STATUS = "D032 frozen final after D038 failed/closed; NIS/NEES mandatory conventional-only diagnostics under active v0.6 diagnostic-gate rule (Gate C accepted D049; D039 equivalence active); original v0.5 stronger-gate failure preserved; no baseline covariance-consistency claim"
 D038_STATUS = "D038 failed/closed at pre-registered tuning (no validation); D032 remains final"
+REAL_PILOT_PRIMARY_STATUS = "real_pilot_fully_aided_primary_Gate_C_accepted_D049"
+GATE_C_FINAL_ACCEPTANCE = "accepted_D049"
 D038_RESULT_SHA256 = "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab"
 # D039: must be set True only after critic/lead approval of the v0.6 equivalence amendment
 # (before the formal 50-pair data); the runner guards --no-drift-rule equivalence on this.

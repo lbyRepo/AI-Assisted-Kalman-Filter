@@ -25,6 +25,7 @@ import json
 import os
 import pathlib
 import sys
+import textwrap
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -184,9 +185,15 @@ def _component_figure(
     footer = CITATION + "\nErrors are true − estimate (filter convention). y-limits are 1.1× the 99.5th percentile of |errors|/envelopes; full distributions are in the per-trial CSVs."
     if filter_name == "learned":
         footer = LEARNED_ANNOTATION + "\n" + footer
-    fig.text(0.5, 0.005, footer, ha="center", va="bottom", fontsize=7.0,
+    # Wrap long citation/annotation lines so the footer fits inside the figure instead of clipping.
+    footer = "\n".join(
+        textwrap.fill(line, width=118, break_long_words=False, break_on_hyphens=False)
+        for line in footer.split("\n")
+    )
+    n_footer_lines = footer.count("\n") + 1
+    fig.text(0.5, 0.005, footer, ha="center", va="bottom", fontsize=6.6,
              bbox=dict(facecolor="white", edgecolor="0.7", alpha=0.9, boxstyle="round,pad=0.35"))
-    fig.tight_layout(rect=[0, 0.085, 1, 0.955])
+    fig.tight_layout(rect=[0, min(0.16, 0.03 + 0.023 * n_footer_lines), 1, 0.955])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=160)
     plt.close(fig)
@@ -349,18 +356,17 @@ def plot_outage_boxes_and_differences(out_dir: pathlib.Path, csv_path: pathlib.P
     ax.set_xticks([1, 2])
     ax.set_xticklabels(["conventional MBKF", "learned DLKF (pilot-scale)"])
     ax.set_ylabel("2D position RMS during 60 s outage [m]")
-    ax.set_title(f"Primary endpoint — {len(conv)} paired trials (60 s outage)")
     if np.nanmax(np.r_[conv, learn]) / max(np.nanmin(np.r_[conv, learn]), 1e-9) > 10:
         ax.set_yscale("log")
     pp = summary.get("paired_primary", {})
+    title = f"Primary endpoint — {len(conv)} paired trials (60 s outage)"
     if pp:
-        ax.text(
-            0.5, 1.02,
-            f"mean diff (learned−conv) = {pp.get('mean_difference', float('nan')):.2f} m, "
+        title += (
+            f"\nmean diff (learned−conv) = {pp.get('mean_difference', float('nan')):.2f} m, "
             f"95% CI [{pp.get('mean_ci95_low', float('nan')):.2f}, {pp.get('mean_ci95_high', float('nan')):.2f}], "
-            f"win rate = {pp.get('win_rate', float('nan')):.2f}",
-            transform=ax.transAxes, ha="center", va="bottom", fontsize=8,
+            f"win rate = {pp.get('win_rate', float('nan')):.2f}"
         )
+    ax.set_title(title, fontsize=10)
     ax.grid(alpha=0.25, axis="y")
     fig.tight_layout()
     p = out_dir / "mc_primary_endpoint_boxplot.png"
@@ -424,10 +430,11 @@ def plot_reacquisition(out_dir: pathlib.Path, csv_path: pathlib.Path) -> List[pa
     ax.set_xticks([1, 2])
     ax.set_xticklabels(["conventional MBKF", "learned DLKF (pilot-scale)"])
     ax.set_ylabel("reacquisition time after outage [s]")
-    ax.set_title("Reacquisition (D017; 5 consecutive epochs; censored at 60 s)")
-    ax.text(0.5, 1.02,
-            f"censored: conventional {int(cconv.sum())}/{len(cconv)}, learned {int(clearn.sum())}/{len(clearn)}",
-            transform=ax.transAxes, ha="center", va="bottom", fontsize=8)
+    ax.set_title(
+        "Reacquisition (D017; 5 consecutive epochs; censored at 60 s)\n"
+        f"censored: conventional {int(cconv.sum())}/{len(cconv)}, learned {int(clearn.sum())}/{len(clearn)}",
+        fontsize=10,
+    )
     ax.grid(alpha=0.25, axis="y")
     fig.tight_layout()
     p = out_dir / "mc_reacquisition.png"
