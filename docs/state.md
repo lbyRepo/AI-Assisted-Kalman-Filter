@@ -1037,3 +1037,14 @@ real-pilot learned 0/5 attitude, conv 4/5 R sensitivity, consistency fail; D037-
 omitted; no learned covariance claim; no tuning/post-hoc/31-D 50-pair/primary reruns. Tests 69
 collected (68 pass + 1 skip); 114 nav+AI. Gate M task-6 next; critic pre-review of task-6
 addendum/hook underway; final report synthesis after Gate M + critic review.
+
+
+## Lead formal Gate V acceptance (2026-12-21)
+
+Lead formally ACCEPTED Gate V, citing critic consolidated audit SHA c9f5607c…, Gate V report SHA
+727975f1…, summary 355a67a4…; no Critical/Major; m-13/m-14 closed; task-5 complete. D050 framing
+and frozen primary results preserved; real pilot secondary/limited/negative; no learned
+covariance/baseline-consistency claim; no further primary/31-D/retuning runs. Gate M may execute
+once critic approves task-6 addendum, dev/validation only, frozen primary + default-off hook.
+Critic reviews Gate M evidence + final claims; final report routed to lead. Awaiting critic
+addendum approval and nav execution.

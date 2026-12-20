@@ -935,3 +935,13 @@ no post-hoc changes, no primary reruns; 69 collected (68 passed + 1 state-aware 
 nav+AI tests. The negative framing is D050 (pilot-scale 30-D under OOD 60 s outage/300 s horizon,
 not a refutation of the paper's paper-scale claim). Gate M task-6 is next; final claims/limits
 require critic review before release.
+
+
+**D053 lead formal acceptance (2026-12-21).** The lead formally accepted Gate V, citing critic
+consolidated audit SHA c9f5607c…, Gate V report SHA 727975f1…, and summary 355a67a4…; no
+Critical/Major findings; m-13/m-14 closed; task-5 complete. Preserve D050 framing and all frozen
+primary results exactly; real pilot remains secondary/limited and negative; no learned covariance
+or baseline-consistency claim; no further primary/31-D/retuning runs. Gate M may execute once the
+critic approves the task-6 addendum, on dev/validation seeds only, with the frozen primary and
+diagnostic hook default-off. Critic must review Gate M evidence and final report claims/limits
+before release; final report routed to lead for final approval.
