@@ -108,6 +108,12 @@ them.  The 50-pair Gate V primary remains the authoritative outcome evidence.
 
 ## 2. Confirmed intervention results (six primary pairs, descriptive)
 
+**Reporting convention.** In this section, **mean** is the mean of per-seed RMS
+values, while **aggregate** is the pooled RMS over all seeds and samples
+(matching the Gate V / AI-analog convention).  Narrative start/end/pre values
+are means unless stated otherwise; tables label both mean and aggregate where
+both are shown.
+
 ### 2.1 300 s outage [120,180) — primary mechanism protocol
 
 Values are per-seed mean [range]; aggregate is the pooled 2D RMS; wins are
@@ -161,9 +167,11 @@ improves aided 2D 0.692→0.640 m and attitude 0.0325→0.0162 rad; the learned
 correction itself is effectively neutral for 2D (0.63967 vs 0.63969 m) and
 slightly adverse for attitude (normal 0.01617 vs zero_correction 0.01469 rad
 mean; 0.02040 vs 0.01787 rad aggregate).  Freeze_gain (K_init gain + learned
-correction) is not better than K_init and has worse attitude, indicating the
-learned correction does not compensate the bias when paired with the initial
-gain.
+correction) shows **no material improvement** over K_init: outage 2D is
+slightly lower (173.80 vs 176.14 m mean; 183.80 vs 186.21 m aggregate),
+fully-aided 2D is equal (0.6917 vs 0.6918 m mean; 0.6919 m aggregate), and
+attitude is worse (0.03465 vs 0.03249 rad mean); this indicates the learned
+correction does not compensate the bias when paired with the initial gain.
 
 ### 2.3 120 s / 30 s in-distribution contrast (same seeds)
 
@@ -251,6 +259,14 @@ For fully-aided windows the open-loop residual prediction diverges from the
 closed-loop observed trajectory because measurement updates dominate, so it is
 not used to claim full-aided attribution.  The bias-residual norms/correlations
 and observed window errors are the primary fully-aided evidence.
+
+**Boundary convention for zero_held effective residual.** The outage-only hook
+zeroes the held correction for IMU propagation endpoints in `(lo, hi]`.  The
+`[120,180)` residual window therefore retains the t=120.0 pre-outage boundary
+sample in the zero_held effective-correction series (a tiny ~2.7e-5 m/s² accel
+RMS contribution).  Zero_held residual ratios are not used in this report's
+conclusions; any future ratio comparison should exclude t=120.0 or state the
+same boundary convention.
 
 ### 3.3 Learned gain vs K_init and descriptive MBKF gain
 
@@ -361,7 +377,7 @@ tracking; conventional 4/5; no gate-qualified real outage; no real-world claim).
 | H2 | Learned 9-state shell lacks bias states; policy cannot cancel per-run D029 bias | **Supported** | correction RMS 0.00145/2.8e-5 vs true bias 0.0229/2.35e-4; residual/true 1.025/1.066 vs conventional 0.639/0.804; correction effectively static; K_init/zero_correction structure |
 | H3 | Weak/static learned gain and attitude tracking, plus position-dominated objective/selection, contribute | **Supported** | gain std ~1e-6, attitude gain rows ~1e-3/7e-3, correction std ~5e-7; attitude growth +0.0174 rad vs conventional −0.0019; selection minima mismatch; attitude loss 4.5e-5 |
 | H4 | Held outage correction causes the outage loss | **Not supported** | normal−zero_held outage 2D mean −0.32 m (small help; range −1.37..+1.27); not the +13.5 m gap vs conventional |
-| H5 | Learned correction helps during fully aided | **Not supported / neutral-to-adverse for attitude** | normal vs zero_correction aided 2D 0.63967 vs 0.63969; attitude improved without correction (0.01617→0.01469 mean); K_init+learned correction (freeze_gain) not better than K_init |
+| H5 | Learned correction helps during fully aided | **Not supported / neutral-to-adverse for attitude** | normal vs zero_correction aided 2D 0.63967 vs 0.63969; attitude improved without correction (0.01617→0.01469 mean); K_init+learned correction (freeze_gain) shows no material improvement over K_init (outage 2D slightly lower, fully aided equal, attitude worse) |
 | H6 | Baseline deficiency explains the learned loss | **Not supported as a cause** | D032 NEES fails and high bias Q, yet conventional 26.29 vs learned 39.76 m outage and 0.215 vs 0.640 m aided; D038 unchanged baseline |
 | H7 | Implementation/leakage defect explains the negative result | **Refuted / not supported** | exact/no-hook reproduction; hook checks; 0 outage calls; hidden freeze; seed/hash isolation; 116 tests pass |
 

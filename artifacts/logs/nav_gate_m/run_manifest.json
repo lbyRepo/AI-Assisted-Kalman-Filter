@@ -57,8 +57,8 @@
       "sha256": "e81384512af0142c0363829b960fe69a9d579fba9b08c00c8d6202bbe7d4b083"
     },
     "artifacts/logs/nav_gate_m/matrix_stdout.log": {
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 1695,
+      "sha256": "5a59b52c467f8ba6ad1052f778a8a13cb33de5352c90c6736818942ac2cc6d56"
     },
     "artifacts/logs/nav_gate_m/pre_execution_manifest.json": {
       "bytes": 6338,
@@ -268,6 +268,7 @@
     "dirty": true
   },
   "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "maintenance_note": "Run manifest was generated at matrix completion; matrix_stdout.log was still open/buffered at that instant, so its entry was initially 0 bytes. That entry is refreshed here. final_manifest.json is the authoritative post-analysis manifest for all Gate M files.",
   "protocols": {
     "120_outage": {
       "length_s": 120.0,
@@ -288,6 +289,7 @@
       ]
     }
   },
+  "refreshed_utc": "2026-12-20T17:51:35Z",
   "seed_set": "primary",
   "seed_sets": {
     "primary": [

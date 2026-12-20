@@ -68,7 +68,7 @@
       "verdict": "Not supported."
     },
     {
-      "evidence": "Normal vs zero_correction aided 2D 0.63967 vs 0.63969 m; mean attitude 0.01617 vs 0.01469 rad; freeze_gain (K_init gain + learned correction) not better than K_init and has worse attitude. Learned gain alone helps versus K_init (0.692 -> 0.640 m).",
+      "evidence": "Normal vs zero_correction aided 2D 0.63967 vs 0.63969 m; mean attitude 0.01617 vs 0.01469 rad; freeze_gain (K_init gain + learned correction) shows no material improvement over K_init (outage 2D slightly lower 173.80 vs 176.14 m mean, fully aided equal 0.6917 vs 0.6918 m, attitude worse 0.03465 vs 0.03249 rad). Learned gain alone helps versus K_init (0.692 -> 0.640 m).",
       "id": "H5",
       "statement": "The learned policy correction helps during fully aided tracking.",
       "verdict": "Not supported; neutral for 2D and slightly adverse for attitude."
