@@ -821,3 +821,14 @@ task-5 immediately under Gate V conditions (30-D primary + D032 final; v0.6+D039
 after Gate V primary; original v0.5 results and NIS/NEES diagnostics reported; config/approval
 hashes recorded). No final-like runs occurred before D049 (critic confirmed). No further lead
 approval needed for Gate V execution.
+
+
+## Task-4 completed; Gate V started (2026-12-21 ~01:10)
+
+Critic marked task-4 COMPLETED (rev 7); task-5 unblocked. Verification instructed to claim task-5
+and start Gate V immediately under activated v0.6+D039, frozen 30-D primary/D032 final baseline,
+two-step fully-aided→outage gate, 50 paired trials, S1/S2 sensitivities (S3 omitted D044), D037-B
+only conditionally after primary, no tuning/31-D 50-pair/post-hoc changes, original v0.5 no-drift
+result reported, NIS/NEES diagnostics/baseline failure prominent, no learned covariance claim.
+Critic standing by to review Gate V results and Gate M mechanism; no further lead approval needed
+for Gate V execution. Awaiting verification start/completion report.
