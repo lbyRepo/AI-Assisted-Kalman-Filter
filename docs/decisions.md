@@ -964,3 +964,15 @@ hashes unchanged. Conditions: reproduction gate first (40.85/9.43/186.21/29.27/0
 outage, hidden freeze/correction resumption, wrappers for all matrix variants, same-seed
 conventional, optional 9004–9008 only, D050 framing, no verification seeds/50-pair/31-D/tuning/
 retraining/primary reruns.
+
+**D054 critic final pre-execution approval (2026-12-21).** Critic re-verified addendum v2 SHA
+e82f17c4… (v2 adds §3.1 hook/test hashes and §6 authorization state; substantive protocol unchanged
+from v1), hook in `src/dlkf/nav/runners.py` SHA 39adf1c1…, tests `tests/test_nav_learned.py` SHA
+78fa1401…, nav test log ef4ac124… (73 passed), full `pytest tests` 116 passed (73 nav incl. 2 new
+hook tests + 43 AI); plan/frozen-analysis/initial.pt unchanged; no config/checkpoint/verification/
+AI edits. Gate M execution authorized. Conditions: commit addendum+hash record+hook+tests+task-6
+runner; exact code-scope hashes; reproduction gate first + no-hook dev replay; hook 300 s (120,180)/
+120 s (60,90), zeroed counts 3000/1500, 0 outage calls, hidden freeze/correction resumption;
+same-seed conventional 9601–9606; zero_held in matrix; 120/30 contrast; optional 9004–9008;
+quantifications; artifacts/logs/nav_gate_m/ DIAGNOSTIC + manifest; no verification seeds/primary/
+50-pair/31-D/retraining/tuning; D050 framing; mechanism report for critic audit/final review.

@@ -1063,3 +1063,18 @@ matrix/seed set (reproduction gate first; 300 s (120,180)/120 s (60,90); counts 
 seed conventional; optional 9004–9008; D050 framing; no verification seeds/50-pair/31-D/tuning/
 retraining/primary reruns). Critic audits Gate M evidence/mechanism + final report. Gate V accepted
 (D053).
+
+
+## Critic final Gate M pre-execution approval; execution authorized (2026-12-21 ~01:35)
+
+Critic re-verified addendum v2 e82f17c4… (substantive protocol unchanged from v1), hook runners.py
+39adf1c1…, tests 78fa1401…, nav log 73 passed, full pytest 116 passed; plan/frozen-analysis/
+initial.pt unchanged; no config/checkpoint/verification/AI edits. Nav-engineer instructed to
+commit addendum/hash/hook/tests/task-6 runner and execute Gate M now under confirmed conditions
+(reproduction gate first; no-hook dev replay; 300 s (120,180)/120 s (60,90); zeroed counts
+3000/1500; 0 outage calls; hidden freeze/correction resumption; learned_normal/K_init/
+freeze_gain/zero_correction/zero_held_correction_at_outage/zero_policy/conventional; same-seed
+conventional 9601–9606; 120/30 contrast; optional 9004–9008; full quantifications; outputs
+artifacts/logs/nav_gate_m/ DIAGNOSTIC + manifest; no verification seeds/primary/50-pair/31-D/
+retraining/tuning/edits after first run; D050 framing). Critic to audit Gate M evidence/mechanism
+and final report claims; final report nav+AI test count to be updated to 116; Gate V accepted.
