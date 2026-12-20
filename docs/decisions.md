@@ -611,3 +611,13 @@ ablation (seed 9601, 300 s): full 41.397, step-only 41.105, no-step 7.151, model
 verification seeds/real-pilot/DNN data used. The fallback (diagnostic-gate v0.6 amendment with
 D032 frozen and NEES failure preserved) is pending lead confirmation; no config/criterion change
 has been made.
+
+**D038 fallback confirmed (lead, 2026-12-21).** D032 remains the frozen final conventional
+baseline; no further Q/R/P0 regrids. D038 remains a failed pre-registered tuning attempt (tuning
+only, no validation) with full evidence preserved and the step-bias/no-defect finding. Protocol
+v0.6 is authorized for critic review: Gate V admissibility by tracking/no-divergence/no-drift for
+both filters; NIS/NEES retained as mandatory conventional-MBKF diagnostics across seeds and
+window lengths (no covariance/NEES claim for the learned filter; original NEES failure/thresholds
+prominent). The D039 no-drift equivalence wording remains separate and inactive until critic+lead
+approval before the formal 50-run. Gate V waits for critic review and Gate C. No verification
+seeds or DNN results were used for D038.

@@ -157,7 +157,14 @@ critical findings.
   effect-size and CI criteria is statistically and practically appropriate, and any clarification
   would require a documented pre-registered amendment before the 50-run verification with
   critic/lead review, not after seeing final results. Preserve the original numbers.
-- D038: audit the full D032→D038 baseline-consistency process. The dev-seed D032 NEES failure and
+- D038 (final failure/fallback): the pre-registered D038 tuning failed (no candidate met
+  NIS+NEES, validation not run), D032 is confirmed as the frozen final baseline, and protocol
+  v0.6 is submitted for critic review with Gate V admissibility by tracking/no-divergence/no-drift
+  for both filters and NIS/NEES as mandatory conventional diagnostics (no learned covariance
+  claim; original NEES failure and D038 evidence prominent). D039 equivalence remains separate/
+  inactive pending critic+lead approval before the formal 50-run. Audit the pre-registration,
+  no-validation stop, design/fairness evidence, no implementation-defect conclusion, preserved
+  D032 evidence, and the v0.6 approval gating. Audit the full D032→D038 baseline-consistency process or superseded? The dev-seed D032 NEES failure and
   original thresholds must be preserved. Verify the pre-registered D038 grid, selection/tie-break,
   tuning/validation dev seeds, 300 s fully-aided NIS+NEES bands and outage-fairness tolerance were
   fixed before running; no verification seeds/real-pilot/DNN data used; 15-state architecture

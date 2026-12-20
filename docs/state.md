@@ -422,3 +422,15 @@ Conservative Q also degrades outage (×10 mean 21.53 m vs incumbent 14.69 m). No
 defect (step-only 41.105/no-step 7.151). Evidence artifacts/logs/nav_d038_tuning.json. Option (2)
 fallback (D032 frozen, NEES failure preserved, diagnostic-gate v0.6 amendment for critic/lead
 review) is pending lead confirmation. No final DNN runs; 30-D ablation still running.
+
+
+## D038 fallback confirmed (lead, 2026-12-21)
+
+D032 is the frozen final conventional baseline (SHA 62ef439f...); no further regrids. D038 remains
+a failed pre-registered tuning attempt (no validation) with evidence and no-defect/step-bias
+finding preserved. Protocol v0.6 authorized for critic review: Gate V admissibility by
+tracking/no-divergence/no-drift for both filters; NIS/NEES as mandatory conventional-MBKF
+diagnostics across seeds/window lengths (no learned covariance claim; original NEES failure and
+D038 evidence prominent). D039 equivalence wording remains separate/inactive until critic+lead
+approval before the formal 50-run. Live protocol v0.5 remains; Gate V waits critic review and
+Gate C. Gate A certification still follows task-7 only; 30-D ablation still running at last check.
