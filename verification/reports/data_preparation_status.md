@@ -1,15 +1,17 @@
 # Data-preparation status — verification-engineer
 
 Date: 2026-12-21 (Asia/Singapore), late update. Phase: data-only pre-work after Gate N and the
-certified D029 addendum; **Gate A evidence delivered and awaiting orchestrator certification**
-(30-D primary per D040), and Gate C not yet created. **Protocol v0.5 is the current accepted
+certified D029 addendum; **Gate A CERTIFIED (2026-12-21; 30-D primary per D040; evidence
+`docs/reports/gate_a_certification.md`)** and Gate C active (critic audit in progress; no final
+runs yet). **Protocol v0.5 is the current accepted
 protocol** (SHA-256 66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8); v0.4
 snapshot/hash preserved. **D038 failed at its pre-registered tuning stage and is closed; D032
 remains the final frozen baseline** (SHA-256 `62ef439f…`; configs unchanged; no validation run).
 **D040 freezes the 30-D checkpoint (SHA-256 `611d1e98…`) as the primary learned verification
 checkpoint; 31-D (`1042e59d…`) is reported only as an ablation/sensitivity, with no separate
-31-D 50-pair run; D006 is superseded for verification.** The v0.6 draft is **authorized for
-critic review but not accepted/in force**; it includes D036 split reporting/early smoke, D037
+31-D 50-pair run; D006 is superseded for verification.** The v0.6 acceptance target is
+**frozen for critic review (D041; `V06_critic_review_1c4f8064.md`, SHA-256 `1c4f8064…`) but not
+accepted/in force**; it includes D036 split reporting/early smoke, D037
 A/B, D038 failure/D032 final and the fallback diagnostic-gate amendment (tracking/no-divergence/
 no-drift admissibility for both filters; conventional-MBKF NIS/NEES mandatory diagnostics;
 original NEES failure/thresholds and D038 evidence preserved), D040 30-D primary, and the D039
@@ -192,8 +194,8 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
 
 ## 8. Open items / blockers
 
-- Gate A evidence has been delivered and awaits orchestrator certification (D040: Gate A
-  certification uses the 30-D primary checkpoint); Gate C has not yet been created; no final
+- **Gate A certified 2026-12-21** (30-D primary checkpoint; 31-D ablation; evidence
+  `docs/reports/gate_a_certification.md`); **Gate C active** (critic audit in progress); no final
   DNN/outage comparison has been run.
 - D040 freezes the primary 30-D checkpoint: `artifacts/checkpoints/ai/pilot_30d/best.pt` SHA-256
   `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779` (config hash `c220cb95…`;
@@ -244,10 +246,10 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
     learned IMU correction/gain adaptation helps on out-of-distribution trials; it cannot support
     the paper's claims or paper-scale conclusions. Simulation remains the primary claim but is
     pilot-scale; the critic audits training sufficiency.
-- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes (zero policy bit-identical; in-progress 31-D pilot checkpoint max metric diff ~3.7e-14, historical). Default final batch size 10; final cross-check to be repeated with the frozen primary 30-D checkpoint (D040).
+- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes. Frozen primary 30-D cross-check (dev pairs 9001:9301, 9002:9302; B=2 vs B=1): fully-aided max numeric diff 1.19e-15 / figdata 7.11e-15; outage max numeric 2.58e-14 / figdata 1.07e-14; comparison `artifacts/verification/batch_crosscheck/primary30d_b2_vs_b1.json` (pass=true). Historical 31-D in-progress check retained. Final 50-pair runs still wait for Gate C acceptance and protocol/approval activation.
 - **Protocol v0.5** (live `verification/protocol.md`, SHA-256 `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`) was accepted by the orchestrator; v0.4 snapshot/hash preserved. No seed/window/threshold changed.
-- **Gate status:** Gate A evidence delivered and awaiting orchestrator certification (30-D
-  primary per D040); Gate C not yet created. **D038 failed and is closed; D032 is final.**
+- **Gate status:** **Gate A certified 2026-12-21** (30-D primary per D040); **Gate C active**
+  (critic audit in progress). **D038 failed and is closed; D032 is final.**
   No final DNN comparisons until Gate A certification, Gate C acceptance, v0.6 acceptance and
   the frozen primary 30-D checkpoint. v0.6 is authorized for critic review, not accepted; live
   protocol remains v0.5.

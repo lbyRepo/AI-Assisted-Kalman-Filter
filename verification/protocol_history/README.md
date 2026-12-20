@@ -60,3 +60,20 @@ D006's 31-D-primary arrangement is superseded by D040 for verification.
   equivalence.
 - `verification/reports/data_preparation_status.md` — data-gate status and late updates.
 - `verification/reports/final_run_plan.md` — post-Gate A/C/v0.6 commands and conditional guards.
+
+
+## Gate A certification and v0.6 target freeze (2026-12-21)
+
+- **Gate A certified** 2026-12-21 with the frozen primary 30-D checkpoint (SHA-256
+  `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`) and 31-D as a reported
+  ablation/sensitivity only (SHA-256 `1042e59d…`; no separate 31-D 50-pair run). Evidence:
+  `docs/reports/gate_a_certification.md`; D040/D006 superseded for verification.
+- **D041:** the single Gate C acceptance target is
+  `verification/protocol_drafts/V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`;
+  `protocol_v0.6_draft.md` byte-identical). The frozen target predates Gate A certification in
+  its status line; approval metadata will reference Gate A certification with no technical
+  content change. No edits to the target after freeze without a documented decision + critic
+  recheck.
+- **Live accepted protocol remains v0.5** (SHA-256 `66a56262…`); v0.6 is not accepted. D039 is
+  separate and inactive. **Gate C is active** (critic audit); no final 50-pair or real-pilot
+  outage runs until Gate C acceptance.

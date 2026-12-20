@@ -1,7 +1,8 @@
 # v0.6 diagnostic-gate and D039 approval guards — implementation note for critic review
 
 Date: 2026-12-21. Owner: verification-engineer. Status: **both amendments inactive**; live accepted
-protocol is v0.5 (SHA-256 `66a56262…`); no final 50-pair/DNN runs.
+protocol is v0.5 (SHA-256 `66a56262…`); **Gate A certified 2026-12-21; Gate C active; v0.6 target
+frozen (D041); no final 50-pair/DNN runs.**
 
 ## Current defaults
 

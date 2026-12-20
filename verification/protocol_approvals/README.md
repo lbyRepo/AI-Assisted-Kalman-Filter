@@ -2,7 +2,10 @@
 
 This directory holds formal approval records for protocol amendments that gate final verification
 runs. **No D039 or v0.6 approval record exists yet.** The default gate remains the accepted v0.5
-protocol (stronger fully-aided NIS/NEES gate and v0.5 no-drift criterion).
+protocol (stronger fully-aided NIS/NEES gate and v0.5 no-drift criterion). **Gate A is certified
+(2026-12-21; 30-D primary); the v0.6 acceptance target is frozen at
+`V06_critic_review_1c4f8064.md` (D041) and is under Gate C/critic review; live protocol remains
+v0.5. Approval metadata will reference `docs/reports/gate_a_certification.md`.**
 
 ## D039 no-drift equivalence amendment (v0.6 §4.12)
 

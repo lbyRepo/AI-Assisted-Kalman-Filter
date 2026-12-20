@@ -1,8 +1,9 @@
 # Final Gate V run plan (after critic/Gate C, v0.6 acceptance and primary 30-D checkpoint freeze; NO runs yet)
 
-Status: preparation only. **Do not execute final 50-pair/DNN or real-pilot outage runs while Gate A
-is uncertified, Gate C is not accepted, the frozen primary 30-D checkpoint is not available, or
-v0.6 is not accepted.** D038 failed at its pre-registered tuning stage; **D032 remains the final
+Status: preparation only. **Gate A is CERTIFIED (2026-12-21; 30-D primary, 31-D
+ablation/sensitivity). Do not execute final 50-pair/DNN or real-pilot outage runs while Gate C is
+not accepted, v0.6 is not accepted, or the protocol/approval activation is incomplete.** The
+frozen primary 30-D checkpoint is available; the v0.6 acceptance target is frozen (D041). D038 failed at its pre-registered tuning stage; **D032 remains the final
 frozen baseline**. **D040: the 30-D checkpoint is the frozen primary learned checkpoint; 31-D is
 reported as an ablation/sensitivity only, with no separate 31-D 50-pair run.** The live accepted protocol is v0.5 (SHA-256
 `66a56262…`); the v0.6 draft is authorized for critic review but is **not accepted/in force**.
@@ -10,7 +11,10 @@ D039 (§4.12) is separate and inactive. No final results exist.
 
 ## Preconditions and freezes (record before any run)
 
-1. **Gate A certified**; **Gate C accepted** with no unresolved critical findings.
+1. **Gate A certified (done, 2026-12-21)**; **Gate C accepted** with no unresolved critical
+   findings. The v0.6 acceptance target is frozen at
+   `verification/protocol_drafts/V06_critic_review_1c4f8064.md` (D041); no target edits after
+   freeze without a documented decision + critic recheck.
 2. **Frozen primary 30-D checkpoint (D040)** path and SHA-256:
    `artifacts/checkpoints/ai/pilot_30d/best.pt` SHA-256
    `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`; AI config hash
@@ -76,7 +80,10 @@ python3 verification/scripts/check_batch_equivalence.py \
   --out artifacts/verification/batch_crosscheck/final_ckpt_outage_b2_vs_b1.json
 ```
 
-Confirm floating-point equivalence; this is a dev runner check, not a verification result.
+The dev cross-check with the frozen primary 30-D checkpoint was already run (dev pairs
+9001:9301, 9002:9302; B=2 vs B=1; fully-aided max numeric 1.19e-15, outage 2.58e-14; pass=true) —
+see `verification/reports/batch_runner_crosscheck.md`. It is a dev runner check, not a
+verification result; re-run only if the frozen checkpoint changes.
 
 ## 2. Simulation primary — fully-aided 50-pair gate (no outage; primary 30-D model)
 

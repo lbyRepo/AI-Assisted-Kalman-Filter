@@ -517,3 +517,14 @@ runner defaults v0.5, refuses unapproved v0.6/equivalence; final 50-pair runs re
 primary. Sent to critic for Gate C; no target edits after freeze without documented decision +
 critic recheck. D040 relabel complete across AI/nav/verification/state (historical/initial-plan
 mentions retained). Gate A certified; task-3 complete; Gate C active; no final runs.
+
+
+## Dev-only 30-D batch cross-check (verification, 2026-12-21)
+
+Frozen 30-D primary checkpoint cross-checked B=2 vs B=1 on dev pairs 9001:9301 and 9002:9302
+(both fully-aided and outage modes, no verification seeds): numeric max diff ≤2.6e-14;
+figdata max diff ≤7.1e-15. Evidence: artifacts/verification/batch_primary30d_b{2,1}/,
+artifacts/verification/batch_crosscheck/primary30d_b2_vs_b1.json,
+verification/reports/batch_runner_crosscheck.md. No final 50-pair/real-pilot outage runs.
+Frozen v0.6 target untouched; live v0.5; flags false; 50 verification tests pass. Gate C
+active; critic auditing. data_preparation_status now records Gate A certified and D041.
