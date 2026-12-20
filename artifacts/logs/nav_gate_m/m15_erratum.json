@@ -1,0 +1,59 @@
+{
+  "artifact": "Gate M m-15 metadata corrections and original discrepancy record",
+  "code_scope_commit": "fae7ccc",
+  "commits": {
+    "code_scope": "fae7ccc",
+    "evidence": "235cec7",
+    "m15_corrections": "87ad704",
+    "m15_errata_finalisation": "to be recorded in delivery message; report/verdicts/run_manifest/erratum and refreshed final_manifest are in the final commits.",
+    "m15_manifest_refresh_before_errata": "669e646"
+  },
+  "corrections_applied": [
+    "run_manifest.json: refreshed matrix_stdout.log entry to actual 1695 bytes / 5a59b52c... and added maintenance_note; original discrepancy preserved here.",
+    "docs/nav_gate_m_mechanism.md: changed H5/freeze_gain wording to 'no material improvement' (outage 2D slightly lower 173.80 vs 176.14 m mean; fully aided equal 0.6917 vs 0.6918 m mean; attitude worse 0.03465 vs 0.03249 rad).",
+    "docs/nav_gate_m_mechanism.md \u00a72: added mean-vs-aggregate reporting convention footnote.",
+    "docs/nav_gate_m_mechanism.md \u00a73: added optional zero_held t=120.0 boundary convention note (hook zeroes propagation endpoints in (lo,hi]).",
+    "docs/nav_gate_m_mechanism.md \u00a78: added scripts/nav_gate_m_analyze.py SHA-256 and this errata reference.",
+    "mechanism_verdicts.json: aligned H5 evidence wording with the report.",
+    "final_manifest.json: refreshed after corrections and includes updated report/verdicts/run_manifest/erratum hashes and analyzer SHA."
+  ],
+  "created_utc": "2026-12-20T17:52:06Z",
+  "diagnostic_not_gate_v": true,
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "new_hashes": {
+    "analyze_script": "4cbfa8f42984d9dc47551220a4f9f215b390e863174c0844b71239c607bc8e2c",
+    "mechanism_evidence_unchanged": "53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449",
+    "report": "f8741b11e14956a29daa5688dadc8537110a27021ac1aeb673adb5106985fa40",
+    "run_manifest": "3d4c7d3dfa5487ea0fe56a037d335f0dd9f847df08a82cab7c735d0adfe017e2",
+    "verdicts": "3fb603e5a1fbd2ae577f2d02218f6620f4411a1b064058b3b4218abc725553d6"
+  },
+  "no_reruns": true,
+  "note": "m-16 final-report fairness/clarity edits and critic Gate M audit/closure records are orchestrator/critic-owned and outside this nav errata record.",
+  "original_metadata_hashes_before_m15": {
+    "final_manifest": "dd07e8888cc7ed2250c391773e1877201b1a789cd133f49e835ab2dfa39ca7cc",
+    "report": "5a81489e968b7feebe4020ef2d5aab3b4937c69bcc2d28ce52c37511d33ba540",
+    "run_manifest": "82ecfeb89f252daee059c1c8fe693ceaab49ede40a8b19524fa32ebea74da79f",
+    "verdicts": "9c3275ecde4e55222179adeeb3d20acf8f3928a13a8714cf82d4e8e8bc552f68"
+  },
+  "original_run_manifest": {
+    "actual_matrix_stdout": {
+      "bytes": 1695,
+      "sha256": "5a59b52c467f8ba6ad1052f778a8a13cb33de5352c90c6736818942ac2cc6d56"
+    },
+    "explanation": "run_manifest.json was generated at matrix completion while matrix_stdout.log was still open/buffered; final_manifest.json recorded the actual hash.",
+    "recorded_at_commit": "235cec7",
+    "run_manifest_sha256_at_235cec7": "82ecfeb89f252daee059c1c8fe693ceaab49ede40a8b19524fa32ebea74da79f",
+    "stale_entry_path": "artifacts/logs/nav_gate_m/matrix_stdout.log",
+    "stale_entry_recorded": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "purpose": "Preserve the original run_manifest stdout-hash discrepancy and record the m-15 metadata-only corrections. No reruns, no result/raw/hook/code/checkpoint/config/primary changes.",
+  "unchanged_files": {
+    "artifacts/logs/nav_gate_m/mechanism_evidence.json": "53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449",
+    "docs/nav_gate_m_task6_protocol_addendum.md": "e82f17c449cf291ee121f61031504a8048b14b48922825796ba2eb863f2752d0",
+    "src/dlkf/nav/runners.py": "39adf1c11bcda3920dc2fe2f2d463e6dee9662895f79e03295e0b0d2772cdf2d",
+    "tests/test_nav_learned.py": "78fa140178ecaa1d3cff5dabaaed886f92f075173319582183bb1e6ca1baf79b"
+  }
+}

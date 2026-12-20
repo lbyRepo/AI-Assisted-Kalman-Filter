@@ -492,6 +492,18 @@ The fully-aided deficit is not merely a horizon effect and not an outlier:
   (hook tests), `scripts/nav_gate_m_policies.py`,
   `scripts/nav_gate_m_metrics.py`, `scripts/nav_gate_m_run.py`,
   `scripts/nav_gate_m_analyze.py`, `scripts/nav_gate_m_selftest.py`.
+  `scripts/nav_gate_m_analyze.py` SHA-256
+  `4cbfa8f42984d9dc47551220a4f9f215b390e863174c0844b71239c607bc8e2c`.
+
+**m-15 metadata corrections.** After the critic audit, metadata-only
+corrections were applied without reruns or result changes: the
+`run_manifest.json` `matrix_stdout.log` 0-byte entry was corrected and the
+original discrepancy recorded in `artifacts/logs/nav_gate_m/m15_erratum.json`;
+the H5/freeze_gain wording was changed to “no material improvement” (outage 2D
+slightly lower, fully aided equal, attitude worse); the mean-vs-aggregate
+convention footnote and the optional zero_held t=120 boundary convention note
+were added.  Raw data, `mechanism_evidence.json`, the hook, addendum,
+checkpoints, configs, and all primary/real-pilot results are unchanged.
 
 All Gate M outputs are labelled **DIAGNOSTIC — NOT GATE V** and were written
 only under `artifacts/logs/nav_gate_m/` (plus this report).  Gate V evidence,
