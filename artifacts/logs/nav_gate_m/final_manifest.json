@@ -3,8 +3,10 @@
   "authorization": "D051/D052/D054; lead task-6 assignment and execution authorization; critic pre-execution approval of addendum v2 e82f17c4... and hook/tests; critic final pre-execution approval.",
   "code_scope_commit": "fae7ccc",
   "code_scope_commit_note": "Hook, tests, addendum v2, protocol hash record, policy/metrics/run/selftest scripts committed at fae7ccc before first official Gate M run. Analysis script/report/evidence were produced afterwards; no hook/addendum/definition edits after first run.",
-  "created_utc": "2026-12-20T17:48:37Z",
+  "created_utc": "2026-12-20T17:48:57Z",
   "diagnostic_not_gate_v": true,
+  "evidence_commit": "235cec7",
+  "evidence_commit_note": "Commit containing raw diagnostic matrix, reproduction gate, analyzer, mechanism evidence, verdicts, final report and pre-refresh final manifest.",
   "files": {
     "artifacts/checkpoints/ai/pilot_30d/best.pt": {
       "bytes": 17235785,
@@ -335,7 +337,7 @@
     "note": "Gate V primary and real-pilot evidence were not rerun or modified.",
     "paired_mean_difference_m": 16.18931956759607
   },
-  "git_head_at_manifest_creation": "7ca5dd7f920640b7b6546eb874849dbb0963cf54",
+  "git_head_at_manifest_creation": "235cec7",
   "git_status_short": [
     "?? artifacts/logs/nav_gate_m/datasets__120_outage.meta.json",
     "?? artifacts/logs/nav_gate_m/datasets__120_outage.npz",
@@ -359,6 +361,7 @@
     "?? docs/nav_gate_m_mechanism.md",
     "?? scripts/nav_gate_m_analyze.py"
   ],
+  "git_status_short_excluding_this_manifest": [],
   "hashes_of_key_files": {
     "artifacts/logs/nav_gate_m/mechanism_evidence.json": "53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449",
     "artifacts/logs/nav_gate_m/mechanism_verdicts.json": "9c3275ecde4e55222179adeeb3d20acf8f3928a13a8714cf82d4e8e8bc552f68",
