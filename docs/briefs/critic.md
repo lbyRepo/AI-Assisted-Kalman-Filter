@@ -138,6 +138,13 @@ critical findings.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.
+- D037: verify no gate-qualified real-pilot outage analysis is claimed under the current
+  protocol; the real fully-aided result is reported as tracking-pass + consistency-fail. For the
+  authorized exploratory (B) path, verify it occurs only after Gate C + critic approval, uses the
+  frozen D032 baseline/D031 R/frozen AI checkpoint with no tuning, freezes sequence/window/outage
+  selection before running, is clearly non-gate-qualified and excluded from the primary claim,
+  and that the learned filter first passes its own real tracking-only fully-aided thresholds.
+  Verify the protocol amendment is recorded before the exploratory run.
 - Learned filter must pass fully-aided checks before outage interpretation; verify the gate was
   enforced.
 - Paper-scale vs achieved-scale claims.

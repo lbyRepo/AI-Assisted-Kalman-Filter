@@ -142,3 +142,13 @@ tuning. Read `AGENTS.md` and keep the protocol consistent with its role/ownershi
   metrics tables (CSV/JSON), plots/figure data, `verification/reports/verification_report.md`
   (exact commands/seeds/configs/results/limitations).
 - Concise Gate V report to the orchestrator, including any failures and unresolved issues.
+   preconditions (both filters), not gate-qualified; Gate V primary simulation may proceed once
+   Gate A/C are complete. No final DNN outage comparisons before Gate C.
+   D037 (lead final): under the current protocol there is NO gate-qualified real-pilot outage
+   analysis; record the fully-aided real result as tracking-pass + consistency-fail. An
+   exploratory (B) analysis is authorized only after Gate C + critic approval, using frozen D032
+   baseline/D031 R/frozen AI checkpoint, with sequence/window/outage selection frozen before the
+   run, no tuning, prominent correlated-reference/pilot-scale caveats, and no Gate V-qualified or
+   primary-claim status. The learned filter must pass its own real tracking-only fully-aided
+   thresholds before any exploratory outage comparison. Record the protocol amendment (v0.6)
+   before running. Simulation 50-pair remains primary.

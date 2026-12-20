@@ -302,3 +302,18 @@ suspected implementation defects to nav-engineer/critic. Gate V primary simulati
 once Gate A/C are complete; real-data conclusions are partial. Any real-pilot outage analysis is
 at most a clearly labelled partial/exploratory integration check after tracking-only preconditions
 (both filters), not gate-qualified; critic audits. No final DNN outage comparisons before Gate C.
+
+
+## D037 real-pilot exploratory path (lead, 2026-12-20)
+
+Gate-qualified status: NO real-pilot outage analysis under the current protocol. The real
+fully-aided result is recorded as tracking pass + pre-registered consistency failure (NIS 2.94;
+9-D PVA NEES 112.8; tracking 2D 0.119 m / 3D 0.203 m / velocity 0.043 m/s / attitude 0.0325 rad on
+the labelled zero-policy smoke; to be re-reported with the frozen checkpoint and learned filter).
+(A) is the gate-qualified status. (B) is authorized only as an explicitly non-gate-qualified
+exploratory secondary analysis after Gate C + critic approval, using frozen D032 baseline, D031
+R and frozen AI checkpoint, with frozen sequence/window/outage selection, no tuning, and
+correlated-reference/pilot-scale caveats; it is not primary or Gate V-qualified. The learned
+filter must pass the real tracking-only fully-aided thresholds before any exploratory outage
+comparison; the conventional consistency failure does not waive that. Protocol amendment must be
+recorded before running (v0.6). Simulation 50-pair remains primary.

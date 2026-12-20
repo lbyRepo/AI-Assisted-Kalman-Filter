@@ -478,3 +478,23 @@ directed:
   No final DNN outage comparisons before Gate C (D019/D034).
 The critic must audit D036 explicitly, including the split reporting, no tuning, the preserved
 earlier smoke numbers, the cause investigation, and the partial/exploratory labelling.
+
+## D037 — Real-pilot outcome: gate-qualified no, exploratory (B) after Gate C only
+2026-12-20. Status: Accepted (lead final decision).
+- **Gate-qualified status (A):** under the current protocol there is NO gate-qualified real-pilot
+  outage analysis. The gate-qualified real fully-aided result is recorded as: tracking passes
+  (2D 0.119 m, 3D 0.203 m, velocity 0.043 m/s, attitude 0.0325 rad on the labelled zero-policy
+  smoke; to be re-reported with the frozen checkpoint), while the pre-registered consistency
+  checks fail (NIS 2.94; 9-D PVA NEES 112.8). A tracking pass is not a consistent-filter pass.
+- **Exploratory path (B):** authorized only as an explicitly non-gate-qualified exploratory
+  secondary analysis, and only after Gate C with critic approval. It must use the frozen D032
+  baseline, D031 R/stream and the frozen AI pilot-scale checkpoint; no R/Q/model tuning and no
+  threshold/seed changes now. The sequence/window/outage selection must be frozen and recorded
+  before the exploratory run. Keep the correlated-reference and pilot-scale caveats prominent.
+  It is not part of the primary claim and must not be titled Gate V-qualified.
+- The learned filter must still pass the tracking-only fully-aided thresholds on real data before
+  any exploratory outage comparison; the conventional baseline's consistency failure does not
+  waive the learned-filter tracking check. The 50-pair simulation remains the primary claim.
+- Record this as a protocol amendment/decision before running (verification protocol amendment
+  v0.6, preserving the prior failed consistency numbers in protocol history). Critic audits this
+  decision and the exploratory pre-registration before the exploratory run.
