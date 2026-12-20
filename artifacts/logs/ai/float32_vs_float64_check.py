@@ -40,7 +40,7 @@ def run(dtype, K):
     res = run_learned(imu, ds.dt_imu, gnss, valid, None, policy, state, None, fc,
                       ds.reference, t_imu=torch.as_tensor(ds.t_imu),
                       t_gnss=torch.as_tensor(ds.t_gnss), P_init=None, store_features=False)
-    err = (res.p_ned[0] - truth).detach()
+    err = (truth - res.p_ned[0]).detach()  # frozen e = true - estimate
     return {
         "mean_squared_position_error_m2": float((err ** 2).mean().item()),
         "final_position_error_ned_m": [float(x) for x in err[-1]],
@@ -51,6 +51,8 @@ def run(dtype, K):
 out = {
     "question": "Is CPU float32 numerically equivalent to the CPU float64 navigation reference for training?",
     "answer": "No. Training/inference uses CPU float64 only.",
+    "sign_convention": "e = true - estimate (contracts §3, D003, verification §4.4; M-1 corrected)",
+    "errata_M1_archive": "artifacts/logs/ai/errata_M1_estimate_minus_truth/ (original estimate-truth outputs)",
     "setup": {
         "sim_config": "configs/ai_sim_train.yaml (ADIS16465 + D029 stress draw), duration 20 s, start 0, no outage",
         "trial_seed": 3001, "geometry_seed": 1001, "filter_config": "configs/nav_learned.yaml, track_covariance false",

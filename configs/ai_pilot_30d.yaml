@@ -1,7 +1,7 @@
-# 30-D ablation pilot (CNN bypassed; features only as the 30-D LSTM input).
-# Same data/seed/training protocol as configs/ai_pilot_31d.yaml; NOT paper scale
-# (the paper's own text/figure use a 30-D LSTM input, while the primary 31-D
-# input is our approved implementation extension D006).
+# 30-D paper-consistent PRIMARY pilot (D040; CNN bypassed; features only as the
+# 30-D LSTM input).  Same data/seed/training protocol as configs/ai_pilot_31d.yaml;
+# NOT paper scale.  D040 (supersedes D006) designates this 30-D model as the
+# primary verification candidate; 31-D is the reported ablation/sensitivity only.
 name: ai_pilot_30d
 run_id: pilot_30d
 model:

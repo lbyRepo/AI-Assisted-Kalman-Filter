@@ -2,6 +2,9 @@
 
 Validation seeds 9601-9606 / 9701-9706 only (9000-9999); never verification seeds.
 This script is analysis evidence, not training; it does not modify the model or data.
+Errors/slopes use the frozen convention e = true - estimate (contracts §3, D003,
+verification §4.4).  Original estimate-truth outputs are archived under
+artifacts/logs/ai/errata_M1_estimate_minus_truth/ (M-1 erratum).
 """
 import hashlib
 import json
@@ -81,8 +84,8 @@ def summarize_gate_analog(policy, pool, geom, trial):
     t = gather_batch(pool, list(range(len(pool))), length_s=300.0)["t_imu"]
     mask = t >= 60.0
     base, res = run_pool(policy, pool, 300.0, None)
-    p_err = res.p_ned - base["truth_p"]
-    v_err = res.v_ned - base["truth_v"]
+    p_err = base["truth_p"] - res.p_ned  # frozen e = true - estimate
+    v_err = base["truth_v"] - res.v_ned
     ang = geodesic_attitude_angle(base["truth_q"], res.q_nb)
     m = mask
     out = {
@@ -129,8 +132,8 @@ def summarize_gate_analog(policy, pool, geom, trial):
 def summarize_outage_300(policy, pool):
     batch, res = run_pool(policy, pool, 300.0, [[120.0, 180.0]])
     t = batch["t_imu"]
-    p_err = res.p_ned - batch["truth_p"]
-    v_err = res.v_ned - batch["truth_v"]
+    p_err = batch["truth_p"] - res.p_ned  # frozen e = true - estimate
+    v_err = batch["truth_v"] - res.v_ned
     ang = geodesic_attitude_angle(batch["truth_q"], res.q_nb)
     out_m = (t >= 120.0) & (t < 180.0)
     pre_m = (t >= 60.0) & (t < 120.0)
@@ -189,6 +192,8 @@ def main():
     )
     result = {
         "run": "pilot_31d",
+        "sign_convention": "e = true - estimate (contracts §3, D003, verification §4.4; M-1 corrected)",
+        "errata_M1_archive": "artifacts/logs/ai/errata_M1_estimate_minus_truth/ (original estimate-truth outputs)",
         "validation_seeds": {"geometry": list(map(int, geom)), "trial": list(map(int, trial))},
         "policies": {},
     }
@@ -207,8 +212,8 @@ def main():
         # 120 s validation protocol with 30 s outage; burn-in variants
         batch120, res120 = run_pool(policy, pools[120.0], 120.0, [[60.0, 90.0]])
         t120 = batch120["t_imu"]
-        p_err = res120.p_ned - batch120["truth_p"]
-        v_err = res120.v_ned - batch120["truth_v"]
+        p_err = batch120["truth_p"] - res120.p_ned  # frozen e = true - estimate
+        v_err = batch120["truth_v"] - res120.v_ned
         ang = geodesic_attitude_angle(batch120["truth_q"], res120.q_nb)
         masks120 = {
             "all_0_120": torch.ones_like(t120, dtype=torch.bool),

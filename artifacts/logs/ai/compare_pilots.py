@@ -10,6 +10,10 @@ Reads the two pilot runs (same data seeds/protocol) and computes:
 No verification seed is used.  The six validation seeds were also used for model
 selection for both runs, so the paired comparison is pilot/exploratory, not an
 independent architecture test.
+
+Errors use the frozen convention e = true - estimate (contracts §3, D003,
+verification §4.4); M-1 corrected.  No signed slope/error is computed here; the
+comparison metrics are loss/RMS (sign-invariant).
 """
 import hashlib
 import json
@@ -75,8 +79,8 @@ def validation_per_seed(cfg, ckpt_path: Path):
     policy.eval()
     with torch.no_grad():
         res = run_batch(policy, batch, fc, outage_intervals=outage, stride_s=stride)
-    p_err = res.p_ned - batch["truth_p"]
-    v_err = res.v_ned - batch["truth_v"]
+    p_err = batch["truth_p"] - res.p_ned  # frozen e = true - estimate
+    v_err = batch["truth_v"] - res.v_ned
     ang = geodesic_attitude_angle(batch["truth_q"], res.q_nb)
     t = batch["t_imu"]
     outage_m = outage_interval_mask(t, outage)

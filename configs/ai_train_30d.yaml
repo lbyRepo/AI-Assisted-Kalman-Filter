@@ -1,9 +1,9 @@
-# Full-scale 30-D ablation candidate (unexecuted; CNN bypassed, features only as
-# the 30-D LSTM input).  Same 8 h simulated pool, seeds and 500-epoch schedule
-# as configs/ai_train_31d.yaml, differing only in the LSTM input mode.  Retains the
-# D035 pilot deviations (60 s windows, t=0-only starts), so NOT paper-faithful.
-# The 30-D input matches the paper's text/Figure 3; the 31-D primary is the
-# approved implementation extension D006.  Neither reduced run is paper scale.
+# Full-scale 30-D paper-consistent PRIMARY candidate (unexecuted; CNN bypassed,
+# features only as the 30-D LSTM input).  Same 8 h simulated pool, seeds and
+# 500-epoch schedule as configs/ai_train_31d.yaml, differing only in the LSTM
+# input mode.  Retains the D035 pilot deviations (60 s windows, t=0-only starts),
+# so NOT paper-faithful.  D040 supersedes D006: 30-D is primary; 31-D is the
+# reported ablation/sensitivity only.  Neither reduced run is paper scale.
 name: ai_train_30d
 run_id: main_30d
 model:

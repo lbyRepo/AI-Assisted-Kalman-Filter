@@ -1,11 +1,12 @@
-# Full-scale 31-D primary candidate (unexecuted): 8 h simulated data at 60 s
-# windows, batch 50, 500-epoch cosine schedule.  Retains the D035 pilot deviations
+# Full-scale 31-D CNN-scalar ablation/sensitivity candidate (unexecuted; D040;
+# D006 superseded): 8 h simulated data at 60 s windows, batch 50, 500-epoch
+# cosine schedule.  Retains the D035 pilot deviations
 # (60 s windows, t=0-only starts) and is therefore NOT paper-faithful even if run.
 #
 # 480 simulated 60 s windows = 8.0 h of unique simulated trajectories, seeds
 # <9000 and disjoint from validation (9000-9999) and verification
 # (10000-10004 / 20000-20049).  Full paper architecture, warm-up and outage
-# augmentation.  This configuration is an unexecuted larger-scale candidate; it retains
+# augmentation.  This configuration is an unexecuted larger-scale ablation candidate; it retains
 # the D035 60 s/t=0 deviations and is NOT paper-faithful.  If it is ever run and
 # stopped early or its pool is reduced, the achieved scale must be reported and it
 # is NOT paper scale.

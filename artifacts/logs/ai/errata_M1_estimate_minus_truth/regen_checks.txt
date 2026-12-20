@@ -1,0 +1,14 @@
+pilot_31d burnin: only slope/CI signs changed? YES (differences: [])
+  initial: old slopes [-0.00016927345133651284, 0.0005443438700382743] -> new [0.00016927345133651284, -0.0005443438700382743]; old E CI [0.00020110570744656786, 0.0009473355990373328] -> new [-0.0009473355990373328, -0.00020110570744656786]
+  best: old slopes [-8.812221697473693e-05, 0.0003958536499850419] -> new [8.812221697473693e-05, -0.0003958536499850419]; old E CI [6.954044361365268e-05, 0.0007696371968574823] -> new [-0.0007696371968574823, -6.954044361365268e-05]
+pilot_30d burnin: only slope/CI signs changed? YES (differences: [])
+  initial: old slopes [-0.00016927345133651284, 0.0005443438700382743] -> new [0.00016927345133651284, -0.0005443438700382743]; old E CI [0.00020110570744656786, 0.0009473355990373328] -> new [-0.0009473355990373328, -0.00020110570744656786]
+  best: old slopes [-8.717337330117693e-05, 0.0003965796457227487] -> new [8.717337330117693e-05, -0.0003965796457227487]; old E CI [7.125192861359214e-05, 0.0007699711848614587] -> new [-0.0007699711848614587, -7.125192861359214e-05]
+float32: only initial/final error vectors sign-flipped (MSE/other fields unchanged)? YES (differences: [])
+float32 MSE zero_policy: old 1.325723085480696 / 51.614173889160156 -> new 1.325723085480696 / 51.614173889160156
+float32 MSE K_init_policy: old 0.19343204473911377 / 2.4663305282592773 -> new 0.19343204473911377 / 2.4663305282592773
+configs/ai_pilot_30d.yaml: YAML values identical to pre-m-2 original? YES
+configs/ai_pilot_31d.yaml: YAML values identical to pre-m-2 original? YES
+configs/ai_train_30d.yaml: YAML values identical to pre-m-2 original? YES
+configs/ai_train_31d.yaml: YAML values identical to pre-m-2 original? YES
+src/dlkf/nn/losses.py: unchanged from original (no production/training code change)? YES

@@ -13,7 +13,8 @@
     "Training/validation windows start at t=0 and last 60 s (D035 deviations); verification uses 300 s trajectories, 60 s outages and later manoeuvres, so this comparison does not establish paper-scale or out-of-distribution performance.",
     "One training run per architecture: architecture differences are confounded with optimisation randomness and cannot be separated with statistical confidence.",
     "The 6-seed 300 s fully-aided analog E-slope CI warning applies to both the 30-D primary and the 31-D ablation/sensitivity models; the formal 50-pair fully-aided gate remains pending (Gate C/verification).",
-    "No 30-D/31-D 50-pair runs have been performed by AI; Gate C (critic audit) is active."
+    "No 30-D/31-D 50-pair runs have been performed by AI; Gate C (critic audit) is active.",
+    "M-1 errata: earlier analog outputs used estimate - truth; corrected main metrics/slopes use e = true - estimate. Only signs changed (magnitudes, mirrored CIs, checks and conclusions unchanged); originals are preserved under artifacts/logs/ai/errata_M1_estimate_minus_truth/."
   ],
   "d040_decision": {
     "ablation_sensitivity": {
@@ -37,10 +38,206 @@
     }
   },
   "description": "Pilot-scale comparison of the 30-D paper-consistent primary (D040; frozen verification candidate) vs the 31-D CNN-scalar ablation/sensitivity (A/B on identical validation seeds; D006 superseded by D040).",
+  "errata_M1_estimate_minus_truth": {
+    "affected_signed_artifacts": [
+      "artifacts/logs/ai/pilot_31d/burnin_validation.json",
+      "artifacts/logs/ai/pilot_30d/burnin_validation.json",
+      "artifacts/logs/ai/float32_vs_float64_check.json",
+      "artifacts/logs/ai/pilot_comparison.json",
+      "artifacts/logs/ai/pilot_comparison.md",
+      "docs/ai_api.md",
+      "artifacts/logs/ai/gate_a_report.md",
+      "artifacts/logs/ai/pilot_31d/analyze_pilot.py",
+      "artifacts/logs/ai/pilot_30d/analyze_pilot.py",
+      "artifacts/logs/ai/compare_pilots.py",
+      "artifacts/logs/ai/float32_vs_float64_check.py"
+    ],
+    "archive_dir": "artifacts/logs/ai/errata_M1_estimate_minus_truth/",
+    "corrected_slopes_e_true_minus_estimate": {
+      "pilot_30d": {
+        "best": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              -0.0007699711848614587,
+              -7.125192861359214e-05
+            ],
+            "N": [
+              -0.0001963356855208188,
+              0.0003567606742404562
+            ]
+          },
+          "mean_slopes_m_s": [
+            8.717337330117693e-05,
+            -0.0003965796457227487
+          ],
+          "sign_convention": "e = true - estimate (frozen; current)"
+        },
+        "initial": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              -0.0009473355990373328,
+              -0.00020110570744656786
+            ],
+            "N": [
+              -8.770820104619253e-05,
+              0.0004401708374991452
+            ]
+          },
+          "mean_slopes_m_s": [
+            0.00016927345133651284,
+            -0.0005443438700382743
+          ],
+          "sign_convention": "e = true - estimate (frozen; current)"
+        }
+      },
+      "pilot_31d": {
+        "best": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              -0.0007696371968574823,
+              -6.954044361365268e-05
+            ],
+            "N": [
+              -0.00019586383790972924,
+              0.0003572832430932759
+            ]
+          },
+          "mean_slopes_m_s": [
+            8.812221697473693e-05,
+            -0.0003958536499850419
+          ],
+          "sign_convention": "e = true - estimate (frozen; current)"
+        },
+        "initial": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              -0.0009473355990373328,
+              -0.00020110570744656786
+            ],
+            "N": [
+              -8.770820104619253e-05,
+              0.0004401708374991452
+            ]
+          },
+          "mean_slopes_m_s": [
+            0.00016927345133651284,
+            -0.0005443438700382743
+          ],
+          "sign_convention": "e = true - estimate (frozen; current)"
+        }
+      }
+    },
+    "description": "M-1: earlier AI analog outputs used estimate - truth (opposite the frozen convention). The scripts were corrected to truth - estimate; the saved burn-in summary and signed float32 error vectors were regenerated. Only the signs of signed errors/slopes and their mirrored bootstrap CIs changed; magnitudes, pass/fail checks and conclusions are unchanged. No TOST/equivalence statistic is computed in the AI analog. Originals are preserved.",
+    "internal_sign_invariant_audit": "src/dlkf/nn/losses.py defines p_err = p_hat - p_ref and v_err = v_hat - v_ref internally only; they enter even Smooth-L1 losses and squared-norm/RMS metrics. No signed slope/error is reported or saved from them; production/training code was NOT changed per lead instruction (audit note only). checkpoint_learning_diagnostics.py contains no trajectory signed errors/slopes. compare_pilots.py has no signed output (loss/RMS only) and its internal p_err/v_err were fixed to truth - estimate. Plots (loss_curves.png, validation_metrics.png, grad_norm.png) contain no signed error or slope traces.",
+    "manifest": "artifacts/logs/ai/errata_M1_estimate_minus_truth/manifest.json",
+    "note": "This JSON was updated after D040 with signed burn-in data and M-1 errata metadata; checkpoint files and training were not changed.",
+    "original_slopes_estimate_minus_truth_history": {
+      "pilot_30d": {
+        "best": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              7.125192861359214e-05,
+              0.0007699711848614587
+            ],
+            "N": [
+              -0.0003567606742404562,
+              0.0001963356855208188
+            ]
+          },
+          "mean_slopes_m_s": [
+            -8.717337330117693e-05,
+            0.0003965796457227487
+          ],
+          "sign_convention": "estimate - truth (historical; not current)"
+        },
+        "initial": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              0.00020110570744656786,
+              0.0009473355990373328
+            ],
+            "N": [
+              -0.0004401708374991452,
+              8.770820104619253e-05
+            ]
+          },
+          "mean_slopes_m_s": [
+            -0.00016927345133651284,
+            0.0005443438700382743
+          ],
+          "sign_convention": "estimate - truth (historical; not current)"
+        }
+      },
+      "pilot_31d": {
+        "best": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              6.954044361365268e-05,
+              0.0007696371968574823
+            ],
+            "N": [
+              -0.0003572832430932759,
+              0.00019586383790972924
+            ]
+          },
+          "mean_slopes_m_s": [
+            -8.812221697473693e-05,
+            0.0003958536499850419
+          ],
+          "sign_convention": "estimate - truth (historical; not current)"
+        },
+        "initial": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              0.00020110570744656786,
+              0.0009473355990373328
+            ],
+            "N": [
+              -0.0004401708374991452,
+              8.770820104619253e-05
+            ]
+          },
+          "mean_slopes_m_s": [
+            -0.00016927345133651284,
+            0.0005443438700382743
+          ],
+          "sign_convention": "estimate - truth (historical; not current)"
+        }
+      }
+    }
+  },
   "initial_policy_parity": {
     "max_abs_diff_aggregate_120s_loss": 0.0,
     "max_abs_diff_per_seed_loss": 0.0,
     "note": "both initial policies output K_init and zero correction; expected identical"
+  },
+  "m2_config_comment_correction": {
+    "configs": {
+      "configs/ai_pilot_30d.yaml": {
+        "current_file_sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+        "run_recorded_sha256": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+        "yaml_values_equal": true
+      },
+      "configs/ai_pilot_31d.yaml": {
+        "current_file_sha256": "9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413",
+        "run_recorded_sha256": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+        "yaml_values_equal": true
+      },
+      "configs/ai_train_30d.yaml": {
+        "current_file_sha256": "1b9b19098bb13a0b97562482803e696028babf797aef3fbe10a06a0e3ff6a729",
+        "executed": false,
+        "run_recorded_sha256": null,
+        "yaml_values_equal": true
+      },
+      "configs/ai_train_31d.yaml": {
+        "current_file_sha256": "88540fa68b1dfcdc697e68091ab983854b77506b07ddba7075a516d6c3908255",
+        "executed": false,
+        "run_recorded_sha256": null,
+        "yaml_values_equal": true
+      }
+    },
+    "description": "D040 m-2: header comments in the four AI configs were corrected to 30-D primary / 31-D ablation/sensitivity (D006 superseded). Only comments changed; YAML values and behavior are identical (verified by YAML equality). Run records (summary.json/checkpoint metadata) retain the pre-m-2 config hashes; current config file hashes are recorded here. Original files are archived under artifacts/logs/ai/errata_M1_estimate_minus_truth/originals/.",
+    "note": "Run config_hash fields in training summaries/runs retain the pre-m-2 values; no training was run after the comment correction."
   },
   "paired_best_31_vs_30": {
     "120s_aided_pos2d_rms_m": {
@@ -459,19 +656,19 @@
             "drift": {
               "bootstrap_ci95_m_s": {
                 "E": [
-                  7.125192861359214e-05,
-                  0.0007699711848614587
+                  -0.0007699711848614587,
+                  -7.125192861359214e-05
                 ],
                 "N": [
-                  -0.0003567606742404562,
-                  0.0001963356855208188
+                  -0.0001963356855208188,
+                  0.0003567606742404562
                 ]
               },
               "first_half_pos2d_rms_m": 0.6403617158169062,
               "half_split_bound_m": 1.0605425737253593,
               "mean_slopes_m_s": [
-                -8.717337330117693e-05,
-                0.0003965796457227487
+                8.717337330117693e-05,
+                -0.0003965796457227487
               ],
               "second_half_pos2d_rms_m": 0.6389710075900773
             },
@@ -617,19 +814,19 @@
             "drift": {
               "bootstrap_ci95_m_s": {
                 "E": [
-                  0.00020110570744656786,
-                  0.0009473355990373328
+                  -0.0009473355990373328,
+                  -0.00020110570744656786
                 ],
                 "N": [
-                  -0.0004401708374991452,
-                  8.770820104619253e-05
+                  -8.770820104619253e-05,
+                  0.0004401708374991452
                 ]
               },
               "first_half_pos2d_rms_m": 0.6914730819838816,
               "half_split_bound_m": 1.1372096229758224,
               "mean_slopes_m_s": [
-                -0.00016927345133651284,
-                0.0005443438700382743
+                0.00016927345133651284,
+                -0.0005443438700382743
               ],
               "second_half_pos2d_rms_m": 0.6924072278049408
             },
@@ -1232,19 +1429,19 @@
             "drift": {
               "bootstrap_ci95_m_s": {
                 "E": [
-                  6.954044361365268e-05,
-                  0.0007696371968574823
+                  -0.0007696371968574823,
+                  -6.954044361365268e-05
                 ],
                 "N": [
-                  -0.0003572832430932759,
-                  0.00019586383790972924
+                  -0.00019586383790972924,
+                  0.0003572832430932759
                 ]
               },
               "first_half_pos2d_rms_m": 0.6389203068095437,
               "half_split_bound_m": 1.0583804602143156,
               "mean_slopes_m_s": [
-                -8.812221697473693e-05,
-                0.0003958536499850419
+                8.812221697473693e-05,
+                -0.0003958536499850419
               ],
               "second_half_pos2d_rms_m": 0.6374777934751409
             },
@@ -1390,19 +1587,19 @@
             "drift": {
               "bootstrap_ci95_m_s": {
                 "E": [
-                  0.00020110570744656786,
-                  0.0009473355990373328
+                  -0.0009473355990373328,
+                  -0.00020110570744656786
                 ],
                 "N": [
-                  -0.0004401708374991452,
-                  8.770820104619253e-05
+                  -8.770820104619253e-05,
+                  0.0004401708374991452
                 ]
               },
               "first_half_pos2d_rms_m": 0.6914730819838816,
               "half_split_bound_m": 1.1372096229758224,
               "mean_slopes_m_s": [
-                -0.00016927345133651284,
-                0.0005443438700382743
+                0.00016927345133651284,
+                -0.0005443438700382743
               ],
               "second_half_pos2d_rms_m": 0.6924072278049408
             },
@@ -1952,6 +2149,7 @@
       "verification_candidate": false
     }
   },
+  "sign_convention": "All reported errors use e = true - estimate (contracts \u00a73, D003, verification \u00a74.4); all reported slopes use e=true\u2212estimate (M-1 corrected).",
   "validation_seeds": {
     "geometry": [
       9601,

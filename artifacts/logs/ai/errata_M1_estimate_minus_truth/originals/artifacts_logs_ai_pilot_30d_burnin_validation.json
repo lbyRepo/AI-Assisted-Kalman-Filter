@@ -1,0 +1,339 @@
+{
+  "policies": {
+    "best": {
+      "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
+      "best_epoch": 69,
+      "best_metric": 0.82877302934576,
+      "git_commit": "97f8552cf01170ebecd3535d7e91b375d1de716d",
+      "path": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+      "sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "validation_120s_outage_60_90": {
+        "all_0_120": {
+          "att_geodesic_rms_rad": 0.009468045864022692,
+          "pos2d_rms_m": 4.752059590953997,
+          "pos3d_rms_m": 4.964122493778803,
+          "vel3d_rms_m_s": 0.5020225626758478
+        },
+        "post_burnin_60_120": {
+          "att_geodesic_rms_rad": 0.012417660901124856,
+          "pos2d_rms_m": 6.689631307206312,
+          "pos3d_rms_m": 6.977047170584671,
+          "vel3d_rms_m_s": 0.704191087313623
+        },
+        "post_outage_aided_90_120": {
+          "att_geodesic_rms_rad": 0.013918804598235414,
+          "pos2d_rms_m": 0.7488693720365603,
+          "pos3d_rms_m": 0.8818437847272939,
+          "vel3d_rms_m_s": 0.11585007452242797
+        },
+        "pre_outage_0_60": {
+          "att_geodesic_rms_rad": 0.005006791844540653,
+          "pos2d_rms_m": 0.6368547610804025,
+          "pos3d_rms_m": 0.7731913223056193,
+          "vel3d_rms_m_s": 0.0899273777813868
+        }
+      },
+      "validation_300s_fully_aided": {
+        "aggregate_att_geodesic_rms_rad": 0.020404256999402855,
+        "aggregate_pos2d_rms_m": 0.6396591583398197,
+        "aggregate_pos3d_rms_m": 0.7755605757052202,
+        "aggregate_vel3d_rms_m_s": 0.08969635146929068,
+        "all_finite": true,
+        "all_indicative_checks_pass": false,
+        "drift": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              7.125192861359214e-05,
+              0.0007699711848614587
+            ],
+            "N": [
+              -0.0003567606742404562,
+              0.0001963356855208188
+            ]
+          },
+          "first_half_pos2d_rms_m": 0.6403617158169062,
+          "half_split_bound_m": 1.0605425737253593,
+          "mean_slopes_m_s": [
+            -8.717337330117693e-05,
+            0.0003965796457227487
+          ],
+          "second_half_pos2d_rms_m": 0.6389710075900773
+        },
+        "geometry_seeds": [
+          9601,
+          9602,
+          9603,
+          9604,
+          9605,
+          9606
+        ],
+        "indicative_threshold_checks": {
+          "att<=0.03": true,
+          "drift_half_split": true,
+          "max_2d<=5.0": true,
+          "mean_slope_E<=0.002": true,
+          "mean_slope_N<=0.002": true,
+          "per_run_2d<=2.0": true,
+          "pos2d<=1.0": true,
+          "pos3d<=1.5": true,
+          "slope_CI_E_contains_0": false,
+          "slope_CI_N_contains_0": true,
+          "vel3d<=0.20": true
+        },
+        "max_pos2d_m": 1.578799071435424,
+        "note": "Validation-seed analog on 6 runs (9601-9606/9701-9706), not the 50-run verification gate; 300 s fully-aided run scored on [60,300) s.",
+        "per_run_max_pos2d_m": [
+          1.46236432752491,
+          1.478127923338592,
+          1.4477090331170481,
+          1.578799071435424,
+          1.4940024410420336,
+          1.4700238521257882
+        ],
+        "per_run_pos2d_rms_m": [
+          0.46163597632558007,
+          0.4396366060219799,
+          0.4398823832320206,
+          0.4639256174429429,
+          0.4505214706160731,
+          0.4576137142477868
+        ],
+        "thresholds": {
+          "aggregate_2d_rms_m": 1.0,
+          "aggregate_3d_rms_m": 1.5,
+          "aggregate_attitude_rms_rad": 0.03,
+          "aggregate_velocity_rms_m_s": 0.2,
+          "drift_half_split_factor": 1.5,
+          "drift_half_split_margin_m": 0.1,
+          "drift_mean_slope_abs_m_s": 0.002,
+          "max_2d_error_m": 5.0,
+          "per_run_2d_rms_m": 2.0
+        },
+        "trial_seeds": [
+          9701,
+          9702,
+          9703,
+          9704,
+          9705,
+          9706
+        ]
+      },
+      "validation_300s_outage_120_180": {
+        "all_finite": true,
+        "note": "Validation-seed analog (6 runs) with fixed outage [120,180) s; not verification seeds.",
+        "outage": {
+          "att_geodesic_rms_rad": 0.019889288188835133,
+          "final_pos2d_m": [
+            71.06524432819474,
+            63.56964875352723,
+            117.54878612229378,
+            103.85434497484414,
+            95.79976811910991,
+            133.32782127473763
+          ],
+          "max_pos2d_m": 133.32782127473763,
+          "per_run_pos2d_rms_m": [
+            20.192709088988686,
+            20.17901114226949,
+            33.684192630498444,
+            29.53580051672498,
+            26.910546873258316,
+            38.20447308117896
+          ],
+          "pos2d_rms_m": 40.84803395021201,
+          "pos3d_rms_m": 43.28214233248562,
+          "vel3d_rms_m_s": 2.199783137581077
+        },
+        "post_outage_aided_180_300": {
+          "att_geodesic_rms_rad": 0.030244442487473086,
+          "pos2d_rms_m": 1.1840981072790908,
+          "pos3d_rms_m": 1.2978580622448241,
+          "vel3d_rms_m_s": 0.18565711626201664
+        },
+        "pre_outage_aided_60_120": {
+          "att_geodesic_rms_rad": 0.010359818574970233,
+          "pos2d_rms_m": 0.6098838732480432,
+          "pos3d_rms_m": 0.7447660275840445,
+          "vel3d_rms_m_s": 0.08622542333471432
+        }
+      }
+    },
+    "initial": {
+      "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
+      "best_epoch": 0,
+      "best_metric": 2.3708845035415576,
+      "git_commit": "97f8552cf01170ebecd3535d7e91b375d1de716d",
+      "path": "artifacts/checkpoints/ai/pilot_30d/initial.pt",
+      "sha256": "39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5",
+      "validation_120s_outage_60_90": {
+        "all_0_120": {
+          "att_geodesic_rms_rad": 0.016508008180207902,
+          "pos2d_rms_m": 14.648185226223578,
+          "pos3d_rms_m": 14.733060929954767,
+          "vel3d_rms_m_s": 1.2810239773128922
+        },
+        "post_burnin_60_120": {
+          "att_geodesic_rms_rad": 0.021629972536598416,
+          "pos2d_rms_m": 20.7025368555541,
+          "pos3d_rms_m": 20.817224089176083,
+          "vel3d_rms_m_s": 1.8088783596712386
+        },
+        "post_outage_aided_90_120": {
+          "att_geodesic_rms_rad": 0.02476563417581938,
+          "pos2d_rms_m": 0.7361779037314645,
+          "pos3d_rms_m": 0.8831868631555125,
+          "vel3d_rms_m_s": 0.15392938854142732
+        },
+        "pre_outage_0_60": {
+          "att_geodesic_rms_rad": 0.00878110713002646,
+          "pos2d_rms_m": 0.6872311745855239,
+          "pos3d_rms_m": 0.8350161921036403,
+          "vel3d_rms_m_s": 0.09726390895030332
+        }
+      },
+      "validation_300s_fully_aided": {
+        "aggregate_att_geodesic_rms_rad": 0.033965101517205845,
+        "aggregate_pos2d_rms_m": 0.6919311308860365,
+        "aggregate_pos3d_rms_m": 0.8378435974569575,
+        "aggregate_vel3d_rms_m_s": 0.168205110435059,
+        "all_finite": true,
+        "all_indicative_checks_pass": false,
+        "drift": {
+          "bootstrap_ci95_m_s": {
+            "E": [
+              0.00020110570744656786,
+              0.0009473355990373328
+            ],
+            "N": [
+              -0.0004401708374991452,
+              8.770820104619253e-05
+            ]
+          },
+          "first_half_pos2d_rms_m": 0.6914730819838816,
+          "half_split_bound_m": 1.1372096229758224,
+          "mean_slopes_m_s": [
+            -0.00016927345133651284,
+            0.0005443438700382743
+          ],
+          "second_half_pos2d_rms_m": 0.6924072278049408
+        },
+        "geometry_seeds": [
+          9601,
+          9602,
+          9603,
+          9604,
+          9605,
+          9606
+        ],
+        "indicative_threshold_checks": {
+          "att<=0.03": false,
+          "drift_half_split": true,
+          "max_2d<=5.0": true,
+          "mean_slope_E<=0.002": true,
+          "mean_slope_N<=0.002": true,
+          "per_run_2d<=2.0": true,
+          "pos2d<=1.0": true,
+          "pos3d<=1.5": true,
+          "slope_CI_E_contains_0": false,
+          "slope_CI_N_contains_0": true,
+          "vel3d<=0.20": true
+        },
+        "max_pos2d_m": 1.7606428678677226,
+        "note": "Validation-seed analog on 6 runs (9601-9606/9701-9706), not the 50-run verification gate; 300 s fully-aided run scored on [60,300) s.",
+        "per_run_max_pos2d_m": [
+          1.5424219865360087,
+          1.7302314429042145,
+          1.61616005507211,
+          1.7180785737150632,
+          1.7606428678677226,
+          1.6791895005819326
+        ],
+        "per_run_pos2d_rms_m": [
+          0.49874609308764906,
+          0.47783677522164736,
+          0.4742012982076716,
+          0.497926145201351,
+          0.48701030320349276,
+          0.4992535105735315
+        ],
+        "thresholds": {
+          "aggregate_2d_rms_m": 1.0,
+          "aggregate_3d_rms_m": 1.5,
+          "aggregate_attitude_rms_rad": 0.03,
+          "aggregate_velocity_rms_m_s": 0.2,
+          "drift_half_split_factor": 1.5,
+          "drift_half_split_margin_m": 0.1,
+          "drift_mean_slope_abs_m_s": 0.002,
+          "max_2d_error_m": 5.0,
+          "per_run_2d_rms_m": 2.0
+        },
+        "trial_seeds": [
+          9701,
+          9702,
+          9703,
+          9704,
+          9705,
+          9706
+        ]
+      },
+      "validation_300s_outage_120_180": {
+        "all_finite": true,
+        "note": "Validation-seed analog (6 runs) with fixed outage [120,180) s; not verification seeds.",
+        "outage": {
+          "att_geodesic_rms_rad": 0.03065548896365997,
+          "final_pos2d_m": [
+            501.7473517281675,
+            337.6754702663719,
+            190.84068144916867,
+            290.8492013727467,
+            523.4601710336734,
+            534.0466430377727
+          ],
+          "max_pos2d_m": 534.0466430377727,
+          "per_run_pos2d_rms_m": [
+            157.33563771746705,
+            107.27872721637138,
+            57.10098857361499,
+            89.59340135081052,
+            164.1324586064964,
+            171.84911702596975
+          ],
+          "pos2d_rms_m": 186.20983832013897,
+          "pos3d_rms_m": 186.70221054842065,
+          "vel3d_rms_m_s": 8.081108172364004
+        },
+        "post_outage_aided_180_300": {
+          "att_geodesic_rms_rad": 0.04032887195780393,
+          "pos2d_rms_m": 1.260759433617265,
+          "pos3d_rms_m": 1.345589547282504,
+          "vel3d_rms_m_s": 0.1872007374878089
+        },
+        "pre_outage_aided_60_120": {
+          "att_geodesic_rms_rad": 0.0202203603121693,
+          "pos2d_rms_m": 0.6583948420135786,
+          "pos3d_rms_m": 0.8042456265323036,
+          "vel3d_rms_m_s": 0.13007729117387418
+        }
+      }
+    }
+  },
+  "run": "pilot_30d",
+  "validation_seeds": {
+    "geometry": [
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606
+    ],
+    "trial": [
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706
+    ]
+  }
+}

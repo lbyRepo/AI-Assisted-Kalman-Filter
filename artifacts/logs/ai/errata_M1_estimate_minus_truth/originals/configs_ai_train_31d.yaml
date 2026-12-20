@@ -1,0 +1,92 @@
+# Full-scale 31-D primary candidate (unexecuted): 8 h simulated data at 60 s
+# windows, batch 50, 500-epoch cosine schedule.  Retains the D035 pilot deviations
+# (60 s windows, t=0-only starts) and is therefore NOT paper-faithful even if run.
+#
+# 480 simulated 60 s windows = 8.0 h of unique simulated trajectories, seeds
+# <9000 and disjoint from validation (9000-9999) and verification
+# (10000-10004 / 20000-20049).  Full paper architecture, warm-up and outage
+# augmentation.  This configuration is an unexecuted larger-scale candidate; it retains
+# the D035 60 s/t=0 deviations and is NOT paper-faithful.  If it is ever run and
+# stopped early or its pool is reduced, the achieved scale must be reported and it
+# is NOT paper scale.
+name: ai_train_31d
+run_id: main_31d
+model:
+  input_mode: "31"
+  window_samples: 50
+  cnn_in_channels: 15
+  cnn_channels: [32, 1]
+  cnn_kernel_sizes: [3, 3]
+  cnn_pool: global_avg
+  feature_dim: 30
+  lstm_hidden: 256
+  lstm_layers: 4
+  lstm_dropout: 0.0
+  fc_sizes: [512, 256]
+  dropout: 0.5
+  leaky_relu_slope: 0.01
+  normalize_cnn: true
+  normalize_features: true
+  norm_eps: 1.0e-6
+sim_config: configs/ai_sim_train.yaml
+filter_config: configs/nav_learned.yaml
+filter_overrides:
+  track_covariance: false
+  gate_enabled: false
+data:
+  length_s: 60.0
+  training:
+    geometry_seed_start: 1000
+    trial_seed_start: 3000
+    num_samples: 480
+    start_mode: zero
+    start0_fraction: 1.0
+    slice_rng_seed: 5151
+  validation:
+    geometry_seeds: [9601, 9602, 9603, 9604, 9605, 9606]
+    trial_seeds: [9701, 9702, 9703, 9704, 9705, 9706]
+    length_s: 120.0
+    outage_intervals_s: [[60.0, 90.0]]
+    stride_s: 1.0
+  normalization:
+    rng_seed: 6161
+    apply_outages: true
+    min_std: 0.01
+training:
+  epochs: 500
+  scheduler_epochs: 500
+  batch_size: 50
+  seed: 4242
+  optimizer:
+    name: adam
+    lr: 1.0e-3
+    weight_decay: 1.0e-5
+  scheduler:
+    name: cosine_annealing
+    eta_min: 0.0
+  warmup:
+    short_epochs: 20
+    short_length_s: 20.0
+    ramp_end_epoch: 40
+  outages:
+    enabled_from_epoch: 40
+    duration_range_s: [10.0, 30.0]
+    start_margin_s: 10.0
+    end_margin_s: 5.0
+  update_stride_s_range: [2, 5]
+  loss:
+    smooth_l1_beta: 1.0
+    adaptive: true
+    ema_decay: 0.99
+    weight_clip: [0.05, 50.0]
+  gradient_clip_norm: 1.0
+  device: cpu
+  dtype: float64
+  torch_num_threads: 4
+  evaluation:
+    val_every_epochs: 5
+    evaluate_initial: true
+  selection_metric: validation_total_unweighted_loss
+  save_last_every_epochs: 1
+  checkpoint_dir: artifacts/checkpoints/ai/{run_id}
+  log_dir: artifacts/logs/ai/{run_id}

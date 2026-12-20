@@ -1,7 +1,7 @@
 # Gate A report — learned-filter policy, training, and 30-D primary / 31-D ablation pilots
 
 Owner: `ai-engineer`. Date: 2026-12-21 (Asia/Singapore). Status: **Gate A evidence
-delivered and certified; critic Gate C active; D040 applies.** No
+delivered and certified; critic Gate C active; D040 applies; M-1 sign erratum corrected; m-2 config comments corrected.**  All reported errors/slopes use `e = true − estimate`; all reported slopes use `e=true−estimate`.  No
 nav/simulator/verification edits. No 8 h/500-epoch run launched. **D040 (supersedes
 D006):** the paper-consistent 30-D model is the **primary verification candidate**
 (frozen checkpoint `artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
@@ -11,8 +11,9 @@ CNN-scalar extension is retained as a reported **ablation/sensitivity** only
 `1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`).  Both pilot
 results and hashes are preserved; no 30-D or 31-D 50-pair runs have been performed by
 AI; the 6-seed 300 s fully-aided analog E-slope CI warning applies to both models.
-Config basenames/header comments created before D040 are retained unchanged as run
-evidence; D040 role labels are used throughout this report.
+Config basenames are retained; header comments were corrected under D040 m-2 without
+changing YAML values (original files/hashes are in the errata archive); D040 role labels
+are used throughout this report.
 
 ## Files delivered
 
@@ -89,13 +90,69 @@ PYTHONPATH=src python3 artifacts/logs/ai/pilot_31d/checkpoint_learning_diagnosti
   epoch 2) and `artifacts/checkpoints/ai/smoke_31d/` (best SHA-256
   `a531b91963c95115bd546e0ca3ffadcb778db2c7d14504f2489585364890c138`).
 
+## M-1 errata — error sign convention (e = true − estimate)
+
+The original AI analog scripts computed position/velocity errors as
+`estimate − truth`, opposite the frozen convention `e = true − estimate` (contracts §3,
+D003, verification §4.4).  M-1 corrected:
+* `artifacts/logs/ai/pilot_31d/analyze_pilot.py` and
+  `artifacts/logs/ai/pilot_30d/analyze_pilot.py` (all position/velocity errors and
+  drift slopes);
+* `artifacts/logs/ai/compare_pilots.py` (internal errors; its saved outputs are
+  loss/RMS and contain no signed slope/error);
+* `artifacts/logs/ai/float32_vs_float64_check.py` (signed error vectors);
+* the saved burn-in summaries, float32 evidence, comparison JSON/MD and the tables in
+  this report and `docs/ai_api.md`.
+
+Only the signs of signed errors/slopes and their mirrored bootstrap CIs changed.
+Magnitudes, pass/fail checks, TOST/equivalence conclusions (none computed in the AI
+analog), and all decisions are unchanged.  No training was run and no checkpoint or
+verification-target file was changed.  Original files, original/corrected SHA-256
+hashes and the audit note are preserved in
+`artifacts/logs/ai/errata_M1_estimate_minus_truth/` (`manifest.json`, `README.md`).
+
+Corrected frozen-convention (`e = true − estimate`) drift slopes, 6-seed 300 s analog:
+* 30-D primary: N **+8.717e-5 m/s** (CI [−1.963e-4, 3.568e-4]); E **−3.966e-4 m/s**
+  (CI [−7.700e-4, −7.125e-5]);
+* 31-D ablation: N **+8.812e-5 m/s** (CI [−1.959e-4, 3.573e-4]); E **−3.959e-4 m/s**
+  (CI [−7.696e-4, −6.954e-5]);
+* initial K_init (both): N +1.693e-4 m/s (CI [−8.771e-5, 4.402e-4]); E −5.443e-4 m/s
+  (CI [−9.473e-4, −2.011e-4]).
+
+Both best models' E-axis CIs still exclude zero (same magnitude/threshold outcome);
+all reported slopes use `e=true−estimate`.  Historical `estimate − truth` values
+(30-D best E +3.97e-4, 31-D best E +3.96e-4, initial E +5.44e-4, with N signs flipped)
+are preserved **only** in the errata archive as clearly labelled history.
+
+Audit of other AI outputs: `compare_pilots.py` has no signed slope/error output (only
+loss/RMS and embedded burn-in data from the corrected files); `float32_vs_float64_check.py`
+signed vectors are corrected and regenerated; `checkpoint_learning_diagnostics.py`
+contains no signed trajectory error/slope (only weight/bias diagnostics);
+`src/dlkf/nn/losses.py` defines `p_err = p_hat - p_ref` / `v_err = v_hat - v_ref`
+internally but they feed only even Smooth-L1 losses and squared-norm/RMS metrics, so no
+signed slope/error is reported or saved from them and production/training code was not
+changed; the PNG plots (loss curves, validation RMS, gradient norm) contain no signed
+error/slope traces; per-seed validation JSONs contain only losses/RMS; the 120 s
+validation metrics are sign-invariant, so those outputs are unchanged.
+
+**D040 m-2 config-comment correction (minor).**  Header comments in
+`configs/ai_pilot_30d.yaml`, `configs/ai_pilot_31d.yaml`, `configs/ai_train_30d.yaml`, and
+`configs/ai_train_31d.yaml` were corrected to 30-D primary / 31-D ablation/sensitivity,
+D006 superseded.  Only comments changed; YAML values and behavior are identical
+(verified by `yaml.safe_load` equality).  Run records keep the original config hashes
+(30-D pilot `c220...`, 31-D pilot `7e6d...`, in `summary.json`/checkpoints); current file
+hashes are 30-D pilot `fe054418...`, 31-D pilot `9f66056c...`, 30-D train
+`1b9b1909...`, 31-D train `88540fa6...`.  Originals and full hashes are in the errata
+manifest; `pilot_30d/summary.json` and `pilot_31d/summary.json` were not changed.
+
 ## Pilot scale, seeds, checkpoint, and artifacts
 
 **Role labels (D040).**  The paper-consistent 30-D pilot is the primary verification
 candidate; the 31-D CNN-scalar pilot is the reported ablation/sensitivity.  This section
 and the validation/burn-in sections preserve the full 31-D pilot record; the 30-D primary
-record and the controlled comparison are in the Addendum.  Config basenames/header
-comments created before D040 are retained unchanged as run evidence.
+record and the controlled comparison are in the Addendum.  Config basenames are
+retained; header comments were corrected under D040 m-2 without changing YAML values
+(see the M-1/errata section).
 
 * **Achieved scale (31-D ablation/sensitivity pilot, `configs/ai_pilot_31d.yaml`)**: 100 simulated
   **60 s** windows starting at t=0 (geometry seeds 2000–2099, trial seeds 4000–4099) =
@@ -132,9 +189,11 @@ comments created before D040 are retained unchanged as run evidence.
     `1d32e2517bcbc3f8c473f033bb388439ca4c663863770d6f40539c9b795857a8`;
     initial/K_init comparator: `artifacts/checkpoints/ai/pilot_31d/initial.pt` —
     `3076acbf22db43ec9057b06f4d9e615c3df1cd99a6802d425bd7ba395d218c23`.
-* **Provenance and loading**: 30-D primary config hash
-  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`; 31-D ablation
-  config hash `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`;
+* **Provenance and loading**: 30-D primary run-recorded config hash
+  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04` (current
+  comment-corrected file hash `fe054418...`); 31-D ablation run-recorded config hash
+  `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f` (current
+  comment-corrected file hash `9f66056c...`);
   AI source SHA-256 `b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46`;
   git HEAD `97f8552c...` (30-D) / `f5acd39b...` (31-D), both `git_dirty=true`;
   Python 3.13.9, torch 2.10.0.  Checkpoint load (frozen verification candidate):
@@ -194,11 +253,11 @@ the 50-pair verification gate).
 | worst per-run 2D RMS [m] | 0.499 | **0.463** | ≤2.0 |
 | max 2D error [m] | 1.761 | **1.576** | ≤5.0 |
 | drift `[180,300)` vs 1.5×first+0.1 [m] | 0.692 vs 1.137 | **0.637 vs 1.058** | pass |
-| mean slope N / E [m/s] | -1.69e-4 / +5.44e-4 | **-8.81e-5 / +3.96e-4** | abs ≤0.002 |
+| mean slope N / E [m/s] (`e = true − estimate`) | +1.69e-4 / −5.44e-4 | **+8.81e-5 / −3.96e-4** | abs ≤0.002 |
 | 95% run-bootstrap CI of slope contains 0 | N yes / **E no** | N yes / **E no** | required |
 
   The 31-D best passes all indicative magnitude thresholds but the **E-axis slope CI
-  excludes zero** (mean +3.96e-4 m/s, CI [6.95e-5, 7.70e-4]) on these 6 validation runs;
+  excludes zero** (mean −3.96e-4 m/s, CI [−7.70e-4, −6.95e-5]) on these 6 validation runs;
   the initial model additionally fails the attitude threshold.  The 30-D primary best has
   the same E-slope CI failure (Addendum); the warning applies to both models. This is a 6-run
   validation analog; the formal 50-pair fully-aided gate belongs to verification and
@@ -210,9 +269,10 @@ the 50-pair verification gate).
   outage is twice the longest training outage and the 300 s horizon/late manoeuvres are
   OOD; the learned pilot is **not** claimed to beat the conventional baseline. The
   currently frozen baseline (D032) had mean validation-seed outage 2D ≈23.5 m on its
-  own seeds (9004–9008, not these seeds); the final baseline is **frozen at Gate C
-  (currently D032; D038 consistency regrid pending)** and the paired 50-trial
-  comparison will be run by verification-engineer against that final baseline.
+  own seeds (9004–9008, not these seeds); **D032 is the final baseline** — D038 closed
+  as a failed pre-registered tuning attempt (tuning only, no validation), so D032 remains
+  final and unchanged — and the paired 50-trial comparison will be run by
+  verification-engineer against that final baseline.
 
 ## Adaptive-weight/clip limitation and attitude (requested diagnostic)
 
@@ -234,9 +294,11 @@ fully-aided attitude/no-drift conditions in validation selection; not done here.
 
 `artifacts/logs/ai/float32_vs_float64_check.json` (reproducer script alongside):
 20 s ADIS/D029 simulation, zero policy (K=0/correction=0), data-only init: mean squared
-NED position error **1.326 m² float64 vs 51.614 m² float32**; final error
-[2.25, 0.62, -3.49] m vs [29.72, -0.54, -3.72] m. K_init-like constant policy:
-0.193 vs 2.466 m². MPS cannot run float64 and was much slower. Training/inference
+NED position error **1.326 m² float64 vs 51.614 m² float32**; final signed error
+(`e = true − estimate`, M-1 corrected) **[-2.25, -0.62, 3.49] m vs [-29.72, 0.54, 3.72] m**.
+K_init-like constant policy: 0.193 vs 2.466 m².  The historical estimate−truth vectors
+(`[2.25, 0.62, -3.49]` / `[29.72, -0.54, -3.72]`) are preserved only in the M-1 errata
+archive. MPS cannot run float64 and was much slower. Training/inference
 therefore use **CPU float64 only**; config validation rejects other dtypes/devices.
 
 ## D035 coverage confirmation
@@ -266,8 +328,8 @@ therefore use **CPU float64 only**; config validation rejects other dtypes/devic
    reported ablation/sensitivity only, with no separate 50-pair run; both pilot results
    in Addendum), OOD verification conditions above, and fully-aided gate marginality
    (E-slope CI on the 6-seed analog for both architectures). Any learned-filter 50-trial
-   outage result is a pilot-scale, OOD test of this checkpoint against the final
-   baseline frozen at Gate C (currently D032; D038 regrid pending); it cannot support
+   outage result is a pilot-scale, OOD test of this checkpoint against the final D032
+   baseline (D038 closed failed; tuning only, no validation); it cannot support
    the paper's 0.63 m/1.43 m claims. If the formal fully-aided gate fails, outage
    results are not gate-qualified (D019). No covariance/NIS/NEES claim (D026).
 
@@ -289,8 +351,9 @@ therefore use **CPU float64 only**; config validation rejects other dtypes/devic
   primary candidate) and `configs/ai_train_31d.yaml` (31-D ablation/sensitivity
   candidate); 480 × 60 s = 8 h, 500 epochs, batch 50. Not run; retain D035 deviations,
   so not paper-faithful.
-* **Baseline version:** final conventional baseline frozen at Gate C (currently D032;
-  D038 consistency regrid pending). Training is unaffected.
+* **Baseline version:** final conventional baseline D032 (D038 closed as a failed
+  pre-registered tuning attempt, tuning only with no validation; D032 final and
+  unchanged). Training is unaffected.
 
 
 ---
@@ -315,10 +378,10 @@ run.
   `39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5`.  D029 draws are
   identical to the 31-D run (same trial seeds; the draw depends only on the trial seed);
   `artifacts/logs/ai/pilot_30d/d029_turn_on_draws.json` is a copy of the shared draw
-  manifest.  Config hash
-  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`; same AI code
-  SHA `b1fbb69...`; git HEAD `97f8552...` (`git_dirty=true`); logs/curves in
-  `artifacts/logs/ai/pilot_30d/`.
+  manifest.  Run-recorded config hash
+  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04` (current
+  comment-corrected file hash `fe054418...`); same AI code SHA `b1fbb69...`; git HEAD
+  `97f8552...` (`git_dirty=true`); logs/curves in `artifacts/logs/ai/pilot_30d/`.
 * **Initial (K_init) policies**: behaviourally identical across architectures (maximum
   per-seed validation-loss difference 0.0); both initial validation loss 2.370885, best
   loss 0.828322 (31-D) vs 0.828773 (30-D).
@@ -336,7 +399,12 @@ run.
   [−0.001227, −0.000874]) — ≈1 mm, practically negligible; paired outage 2D
   difference −0.846 m (4/6; CI [−2.146, +0.441], includes 0).  Both best models pass
   the fully-aided magnitude thresholds and both fail the E-slope CI condition on these
-  6 validation seeds; formal 50-pair gate remains verification's.
+  6 validation seeds; formal 50-pair gate remains verification's.  Frozen-convention
+  (`e = true − estimate`) slopes: 30-D primary N +8.717e-5 (CI [−1.963e-4, 3.568e-4]),
+  E −3.966e-4 (CI [−7.700e-4, −7.125e-5]); 31-D ablation N +8.812e-5 (CI
+  [−1.959e-4, 3.573e-4]), E −3.959e-4 (CI [−7.696e-4, −6.954e-5]); historical
+  estimate−truth values are in the M-1 errata archive only.  All reported slopes use
+  `e=true−estimate`.
 * **Conclusion and D040 designation**: the controlled pilot does **not** justify the
   31-D CNN-scalar extension; 30-D and 31-D are statistically indistinguishable on the
   pre-registered validation loss and outage/aided metrics, 31-D's only CI-separated

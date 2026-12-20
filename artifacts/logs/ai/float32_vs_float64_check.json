@@ -1,6 +1,8 @@
 {
   "question": "Is CPU float32 numerically equivalent to the CPU float64 navigation reference for training?",
   "answer": "No. Training/inference uses CPU float64 only.",
+  "sign_convention": "e = true - estimate (contracts \u00a73, D003, verification \u00a74.4; M-1 corrected)",
+  "errata_M1_archive": "artifacts/logs/ai/errata_M1_estimate_minus_truth/ (original estimate-truth outputs)",
   "setup": {
     "sim_config": "configs/ai_sim_train.yaml (ADIS16465 + D029 stress draw), duration 20 s, start 0, no outage",
     "trial_seed": 3001,
@@ -18,28 +20,28 @@
       "float64": {
         "mean_squared_position_error_m2": 1.325723085480696,
         "final_position_error_ned_m": [
-          2.254921561806384,
-          0.6155563914249725,
-          -3.4887395839148247
+          -2.254921561806384,
+          -0.6155563914249725,
+          3.4887395839148247
         ],
         "initial_position_error_ned_m": [
-          -0.23276358840395575,
-          -0.5145956233131339,
-          -0.4763081686948908
+          0.23276358840395575,
+          0.5145956233131339,
+          0.4763081686948908
         ],
         "finite": true
       },
       "float32": {
         "mean_squared_position_error_m2": 51.614173889160156,
         "final_position_error_ned_m": [
-          29.719009399414062,
-          -0.5416271090507507,
-          -3.7190475463867188
+          -29.719009399414062,
+          0.5416271090507507,
+          3.7190475463867188
         ],
         "initial_position_error_ned_m": [
-          -0.1259598731994629,
-          -0.5356766581535339,
-          -0.09841065108776093
+          0.1259598731994629,
+          0.5356766581535339,
+          0.09841065108776093
         ],
         "finite": true
       }
@@ -48,28 +50,28 @@
       "float64": {
         "mean_squared_position_error_m2": 0.19343204473911377,
         "final_position_error_ned_m": [
-          0.13429441923764784,
-          0.17804416225609312,
-          0.09937517917592718
+          -0.13429441923764784,
+          -0.17804416225609312,
+          -0.09937517917592718
         ],
         "initial_position_error_ned_m": [
-          -0.23276358858420626,
-          -0.5145956234620015,
-          -0.4763081676538526
+          0.23276358858420626,
+          0.5145956234620015,
+          0.4763081676538526
         ],
         "finite": true
       },
       "float32": {
         "mean_squared_position_error_m2": 2.4663305282592773,
         "final_position_error_ned_m": [
-          0.3804473876953125,
-          0.18867409229278564,
-          0.6430512070655823
+          -0.3804473876953125,
+          -0.18867409229278564,
+          -0.6430512070655823
         ],
         "initial_position_error_ned_m": [
-          -0.2232280969619751,
-          -0.49895113706588745,
-          -0.808914065361023
+          0.2232280969619751,
+          0.49895113706588745,
+          0.808914065361023
         ],
         "finite": true
       }

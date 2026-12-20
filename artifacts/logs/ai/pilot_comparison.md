@@ -9,8 +9,20 @@ protocol, data seeds, validation seeds, optimizer/schedule, and CPU float64 path
 adds the CNN scalar (`[CNN scalar, 30 features]`).  No verification seeds were used.
 Machine-readable evidence: `artifacts/logs/ai/pilot_comparison.json`, per-seed 120 s
 metrics in each run's `validation_per_seed_120s.json`, and 300 s validation-seed
-diagnostics in each run's `burnin_validation.json`.  Config basenames/header comments
-created before D040 are retained unchanged as run evidence.
+diagnostics in each run's `burnin_validation.json`.  Config basenames are retained;
+header comments were corrected under D040 m-2 without changing YAML values (originals
+and hashes are in the errata archive).
+
+**M-1 sign erratum.** All reported errors and slopes use the frozen convention
+`e = true − estimate` (contracts §3, D003, verification §4.4).  Earlier AI analog
+outputs used `estimate − truth`; the sign was corrected in both `analyze_pilot.py`
+scripts, `compare_pilots.py`, `float32_vs_float64_check.py` and the affected
+summaries/docs.  Only signs of signed errors/slopes and mirrored CIs changed; magnitudes,
+checks and conclusions are unchanged (no AI TOST/equivalence statistic).  Originals and
+original/corrected SHA-256 hashes are in
+`artifacts/logs/ai/errata_M1_estimate_minus_truth/`; historical estimate−truth slopes
+are retained there and below only as clearly labelled history.  All reported slopes
+use `e=true−estimate`.
 
 ## Runs
 
@@ -23,7 +35,10 @@ created before D040 are retained unchanged as run evidence.
   9601–9606, trial 9701–9706.  Same D029 profile/constant-bias draws (same trial seeds).
   Same AI code SHA-256 `b1fbb69b...`; 30-D git HEAD `97f8552...`, 31-D git HEAD
   `f5acd39...` (other agents committed in between; AI source unchanged, `git_dirty=true`).
-  30-D config hash `c220cb95...`; 31-D config hash `7e6d3717...`.
+  Run-recorded 30-D config hash `c220cb95...` (current comment-corrected file hash
+  `fe054418...`); run-recorded 31-D config hash `7e6d3717...` (current file hash
+  `9f66056c...`).  The config comments were corrected under D040 m-2 without changing
+  YAML values; originals/hashes are in the errata archive.
 * 30-D wall time was longer; the machine was concurrently loaded during that run
   (per-epoch times inflated), so this is not a controlled timing comparison.  The 30-D
   run finished within the ≤25 min task budget.
@@ -67,7 +82,8 @@ numerically tiny, non-significant difference.
 | fully-aided [60,300) velocity 3D RMS [m/s] | 0.08970 | 0.08912 |
 | fully-aided [60,300) geodesic attitude RMS [rad] | 0.02040 | 0.01726 |
 | fully-aided max 2D error [m] | 1.57880 | 1.57572 |
-| fully-aided E-axis mean slope [m/s] (CI) | +3.97e-4 ([7.13e-5, 7.70e-4]) | +3.96e-4 ([6.95e-5, 7.70e-4]) |
+| fully-aided mean slope N [m/s] (CI) | **+8.717e-5** ([−1.963e-4, 3.568e-4]) | +8.812e-5 ([−1.959e-4, 3.573e-4]) |
+| fully-aided mean slope E [m/s] (CI) | **−3.966e-4** ([−7.700e-4, −7.125e-5]) | −3.959e-4 ([−7.696e-4, −6.954e-5]) |
 | 300 s / 60 s-outage 2D RMS [m] | 40.848 | 39.843 |
 | 300 s / 60 s-outage 3D RMS [m] | 43.282 | 42.368 |
 | 300 s / 60 s-outage velocity 3D RMS [m/s] | 2.1998 | 2.1756 |
@@ -83,6 +99,9 @@ condition** on these 6 validation seeds — the warning applies to **both** the 
 primary and 31-D ablation models; the formal 50-pair gate is verification's.  Both 60 s
 outage analogs are far worse than the 30 s-outage validation protocol, as expected from
 the D035 out-of-distribution 60 s outage; neither is a 50-trial comparison claim.
+All reported slopes use `e = true − estimate` (M-1 corrected).  Historical
+estimate−truth E slopes were +3.97e-4 (30-D) and +3.96e-4 (31-D), with N signs flipped;
+these are preserved only in the M-1 archive as clearly labelled history.
 
 ## Conclusion: D040 designation
 

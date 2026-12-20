@@ -1,0 +1,4 @@
+Full test suite after M-1/m-2 edits (config comments only; no src/nn production code changed):
+Command: MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q
+Result: 114 passed in 63.94s (0:01:03), exit code 0.
+Note: prior Gate A runs also passed 114 tests; this rerun confirms the comment-only config edits and artifact corrections did not break tests.

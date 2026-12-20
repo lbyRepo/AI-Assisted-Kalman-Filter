@@ -1,0 +1,103 @@
+M-1 / m-2 / m-8 audit scan
+Date: 2026-12-21 (Asia/Singapore)
+Convention: all reported errors use e = true - estimate; all reported slopes use e=true-estimate (contracts §3, D003, verification §4.4).
+
+1) Current AI analysis scripts: historical estimate-truth sign patterns (excluding errata originals) -- expected: none
+
+2) Current AI analysis scripts: frozen-convention error definitions (truth - estimate)
+artifacts/logs/ai/pilot_30d/analyze_pilot.py:87:    p_err = base["truth_p"] - res.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/pilot_30d/analyze_pilot.py:88:    v_err = base["truth_v"] - res.v_ned
+artifacts/logs/ai/pilot_30d/analyze_pilot.py:135:    p_err = batch["truth_p"] - res.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/pilot_30d/analyze_pilot.py:136:    v_err = batch["truth_v"] - res.v_ned
+artifacts/logs/ai/pilot_30d/analyze_pilot.py:215:        p_err = batch120["truth_p"] - res120.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/pilot_30d/analyze_pilot.py:216:        v_err = batch120["truth_v"] - res120.v_ned
+artifacts/logs/ai/pilot_31d/analyze_pilot.py:87:    p_err = base["truth_p"] - res.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/pilot_31d/analyze_pilot.py:88:    v_err = base["truth_v"] - res.v_ned
+artifacts/logs/ai/pilot_31d/analyze_pilot.py:135:    p_err = batch["truth_p"] - res.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/pilot_31d/analyze_pilot.py:136:    v_err = batch["truth_v"] - res.v_ned
+artifacts/logs/ai/pilot_31d/analyze_pilot.py:215:        p_err = batch120["truth_p"] - res120.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/pilot_31d/analyze_pilot.py:216:        v_err = batch120["truth_v"] - res120.v_ned
+artifacts/logs/ai/float32_vs_float64_check.py:43:    err = (truth - res.p_ned[0]).detach()  # frozen e = true - estimate
+artifacts/logs/ai/compare_pilots.py:82:    p_err = batch["truth_p"] - res.p_ned  # frozen e = true - estimate
+artifacts/logs/ai/compare_pilots.py:83:    v_err = batch["truth_v"] - res.v_ned
+
+3) checkpoint_learning_diagnostics.py: signed error/slope scan -- expected: none
+
+4) src/dlkf/nn/losses.py internal sign-invariant errors (audited; no production/training code change per lead instruction)
+80:    p_err = p_hat - p_ref
+81:    v_err = v_hat - v_ref
+84:        "position": smooth_l1_mean(p_err, beta),
+85:        "velocity": smooth_l1_mean(v_err, beta),
+165:        p_err = (p_hat - p_ref).to(torch.float64)
+166:        v_err = (v_hat - v_ref).to(torch.float64)
+
+5) Main docs: positive E slope numbers must appear only in labelled history/errata lines
+docs/ai_api.md:441:history: 31-D best N −8.81e-5, E +3.96e-4 m/s; 30-D best N −8.72e-5, E +3.97e-4 m/s;
+docs/ai_api.md:442:initial N −1.69e-4, E +5.44e-4 m/s.  All reported slopes use `e=true−estimate`.
+artifacts/logs/ai/gate_a_report.md:124:(30-D best E +3.97e-4, 31-D best E +3.96e-4, initial E +5.44e-4, with N signs flipped)
+artifacts/logs/ai/pilot_comparison.md:103:estimate−truth E slopes were +3.97e-4 (30-D) and +3.96e-4 (31-D), with N signs flipped;
+
+6) Config comments: stale D040 role wording -- expected: none
+   Config comments now in force (D040/m-2)
+configs/ai_pilot_31d.yaml:1:# Reduced 31-D CNN-scalar ablation/sensitivity pilot (D040; NOT paper scale;
+configs/ai_pilot_31d.yaml:2:# D006 superseded; 30-D is the paper-consistent primary).
+configs/ai_pilot_30d.yaml:1:# 30-D paper-consistent PRIMARY pilot (D040; CNN bypassed; features only as the
+configs/ai_pilot_30d.yaml:3:# NOT paper scale.  D040 (supersedes D006) designates this 30-D model as the
+configs/ai_pilot_30d.yaml:4:# primary verification candidate; 31-D is the reported ablation/sensitivity only.
+configs/ai_train_31d.yaml:1:# Full-scale 31-D CNN-scalar ablation/sensitivity candidate (unexecuted; D040;
+configs/ai_train_31d.yaml:2:# D006 superseded): 8 h simulated data at 60 s windows, batch 50, 500-epoch
+configs/ai_train_30d.yaml:5:# so NOT paper-faithful.  D040 supersedes D006: 30-D is primary; 31-D is the
+
+7) Stale D040 role labels across AI docs -- expected: none
+
+8) Exact sign statement present (all reported slopes use e=true−estimate / e = true − estimate)
+docs/ai_api.md:16:(M-1; all reported slopes use `e=true−estimate`).  **D040 (supersedes D006):** the paper-consistent **30-D** LSTM input is the
+docs/ai_api.md:442:initial N −1.69e-4, E +5.44e-4 m/s.  All reported slopes use `e=true−estimate`.
+docs/ai_api.md:658:Both E CIs exclude 0; all reported slopes use `e=true−estimate` (M-1 corrected).
+artifacts/logs/ai/gate_a_report.md:4:delivered and certified; critic Gate C active; D040 applies; M-1 sign erratum corrected; m-2 config comments corrected.**  All reported errors/slopes use `e = true − estimate`; all reported slopes use `e=true−estimate`.  No
+artifacts/logs/ai/gate_a_report.md:123:all reported slopes use `e=true−estimate`.  Historical `estimate − truth` values
+artifacts/logs/ai/gate_a_report.md:404:  estimate−truth values are in the M-1 errata archive only.  All reported slopes use
+artifacts/logs/ai/pilot_comparison.md:102:All reported slopes use `e = true − estimate` (M-1 corrected).  Historical
+artifacts/logs/ai/pilot_comparison.json:2152:  "sign_convention": "All reported errors use e = true - estimate (contracts \u00a73, D003, verification \u00a74.4); all reported slopes use e=true\u2212estimate (M-1 corrected).",
+
+9) Checkpoint hashes unchanged (frozen verification candidate and 31-D ablation)
+611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779  artifacts/checkpoints/ai/pilot_30d/best.pt
+1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757  artifacts/checkpoints/ai/pilot_31d/best.pt
+
+10) Config YAML-value equality and sign-only checks: see regen_checks.txt
+11) Plots source audit: train.py plotting only loss/RMS/grad-norm (no signed error/slope traces)
+881:    ax[0].plot(ep, [e["loss_components_mean"]["position"] for e in epochs], label="train P")
+882:    ax[0].plot(ep, [e["loss_components_mean"]["velocity"] for e in epochs], label="train V")
+883:    ax[0].plot(ep, [e["loss_components_mean"]["attitude"] for e in epochs], label="train H")
+885:        ax[0].plot([v["epoch"] for v in vals], [v["metric_value"] for v in vals], "k.-", label="validation total")
+886:    ax[0].set_yscale("log"); ax[0].set_xlabel("epoch"); ax[0].set_ylabel("smooth-L1 (unweighted / validation)")
+887:    ax[0].set_title("Training and validation loss"); ax[0].legend(); ax[0].grid(True, alpha=0.3)
+889:        ax[1].plot(ep, [e["weights_mean"][k] for e in epochs], label=f"w_{k[0]}")
+890:    ax[1].set_yscale("log"); ax[1].set_xlabel("epoch"); ax[1].set_ylabel("adaptive weight (mean=1)")
+891:    ax[1].set_title("Adaptive loss weights"); ax[1].legend(); ax[1].grid(True, alpha=0.3)
+897:        ax[0].plot(ev, [v["metrics"]["outage"].get("pos2d_rms_m", float("nan")) for v in vals], "o-", label="outage 2D RMS [m]")
+898:        ax[0].plot(ev, [v["metrics"]["aided"].get("pos2d_rms_m", float("nan")) for v in vals], "s-", label="aided 2D RMS [m]")
+899:        ax[0].set_xlabel("epoch"); ax[0].set_ylabel("m"); ax[0].set_title("Validation position RMS (30 s outage window)")
+901:        ax[1].plot(ev, [v["metrics"]["outage"].get("pos3d_rms_m", float("nan")) for v in vals], "o-", label="outage 3D")
+902:        ax[1].plot(ev, [v["metrics"]["aided"].get("vel3d_rms_m_s", float("nan")) for v in vals], "s-", label="aided V 3D")
+903:        ax[1].set_xlabel("epoch"); ax[1].set_title("Validation secondary metrics"); ax[1].legend(); ax[1].grid(True, alpha=0.3)
+908:        ax.plot([s["global_step"] for s in steps], [s["grad_norm_preclip"] for s in steps], lw=0.7)
+909:        ax.set_xlabel("global step"); ax.set_ylabel("pre-clip gradient norm"); ax.set_title("Gradient norm")
+
+12) Stale D038-pending wording in AI docs -- expected: none
+    D038/D032 status lines now in force
+docs/ai_api.md:614:  RMS was ≈23.5 m on its own seeds (9004–9008; not the same seeds; D032 is the final
+docs/ai_api.md:615:  frozen baseline — D038 closed as a failed pre-registered tuning attempt with no
+docs/ai_api.md:616:  validation run, so D032 remains final and unchanged), so the learned pilot is not
+docs/ai_api.md:792:final conventional baseline D032 (`configs/nav_conventional.yaml`, SHA-256
+docs/ai_api.md:795:D038 closed as a failed pre-registered tuning attempt (tuning only, no validation), so
+docs/ai_api.md:796:D032 remains final and unchanged; training is unaffected.
+docs/ai_api.md:852:* **Baseline version**: all comparisons use the final conventional baseline D032 (D038
+docs/ai_api.md:854:  D032 remains final and unchanged).  Training is unaffected.
+artifacts/logs/ai/gate_a_report.md:271:  currently frozen baseline (D032) had mean validation-seed outage 2D ≈23.5 m on its
+artifacts/logs/ai/gate_a_report.md:272:  own seeds (9004–9008, not these seeds); **D032 is the final baseline** — D038 closed
+artifacts/logs/ai/gate_a_report.md:273:  as a failed pre-registered tuning attempt (tuning only, no validation), so D032 remains
+artifacts/logs/ai/gate_a_report.md:331:   outage result is a pilot-scale, OOD test of this checkpoint against the final D032
+artifacts/logs/ai/gate_a_report.md:332:   baseline (D038 closed failed; tuning only, no validation); it cannot support
+artifacts/logs/ai/gate_a_report.md:354:* **Baseline version:** final conventional baseline D032 (D038 closed as a failed
+artifacts/logs/ai/gate_a_report.md:355:  pre-registered tuning attempt, tuning only with no validation; D032 final and

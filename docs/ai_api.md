@@ -11,8 +11,9 @@ in the loss and validation metrics; it never enters policy inputs, features, or 
 filter.
 
 Gate status: **Gate A implementation and both pilot runs complete; Gate A certified;
-critic audit (Gate C) active; D040 applies.**  Paper-scale training was not run (see
-§9–§10).  **D040 (supersedes D006):** the paper-consistent **30-D** LSTM input is the
+critic audit (Gate C) active; D040 applies; M-1 sign erratum corrected.**  Paper-scale
+training was not run (see §9–§10).  All reported errors/slopes use `e = true − estimate`
+(M-1; all reported slopes use `e=true−estimate`).  **D040 (supersedes D006):** the paper-consistent **30-D** LSTM input is the
 **primary verification candidate**; the **31-D** CNN-scalar extension is retained as a
 reported **ablation/sensitivity** only, with no separate 50-pair run.  The **frozen
 verification candidate** is `artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
@@ -414,9 +415,12 @@ package uses **CPU float64 only**; `validate_training_config` rejects other dtyp
 and MPS lacks float64.  Evidence (recorded in
 `artifacts/logs/ai/float32_vs_float64_check.json`): with a zero policy (no updates, no
 corrections) on a 20 s simulated ADIS sequence (seed 3001, geometry 1001), the final
-position error was `[2.25, 0.62, -3.49] m` in float64 versus
-`[29.72, -0.54, -3.72] m` in float32, and mean squared position error 1.326 vs 51.614;
-with a K_init-like policy the mean squared position errors were 0.193 vs 2.466.  MPS float32 was also much
+signed position error (`e = true − estimate`, M-1 corrected) was
+`[-2.25, -0.62, 3.49] m` in float64 versus `[-29.72, 0.54, 3.72] m` in float32, and
+mean squared position error 1.326 vs 51.614; with a K_init-like policy the mean squared
+position errors were 0.193 vs 2.466.  The historical `estimate − truth` vectors
+(`[2.25, 0.62, -3.49]` / `[29.72, -0.54, -3.72]`) are preserved in the M-1 errata
+archive only as history.  MPS float32 was also much
 slower for the sequential nav loop (~33 s vs ~1 s forward for the 20 s case).  Training
 in float32 would therefore optimise a numerically different filter; we do not use it.
 The float64 CPU loop is the reference for training and verification.
@@ -424,6 +428,26 @@ The float64 CPU loop is the reference for training and verification.
 ---
 
 ## 9. Achieved scale, pilot results, and limitations
+
+**Sign convention (M-1 erratum).** All reported errors and slopes use the frozen
+convention `e = true − estimate` (contracts §3, D003, verification §4.4).  Earlier AI
+analog outputs used `estimate − truth`; M-1 corrected the sign in both
+`analyze_pilot.py` scripts, `compare_pilots.py`, `float32_vs_float64_check.py`, and the
+affected summaries/docs.  Only signs of signed errors/slopes and their mirrored
+bootstrap CIs changed; magnitudes, pass/fail checks, and conclusions are unchanged (the
+AI analog computes no TOST/equivalence statistic).  Original files and original/corrected
+SHA-256 hashes are preserved in `artifacts/logs/ai/errata_M1_estimate_minus_truth/`.
+Historical `estimate − truth` signed slopes are retained **only** as clearly labelled
+history: 31-D best N −8.81e-5, E +3.96e-4 m/s; 30-D best N −8.72e-5, E +3.97e-4 m/s;
+initial N −1.69e-4, E +5.44e-4 m/s.  All reported slopes use `e=true−estimate`.
+
+**D040 m-2 config-comment correction.** Header comments in the four AI pilot/full-scale
+configs were corrected to 30-D primary / 31-D ablation (D006 superseded) without changing
+any YAML value or behavior (verified by YAML-equality checks).  Run records retain the
+original config hashes (30-D pilot `c220...`; 31-D pilot `7e6d...`); current config file
+hashes are 30-D pilot `fe0544...`, 31-D pilot `9f6605...`, 30-D train
+`1b9b1909...`, 31-D train `88540fa6...`.  Originals and full hashes are in the errata
+manifest.
 
 ### 9.1 Gate A runs, achieved scale, and checkpoint paths
 
@@ -434,10 +458,10 @@ The float64 CPU loop is the reference for training and verification.
 | full-scale 30-D primary / 31-D ablation candidate (unexecuted; retains D035 60 s/t=0 deviations, not paper-faithful) | `configs/ai_train_30d.yaml`, `ai_train_31d.yaml` | 480 × 60 s planned | 8 h planned | 500 planned | 5000 planned | 50 | not run | — |
 | **pilot 30-D (paper-consistent primary; frozen verification candidate; D040)** | `configs/ai_pilot_30d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1355.5 s (≈22.6 min) | 0.828773 (epoch 69) |
 
-* Config file basenames and header comments created before D040 (including the
-  "primary"/"ablation" wording in `configs/ai_pilot_*.yaml` and
-  `configs/ai_train_*.yaml`) are retained unchanged as run evidence; D040 role
-  labels are those used in this document and the Gate A report.
+* Config file basenames are retained from before D040; their header comments were
+  corrected under D040 m-2 (comment-only; YAML values and behavior unchanged; see
+  `artifacts/logs/ai/errata_M1_estimate_minus_truth/`).  D040 role labels are those used
+  in this document and the Gate A report.
 * All runs used **CPU float64** (Apple M4, 24 GB; 4 PyTorch threads), data-only
   `align_gnss_aided`, dropout 0.5 in training only, Adam lr 1e-3 / weight decay 1e-5,
   cosine annealing, global gradient-norm clipping 1.0, batch 50 for the pilots and the
@@ -460,7 +484,9 @@ The float64 CPU loop is the reference for training and verification.
     `2333e5986703717f23a8466882d5d6276007cfac2b96846e12edb65404942356`;
     initial/K_init comparator `artifacts/checkpoints/ai/pilot_30d/initial.pt`, SHA-256
     `39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5`.
-    Config hash `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`;
+    Run-recorded config hash `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`;
+    current config file hash `fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c`
+    (m-2 comment-only correction; YAML values identical);
     same AI code SHA `b1fbb69b...`; git HEAD `97f8552c...` (`git_dirty=true`).
   * **31-D CNN-scalar ablation/sensitivity:** `artifacts/checkpoints/ai/pilot_31d/best.pt`,
     SHA-256 `1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`;
@@ -468,7 +494,9 @@ The float64 CPU loop is the reference for training and verification.
     `1d32e2517bcbc3f8c473f033bb388439ca4c663863770d6f40539c9b795857a8`;
     initial/K_init comparator `artifacts/checkpoints/ai/pilot_31d/initial.pt`, SHA-256
     `3076acbf22db43ec9057b06f4d9e615c3df1cd99a6802d425bd7ba395d218c23`.
-    Config hash `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`;
+    Run-recorded config hash `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`;
+    current config file hash `9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413`
+    (m-2 comment-only correction; YAML values identical);
     git HEAD `f5acd39b...` (`git_dirty=true`).
   * Smoke best (31-D code path; not a verification candidate):
     `artifacts/checkpoints/ai/smoke_31d/best.pt`, SHA-256
@@ -476,9 +504,11 @@ The float64 CPU loop is the reference for training and verification.
   * Artifact hashes: `artifacts/logs/ai/pilot_30d/artifact_hashes.txt`,
     `artifacts/logs/ai/pilot_31d/artifact_hashes.txt`, and
     `artifacts/logs/ai/final_artifact_hashes.txt`.
-* Run metadata: 30-D primary config hash
-  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`; 31-D ablation
-  config hash `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`;
+* Run metadata: 30-D primary run-recorded config hash
+  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04` (current
+  comment-corrected file hash `fe054418...`); 31-D ablation run-recorded config hash
+  `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f` (current
+  comment-corrected file hash `9f66056c...`);
   AI source SHA-256 `b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46`;
   git HEAD `97f8552c...` (30-D) / `f5acd39b...` (31-D), both `git_dirty=true`;
   Python 3.13.9, torch 2.10.0.  Checkpoint load (frozen verification candidate):
@@ -541,8 +571,9 @@ The improvement is therefore not confined to the gain bias (weight-level diagnos
 `checkpoint_learning_diagnostics.json`).
 
 **60 s burn-in metrics (post-pilot analysis, not used for selection).**
-`artifacts/logs/ai/pilot_31d/burnin_validation.json` adds two diagnostics on the same
-validation seeds:
+`artifacts/logs/ai/pilot_31d/burnin_validation.json` (M-1 corrected, signed slopes use
+`e = true − estimate`; original estimate−truth copy archived) adds two diagnostics on
+the same validation seeds:
 
 * 120 s validation, post-burn-in window `[60,120)` (contains the outage `[60,90)` and
   its recovery): initial 2D RMS 20.70 m, attitude 0.0216 rad; best 2D RMS **6.46 m**,
@@ -561,12 +592,12 @@ validation seeds:
 | worst per-run 2D RMS [m] | 0.499 | **0.463** | ≤ 2.0 |
 | max 2D error after burn-in [m] | 1.761 | **1.576** | ≤ 5.0 |
 | drift split `[180,300)` RMS vs bound [m] | 0.692 vs 1.137 | **0.637 vs 1.058** | ≤ 1.5×first+0.1 |
-| mean slope N / E [m/s] | -1.69e-4 / +5.44e-4 | **-8.81e-5 / +3.96e-4** | abs ≤ 0.002 |
+| mean slope N / E [m/s] (`e = true − estimate`) | +1.69e-4 / −5.44e-4 | **+8.81e-5 / −3.96e-4** | abs ≤ 0.002 |
 | 95 % bootstrap CI of mean slope contains 0? | N yes, **E no** | N yes, **E no** | required |
 
   The 31-D best passes all of these indicative fully-aided criteria except the E-axis
-  slope CI condition: its mean E slope is +3.96e-4 m/s (well below the 0.002 m/s
-  magnitude limit) but the 6-run bootstrap CI is [6.95e-5, 7.70e-4] and excludes zero.
+  slope CI condition: its mean E slope is −3.96e-4 m/s (well below the 0.002 m/s
+  magnitude limit) but the 6-run bootstrap CI is [−7.70e-4, −6.95e-5] and excludes zero.
   The initial model additionally fails the attitude threshold (0.0340 > 0.03 rad).  The
   30-D primary best has the same E-slope CI failure (see §9.2A); the warning applies to
   both models.  The
@@ -580,9 +611,10 @@ validation seeds:
   **1.194 m**.  This 60 s outage is about twice the longest training outage (10–30 s)
   and is out-of-distribution; the 300 s horizon and late manoeuvres are also
   out-of-distribution (D035).  The conventional baseline's validation-seed 2D outage
-  RMS was ≈23.5 m on its own seeds (9004–9008; not the same seeds; D032 as currently
-  frozen — the final baseline is frozen at Gate C and a D038 consistency regrid is
-  pending), so the learned pilot is not claimed to beat the conventional baseline; the
+  RMS was ≈23.5 m on its own seeds (9004–9008; not the same seeds; D032 is the final
+  frozen baseline — D038 closed as a failed pre-registered tuning attempt with no
+  validation run, so D032 remains final and unchanged), so the learned pilot is not
+  claimed to beat the conventional baseline; the
   paired 50-trial verification comparison against the final baseline will be run by
   verification-engineer and reported honestly, with the pilot-scale and OOD caveats.
 * Confidence/consistency: the learned filter has no covariance output; no NIS/NEES claim
@@ -620,7 +652,11 @@ the 300 s/60 s-outage 2D RMS (39.843 vs 40.848 m), but paired differences are ne
 or uncertain: aided 2D difference −0.001039 m (6/6 seeds, CI [−0.001227, −0.000874] —
 a ≈1 mm effect); outage 2D difference −0.8463 m (4/6 seeds, CI [−2.146, +0.441],
 includes 0).  Both best models pass the fully-aided magnitude thresholds and both fail
-the E-slope CI condition on these 6 validation seeds.
+the E-slope CI condition on these 6 validation seeds.  Under the frozen sign convention
+(`e = true − estimate`), drift slopes are: 30-D primary N +8.717e-5 (CI
+[−1.963e-4, 3.568e-4]), E −3.966e-4 (CI [−7.700e-4, −7.125e-5]); 31-D ablation
+N +8.812e-5 (CI [−1.959e-4, 3.573e-4]), E −3.959e-4 (CI [−7.696e-4, −6.954e-5]).
+Both E CIs exclude 0; all reported slopes use `e=true−estimate` (M-1 corrected).
 
 **Conclusion and D040 designation.**  The controlled pilot does **not** justify the
 31-D CNN-scalar extension empirically: the 30-D and 31-D models are statistically
@@ -752,12 +788,12 @@ training windows (1.67 h simulated), 80 epochs, batch 50, CPU float64; the paper
 8 h × 500-epoch model is not reproduced and is not run (lead compute decision).  D040
 (superseding D006) designates the paper-consistent 30-D model as the primary
 verification candidate and retains the 31-D CNN-scalar extension as a reported
-ablation/sensitivity only (both pilots in §9.2A).  The comparison must be against the final conventional baseline frozen at Gate C
-(currently D032, `configs/nav_conventional.yaml`, SHA-256
-`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; a D038 conventional
-baseline consistency regrid is in progress and may supersede it before Gate C), on the
-same data/initialisation/outage/gate-off schedule, and both filters remain
-pilot-labelled.  Training is unaffected by the pending D038 baseline regrid.
+ablation/sensitivity only (both pilots in §9.2A).  The comparison must be against the
+final conventional baseline D032 (`configs/nav_conventional.yaml`, SHA-256
+`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`), on the same
+data/initialisation/outage/gate-off schedule, and both filters remain pilot-labelled.
+D038 closed as a failed pre-registered tuning attempt (tuning only, no validation), so
+D032 remains final and unchanged; training is unaffected.
 Because of the OOD factors in (1), a learned-filter outage result can at most show
 whether this pilot model's learned IMU correction/gain adaptation is useful on
 out-of-distribution trials; it cannot support the paper's 0.63 m/1.43 m claims or a
@@ -813,8 +849,9 @@ attitude/no-drift constraints in selection; no further training is proposed here
   is that the 8 h/500-epoch schedule is GPU-class and is not run in this session.  They
   retain the D035 60 s-window/t=0 deviations and are therefore not paper-faithful even
   if run.  They remain configurations only and are not evidence.
-* **Baseline version**: all comparisons use the conventional baseline frozen at Gate C
-  (currently D032; D038 consistency regrid pending).  Training is unaffected.
+* **Baseline version**: all comparisons use the final conventional baseline D032 (D038
+  closed as a failed pre-registered tuning attempt, tuning only with no validation;
+  D032 remains final and unchanged).  Training is unaffected.
 * **Outage-start sensitivity**: outage augmentation currently starts at epoch 40; an
   earlier-start variant with shorter windows/margins could be tested if the critic
   requests it, but it is a different sampled distribution.

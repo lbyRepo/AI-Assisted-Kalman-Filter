@@ -1,7 +1,8 @@
-# Reduced 31-D primary pilot (NOT paper scale).
+# Reduced 31-D CNN-scalar ablation/sensitivity pilot (D040; NOT paper scale;
+# D006 superseded; 30-D is the paper-consistent primary).
 # 100 simulated 1-min windows = 1.67 h simulated data, 80 epochs, batch 50,
-# complete cosine schedule over 80 epochs.  Paper-faithful architecture,
-# warm-up (20 s windows for epochs 1-20, ramp to 60 s by epoch 40, outages from
+# complete cosine schedule over 80 epochs.  Full CNN-LSTM policy architecture
+# (31-D CNN-scalar mode),# warm-up (20 s windows for epochs 1-20, ramp to 60 s by epoch 40, outages from
 # epoch 40 using 10-30 s random outages and 2-5 s update strides), CPU float64.
 name: ai_pilot_31d
 run_id: pilot_31d
