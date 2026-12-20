@@ -692,3 +692,20 @@ docs/ai_api.md quickstart uses verification seeds 20000/10000 — AI replacing w
 refreshing final_artifact_hashes; critic re-audit then M-1 closed. Verification M-2/M-3/minors
 implemented in working tree; awaiting completion/docs/tests for critic final re-audit. No final
 runs; target unchanged.
+
+
+## Verification batch-2 fixes complete pending critic re-audit (2026-12-21 ~01:00)
+
+Verification commit 71b74ce; independent rerun 66 verification tests passed (21.86 s); target
+unchanged (V06 1c4f8064…, draft identical, live v0.5 66a56262…; flags false; no approval/
+activation/final runs). Fix report verification/reports/gate_c_batch2_fix_report.md. Delivered:
+M-2 (final-like `--mode both` refused; two-step preserved; dev-pair seeds <10000; no-dev
+zero-policy refused; tests), M-3 S1/S2 (conventional-only; S1 R_metadata_diagonal; S2 R_vv×1e6
+with R_pp/R_pv retained; learned 9×6 unchanged/not run; separate outputs; scheduled in
+final_run_plan; tests/dry-runs), S3 omission explicit D044 (omission note/final plan/approval
+template/run_info planned), m-1 D038 metadata, m-5 conventional-P PD/min-eigenvalue check
+(dev smoke min eig 4.26e-10 >0), m-6 caption, config hash trace (run-recorded c220…/7e6d… vs
+current fe054…/9f66…; checkpoint authoritative), activation_procedure.md +
+activate_protocol.py (--check/--snapshot/--activate --confirm-lead-approval; not run) +
+pre-activation snapshot + state-aware tests. AI m-12 fixed/committed 253a541. Sent to critic for
+final re-audit/full Gate C report/v0.6-D039 recommendations. No final runs.
