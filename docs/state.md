@@ -911,3 +911,18 @@ outage results. Artifacts real_fully_aided_summary SHA 602b1581…, metrics 7c15
 bb7bbda9…; analysis_status Gate C accepted D049. S1/S2 conventional-only running; final Gate V
 report pending. Implication: simulation primary is the only gate-qualified learned-outage evidence
 and is negative; real pilot does not validate the learned filter.
+
+
+## Gate M preparation ready; intervention matrix confirmed (2026-12-21, D051)
+
+Plan docs/nav_gate_m_plan.md SHA fb1c3150…; frozen analysis artifacts/logs/
+nav_gate_m_frozen_analysis.json SHA d9ab16c6…; task-6 not claimed. Preliminary: learned worse
+before outage (aided 2D 0.635 vs 0.217 m; outage-start attitude 0.0159 vs 0.0043 rad; attitude
+growth 0.0126→0.0221→0.0317 vs flat; fully-aided 0.638 vs 0.223 m); 300 s/60 s analog 40.85 m vs
+120 s/30 s 9.43 m; no implementation/leakage defect found; leading diagnosis training
+adequacy/D035 OOD + structural (no learned bias states, unweighted selection/correction limits);
+baseline D032 NEES failure known. For execution once task-6 assigned: learned_normal, K_init,
+freeze_gain (K_init gain + learned correction), zero_correction (learned gain + c=0), zero_policy,
+conventional; primary seeds 9601–9606/9701–9706, optional 9004–9008/9304–9308; no verification
+seeds; same-seed 120 s/30 s contrast; reproduce 40.85 m; no retrain/tuning/production edits;
+critic review; D050 framing. Verification S1/S2/final Gate V report pending.

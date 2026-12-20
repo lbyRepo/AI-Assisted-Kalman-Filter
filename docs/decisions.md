@@ -868,3 +868,20 @@ implementation/leakage causes, and explain why fully-aided learned error is also
 vs 0.223 m; att 0.028 vs 0.00456 rad). Verification finishes real-pilot primary/S1/S2, report and
 task-5; critic audits Gate V and reviews Gate M/final claims; lead assigns task-6 to nav-engineer.
 No 31-D 50-pair run; D037-B remains conditional.
+
+## D051 — Gate M intervention matrix and seed set confirmed
+2026-12-21. Status: Accepted (for execution once lead assigns task-6 after Gate V/task-5).
+The Gate M plan (docs/nav_gate_m_plan.md, SHA-256
+fb1c3150ed4ef3f383ae201d1b54ad1af31fe7f3d065cdc8bbe320a0c0b10c5f) and frozen analysis
+(artifacts/logs/nav_gate_m_frozen_analysis.json, SHA-256
+d9ab16c6eb00b54c35f7cde14cdae693dc08345fc4e20f93dd192abb8fed36e7) are accepted as the basis.
+Interventions: learned_normal (learned K + learned c); K_init (initial checkpoint constant K_init,
+c=0); freeze_gain (K fixed at K_init, learned correction + hidden updates); zero_correction
+(learned K, c=0, held zero in outage); zero_policy (K=0, c=0); conventional D032; optional
+labelled diagnostics only if needed. Same outage semantics (no policy calls inside outage; held
+correction), frozen 30-D/D032/v0.6+D039, data-only init, gate disabled. Seeds: primary
+9601–9606/9701–9706; optional secondary 9004–9008/9304–9308; no verification seeds; same-seed
+120 s/30 s contrast; reproduce 40.85 m analog. No retraining/tuning/architecture swap or
+production/checkpoint/verification/AI edits; primary result frozen. Deliver final mechanism
+report/evidence under D050 framing, with critic review. Task-6 assignment pending lead after
+task-5.

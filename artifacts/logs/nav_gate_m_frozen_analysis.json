@@ -1,0 +1,671 @@
+{
+  "artifact": "Gate M preparation: frozen Gate V / AI-evidence analysis",
+  "owner": "nav-engineer",
+  "status": "PREPARATION ONLY \u2014 no new simulations, no training, no tuning, no writes to verification/AI files; task-6 not claimed",
+  "created_utc": "2026-12-20T17:25:09Z",
+  "source_inputs": {
+    "outage_summary": {
+      "path": "artifacts/verification/mc/mc_outage_summary.json",
+      "sha256": "5135b0d56051313f52e1e2520134184d8080ae73576c6d9cdb9138008fa119b0"
+    },
+    "fully_aided_summary": {
+      "path": "artifacts/verification/mc/fully_aided_sim_summary.json",
+      "sha256": "7fd58c1492d36dffd214ed438c2c82236543240cc88b6ec640a4199fe07f6ec6"
+    },
+    "paired_trials": {
+      "path": "artifacts/verification/mc/mc_paired_trials.csv",
+      "sha256": "2194c1e620c70c0a5e6c54451756f1f4022b84751adce42bbeffd454ff4931ea"
+    },
+    "outage_trials": {
+      "path": "artifacts/verification/mc/outage_trials.csv",
+      "sha256": "ad6cd6a55ec28e86c4e2165e2ec984b0784c076eb3e629832a24ea541f1228d4"
+    },
+    "fully_aided_trials": {
+      "path": "artifacts/verification/mc/fully_aided_trials.csv",
+      "sha256": "37d15436e67715ed1e84205213526482eeee6f6ef3363792051298e49db14116"
+    },
+    "checkpoint_primary_30d": {
+      "path": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+      "sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779"
+    },
+    "checkpoint_initial": {
+      "path": "artifacts/checkpoints/ai/pilot_30d/initial.pt",
+      "sha256": "39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5"
+    },
+    "d032_conventional_config": {
+      "path": "configs/nav_conventional.yaml",
+      "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb"
+    }
+  },
+  "recomputation_checks": {
+    "outage_conv_mean_2d_matches_summary": true,
+    "outage_learned_mean_2d_matches_summary": true,
+    "fully_aided_conv_mean_2d_matches_summary": true,
+    "fully_aided_learned_mean_2d_matches_summary": true,
+    "paired_difference_mean_matches_summary": true,
+    "win_count_matches_summary": true,
+    "outage_policy_calls_inside_zero": true,
+    "checkpoint_sha_primary": true
+  },
+  "primary_framing": "Honest negative for THIS pilot-scale 30-D model under the OOD 300 s / 60 s outage protocol (80 epochs; t=0-only 60 s training; D035). Not a refutation of the paper-scale claim. Primary result preserved; no rerun/retuning/architecture change/post-hoc modification.",
+  "gate_v_primary": {
+    "mode": "outage, 50 paired verification pairs, frozen v0.6+D039 evidence",
+    "conventional_mean_2d_rms_m": 19.95542582570917,
+    "learned_mean_2d_rms_m": 36.14474539330523,
+    "paired_mean_diff_m": 16.18931956759607,
+    "paired_trial_ci95_m": [
+      10.564335911617636,
+      21.873046089003914
+    ],
+    "paired_cluster_ci95_m": [
+      9.637263767726026,
+      22.97198139564273
+    ],
+    "learned_wins": 13,
+    "n_trials": 50,
+    "paired_secondary": {
+      "reacquisition_time_s": {
+        "n": 50,
+        "mean_difference": 1.42,
+        "median_difference": 1.0,
+        "mean_ci95_low": 1.16,
+        "mean_ci95_high": 1.68,
+        "win_rate": 0.02,
+        "win_count": 1,
+        "win_ci95_low": 0.0,
+        "win_ci95_high": 0.06,
+        "bootstrap_seed": 20261220,
+        "bootstrap_resamples": 10000
+      },
+      "pre_outage_aided_2d_rms_m": {
+        "n": 50,
+        "mean_difference": 0.4181409934735298,
+        "median_difference": 0.42017939874476345,
+        "mean_ci95_low": 0.4031183565083628,
+        "mean_ci95_high": 0.4324455229849939,
+        "win_rate": 0.0,
+        "win_count": 0,
+        "win_ci95_low": 0.0,
+        "win_ci95_high": 0.0,
+        "bootstrap_seed": 20261220,
+        "bootstrap_resamples": 10000
+      },
+      "rms_3d_m": {
+        "mean_difference": 16.869101804048263,
+        "mean_ci95_low": 11.28257213821213,
+        "mean_ci95_high": 22.50695124173211
+      },
+      "attitude_rms_rad": {
+        "mean_difference": 0.012470463211841563,
+        "mean_ci95_low": 0.009100751430357466,
+        "mean_ci95_high": 0.01604722225516822
+      },
+      "velocity_rms_m_s": {
+        "mean_difference": 0.8089479344392871,
+        "mean_ci95_low": 0.5166478025548121,
+        "mean_ci95_high": 1.09881654543071
+      }
+    },
+    "policy_calls_inside_outage_total": 0,
+    "per_filter_trial_metrics": {
+      "conventional": {
+        "outage_2d_rms_mean": 19.95542582570917,
+        "outage_3d_rms_mean": 21.31347489257202,
+        "velocity_rms_mean": 1.1259687532678908,
+        "attitude_rms_mean": 0.007843773938069884,
+        "pre_outage_aided_2d_mean": 0.21683616337891112,
+        "max_2d_mean": 49.64231824078901,
+        "reacquisition_mean_s": 0.18,
+        "reacquisition_median_s": 0.0
+      },
+      "learned": {
+        "outage_2d_rms_mean": 36.14474539330523,
+        "outage_3d_rms_mean": 38.18257669662029,
+        "velocity_rms_mean": 1.9349166877071782,
+        "attitude_rms_mean": 0.020314237149911443,
+        "pre_outage_aided_2d_mean": 0.6349771568524409,
+        "max_2d_mean": 88.31660029559617,
+        "reacquisition_mean_s": 1.6,
+        "reacquisition_median_s": 1.5
+      }
+    },
+    "geometry_clusters": {
+      "10000": {
+        "n": 10,
+        "conventional_mean_outage_2d_rms_m": 14.82624247468149,
+        "learned_mean_outage_2d_rms_m": 40.77740699321413,
+        "paired_mean_difference_m": 25.951164518532636,
+        "learned_wins": 2
+      },
+      "10001": {
+        "n": 10,
+        "conventional_mean_outage_2d_rms_m": 30.425231035913868,
+        "learned_mean_outage_2d_rms_m": 35.10616546389154,
+        "paired_mean_difference_m": 4.68093442797768,
+        "learned_wins": 3
+      },
+      "10002": {
+        "n": 10,
+        "conventional_mean_outage_2d_rms_m": 23.00594422631928,
+        "learned_mean_outage_2d_rms_m": 36.31402969517355,
+        "paired_mean_difference_m": 13.308085468854276,
+        "learned_wins": 4
+      },
+      "10003": {
+        "n": 10,
+        "conventional_mean_outage_2d_rms_m": 17.01718720354413,
+        "learned_mean_outage_2d_rms_m": 41.26541836924962,
+        "paired_mean_difference_m": 24.248231165705498,
+        "learned_wins": 1
+      },
+      "10004": {
+        "n": 10,
+        "conventional_mean_outage_2d_rms_m": 14.50252418808706,
+        "learned_mean_outage_2d_rms_m": 27.260706444997318,
+        "paired_mean_difference_m": 12.758182256910251,
+        "learned_wins": 3
+      }
+    }
+  },
+  "fully_aided_gate": {
+    "description": "50 verification pairs, fully aided 300 s, scores 60-300 s; both filters pass v0.6 admissibility",
+    "conventional": {
+      "pos2d_aggregate_rms_m": 0.22312492926903058,
+      "pos3d_aggregate_rms_m": 0.28128162143204505,
+      "vel3d_aggregate_rms_m_s": 0.05439608333471174,
+      "attitude_aggregate_rms_rad": 0.004557606843167417,
+      "gate_pass": true
+    },
+    "learned": {
+      "pos2d_aggregate_rms_m": 0.6383790074366065,
+      "pos3d_aggregate_rms_m": 0.7820510054101567,
+      "vel3d_aggregate_rms_m_s": 0.09049827662166589,
+      "attitude_aggregate_rms_rad": 0.028004532915269893,
+      "gate_pass": true
+    },
+    "fully_aided_policy_calls_inside_outage_total": 0,
+    "all_policy_calls": 30100
+  },
+  "figdata_time_windows": {
+    "outage": {
+      "conventional": {
+        "pos2d_pre_60_120": 0.2159279081439448,
+        "pos2d_outage_120_180": 19.9139878826102,
+        "pos2d_post_180_240": 0.26191334961647156,
+        "pos2d_early_120_121": 0.20493923698473876,
+        "pos2d_late_179_180": 48.4751785037373,
+        "att_pre_60_120": 0.004609728798372743,
+        "att_start_120_121": 0.004279016673385692,
+        "att_outage_120_180": 0.00783926318182805,
+        "att_end_179_180": 0.011062385871740379,
+        "att_post_180_240": 0.004813444706520872,
+        "vel_pre_60_120": 0.05541384035473416,
+        "vel_end_179_180": 2.2896685289258523,
+        "pos2d_early_0_60": 0.2477728182235365,
+        "pos2d_mid_120_240": 14.083211874102403,
+        "pos2d_late_240_300": 0.21833634389003787,
+        "att_60_120": 0.004609728798372743,
+        "att_120_240": 0.006701144767261925,
+        "att_240_300": 0.00332478653714034,
+        "vel_60_120": 0.05541384035473416,
+        "vel_240_300": 0.049200525838157524
+      },
+      "learned": {
+        "pos2d_pre_60_120": 0.635204893762284,
+        "pos2d_outage_120_180": 36.072571850705096,
+        "pos2d_post_180_240": 1.3833218617996579,
+        "pos2d_early_120_121": 0.6153995087691454,
+        "pos2d_late_179_180": 86.31479982059332,
+        "att_pre_60_120": 0.012549587955921886,
+        "att_start_120_121": 0.015883869397636297,
+        "att_outage_120_180": 0.020308538537044733,
+        "att_end_179_180": 0.02445234875384977,
+        "att_post_180_240": 0.04425995015913831,
+        "vel_pre_60_120": 0.088053852971979,
+        "vel_end_179_180": 3.849736327464155,
+        "pos2d_early_0_60": 0.6396937701732778,
+        "pos2d_mid_120_240": 25.527526869194922,
+        "pos2d_late_240_300": 0.6482733292357854,
+        "att_60_120": 0.012549587955921886,
+        "att_120_240": 0.03514731890824776,
+        "att_240_300": 0.037589126201856136,
+        "vel_60_120": 0.088053852971979,
+        "vel_240_300": 0.0909431857132818
+      }
+    },
+    "fully_aided": {
+      "conventional": {
+        "pos2d_pre_60_120": 0.2159279081439448,
+        "pos2d_outage_120_180": 0.22381480042449994,
+        "pos2d_post_180_240": 0.21437194277639204,
+        "pos2d_early_120_121": 0.18399983780004134,
+        "pos2d_late_179_180": 0.19187679547460715,
+        "att_pre_60_120": 0.004609728798372743,
+        "att_start_120_121": 0.0042474449383989735,
+        "att_outage_120_180": 0.005100214724726394,
+        "att_end_179_180": 0.00417991212870992,
+        "att_post_180_240": 0.0031951217349346374,
+        "vel_pre_60_120": 0.05541384035473416,
+        "vel_end_179_180": 0.04809721808145061,
+        "pos2d_early_0_60": 0.2477728182235365,
+        "pos2d_mid_120_240": 0.22133670303649444,
+        "pos2d_late_240_300": 0.21833734484222686,
+        "att_60_120": 0.004609728798372743,
+        "att_120_240": 0.004389186053439737,
+        "att_240_300": 0.003313277225236042,
+        "vel_60_120": 0.05541384035473416,
+        "vel_240_300": 0.04905097646530758
+      },
+      "learned": {
+        "pos2d_pre_60_120": 0.635204893762284,
+        "pos2d_outage_120_180": 0.6352901318988367,
+        "pos2d_post_180_240": 0.6298504650670039,
+        "pos2d_early_120_121": 0.5207281997014165,
+        "pos2d_late_179_180": 0.4816256036463025,
+        "att_pre_60_120": 0.012549587955921886,
+        "att_start_120_121": 0.01573968473700155,
+        "att_outage_120_180": 0.01897242160506187,
+        "att_end_179_180": 0.021481039027718443,
+        "att_post_180_240": 0.024671500910952066,
+        "vel_pre_60_120": 0.088053852971979,
+        "vel_end_179_180": 0.08675266811440067,
+        "pos2d_early_0_60": 0.6396937701732778,
+        "pos2d_mid_120_240": 0.6332455872148652,
+        "pos2d_late_240_300": 0.6481926652731167,
+        "att_60_120": 0.012549587955921886,
+        "att_120_240": 0.022092889014591836,
+        "att_240_300": 0.03169146010704386,
+        "vel_60_120": 0.088053852971979,
+        "vel_240_300": 0.08996066015307504
+      }
+    }
+  },
+  "training_adequacy": {
+    "primary_30d": {
+      "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "input_mode": "30",
+      "training_windows": 100,
+      "training_length_s": 60.0,
+      "start_mode": "zero",
+      "epochs_completed": 80,
+      "global_steps": 160,
+      "batch_size": 50,
+      "dataset_simulated_hours": 1.6666666666666667,
+      "train_sim_hours": 1.6666666666666667,
+      "paper_scale": false,
+      "outage_training_enabled_from_epoch": 40,
+      "outage_duration_range_s": [
+        10.0,
+        30.0
+      ],
+      "outage_start_margin_s": 10.0,
+      "outage_end_margin_s": 5.0,
+      "update_stride_range_s": [
+        2,
+        5
+      ],
+      "validation_length_s": 120.0,
+      "validation_outage_intervals_s": [
+        [
+          60.0,
+          90.0
+        ]
+      ],
+      "selection_metric": "validation_total_unweighted_loss",
+      "best_epoch": 69,
+      "best_validation_metric": 0.82877302934576,
+      "best_validation_loss_components": {
+        "attitude": 4.4821946688127775e-05,
+        "position": 0.7911359653526175,
+        "total_unweighted": 0.82877302934576,
+        "velocity": 0.037592242046454366
+      },
+      "training_history_weights_epoch_69": {
+        "attitude": 2.425246669125877,
+        "position": 0.016652081298739005,
+        "velocity": 0.5581012495753837
+      },
+      "validation_120s_30s_outage": {
+        "initial": {
+          "aided": {
+            "att_geodesic_rms_rad": 0.015997818517407572,
+            "pos2d_final_m": 0.7089034647839257,
+            "pos2d_rms_m": 0.7039323449246444,
+            "pos3d_rms_m": 0.8513831676667962,
+            "vel3d_rms_m_s": 0.1191932848178363
+          },
+          "all": {
+            "att_geodesic_rms_rad": 0.016508008180207902,
+            "pos2d_final_m": 0.7089034647839257,
+            "pos2d_rms_m": 14.648185226223577,
+            "pos3d_rms_m": 14.733060929954767,
+            "vel3d_rms_m_s": 1.281023977312892
+          },
+          "outage": {
+            "att_geodesic_rms_rad": 0.017952097383166485,
+            "pos2d_final_m": 60.448834073925106,
+            "pos2d_rms_m": 29.27342609469282,
+            "pos3d_rms_m": 29.43164968288149,
+            "vel3d_rms_m_s": 2.553928962982207
+          }
+        },
+        "best": {
+          "aided": {
+            "att_geodesic_rms_rad": 0.009017464466806116,
+            "pos2d_final_m": 0.6406994086538585,
+            "pos2d_rms_m": 0.6762746684928654,
+            "pos3d_rms_m": 0.8110441842260805,
+            "vel3d_rms_m_s": 0.09932686208051011
+          },
+          "all": {
+            "att_geodesic_rms_rad": 0.009468045864022692,
+            "pos2d_final_m": 0.6406994086538585,
+            "pos2d_rms_m": 4.752059590953997,
+            "pos3d_rms_m": 4.964122493778803,
+            "vel3d_rms_m_s": 0.5020225626758478
+          },
+          "outage": {
+            "att_geodesic_rms_rad": 0.010706872863757414,
+            "pos2d_final_m": 21.06735261865308,
+            "pos2d_rms_m": 9.432443424556645,
+            "pos3d_rms_m": 9.829173939840429,
+            "vel3d_rms_m_s": 0.9892778061303894
+          }
+        }
+      },
+      "validation_history_metric_minima": {
+        "total_unweighted_loss": {
+          "epoch": 69,
+          "value": 0.82877302934576
+        },
+        "aided_2d_rms_epoch54": 0.67511,
+        "aided_att_epoch64": 0.008706,
+        "outage_2d_epoch74": 9.408989,
+        "outage_att_epoch39": 0.009933,
+        "note": "Recorded validation.jsonl history: best overall loss epoch 69 does not minimize every attitude/outage metric; differences are small but selection is position-loss dominated."
+      }
+    },
+    "initial_vs_trained_300s_validation_analogs": {
+      "initial": {
+        "300s_fully_aided": {
+          "aggregate_pos2d_rms_m": 0.6919311308860365,
+          "aggregate_pos3d_rms_m": 0.8378435974569575,
+          "aggregate_vel3d_rms_m_s": 0.168205110435059,
+          "aggregate_att_geodesic_rms_rad": 0.033965101517205845
+        },
+        "300s_outage_120_180": {
+          "pos2d_rms_m": 186.20983832013897,
+          "pos3d_rms_m": 186.70221054842065,
+          "att_geodesic_rms_rad": 0.03065548896365997,
+          "vel3d_rms_m_s": 8.081108172364004
+        },
+        "300s_outage_pre_aided": {
+          "pos2d_rms_m": 0.6583948420135786,
+          "att_geodesic_rms_rad": 0.0202203603121693,
+          "vel3d_rms_m_s": 0.13007729117387418
+        }
+      },
+      "best": {
+        "300s_fully_aided": {
+          "aggregate_pos2d_rms_m": 0.6396591583398197,
+          "aggregate_pos3d_rms_m": 0.7755605757052202,
+          "aggregate_vel3d_rms_m_s": 0.08969635146929068,
+          "aggregate_att_geodesic_rms_rad": 0.020404256999402855
+        },
+        "300s_outage_120_180": {
+          "pos2d_rms_m": 40.84803395021201,
+          "pos3d_rms_m": 43.28214233248562,
+          "att_geodesic_rms_rad": 0.019889288188835133,
+          "vel3d_rms_m_s": 2.199783137581077
+        },
+        "300s_outage_pre_aided": {
+          "pos2d_rms_m": 0.6098838732480432,
+          "att_geodesic_rms_rad": 0.010359818574970233,
+          "vel3d_rms_m_s": 0.08622542333471432
+        }
+      }
+    },
+    "verification_gate_v_learned": {
+      "fully_aided_pos2d_m": 0.6383790074366065,
+      "fully_aided_att_rad": 0.028004532915269893,
+      "outage_pos2d_m": 36.14474539330523,
+      "note": "300 s verification horizon with 60 s outage [120,180) vs 60 s/t=0 training windows and 10-30 s training outages (D035)."
+    }
+  },
+  "policy_initialization_and_checkpoint": {
+    "K_init": [
+      [
+        0.972972972972973,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.972972972972973,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.972972972972973,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.9900990099009901,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9900990099009901,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9900990099009901
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "trained_gain_bias_p_diag": [
+      0.901981427547286,
+      0.9073142003784573,
+      0.8991539140295473
+    ],
+    "trained_gain_bias_v_diag": [
+      0.9555992136751603,
+      0.9639948609155382,
+      0.9385403379384277
+    ],
+    "trained_gain_bias_att_absmax": 0.013646839398770476,
+    "trained_gain_head_weight_fro": 0.6513748323172516,
+    "trained_accel_head_bias": [
+      -0.0009341097791527934,
+      -0.0005312314228088103,
+      0.0013898106087984676
+    ],
+    "trained_gyro_head_bias": [
+      6.269287684127045e-05,
+      1.362288069986664e-05,
+      0.00011734428520956749
+    ],
+    "trained_accel_head_weight_fro": 0.1522461802284595,
+    "trained_gyro_head_weight_fro": 0.0772728300123893,
+    "notes": "Head weight Frobenius norms and head biases from checkpoint_learning_diagnostics.json; input-dependent head weights make these a baseline, not the full output range."
+  },
+  "baseline_and_environment": {
+    "d032_q_accel_bias": 2.492736359e-07,
+    "d032_q_gyro_bias": 5.641063329e-11,
+    "d032_q_accel": 5.087e-08,
+    "d032_q_gyro": 1.9038e-09,
+    "d032_gate_enabled": false,
+    "conventional_fully_aided_consistency": {
+      "nis_n": 12050,
+      "nis_mean": 6.551338207075315,
+      "nis_fraction_above_0p95": 0.07394190871369295,
+      "nis_fraction_above_0p999": 0.0033195020746887966,
+      "nis_mean_range": [
+        4.5,
+        7.5
+      ],
+      "nis_pass_mean": true,
+      "nis_pass_tail": true,
+      "nees_n": 600050,
+      "nees_mean": 43.674186092683364,
+      "nees_fraction_above_0p999": 0.41200066661111573,
+      "nees_fraction_within_0p95": 0.41502708107657693,
+      "nees_dim": 15,
+      "nees_mean_range": [
+        11.25,
+        18.75
+      ],
+      "nees_pass_mean": false,
+      "nees_pass_tail": false
+    },
+    "d029_stress_bounds": {
+      "accel_random_constant_max_m_s2": 0.02,
+      "gyro_random_constant_max_rad_s": 0.0002,
+      "on_off_step_accel_max_m_s2": 0.02,
+      "on_off_step_gyro_max_rad_s": 0.0002
+    },
+    "learned_state_dim": 9,
+    "learned_bias_states": false,
+    "note": "D032 final conventional baseline has high bias Q tuned for D029; its NEES 43.67/tail 0.412 is a known model-class deficiency (D038 closed as failed), and remains part of the frozen comparison."
+  },
+  "implementation_leakage_evidence": {
+    "training_geometry_seeds": [
+      2000,
+      2099
+    ],
+    "training_trial_seeds": [
+      4000,
+      4099
+    ],
+    "validation_geometry_seeds": [
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606
+    ],
+    "validation_trial_seeds": [
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706
+    ],
+    "verification_seed_policy": "verification seeds 10000-10004 / 20000-20049 are not used in training, validation, normalization or model selection",
+    "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "run_info_seed_audit_note": "run_info and AI gate report/critic audit contain the seed/config trace; this preparation did not rerun simulations.",
+    "primary_policy_calls_inside_outage": 0,
+    "fully_aided_policy_calls_inside_outage": 0,
+    "frozen_run_config_hashes": {
+      "configs/sim_mixed.yaml": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+      "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+    },
+    "v06_protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+    "d039_reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46"
+  },
+  "hypotheses": [
+    {
+      "rank": 1,
+      "name": "pilot-scale training and distribution shift (D035)",
+      "evidence": "1.667 h training, 80 epochs/160 steps, 100x60 s t=0-only windows; outages only from epoch 40 and 10-30 s long; verification is 300 s with a 60 s outage at 120-180 s and late manoeuvres. Validation 30 s-outage 2D RMS 9.43 m vs 6-seed 300 s/60 s analog 40.85 m vs Gate V 36.14 m; K_init 300 s/60 s 186.21 m.",
+      "confidence": "high"
+    },
+    {
+      "rank": 2,
+      "name": "learned 9-state model has no bias states; limited feedforward correction cannot absorb random/on-off biases",
+      "evidence": "Learned filter carries [dp,dv,dpsi] only; policy correction is a 6-D body-axis signal held during outages. Available checkpoint diagnostics show small correction head biases/order ~1e-3 m/s^2 / ~1e-4 rad/s while D029 stress draws and step biases have bounds up to 0.02 m/s^2 / 0.0002 rad/s; critic dev rollout correction max ~1.1e-3-1.6e-3. Conventional has 15 states with high bias Q. Need to log per-update true bias vs learned correction and MBKF bias estimates.",
+      "confidence": "medium-high (suggestive; intervention/trajectory logging pending)"
+    },
+    {
+      "rank": 3,
+      "name": "attitude/tracking deficiency inherited from training objective/selection and policy gains",
+      "evidence": "Gate V fully aided learned vs conventional: pos2d 0.638 vs 0.223 m, att 0.0280 vs 0.00456 rad. In AI's 6-seed 300 s analog, initial K_init att 0.0340 rad vs trained 0.0204 rad, still worse than conventional. Learned attitude error grows over the 300 s horizon (figdata: 0.0126 rad at 60-120 s, 0.0221 at 120-240 s, 0.0317 at 240-300 s) while conventional shrinks. Training loss is adaptive-weighted; validation selection is unweighted total, dominated by position (0.791) vs attitude (4.5e-5). Critic reports ~60x attitude underweighting from the adaptive clip. Need freeze-gain/zero-correction interventions.",
+      "confidence": "medium-high for the fully-aided deficit; outage contribution needs interventions"
+    },
+    {
+      "rank": 4,
+      "name": "held pre-outage state and correction plus OOD propagation",
+      "evidence": "At outage start learned already has worse pre-outage 2D (0.635 vs 0.217 m mean) and attitude (0.0161 vs 0.0044 rad, figdata); during outage learned attitude grows to 0.0242 rad and velocity error to 3.65 m/s vs 2.16 m/s conventional; learned outage 2D RMS 36.14 vs 19.96 m. Since no policy calls occur in the outage, the held correction and state at outage start, plus the absence of adapting bias estimates, are the only learned-filter differences in that interval.",
+      "confidence": "medium; causal decomposition pending freeze-gain/correction interventions"
+    },
+    {
+      "rank": 5,
+      "name": "known conventional-baseline deficiency does not explain the learned loss",
+      "evidence": "D032 conventional baseline is NEES-inconsistent (43.67 mean, tail 0.412) and has high bias Q, yet its outage/aided position and attitude errors are much smaller. D038 failed to find a consistent fair Q/R/P0 baseline and was closed; D032 remains frozen. This is a model-class deficiency of the baseline, not evidence of implementation error or unfair tuning against the learned filter.",
+      "confidence": "high (as context, not a cause of learned error)"
+    },
+    {
+      "rank": 6,
+      "name": "implementation or leakage defect",
+      "evidence": "Independent recomputation of Gate V trial-level aggregates matches the frozen summaries exactly; policy calls inside outage = 0; checkpoint SHA matches the D040 primary; training/validation seeds are disjoint from verification seeds; critic audits D005/D007/outage/causality/checkpoint/leakage and report no such defect. A further dev/validation replay will be performed only after task-6 assignment (no verification seeds).",
+      "confidence": "ruled out by existing audits and aggregate reproduction; final replay pending"
+    }
+  ],
+  "planned_interventions_after_task6_assignment": {
+    "constraints": "Read-only with respect to verification/AI files and the frozen verification evidence; no retraining, no tuning, no architecture change, no post-hoc alteration of the primary result; use dev/validation seeds only (proposal: 9601-9606/9701-9706, optionally 9004-9008/9304-9308); no verification seeds.",
+    "policies": [
+      "learned_normal: frozen 30-D checkpoint (gain + correction)",
+      "K_init: frozen initial checkpoint (constant K_init gain, zero correction)",
+      "freeze_gain: replace learned gain with constant K_init gain, retain learned correction (isolate gain adaptation from correction)",
+      "zero_correction: retain learned gain, set 6-D IMU correction to zero (isolate correction help/harm during fully aided and outage)",
+      "zero_policy: zero gain and zero correction (pure propagation from data-only init; negative control)",
+      "conventional: D032 15-state MBKF",
+      "optional: constant gain frozen at first learned update / MBKF-gain-in-9-state-shell, only if needed after initial results"
+    ],
+    "diagnostics": [
+      "per-update policy gain/correction vs MBKF gain/bias and true simulator IMU bias; at outage start/end and during fully aided",
+      "outage-start state error components: position, velocity, attitude, true bias, MBKF bias estimate, learned correction",
+      "same-protocol fully-aided 300 s and outage 300 s/60 s runs; also 120 s/30 s in-distribution checks to separate D035 OOD from structural causes",
+      "empirical decomposition of attitude/velocity/position error growth; CIs are descriptive, not a new primary claim"
+    ],
+    "reproduction": "Independent dev/validation replay with the frozen checkpoint and shared nav runner; compare to AI validation analog and Gate V trend; verify deterministic reload, policy-call counts, no-truth-in-inputs, and checkpoint/config hashes. Frozen Gate V primary numbers remain the only 50-pair primary evidence.",
+    "deliverables": "task-6 evidence JSON/Markdown, updated frozen-evidence analysis, and a final mechanism explanation for critic/orchestrator; no training or new verification seeds."
+  }
+}
