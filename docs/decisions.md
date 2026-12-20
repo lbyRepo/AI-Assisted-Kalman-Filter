@@ -723,3 +723,18 @@ optional and is omitted: raw GNSS remains the primary stream, and quality screen
 introduce a new causal, reference-free screening rule and extra scope not required by D031. This
 omission is explicit (not silently dropped), to be recorded in non-frozen final-run/approval
 documentation and the Gate V report; the frozen v0.6 target (1c4f8064…) is unchanged.
+
+## D045 — Gate C/v0.6 approval workflow and conditions (lead)
+2026-12-21. Status: Accepted.
+Workflow: owner fixes → critic re-audit + full Gate C report with v0.6/D039 recommendation →
+lead approvals → verification activation → critic activation re-audit → Gate C acceptance → Gate V.
+No blanket pre-approval of v0.6/D039; formal approval only after the full report verifies fixes,
+M-2 seed guard, S1/S2 implementation, explicit S3 omission, and activation procedure. Approval
+conditions: frozen target 1c4f8064… accurately records D040, D038 fallback/D032 final, D036/D037,
+S1/S2, S3 omission, D039 separate/inactive; original v0.5 drift results remain mandatory;
+approval records/hashes explicit; activation must not consume test data; final runs blocked until
+Gate C acceptance. The target's §6 treats S3 as optional ("may be reported"), so the lead-approved
+S3 omission (D044) is recorded in D031/decisions/state, protocol_constants, final_run_plan,
+approval metadata and Gate V report without editing the frozen target; the target's historical
+status lines ("Gate A awaits certification", "Gate C not yet created") are recorded as historical
+in approval metadata per D041. Do not change the target unless a real text error is found.

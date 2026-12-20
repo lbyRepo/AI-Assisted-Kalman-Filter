@@ -641,3 +641,18 @@ approves v0.6/D039. Proposed sequence: owner fixes → critic re-audit/Gate C re
 recommendation → lead approvals → verification activation → critic activation re-audit → Gate C
 acceptance → Gate V. Lead confirmation requested. S3 omission explicit in
 protocol_constants (status omitted_per_D044); docs/final plan pending. No final runs.
+
+
+## Lead approval workflow/conditions for v0.6/D039 (2026-12-21, D045)
+
+Fixes → critic re-audit + full Gate C report with v0.6/D039 recommendation → lead approvals →
+verification activation → critic activation re-audit → Gate C acceptance → Gate V. No blanket
+pre-approval; approval only after full report verifies fixes, M-2 seed guard, S1/S2, explicit S3
+omission, activation procedure. Conditions: target 1c4f8064… accurately records D040, D038
+fallback/D032 final, D036/D037, S1/S2, D039 separate/inactive; S3 omission recorded explicitly in
+decisions/state/protocol_constants/final_run_plan/approval metadata/Gate V report (target §6 treats
+S3 as optional; no target edit); original v0.5 drift results mandatory; records/hashes explicit;
+activation must not consume test data; pre-acceptance tests updated state-aware without weakening
+guards; no final runs until Gate C acceptance. Target historical status lines recorded as
+historical in approval metadata (D041). M-2 hardening included. Verification to provide
+condition-by-condition mapping; critic verifies.
