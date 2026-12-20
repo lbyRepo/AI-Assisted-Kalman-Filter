@@ -78,7 +78,9 @@ from dlkf.nav import (FilterConfig, SimConfig, simulate, align_gnss_aided, run_l
 
 policy = load_policy("artifacts/checkpoints/ai/pilot_30d/best.pt")  # D040 frozen verification candidate (30-D primary); eval(), CPU float64
 # 31-D ablation/sensitivity checkpoint: artifacts/checkpoints/ai/pilot_31d/best.pt
-ds = simulate(SimConfig.from_yaml("configs/sim_mixed.yaml"), seed=20000, geometry_seed=10000)
+# Dev/validation pair for API illustration only (9601/9701); never use verification
+# seeds 10000-10004/20000-20049 for AI development or selection.
+ds = simulate(SimConfig.from_yaml("configs/sim_mixed.yaml"), seed=9701, geometry_seed=9601)
 flt = FilterConfig.from_yaml("configs/nav_learned.yaml")
 init = align_gnss_aided(ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid,
                         ds.t_gnss, ds.reference, flt)
@@ -98,11 +100,13 @@ result = run_learned(
 )
 ```
 
-The example above uses verification seeds **only for illustration of the API**; those
-seeds are never used by AI training, validation, normalisation, or model selection.  The
-loader returns the policy in `eval()` mode with no random operations; no covariance,
-NIS, or NEES claim is made for the learned filter (D026).  Verification uses CPU float64
-with `run_learned` exactly as above.  The learned filter has no covariance output in the
+The example above uses AI validation seeds (geometry 9601 / trial 9701) **only for
+illustration of the API**; no verification seed (geometry 10000–10004 / trial
+20000–20049) is used by AI training, validation, normalisation, or model selection, and
+none appears in this example.  The loader returns the policy in `eval()` mode with no
+random operations; no covariance, NIS, or NEES claim is made for the learned filter
+(D026).  Verification uses CPU float64 with `run_learned` as above, but with the frozen
+verification manifests/seeds.  The learned filter has no covariance output in the
 paper's formulation; any internal covariance in `run_learned` is diagnostic only.
 
 ---

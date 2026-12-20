@@ -128,9 +128,9 @@
       "kind": "doc",
       "original_archive": "artifacts/logs/ai/errata_M1_estimate_minus_truth/originals/docs_ai_api.md",
       "original_sha256": "9f977b582e62df36a0b87a35f3b47ee33b76ab8d5c658b4a46deb824b0979de9",
-      "corrected_sha256": "b12bed8db4d8511332dfec64fd167541798ee9a0b70ef1a37bc270fd19165c4d",
+      "corrected_sha256": "a281c057d8b9097880a7c826c21728a37b52de95bc6856bec7dd059e1dd6e5a4",
       "changed": true,
-      "change": "M-1: signed slopes/float32 vectors corrected, explicit sign convention/errata, historical values labelled; m-2 config hash notes."
+      "change": "M-1: signed slopes/float32 vectors corrected, explicit sign convention/errata, historical values labelled; m-2 config hash notes. Also m-12 (2026-12-21): quick-start seed example changed from forbidden verification pair to validation pair 9601/9701; no other content changed."
     },
     {
       "path": "artifacts/logs/ai/gate_a_report.md",

@@ -35,7 +35,7 @@ Original files are preserved under `originals/`.  Full per-file original/correct
 | `artifacts/logs/ai/float32_vs_float64_check_stdout.txt` | `99967a131e238e9eb26e821d6f9528d3792f131eec65428b09b1162fb9c4a7e0` | `acea31bb9f847d3e37544939986222b07e198995f70d74897560f9586bea3993` | log |
 | `artifacts/logs/ai/pilot_comparison.json` | `c71ad4f475557cc0ded332bf852e0785a0244d204c64bfbdf069f7426418b3a8` | `b8466ce57c50bebeffbe5d314750c3895beb336cf4066868499420c4c77933d9` | summary |
 | `artifacts/logs/ai/pilot_comparison.md` | `667f7ea53ceffa6ca3e51c00b6217b0f986edf1df0079413938ed556b9beddb1` | `af9e2b012fa22610a785dfa5a454847d9f7e3b46018c266368ac8a8dde578943` | summary |
-| `docs/ai_api.md` | `9f977b582e62df36a0b87a35f3b47ee33b76ab8d5c658b4a46deb824b0979de9` | `b12bed8db4d8511332dfec64fd167541798ee9a0b70ef1a37bc270fd19165c4d` | doc |
+| `docs/ai_api.md` | `9f977b582e62df36a0b87a35f3b47ee33b76ab8d5c658b4a46deb824b0979de9` | `a281c057d8b9097880a7c826c21728a37b52de95bc6856bec7dd059e1dd6e5a4` | doc |
 | `artifacts/logs/ai/gate_a_report.md` | `4a3163a474e4251278699063cc75e98bd36f0a5ff55c6305c72c3a26b3aad176` | `2e7a7c8c4c62d7e3f6c6f04c7890742c7010d1ffc4dc454e6fb00ab3f228af39` | doc |
 | `configs/ai_pilot_30d.yaml` | `0277ef45d436c55598ea62c42f90c4b6655b0ade3b7755121208c51b8cbbdbb2` | `fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c` | config |
 | `configs/ai_pilot_31d.yaml` | `11bbd9ef15dee9107ca2e5bef877fe3e2164f9a3fc82e192524685d626043f76` | `9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413` | config |

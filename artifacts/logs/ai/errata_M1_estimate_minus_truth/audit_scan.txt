@@ -101,3 +101,14 @@ artifacts/logs/ai/gate_a_report.md:331:   outage result is a pilot-scale, OOD te
 artifacts/logs/ai/gate_a_report.md:332:   baseline (D038 closed failed; tuning only, no validation); it cannot support
 artifacts/logs/ai/gate_a_report.md:354:* **Baseline version:** final conventional baseline D032 (D038 closed as a failed
 artifacts/logs/ai/gate_a_report.md:355:  pre-registered tuning attempt, tuning only with no validation; D032 final and
+
+13) m-12 quick-start/example verification-seed scan -- expected: no forbidden seeds in examples
+    Example seed call(s):
+83:ds = simulate(SimConfig.from_yaml("configs/sim_mixed.yaml"), seed=9701, geometry_seed=9601)
+    Current AI docs: forbidden-seed literal occurrences (must be policy/range statements, not examples):
+docs/ai_api.md:82:# seeds 10000-10004/20000-20049 for AI development or selection.
+docs/ai_api.md:346:10000–10004 and trial seeds 20000–20049 are never used.  `validate_seed_policy`
+docs/ai_api.md:744:generator and GNSS noise model, and per-trial geometry seeds 10000–10004 / trial seeds
+    Example command seeds in docs/ai_api.md:
+66:  --geometry-seed 9601 --trial-seed 9701 --duration-s 300 \
+83:ds = simulate(SimConfig.from_yaml("configs/sim_mixed.yaml"), seed=9701, geometry_seed=9601)
