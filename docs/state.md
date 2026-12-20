@@ -681,3 +681,14 @@ training/checkpoint/src/frozen-target change. Corrected slopes 30-D N +8.717e-5/
 31-D N +8.812e-5/E −3.959e-4. Stale D038 wording and D040 config comments fixed; run-recorded vs
 current config hashes documented. m-8 audit complete. Sent to critic for M-1 closure. Verification
 M-2/M-3/m-1/m-5/m-6/activation still finishing; no final runs.
+
+
+## Critic M-1/m-2/m-8 re-audit PASS; m-12 open (2026-12-21)
+
+M-1/m-2/m-8 PASS on substance (85/86 checks): scripts truth−estimate; corrected slopes match
+independent 30-D; float32 vectors/MSE; errata 19-entry manifest/hashes; old positive values only
+labelled history; m-2 YAML equal/hashes documented; D038 wording clean. New minor m-12:
+docs/ai_api.md quickstart uses verification seeds 20000/10000 — AI replacing with dev pair and
+refreshing final_artifact_hashes; critic re-audit then M-1 closed. Verification M-2/M-3/minors
+implemented in working tree; awaiting completion/docs/tests for critic final re-audit. No final
+runs; target unchanged.

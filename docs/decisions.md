@@ -755,3 +755,12 @@ corrected; run-recorded vs current config hashes documented (c220…/7e6d… vs 
 equal). m-8 audit: compare_pilots has no signed output; float32 vectors corrected;
 checkpoint_learning_diagnostics no signed trajectory error; losses.py sign-invariant internal
 only, unchanged. M-1 closes after critic re-audit.
+
+
+**D042 re-audit status (critic, 2026-12-21).** M-1/m-2/m-8 re-audit PASS on substance (85/86
+checks in artifacts/critic/probe_ai_d040.py): corrected scripts/evidence match the critic's
+independent 30-D run; errata 19 entries and hashes verified; float32 vectors corrected with MSE
+unchanged; old positive E values only in labelled history/errata; m-2 YAML equal and both hashes
+documented; D038 wording clean; m-8 confirmed. One new minor m-12: docs/ai_api.md quick-start
+example uses verification seeds (20000/10000); AI is replacing it with a dev pair and refreshing
+`final_artifact_hashes.txt`; M-1 closes after m-12 re-audit.
