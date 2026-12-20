@@ -1,0 +1,57 @@
+PASS target_hash_unchanged :: 1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c
+PASS live_protocol_byte_identical_target
+PASS d039_archive_unchanged
+PASS v05_snapshot_unchanged
+PASS d032_config_unchanged
+PASS checkpoints_unchanged
+PASS activation_commit_no_data_or_production_changes :: n_files=60 bad=[]
+PASS constants_activated :: version=v0.6 v06=True d039=True
+PASS record_hashes_match_verified
+PASS v06_record_complete
+PASS v06_temporary_safeguard_fields
+PASS v06_temporary_safeguard_notes :: `gate_c_accepted=true` is a TEMPORARY activation-authorization value, for a Gate C whose critic report (SHA 591bdb55…) recommends acceptance and whose lead approval of v0.6/D039 is
+PASS d039_record_complete
+PASS d037b_conditional_record
+PASS activation_record_consistent
+PASS activation_metadata_temporary_safeguard
+PASS no_premature_final_acceptance_in_records
+PASS ordering_evidence_files_present
+PASS first_attempt_recorded
+PASS first_attempt_records_preserved :: first act=29b18874729b clean act=3b15510c6858
+PASS first_attempt_lacked_safeguards_historical :: first attempt superseded by clean activation
+PASS rollback_recorded_v05_flags_false
+PASS first_pre_snapshot_is_v05_flags_false :: live=66a56262517b
+PASS clean_pre_snapshot_is_v05_flags_false :: live=66a56262517b
+PASS pre_activation_20261221T010222+0800_no_data_results :: n_files=16
+PASS pre_activation_20261221T010400+0800_no_data_results :: n_files=16
+PASS clean_attempt_evidence
+PASS clean_archive_matches_active_records
+PASS no_artifacts_changed_in_interval_or_since_activation :: n_changed=0 first=[]
+PASS no_mc_final_artifacts
+PASS no_verification_seed_use_in_artifacts :: hits=[]
+PASS no_final_like_summaries :: n_summaries=38 final_like=[]
+PASS no_real_outage_outputs
+PASS no_run_info_created_after_first_activation :: late=[]
+PASS critic_artifacts_no_verification_seed_runs :: suspicious=[] guard_probe_files=['artifacts/critic/guard_probe_both/fully_aided_sim_summary.json', 'artifacts/critic/guard_probe_both/run_info_both.json']
+PASS readiness_already_activated_ready :: errors=[]
+PASS readiness_check_made_no_writes
+PASS second_activation_refused :: protocol already appears activated; refusing duplicate activation
+PASS guards_accept_activated_records_and_reject_unapproved
+PASS activated_guards_pass_then_d040_31d_refused :: refusing final 50-pair run: D040 requires the frozen primary 30-D checkpoint (SHA-256 611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779); got che
+PASS activated_final_outage_still_requires_confirm :: refusing final outage run: run --mode fully_aided first, review the gate, then pass --confirm-aided-gate
+PASS activated_mode_both_final_refused
+PASS activated_dev_pair_guard_10000:9301
+PASS activated_dev_pair_guard_9001:20000
+PASS activated_zero_policy_no_dev_refused
+PASS d037b_outage_still_requires_attestations :: refusing --mode outage: pass --confirm-full-aided-pass after reviewing the qualifying fully-aided summary
+PASS guard_tests_present
+PASS refusal_probes_generated_no_data
+PASS no_premature_final_gate_c_claim_before_reaudit :: []
+PASS ordering_evidence_says_final_acceptance_pending
+PASS state_records_clean_activation_pending_reaudit
+PASS activated_verification_tests_pass :: passed=67 skipped=1
+PASS only_state_aware_preacceptance_test_skipped :: [('1', 'verification/tests/test_d039_approval.py:179: v0.6 and D039 are activated; pre-acceptance refusal test not applicable')]
+PASS activation_commit_did_not_weaken_main_or_src
+PASS guard_tests_not_skipped :: []
+
+SUMMARY: 55 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_activation_audit_summary.json

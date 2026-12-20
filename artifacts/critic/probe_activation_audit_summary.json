@@ -1,0 +1,261 @@
+{
+  "checks": {
+    "target_hash_unchanged": {
+      "pass": true,
+      "detail": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c"
+    },
+    "live_protocol_byte_identical_target": {
+      "pass": true,
+      "detail": ""
+    },
+    "d039_archive_unchanged": {
+      "pass": true,
+      "detail": ""
+    },
+    "v05_snapshot_unchanged": {
+      "pass": true,
+      "detail": ""
+    },
+    "d032_config_unchanged": {
+      "pass": true,
+      "detail": ""
+    },
+    "checkpoints_unchanged": {
+      "pass": true,
+      "detail": ""
+    },
+    "activation_commit_no_data_or_production_changes": {
+      "pass": true,
+      "detail": "n_files=60 bad=[]"
+    },
+    "constants_activated": {
+      "pass": true,
+      "detail": "version=v0.6 v06=True d039=True"
+    },
+    "record_hashes_match_verified": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_record_complete": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_temporary_safeguard_fields": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_temporary_safeguard_notes": {
+      "pass": true,
+      "detail": "`gate_c_accepted=true` is a TEMPORARY activation-authorization value, for a Gate C whose critic report (SHA 591bdb55\u2026) recommends acceptance and whose lead approval of v0.6/D039 is"
+    },
+    "d039_record_complete": {
+      "pass": true,
+      "detail": ""
+    },
+    "d037b_conditional_record": {
+      "pass": true,
+      "detail": ""
+    },
+    "activation_record_consistent": {
+      "pass": true,
+      "detail": ""
+    },
+    "activation_metadata_temporary_safeguard": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_premature_final_acceptance_in_records": {
+      "pass": true,
+      "detail": ""
+    },
+    "ordering_evidence_files_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "first_attempt_recorded": {
+      "pass": true,
+      "detail": ""
+    },
+    "first_attempt_records_preserved": {
+      "pass": true,
+      "detail": "first act=29b18874729b clean act=3b15510c6858"
+    },
+    "first_attempt_lacked_safeguards_historical": {
+      "pass": true,
+      "detail": "first attempt superseded by clean activation"
+    },
+    "rollback_recorded_v05_flags_false": {
+      "pass": true,
+      "detail": ""
+    },
+    "first_pre_snapshot_is_v05_flags_false": {
+      "pass": true,
+      "detail": "live=66a56262517b"
+    },
+    "clean_pre_snapshot_is_v05_flags_false": {
+      "pass": true,
+      "detail": "live=66a56262517b"
+    },
+    "pre_activation_20261221T010222+0800_no_data_results": {
+      "pass": true,
+      "detail": "n_files=16"
+    },
+    "pre_activation_20261221T010400+0800_no_data_results": {
+      "pass": true,
+      "detail": "n_files=16"
+    },
+    "clean_attempt_evidence": {
+      "pass": true,
+      "detail": ""
+    },
+    "clean_archive_matches_active_records": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_artifacts_changed_in_interval_or_since_activation": {
+      "pass": true,
+      "detail": "n_changed=0 first=[]"
+    },
+    "no_mc_final_artifacts": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_verification_seed_use_in_artifacts": {
+      "pass": true,
+      "detail": "hits=[]"
+    },
+    "no_final_like_summaries": {
+      "pass": true,
+      "detail": "n_summaries=38 final_like=[]"
+    },
+    "no_real_outage_outputs": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_run_info_created_after_first_activation": {
+      "pass": true,
+      "detail": "late=[]"
+    },
+    "critic_artifacts_no_verification_seed_runs": {
+      "pass": true,
+      "detail": "suspicious=[] guard_probe_files=['artifacts/critic/guard_probe_both/fully_aided_sim_summary.json', 'artifacts/critic/guard_probe_both/run_info_both.json']"
+    },
+    "readiness_already_activated_ready": {
+      "pass": true,
+      "detail": "errors=[]"
+    },
+    "readiness_check_made_no_writes": {
+      "pass": true,
+      "detail": ""
+    },
+    "second_activation_refused": {
+      "pass": true,
+      "detail": "protocol already appears activated; refusing duplicate activation"
+    },
+    "guards_accept_activated_records_and_reject_unapproved": {
+      "pass": true,
+      "detail": ""
+    },
+    "activated_guards_pass_then_d040_31d_refused": {
+      "pass": true,
+      "detail": "refusing final 50-pair run: D040 requires the frozen primary 30-D checkpoint (SHA-256 611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779); got che"
+    },
+    "activated_final_outage_still_requires_confirm": {
+      "pass": true,
+      "detail": "refusing final outage run: run --mode fully_aided first, review the gate, then pass --confirm-aided-gate"
+    },
+    "activated_mode_both_final_refused": {
+      "pass": true,
+      "detail": ""
+    },
+    "activated_dev_pair_guard_10000:9301": {
+      "pass": true,
+      "detail": ""
+    },
+    "activated_dev_pair_guard_9001:20000": {
+      "pass": true,
+      "detail": ""
+    },
+    "activated_zero_policy_no_dev_refused": {
+      "pass": true,
+      "detail": ""
+    },
+    "d037b_outage_still_requires_attestations": {
+      "pass": true,
+      "detail": "refusing --mode outage: pass --confirm-full-aided-pass after reviewing the qualifying fully-aided summary"
+    },
+    "guard_tests_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "refusal_probes_generated_no_data": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_premature_final_gate_c_claim_before_reaudit": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "ordering_evidence_says_final_acceptance_pending": {
+      "pass": true,
+      "detail": ""
+    },
+    "state_records_clean_activation_pending_reaudit": {
+      "pass": true,
+      "detail": ""
+    },
+    "activated_verification_tests_pass": {
+      "pass": true,
+      "detail": "passed=67 skipped=1"
+    },
+    "only_state_aware_preacceptance_test_skipped": {
+      "pass": true,
+      "detail": "[('1', 'verification/tests/test_d039_approval.py:179: v0.6 and D039 are activated; pre-acceptance refusal test not applicable')]"
+    },
+    "activation_commit_did_not_weaken_main_or_src": {
+      "pass": true,
+      "detail": ""
+    },
+    "guard_tests_not_skipped": {
+      "pass": true,
+      "detail": "[]"
+    }
+  },
+  "numbers": {
+    "activation_commit_files": 60,
+    "record_hashes": {
+      "activation": "3b15510c6858d5cb45188686c7a63117621f094ad39e3540ac3cb02ad6892c02",
+      "v06": "2a92858a70afa98ff0ef7fae34ae18bc5ef2da7608b84d5a2b92909ba434f166",
+      "d039": "671960efc42bf65bb0dc8d9b29b12faeb210bd469cd3d9d1c05a1d0850b3d6ec",
+      "d037b": "5e2322d15611c83782e2632331e1ea547b33fcc1ecfbe873ba25f7d7ba4c9d5e"
+    },
+    "n_verification_summaries": 38,
+    "artifacts_changed_since_010222": [
+      [
+        "artifacts/critic/probe_activation_audit.py",
+        "2026-12-21T01:09:04"
+      ],
+      [
+        "artifacts/critic/probe_activation_audit_summary.json",
+        "2026-12-21T01:09:00"
+      ],
+      [
+        "artifacts/critic/probe_activation_audit.log",
+        "2026-12-21T01:09:04"
+      ]
+    ],
+    "premature_gate_c_claims": [],
+    "activated_test_result": {
+      "returncode": 0,
+      "passed": 67,
+      "skipped": 1,
+      "skipped_tests": [
+        [
+          "1",
+          "verification/tests/test_d039_approval.py:179: v0.6 and D039 are activated; pre-acceptance refusal test not applicable"
+        ]
+      ],
+      "tail": "..............s.....................................................     [100%]\n=========================== short test summary info ============================\nSKIPPED [1] verification/tests/test_d039_approval.py:179: v0.6 and D039 are activated; pre-acceptance refusal test not applicable\n67 passed, 1 skipped in 16.34s"
+    }
+  }
+}

@@ -794,3 +794,17 @@ in activation_clean_20261221T010400/ (+pre_activation_20261221T010400+0800). Tes
 state-aware skip (68 collected). No final runs/artifacts. Critic performing activation re-audit
 (lead items a-e; no runs between activation/closure); final Gate C acceptance pending PASS +
 separate D049 closure; Gate V blocked until then.
+
+
+## FINAL GATE C ACCEPTED (2026-12-21, D049)
+
+Gate C accepted based on critic report SHA 591bdb55… + activation addendum SHA 6ed8e622…;
+activation commit a13db95; probe 55/55; no Critical findings, no open Major (M-1/M-2/M-3 closed,
+m-9 closed). Ordering event audited and classified as documented process deviation (no
+final-like/verification-seed runs or data in the interval; rollback to v0.5/flags false before
+clean attempt; first attempt/rollback preserved; temporary gate_c safeguards in records; target
+1c4f8064… never edited). Activated state: live protocol target 1c4f8064…; flags v0.6/D039 true;
+records ACTIVATION_RECORD 3b15510c…, V06 2a92858a…, D039 671960ef…, D037B 5e2322d1…; tests 67
+passed + 1 state-aware skip; 114 nav+AI tests. Gate V/task-5 authorized; verification may
+claim/start task-5 once task-4 is completed by critic. No final runs occurred before this record.
+Gate V follows final_run_plan.md under activated v0.6 + D039 equivalence; no tuning.

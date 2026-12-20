@@ -1,6 +1,6 @@
 # Deep-Learning-Assisted Kalman Filter for GNSS/MEMS IMU Integration — reproduction testbed and verification report
 
-**Status: DRAFT (Gate C and Gate V results pending). Not a final result.** This report is owned by
+**Status: DRAFT (Gate C accepted 2026-12-21; Gate V results pending). Not a final result.** This report is owned by
 the orchestrator and will be completed after Gate V/Gate M. Frozen contracts:
 [`contracts.md`](contracts.md), decisions [`decisions.md`](decisions.md), live state
 [`state.md`](state.md), role map [`../AGENTS.md`](../AGENTS.md).
@@ -11,7 +11,7 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
 
 ## 0. Answers to the four required questions (to be finalized after Gate V)
 
-1. **Does the implementation work?** PENDING final Gate C acceptance/Gate V confirmation; the critic report recommends Gate C acceptance. Evidence already in
+1. **Does the implementation work?** Gate C accepted 2026-12-21 (critic report SHA-256 `591bdb55…` + activation addendum `6ed8e622…`); Gate V results pending. Evidence already in
    place: 114 navigation+AI tests pass, 66 verification tests pass, frame/mechanism/Jacobian
    finite-difference checks, ideal-replay tests, data-only initialization tests, no-policy-call
    and hidden-freeze tests, deterministic training/resume, checkpoint API/parity, and accepted
@@ -153,11 +153,14 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
 - Gate N: 67 tests; D029 addendum: 71 tests; Gate A: 114 tests (independent rerun).
 - Data gate: 18 verification tests at data acceptance; final verification suite: 66 passed
   (protocol/guards/M-2/M-3/plot/activation suites); six-sequence mirror manifest/audit.
-- Gate C: independent audit report delivered (`docs/critic_report.md`, SHA-256 `591bdb55…`);
-  no Critical findings, no Major findings remain open (M-1/M-2/M-3 closed after re-audit);
-  recommendation: ACCEPT, subject to activation re-audit if v0.6/D039 are activated before Gate C
-  acceptance (and the m-3 draft test-count line, fixed here). Gate C acceptance pending lead
-  approvals/activation re-audit.
+- Gate C: **ACCEPTED 2026-12-21** (D049). Critic report `docs/critic_report.md` SHA-256
+  `591bdb55…` plus activation re-audit addendum `docs/critic_report_activation_addendum.md`
+  SHA-256 `6ed8e622…`; no Critical findings; no open Major (M-1/M-2/M-3 closed); activation
+  re-audit 55/55; 67 passed + 1 state-aware skip; 114 nav+AI tests. The first-activation/rollback
+  ordering event (01:02:22–01:04:00) is audited as a documented process deviation with no final
+  or verification-seed runs/data in the interval; records are preserved. v0.6 and D039 are
+  activated (live protocol = frozen target `1c4f8064…`; approval/activation records in
+  `verification/protocol_approvals/`).
 - Gate V: PENDING (50-pair fully aided + outage; real pilot).
 
 ### 5.2 50-paired-trial outage experiment
@@ -219,4 +222,21 @@ PENDING Gate M.
   `artifacts/verification/**`; data manifests under `data/manifests/**`.
 - Gate C/V reports and exact commands/seeds/config hashes will be linked here when final.
 
-**DRAFT END — Gate C and Gate V results must be inserted before release.**
+## 9. Gate C acceptance and protocol activation (2026-12-21)
+
+Gate C was accepted by the orchestrator after the independent critic audit and lead approvals
+(D046 v0.6 acceptance; D047 D039 pre-data equivalence; D048 D037-B conditional; D049 final Gate C
+acceptance). The critic report (`docs/critic_report.md`, SHA-256 `591bdb55…`) and activation
+re-audit addendum (`docs/critic_report_activation_addendum.md`, SHA-256 `6ed8e622…`) found no
+Critical findings and no open Major findings; M-1 (AI diagnostic sign convention), M-2
+(`--mode both` gate bypass and seed-guard hardening) and M-3 (real-pilot S1/S2 sensitivities)
+were closed and re-audited. The activation-ordering event (a first activation at 01:02:22 before
+the lead's safeguard hold, rollback, and clean activation at 01:04:00) is a documented process
+deviation: no final-like or verification-seed runs/data occurred in the interval, the rollback
+restored v0.5/flags false before the clean attempt, both attempts are preserved in
+`verification/protocol_history/`, and the frozen target was not edited. The activated live
+protocol is byte-identical to the frozen v0.6 target (`1c4f8064…`); approval/activation records
+are under `verification/protocol_approvals/`. Gate V was authorized to start under the activated
+v0.6 protocol and D039 equivalence rule after task-4 closure.
+
+**DRAFT END — Gate V results and Gate M mechanism must be inserted before release.**

@@ -830,3 +830,25 @@ D039_NO_DRIFT_EQUIVALENCE_APPROVED=True. Records: ACTIVATION_RECORD 3b15510c…,
 first attempt/rollback preserved in protocol_history. Tests 67 passed + 1 state-aware skip.
 Activation re-audit pending; final Gate C acceptance to be recorded separately (D049) after critic
 PASS.
+
+## D049 — Final Gate C acceptance
+2026-12-21. Status: Accepted (final Gate C closure; Gate V authorized).
+Gate C is accepted based on the independent critic report `docs/critic_report.md` (SHA-256
+`591bdb555c8ee4cdeab2ad33a1b290e3aef4116deedaa701bc78959ad3716c7f`) and its activation re-audit
+addendum `docs/critic_report_activation_addendum.md` (SHA-256
+`6ed8e6225bee83c3db31b9ed331fa277a8d5e3f913e433020f2843ed2ade4509`; activation commit a13db95;
+probe 55/55 checks; evidence artifacts/critic/probe_activation_audit*). No Critical findings and no
+open Major findings: M-1/M-2/M-3 closed after re-audit; m-9 closed; remaining minors closed or
+accepted as historical/process. The first-activation/rollback ordering event (first activation
+01:02:22, rollback, clean activation 01:04:00) is audited and classified as a documented process
+deviation, not a data or technical defect: no final-like/verification-seed runs or data occurred in
+the interval; rollback restored v0.5/flags false before the clean attempt; first attempt and
+rollback are preserved in protocol_history; the clean activation carries the lead-required
+temporary `gate_c_accepted` safeguards; frozen target 1c4f8064… was never edited. Activated state:
+live protocol = target 1c4f8064…; flags v0.6/D039 true; records ACTIVATION_RECORD 3b15510c…, V06
+acceptance 2a92858a…, D039 approval 671960ef…, D037B approval 5e2322d1…; tests 67 passed + 1
+state-aware skip; 114 nav+AI tests pass. Previous approvals: D046 v0.6, D047 D039 equivalence,
+D048 D037-B conditional; D032 final baseline, D040 30-D primary. No final 50-pair or real-pilot
+outage runs occurred before this record. Gate V/task-5 is authorized; verification may claim/start
+task-5 once task-4 is completed (critic marking final closure). Gate V must follow
+final_run_plan.md under the activated v0.6 + D039 equivalence protocol; no tuning.
