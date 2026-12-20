@@ -997,3 +997,19 @@ Report-only m-14 routed to verification (no result/JSON/plot changes): PNG count
 playground00 0.0159; §6 NIS mean/tail split + v0.5 outage NIS-tail note; qualified-five real
 consistency aggregate; optional historical labels. Critic to deliver consolidated Gate V audit
 and close m-14; Gate M pre-review next. Task-5 frozen.
+
+
+## Gate M task-6 addendum; diagnostic hook authorized (2026-12-21 ~01:30)
+
+Nav task-6 protocol addendum: docs/nav_gate_m_task6_protocol_addendum.md SHA 3cd18bb3… (plan
+fb1c3150… and frozen analysis d9ab16c6… unchanged); incorporates critic additions: primary
+9601–9606/9701–9706 + pre-declared optional 9004–9008; same-seed conventional control; 300 s
+fully-aided + 60 s outage; same-seed 120 s/30 s contrast; analog reproduction gate (40.85/9.43/
+186.21/29.27/0.6397/0.6919; 2% tolerance); matrix learned_normal/K_init/freeze_gain/
+zero_correction/zero_policy/conventional + new zero_held_correction_at_outage; diagnostic-only
+default-off hook + tests (no-hook bit-identical; hook zeroes held correction only in known outage;
+no policy calls/hidden frozen), no config/checkpoint/default changes. Lead's Gate M execution
+authorization covers this hook/test; no extra approval. Nav to update claim status, send final
+addendum/hook hashes to critic/me, execute after critic pre-review. Verification m-14 report
+corrections in progress (report hash 727975f1…; awaiting commit), critic to close m-14 and deliver
+consolidated Gate V audit. Primary negative/real results frozen.
