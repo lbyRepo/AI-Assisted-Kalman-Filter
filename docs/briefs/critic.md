@@ -138,6 +138,14 @@ critical findings.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.
+- D039: audit the learned-filter no-drift criterion. The 6-seed 300 s fully-aided analog
+  (validation seeds) showed a tiny E-axis slope (mean +3.96e-4 m/s, 95% run-bootstrap CI
+  [6.95e-5, 7.70e-4], excluding zero) despite being far below the 2e-3 m/s effect-size bound and
+  passing the half-split test. This is a diagnostic, not the formal 50-run gate result. The lead
+  directed that the criterion not be changed now; assess whether the pre-registered combination of
+  effect-size and CI criteria is statistically and practically appropriate, and any clarification
+  would require a documented pre-registered amendment before the 50-run verification with
+  critic/lead review, not after seeing final results. Preserve the original numbers.
 - D038: audit the full D032→D038 baseline-consistency process. The dev-seed D032 NEES failure and
   original thresholds must be preserved. Verify the pre-registered D038 grid, selection/tie-break,
   tuning/validation dev seeds, 300 s fully-aided NIS+NEES bands and outage-fairness tolerance were

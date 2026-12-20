@@ -544,3 +544,16 @@ waits for the frozen baseline and Gate C.
   gate requires NEES to pass; the conventional NIS/NEES failure remains a reported limitation and
   part of the scientific interpretation. Simulation remains primary; real-pilot A/B (D037)
   continues separately.
+
+## D039 — Learned-filter no-drift criterion preserved; slope-CI diagnostic flagged for critic
+2026-12-21. Status: Accepted (lead).
+The AI's 6-seed, 300 s fully-aided validation analog showed the learned pilot's E-axis slope mean
++3.96e-4 m/s with a 95% run-bootstrap CI [6.95e-5, 7.70e-4] excluding zero, although the
+magnitude is well below the pre-registered 2e-3 m/s effect-size limit and the half-split drift
+test passes. The lead directed: do not change the no-drift criterion or protocol now; preserve
+the 6-seed analog result as a diagnostic, not a formal 50-run gate result; keep the original
+slope-CI and effect-size numbers; flag the statistical-vs-practical-significance question for
+critic review (added explicitly to Gate C task-4). Any clarification must come through a
+documented pre-registered amendment before the 50-run verification, with critic/lead review, not
+after seeing final results. The formal 50-pair fully-aided gate remains as pre-registered; if it
+fails, the learned outage result is not gate-qualified.
