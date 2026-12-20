@@ -1104,3 +1104,15 @@ stop), then full matrix + same-seed conventional + zero_held hook (intervals (12
 zeroed counts 3000/1500), analysis and mechanism report under artifacts/logs/nav_gate_m/
 (DIAGNOSTIC only). No verification seeds/primary/50-pair/31-D/retraining/tuning; no edits after
 first run. Final report nav+AI count updated to 116. Gate V accepted (D053).
+
+
+## Gate M reproduction gate PASSED (2026-12-21 ~01:43)
+
+Nav commit fae7ccc; no code edits after first run. Reproduction (same six primary pairs):
+learned 300 s/60 s 40.8480 m exact; K_init 300 s/60 s 186.2098 exact; learned 120 s/30 s 9.43244
+exact; K_init 120 s/30 s 29.27343 exact; fully-aided learned 0.639667 vs 0.639659 (+0.0012%),
+K_init 0.691940 vs 0.691931 (+0.0013%). Default no-hook path reproduced; ordering checks pass.
+Non-material per-seed convention note: AI's per-run pos2d is per-axis RMS (1/√2 of total 2D RMS);
+after normalization, 300 s outage per-seed matches to ~1e-16. No anomaly. Matrix running on
+primary dev pairs only; outputs artifacts/logs/nav_gate_m/ labelled DIAGNOSTIC not Gate V. Next:
+mechanism analysis/report for critic audit and final synthesis.
