@@ -158,22 +158,19 @@ critical findings.
   would require a documented pre-registered amendment before the 50-run verification with
   critic/lead review, not after seeing final results. Preserve the original numbers.
 - D038 (final failure/fallback): the pre-registered D038 tuning failed (no candidate met
-  NIS+NEES, validation not run), D032 is confirmed as the frozen final baseline, and protocol
-  v0.6 is submitted for critic review with Gate V admissibility by tracking/no-divergence/no-drift
-  for both filters and NIS/NEES as mandatory conventional diagnostics (no learned covariance
-  claim; original NEES failure and D038 evidence prominent). D039 equivalence remains separate/
-  inactive pending critic+lead approval before the formal 50-run. Audit the pre-registration,
-  no-validation stop, design/fairness evidence, no implementation-defect conclusion, preserved
-  D032 evidence, and the v0.6 approval gating. Audit the full D032→D038 baseline-consistency process or superseded? The dev-seed D032 NEES failure and
-  original thresholds must be preserved. Verify the pre-registered D038 grid, selection/tie-break,
-  tuning/validation dev seeds, 300 s fully-aided NIS+NEES bands and outage-fairness tolerance were
-  fixed before running; no verification seeds/real-pilot/DNN data used; 15-state architecture
-  unchanged (Q/R/P0/approved covariance only); D032 kept as history and superseded only if D038
-  both validates consistency and remains a fair outage baseline; stop to option (2) if not. If
-  D038 succeeds, verify the stronger pre-registered NIS/NEES gate is retained and the held
-  diagnostic-only v0.6 amendment was not finalized as a substitute; if it fails, audit the
-  fallback decision and limitation. Verify nav-engineer's confirmation on implementation-defect
-  contribution and the scientific rationale (known MBKF model deficiency vs DLKF claim).
+  NIS+NEES; validation not run), D032 is confirmed as the frozen final baseline, and protocol
+  v0.6 is submitted for critic review with Gate V admissibility by
+  tracking/no-divergence/no-drift for both filters and NIS/NEES as mandatory conventional-MBKF
+  diagnostics across seeds/window lengths (no learned covariance claim; original NEES
+  failure/thresholds and D038 evidence prominent). D039 equivalence remains separate/inactive
+  pending critic+lead approval before the formal 50-run. Audit: the D032 dev-seed NEES failure
+  and original thresholds preserved; the D038 pre-registered grid, selection/tie-break, dev
+  seeds, 300 s fully-aided NIS+NEES bands and outage-fairness tolerance fixed before running;
+  no verification seeds/real-pilot/DNN data used; 15-state architecture unchanged; tuning
+  stopped before validation; no implementation defect (step-bias ablation); D032 preserved and
+  not superseded; the v0.6 approval gating; and the scientific rationale (known MBKF model
+  deficiency vs DLKF claim). If the diagnostic-gate fallback is used, verify it was approved
+  before the formal 50-run and the original NEES failure is still reported prominently.
 - D037: verify no gate-qualified real-pilot outage analysis is claimed under the current
   protocol; the real fully-aided result is reported as tracking-pass + consistency-fail. For the
   authorized exploratory (B) path, verify it occurs only after Gate C + critic approval, uses the
