@@ -1,6 +1,6 @@
 # Deep-Learning-Assisted Kalman Filter for GNSS/MEMS IMU Integration — reproduction testbed and verification report
 
-**Status: DRAFT (Gate C accepted 2026-12-21; Gate V results pending). Not a final result.** This report is owned by
+**Status: DRAFT (Gate C accepted; Gate V simulation and real-pilot primary complete; Gate M mechanism finalization pending). Not a final result.** This report is owned by
 the orchestrator and will be completed after Gate V/Gate M. Frozen contracts:
 [`contracts.md`](contracts.md), decisions [`decisions.md`](decisions.md), live state
 [`state.md`](state.md), role map [`../AGENTS.md`](../AGENTS.md).
@@ -9,23 +9,47 @@ Paper: S. Li, M. Mikhaylov, T. Pany, R. Menghani, N. Mikhaylov (2026), *Deep-Lea
 Kalman Filter for GNSS/MEMS IMU Integration in GNSS-Denied Environments*, NAVIGATION 73,
 DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
 
-## 0. Answers to the four required questions (to be finalized after Gate V)
+## 0. Answers to the four required questions
 
-1. **Does the implementation work?** Gate C accepted 2026-12-21 (critic report SHA-256 `591bdb55…` + activation addendum `6ed8e622…`); Gate V results pending. Evidence already in
-   place: 114 navigation+AI tests pass, 66 verification tests pass, frame/mechanism/Jacobian
-   finite-difference checks, ideal-replay tests, data-only initialization tests, no-policy-call
-   and hidden-freeze tests, deterministic training/resume, checkpoint API/parity, and accepted
-   data gate (i2Nav mirror subset).
-2. **Does the learned filter help during the 60 s GNSS outage?** PENDING the pre-registered
-   50-paired-trial primary experiment (30-D checkpoint, final D032 conventional baseline).
-3. **Why or why not?** PENDING Gate M mechanism investigation (freeze-gain/freeze-correction
-   interventions, learned-vs-true IMU error, learned gain vs MBKF gain, or failure diagnosis).
-4. **What data is sufficient?** Simulation supports the 50-pair experiment and mechanism test.
-   Accessible public real data are six i2Nav-Robot sequences (~2.6 h of the upstream 10-sequence/
-   3.95 h set) via the approved independent mirror (D030), not the official portal; these support
-   a limited pilot only. UrbanNav was not processed (RINEX→PV requires an external GNSS
-   processor). The paper's 42 h real data, 8 h simulated training set and code are not public;
-   the paper's 9 h/2 h real headline budget is not reproducible with open data.
+1. **Does the implementation work?** **Yes**, at the implemented and independently audited
+   scope. Gate N and its D029 addendum, Gate A and Gate C were certified; Gate C was accepted on
+   2026-12-21 (critic report SHA-256 `591bdb55…` + activation addendum `6ed8e622…`). The 114
+   navigation+AI tests and the verification suite (68 collected: 67 passed + 1 state-aware skip
+   after activation) pass; frame/mechanism/Jacobian finite-difference checks, ideal-replay tests,
+   data-only initialization tests, no-policy-call and hidden-freeze tests, deterministic
+   training/resume and checkpoint API/parity pass. Both filters pass the pre-registered 50-pair
+   fully-aided admissibility gate under v0.6. The implementation reproduces the paper's DLKF
+   mechanism, but the trained pilot model does not outperform the conventional baseline (below).
+2. **Does the learned filter help during the 60 s GNSS outage?** **No — it is significantly
+   worse in the gate-qualified primary experiment.** Across 50 paired trials on held-out
+   trajectories, mean 2D outage RMS was **19.96 m** for the conventional D032 MBKF and
+   **36.14 m** for the frozen 30-D learned pilot; paired mean difference learned − conventional
+   **+16.19 m** (trial-bootstrap 95% CI **[10.56, 21.87] m**; trajectory-cluster CI
+   **[9.64, 22.97] m**); the learned filter won **13/50** trials. The learned filter was already
+   worse before the outage (aided 2D 0.635 m vs 0.217 m; fully-aided 2D 0.638 m vs 0.223 m;
+   attitude 0.0280 vs 0.0046 rad), and secondary outage metrics (3D, velocity, attitude, peak/
+   final error, reacquisition) all favour the conventional filter. This is an honest negative
+   result for **this pilot-scale 30-D model under the OOD 60 s-outage/300 s-horizon protocol**
+   (80 epochs, t=0-only 60 s training, D035), not a refutation of the paper's paper-scale claim.
+3. **Why or why not?** The final mechanism is Gate M (section 5.4). Preliminary frozen-evidence
+   analysis shows the learned filter's error is already larger before the outage (its attitude
+   error grows over the 300 s horizon while the conventional filter's stays flat); the leading
+   diagnosis is pilot-scale training inadequacy plus D035 distribution shift (1.667 h, 60 s
+   t=0 windows, 10–30 s training outages vs 300 s/60 s verification), compounded by the learned
+   filter having no bias states and a held 6-D correction through the outage. Training,
+   implementation/leakage, baseline and structural contributors are being quantified under Gate
+   M; no implementation or leakage defect has been found in the frozen evidence.
+4. **What data is sufficient?** Simulation is sufficient to run the pre-registered 50-pair
+   outage experiment and the mechanism test, at the stated pilot training scale; it cannot
+   support a paper-scale (8 h × 500 epoch) learned-gain claim. Accessible public real data are
+   six i2Nav-Robot sequences (~2.6 h of the upstream 10-sequence/3.95 h set) via the approved
+   independent mirror (D030), not the official portal; these support a limited pilot only. In
+   that pilot the learned filter fails its fully-aided tracking gate on all five qualified
+   sequences (attitude > 0.04 rad), the conventional consistency diagnostics fail, and no
+   gate-qualified real-pilot outage is available (D037-B not run). UrbanNav was not processed
+   (RINEX→PV requires an external GNSS processor). The paper's 42 h real data, 8 h simulated
+   training set and code are not public; the paper's 9 h/2 h real headline budget is not
+   reproducible with open data.
 
 ## 1. Scope and provenance
 
@@ -110,7 +134,9 @@ augmentation from epoch 40, verification 300 s/60 s outage and late manoeuvres o
 distribution, no paper-scale model, no learned covariance claim. The 6-seed 300 s analog passes
 tracking magnitude but its E-axis slope CI excludes zero (tiny slope; frozen-convention 30-D E
 mean −3.97e-4 m/s, CI [−7.70e-4, −7.13e-5]; the original AI positive values were estimate−truth,
-M-1 errata D042); D039 equivalence wording is separate and inactive pending critic/lead review.
+M-1 errata D042). D039 was approved pre-data and activated for Gate V (D047/D049); both the
+original v0.5 CI/magnitude result and the equivalence result were pre-registered to be reported,
+and the formal 50-pair fully-aided run passed both for both filters.
 
 ## 4. Verification design (pre-registered; subject to Gate C)
 
@@ -121,26 +147,32 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
 - **Primary endpoint:** 2D position RMS over the 60 s GNSS outage ([120,180) s of 300 s
   trajectories), paired learned − conventional; 3D RMS, final/peak error, velocity, geodesic
   attitude, reacquisition time, paired bootstrap CIs, trajectory-clustered sensitivity, win rate.
-- **Fully-aided gate:** tracking/no-divergence/no-secular-drift for both filters; conventional
-  NIS/NEES remain mandatory conventional-MBKF diagnostics (the original stronger NIS/NEES gate
-  failed on D032 due to the unmodelled on/off steps; D038 could not fix it without degrading
-  outage fairness, so the v0.6 fallback records them as mandatory diagnostics — pending
-  critic/lead acceptance). The learned
-  filter has no covariance claim.
+- **Fully-aided gate (accepted v0.6 + D039):** tracking/no-divergence/no-secular-drift for both
+  filters; conventional NIS/NEES remain mandatory conventional-MBKF diagnostics (the original
+  stronger NIS/NEES gate failed on D032 due to the unmodelled on/off steps; D038 could not fix it
+  without degrading outage fairness, so accepted v0.6 records them as mandatory diagnostics and
+  makes no baseline covariance-consistency claim). The learned filter has no covariance claim.
+  D039 equivalence was activated before the formal 50-pair data; the original v0.5 CI/magnitude
+  result is always reported alongside it.
 - **Plots:** grey individual runs, blue empirical 1σ across 50 runs, red claimed 1σ
   `sqrt(diag(P))` only for the conventional MBKF; learned filter grey+blue only and explicitly
   labelled no-covariance. Source: SensorFusionDemo Lesson 4 (MIT; `docs/references.md`).
-- **Real pilot:** limited, correlated-reference i2Nav integration check. Tracking passes but
-  pre-registered NIS/NEES fail; no gate-qualified real-pilot outage analysis; an exploratory
-  (D037-B) path requires Gate C/critic approval and a frozen protocol. building00 is a
-  descriptive independent-truth/degraded-GNSS stress sequence; five other sequences share the
-  OEM7 receiver with their GNSS/INS truth. The primary independent fully-aided evidence is the
-  simulation. D031 sensitivities: S1 diagonal-R and S2 conventional-only position-only/
-  velocity-inflated are scheduled; S3 quality-screened GNSS is omitted with lead-approved
-  rationale (D044; raw GNSS primary; new causal screening rule out of scope).
-- **Protocols:** live v0.5 (`verification/protocol.md`, SHA-256 `66a56262...`); v0.6 diagnostic-gate
-  fallback and D037/D039 proposals await critic/lead acceptance; the v0.6 target is frozen at
-  SHA-256 1c4f8064… (D041). D039 (no-drift equivalence test) is inactive.
+- **Real pilot:** limited, correlated-reference i2Nav integration check. Results: the learned
+  filter fails its real-pilot fully-aided tracking gate on all five qualified sequences
+  (attitude > 0.04 rad), the conventional gate fails on playground00 only (explained by the S2
+  velocity-R sensitivity, not a retune), and the conventional NIS/NEES diagnostics fail badly;
+  no gate-qualified real-pilot outage analysis exists and D037-B was not run because its
+  preconditions were not met. building00 is a descriptive independent-truth/degraded-GNSS stress
+  sequence; the five qualified sequences share the OEM7 receiver with their GNSS/INS truth. The
+  primary independent fully-aided evidence is the simulation. D031 S1 diagonal-R and S2
+  conventional-only position-only/velocity-inflated sensitivities were run; S3 quality-screened
+  GNSS is omitted with lead-approved rationale (D044; raw GNSS primary; new causal screening
+  rule out of scope).
+- **Protocols:** live protocol is the accepted v0.6 target (`verification/protocol.md` SHA-256
+  `1c4f8064…`; frozen target unchanged), with D046 v0.6 acceptance, D047 D039 pre-data
+  equivalence, D048 D037-B conditional, D049 final Gate C acceptance, and activation records in
+  `verification/protocol_approvals/`. The original v0.5 protocol and each analysis result are
+  preserved and reported.
 - **Baseline:** D032 frozen config `configs/nav_conventional.yaml`, SHA-256
   `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; D038 was a failed
   pre-registered tuning attempt (no validation, no candidate met NIS+NEES; preserved as
@@ -151,8 +183,9 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
 ### 5.1 Gate evidence
 
 - Gate N: 67 tests; D029 addendum: 71 tests; Gate A: 114 tests (independent rerun).
-- Data gate: 18 verification tests at data acceptance; final verification suite: 66 passed
-  (protocol/guards/M-2/M-3/plot/activation suites); six-sequence mirror manifest/audit.
+- Data gate: 18 verification tests at data acceptance; 66 tests at Gate C acceptance; final
+  activated suite: 68 collected (67 passed + 1 state-aware skip) covering
+  protocol/guards/M-2/M-3/plot/activation suites; six-sequence mirror manifest/audit.
 - Gate C: **ACCEPTED 2026-12-21** (D049). Critic report `docs/critic_report.md` SHA-256
   `591bdb55…` plus activation re-audit addendum `docs/critic_report_activation_addendum.md`
   SHA-256 `6ed8e622…`; no Critical findings; no open Major (M-1/M-2/M-3 closed); activation
@@ -161,28 +194,123 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
   or verification-seed runs/data in the interval; records are preserved. v0.6 and D039 are
   activated (live protocol = frozen target `1c4f8064…`; approval/activation records in
   `verification/protocol_approvals/`).
-- Gate V: PENDING (50-pair fully aided + outage; real pilot).
+- Gate V: simulation 50-pair fully-aided + outage complete and independently audited by the
+  critic (54/54 simulation checks); real-pilot primary and S1/S2 complete and audited; verification
+  final report/consolidated audit pending; Gate M mechanism finalization pending. The first
+  activation/rollback ordering event is documented in section 9.
 
-### 5.2 50-paired-trial outage experiment
+### 5.2 50-paired-trial outage experiment (gate-qualified primary)
 
-PENDING. Will report primary 2D outage RMS (30-D learned vs D032 MBKF), paired differences,
-win rate, confidence intervals, velocity/attitude, peak/final errors, reacquisition, grey/red/
-blue plots, NIS/NEES diagnostics, and full commands/seeds/configs.
+Design: 50 unique paired trials (geometry seeds 10000–10004, trial seeds 20000–20049; 5 held-out
+geometries × 10), 300 s trajectories, GNSS outage [120,180) s, frozen 30-D primary checkpoint
+`611d1e98…`, D032 final conventional baseline `62ef439f…`, activated v0.6 admissibility + D039
+equivalence. Both filters passed the 50-pair fully-aided gate first (two-step `--mode
+fully_aided` → `--mode outage --confirm-aided-gate`; same pairs/config/checkpoint/outdir); no
+tuning and no 31-D 50-pair run.
 
-### 5.3 Real pilot
+**Primary endpoint: 2D position RMS over the 60 s outage.**
 
-PENDING/limited. Will report fully-aided tracking and consistency findings, any critic-approved
-exploratory outage result clearly labelled non-gate-qualified, and all data limitations.
+| quantity | conventional D032 | learned 30-D |
+|---|---:|---:|
+| mean 2D RMS | **19.96 m** | **36.14 m** |
+| mean 3D RMS | 21.31 m | 38.18 m |
+| mean velocity 3D RMS | 1.126 m/s | 1.935 m/s |
+| mean attitude RMS | 0.00784 rad | 0.02031 rad |
+| mean pre-outage aided 2D [60,120) | 0.217 m | 0.635 m |
+| mean outage-end 2D (179–180 s) | 48.48 m | 86.31 m |
+| mean peak 2D error | 49.64 m | 88.32 m |
+| mean reacquisition time | 0.18 s | 1.60 s |
+| trial wins | 37 | 13 |
 
-### 5.4 Mechanism
+Paired learned − conventional mean difference: **+16.19 m** (trial-bootstrap 95% CI [10.56,
+21.87] m; trajectory-clustered 95% CI [9.64, 22.97] m); win rate **0.26** (13/50, trial CI
+[0.14, 0.38]). The learned filter was worse in all five geometry clusters. Reacquisition median
+was 1.0 s later for learned (0 censored). Zero policy calls occurred inside any outage; the
+primary endpoint and secondary metrics all favour the conventional filter.
 
-PENDING Gate M.
+**Fully-aided 50-pair:** conventional vs learned 2D 0.223 vs 0.638 m; 3D 0.281 vs 0.782 m;
+velocity 0.0544 vs 0.0905 m/s; attitude 0.00456 vs 0.0280 rad. Both pass v0.6 admissibility;
+the original v0.5 no-drift check and D039 equivalence both pass for both filters. Conventional
+NIS mean 6.55 is in band, but 15-D NEES mean 43.67/tail fraction 0.412 fails — reported as the
+pre-registered mandatory diagnostic, not hidden (D032 remains the final baseline; D038 failed to
+find a consistent fair replacement). The learned filter has no covariance or NEES claim.
+
+**Consistency windows / plots:** conventional per-window NIS/NEES diagnostics are in
+`artifacts/verification/mc/consistency_windows_*.json`; full-run conventional NEES and
+outage-window NEES (65.16) are reported. Plots use grey individual runs, blue empirical 1σ and
+red claimed 1σ only for the conventional MBKF; learned plots show grey+blue only with an explicit
+no-covariance label. Artifacts: `artifacts/verification/mc/{fully_aided_sim_summary.json,
+mc_outage_summary.json,run_info_fully_aided.json,run_info_outage.json,outage_trials.csv,
+mc_paired_trials.csv,consistency_windows_*.json,plots/}`; commands/seeds/config hashes are in the
+verification run_info files and Gate V report.
+
+### 5.3 Real pilot (limited, correlated-reference i2Nav check)
+
+Six sequences were run with the frozen 30-D checkpoint and no tuning; building00 is a
+descriptive independent-truth/degraded-GNSS stress sequence and the five qualified sequences
+(building02, playground00, street00, street01, street02) share an OEM7-derived reference.
+
+- **Learned fully-aided tracking gate: FAIL on all five qualified sequences** because
+  `attitude_rms_rad > 0.04` (building02 0.0763, playground00 0.0977, street00 0.0620, street01
+  0.1549, street02 0.0541); learned 2D RMS passes (0.166, 0.070, 0.111, 0.189, 0.139 m vs
+  conventional 0.140, 0.127, 0.119, 0.156, 0.141 m). building00 fails most checks for both
+  (conv 2.042 m, learned 3.651 m).
+- **Conventional fully-aided gate: 4/5 pass**; playground00 fails on attitude (0.8289 rad). The
+  S2 velocity-R sensitivity (R_vv ×1e6, conventional only) makes all five conventional
+  sequences pass (playground00 attitude 0.0159 rad), showing the primary failure is a
+  velocity-R sensitivity/limitation, not a retunable defect.
+- **Consistency (conventional, D024/D031 stream): FAIL** — NIS mean 61.60 (band 4.5–7.5),
+  9-D PVA NEES mean 4394.77 (band 6.75–11.25), NEES tail 0.877; correlated OEM7 reference and
+  unmodelled cross-time correlation caveats apply. No real-data covariance-consistency claim is
+  made.
+- **S1 diagonal-R** (conventional only, R_pv=0): NIS 36.42, NEES 2640.76/tail 0.773.
+  **S2 position-only/velocity-inflated** (conventional only): all five qualified conventional
+  gates pass, NIS 0.487, NEES 188.64/tail 0.766 (consistency still fails); learned filter not run
+  and its 9×6 interface unchanged. **S3 omitted** per lead-approved D044.
+- **No gate-qualified real-pilot outage** exists; **D037-B exploratory path was not run** because
+  its preconditions (Gate C accepted + active protocol + learned real tracking-only gate pass)
+  were not met. No real-pilot outage results are claimed.
+
+Artifacts: `artifacts/verification/real_pilot/` and
+`artifacts/verification/real_pilot_s{1_diag_r,2_pos_only}/`; `run_info_*` files record commands,
+R modes, checkpoints/config hashes and labels.
+
+### 5.4 Mechanism (Gate M — preliminary; final report pending)
+
+Gate M is the nav-engineer's read-only mechanism investigation on the frozen Gate V evidence,
+with critic pre-execution review and post-execution audit; it will quantify training adequacy/OOD,
+learned-vs-true IMU errors, learned gain vs MBKF/K_init, baseline/known limitations and rule out
+implementation/leakage, and explain why the fully-aided learned error is also worse. Preliminary
+frozen-analysis findings (not yet the final Gate M conclusion):
+
+- The learned filter is already worse before the outage: aided 2D 0.635 vs 0.217 m; outage-start
+  attitude 0.0159 vs 0.0043 rad; its attitude error grows across the 300 s horizon (0.0126 →
+  0.0221 → 0.0317 rad in 60–120/120–240/240–300 s) while the conventional filter stays flat.
+- Training adequacy / D035 OOD is the leading working diagnosis: 1.667 h, 60 s t=0 windows,
+  80 epochs, training outages 10–30 s vs verification 300 s with a 60 s outage and late
+  manoeuvres. The learned 300 s/60 s validation analog (40.85 m; K_init 186.21 m) and 120 s/30 s
+  analog (9.43 m) bracket the Gate V 36.14 m, so the result is consistent with distribution shift
+  rather than a verification-seed anomaly.
+- Structural contributors: the learned filter has no bias states and its 6-D IMU correction is
+  held during the outage; checkpoint diagnostics show small correction-head biases, gains below
+  K_init, and training selection dominated by unweighted position loss with attitude
+  underweighted. D032's NIS is consistent but its NEES fails; D038 failed; this is a known
+  baseline-model limitation.
+
+The final Gate M evidence will report the confirmed intervention matrix (learned_normal, K_init,
+freeze_gain, zero_correction, outage-only zero-held-correction, zero_policy, conventional; 6
+dev/validation seed pairs, optional 5; same-seed 120 s/30 s contrast) and the hypotheses
+supported/refuted. No retraining is part of Gate M; a longer retrain would require a separate
+lead-approved pre-registered follow-up.
 
 ## 6. Data sufficiency
 
 - Simulation can support the 50-run paired outage experiment and the mechanism test, at the
   stated pilot training scale; it cannot support a paper-scale (8 h × 500 epoch) learned-gain
   claim.
+- Simulation supports the pre-registered 50-pair primary result (gate-qualified) and the Gate M
+  mechanism test; the result is negative for the pilot model, so simulation does not support the
+  paper's positive learned-gain claim at this scale.
 - Accessible real data: six of ten i2Nav-Robot sequences via the approved independent mirror
   (≈2.6 h truth, ≈2.33 h common overlap; OEM7 positions only; ADIS16465), plus six-sequence
   calibration. Five have GNSS/INS truth derived from the same OEM7 receiver (correlated
@@ -190,24 +318,42 @@ PENDING Gate M.
   not processed because its RINEX GNSS needs a documented PV solution. The paper's 42 h real
   dataset, its 8 h simulation set, and its code are not public. Public data support a pilot, not
   the paper's headline 9 h/2 h real claims.
+- The real pilot did **not** validate the learned filter: the learned fully-aided tracking gate
+  fails on all five qualified sequences (attitude), conventional consistency fails, and D037-B
+  was not run (no gate-qualified real outage). Real data therefore provide only a limited
+  integration/consistency check, not a learned-outage validation.
 
 ## 7. Limitations and threats to validity
 
 - Pilot-scale learned model (1.667 h, 80 epochs, 100×60 s t=0 windows); not paper scale.
-- Out-of-distribution verification states/lengths/outages (D035); no representative claim.
+- Out-of-distribution verification states/lengths/outages (D035); no representative claim. The
+  learned filter is already worse before the outage (aided and fully-aided error), so an
+  implementation/leakage defect is not the explanation; mechanism analysis is quantifying
+  training adequacy, no bias states, held correction, gain/selection/loss-weighting and baseline
+  contributors.
 - 30-D vs 31-D selection on validation data only; 31-D sensitivity must not be read as a
   50-pair result.
 - Learned filter has no covariance; no NIS/NEES/claimed-1σ claim for it.
 - Conventional baseline NEES inconsistency over 300 s due to the unmodelled on/off step bias;
-  D038 failed; D032 remains final and its NIS/NEES must be reported as diagnostics. Protocol v0.6
-  fallback requires critic/lead approval.
+  D038 failed; D032 remains final and its NIS/NEES are reported as mandatory diagnostics under
+  accepted v0.6; no baseline covariance-consistency claim.
 - Real-pilot truth correlation, conservative 6×6 R, unmodelled cross-time correlation; NIS/NEES
-  fail; no real-data covariance validation. Real conclusions are partial.
-- D039 no-drift equivalence wording is not in force; the original CI result and tiny-slope
-  diagnostic must be reported.
+  fail; no real-data covariance validation. The conventional gate fails playground00 under the
+  primary R; S2 velocity-inflation makes all five pass, identifying the primary failure as a
+  velocity-R sensitivity/limitation, not a retune. Learned real tracking fails attitude on all
+  five; no gate-qualified real outage; D037-B not run.
+- D039 no-drift equivalence was pre-registered and approved for activation before the 50-pair
+  data; the original v0.5 CI/magnitude result is always reported alongside it; no post-hoc
+  activation or threshold change.
 - The i2Nav official portal was inaccessible; mirror/license caveats (D030). Raw data are not
   redistributed.
-- Any negative or inconclusive outage result will be reported as such; no test-set tuning.
+- The primary result is an honest negative for this pilot-scale 30-D model under the OOD 60 s
+  outage / 300 s horizon; it is not a refutation of the paper's paper-scale claim. No retraining,
+  architecture swap, threshold change or 31-D 50-pair run was performed. A longer retrain would
+  require a separate lead-approved, pre-registered follow-up after Gate M.
+- A first activation at 01:02:22 preceded the lead's safeguard hold; it was rolled back and
+  re-activated cleanly with preserved records. The critic audited the interval (no final or
+  verification-seed runs/data) and classified it as a documented process deviation (section 9).
 
 ## 8. Reproducibility and traceability
 
@@ -220,7 +366,16 @@ PENDING Gate M.
   `tests/test_nn_*.py`.
 - Verification: `verification/protocol.md`, `verification/reports/**`,
   `artifacts/verification/**`; data manifests under `data/manifests/**`.
-- Gate C/V reports and exact commands/seeds/config hashes will be linked here when final.
+- Gate V evidence: `artifacts/verification/mc/**` (fully-aided + outage + consistency windows +
+  plots), `artifacts/verification/real_pilot*`, `verification/reports/gate_c_batch2_fix_report.md`,
+  Gate V report and run_info files (exact commands, seeds, config/checkpoint/approval hashes).
+- Gate C: `docs/critic_report.md`, `docs/critic_report_activation_addendum.md`, `artifacts/critic/**`.
+- Gate M: `docs/nav_gate_m_plan.md`, `artifacts/logs/nav_gate_m_*`, final mechanism report (to be
+  added after task-6), and critic review.
+- Protocol approvals/activation: `verification/protocol_approvals/**`,
+  `verification/protocol_history/**` (first attempt, rollback, clean activation, pre-activation
+  snapshots).
+- Gate V report and Gate M mechanism evidence/links will be added when finalized.
 
 ## 9. Gate C acceptance and protocol activation (2026-12-21)
 
@@ -239,4 +394,5 @@ protocol is byte-identical to the frozen v0.6 target (`1c4f8064…`); approval/a
 are under `verification/protocol_approvals/`. Gate V was authorized to start under the activated
 v0.6 protocol and D039 equivalence rule after task-4 closure.
 
-**DRAFT END — Gate V results and Gate M mechanism must be inserted before release.**
+**DRAFT END — Gate V final report link, critic consolidated audit, and Gate M mechanism final
+evidence must be inserted before release.**
