@@ -11,6 +11,21 @@ nav configs, `docs/nav_api.md`, and nav smoke/Allan CLIs. Contract v1.0 and API 
 (Sections 3, 4.4, 5 of contracts). AI-engineer, critic and verification-engineer are not yet
 writing; the lead creates them at the gates.
 
+Lead decisions received 2026-12-20 (recorded in D005/D006/D007/D024 and contracts):
+- ai-engineer is created only after the orchestrator certifies Gate N.
+- verification-engineer may be created immediately after Gate N for **data-only** work (download,
+  timestamp/unit/frame audits, splitting metadata, deterministic causal GNSS-velocity construction,
+  independent-reference checks). It must not touch `src/dlkf`, train/tune the DNN, or run final
+  DNN outage comparisons before critic acceptance (Gate C).
+- critic audits D005, D006, D007, D024 explicitly; paper text + Figure 3 both say (1,30), and our
+  31-D choice is labelled an implementation extension, not a paper contradiction.
+- D024: both filters consume the same GNSS-derived stream; derived velocity must be causal and
+  reference-free, with noise/correlation represented in R or equivalent; position-only is a
+  sensitivity only; no silent change to the learned 9×6 interface. If a fair zero-shot comparison
+  is impossible, simulation remains the primary claim and i2Nav is a limited pilot.
+- UrbanNav lacking RTKLIB is a documented limitation; i2Nav + simulation is sufficient for the
+  first complete verification.
+
 ## Team / roles
 
 | Role | Agent name | Status | Current assignment |
@@ -83,6 +98,8 @@ artifacts/verification/    verification predictions/metrics/figures
    GNSS position-only handling (D024); local-frame origin alignment (D023).
 5. critic must audit D005/D006/D007 explicitly; these are deviations from the paper's apparent
    presentation and from an earlier init proposal.
+6. Role briefs are written at `docs/briefs/{ai-engineer,critic,verification-engineer}.md`; send
+   them with the agent creation messages. Verification data-only work starts after Gate N.
 
 ## Known risks / blockers
 
