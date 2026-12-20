@@ -970,3 +970,14 @@ retraining/tuning/architecture swap/31-D/50-pair/primary reruns. Critic to deliv
 Gate V audit/recommendation, review Gate M plan/evidence and final claims; verification on standby;
 final report to lead after Gate M + critic review. Tests 69 collected (68 pass + 1 skip); 114
 nav+AI.
+
+
+## Gate M execution authorized (lead, 2026-12-21)
+
+Lead confirms task-6 (Gate M) is in_progress and execution is authorized under D051 plan +
+critic additions, dev/validation seeds only; primary negative and real-pilot results frozen; no
+retraining/tuning/architecture swap/31-D/50-pair/primary reruns/verification seeds. Nav-engineer
+to finalize updated plan/addendum + default-unchanged diagnostic hook/test and send to critic for
+pre-execution review, then execute promptly. Critic to complete consolidated Gate V audit, review
+Gate M plan/execution/final claims. Final report to be synthesized after Gate M + critic review
+and routed to lead.
