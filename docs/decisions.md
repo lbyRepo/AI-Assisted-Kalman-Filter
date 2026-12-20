@@ -578,3 +578,19 @@ explicit approval flag after critic+lead review; draft hash/approval in run meta
 criterion remains in force until approved; late approval cannot change outcomes. No other
 threshold/endpoint/seed/window/baseline change. The draft is inactive now and does not alter
 current gates.
+
+**D038 pre-registration approval (orchestrator, 2026-12-21).** The D038 pre-registration
+`artifacts/logs/nav_d038_prereg.json` (SHA-256
+0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9; candidate-grid SHA-256
+c288bb626889e6d7c1836158e380f3956d26ab7d422fd1a75d749a991847a222) was reviewed and approved
+before any grid run. It fixes 12 Q/R/P0 candidates (15-state architecture), dev tuning seeds
+9001/9002+9301/9302 and validation seeds 9004–9008+9304–9308, 300 s fully-aided 60–300 s
+scoring, pooled protocol-consistent NIS/NEES gates and tails, outage-fairness tolerance
+(validation mean 2D/3D/aided-pre ≤1.10× incumbent; per-seed outage 2D ≤1.50× incumbent same
+seed), 2% incumbent protection, tie-breaks, confirmatory validation with no promotion, and
+explicit fallback to option (2). Early diagnostic flag: no simple scaling tested on
+non-selection dev seed 9601 met both the 15-D NEES mean lower bound and the ≤0.5% tail
+(q_bias×3: 19.16/9.6%; a10g3: 11.87/1.9%; a10g3+pva2: 9.98/1.25%; ×30: 7.22/0%). The formal grid
+may fail; if so, stop with D032 preserved and report the fallback. Component ablation evidence
+(step-only 41.105/no-step 7.151) and no-implementation-defect finding are accepted as D038
+evidence.

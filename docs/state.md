@@ -392,3 +392,19 @@ bootstrap CIs, |mean| ≤0.002 m/s and both CIs inside ±0.002 m/s; D descriptiv
 with no changes beyond explicit approval flag after critic+lead review, draft hash/approval in
 run metadata, and preserving v0.5; inactive until critic review/pre-50-run approval. Added to
 Gate C task-4 and critic brief. Current gates unchanged.
+
+
+## D038 pre-registration approved (2026-12-21)
+
+Pre-reg approved before any grid run: `artifacts/logs/nav_d038_prereg.json` SHA-256
+0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9; candidate-grid SHA
+c288bb626889e6d7c1836158e380f3956d26ab7d422fd1a75d749a991847a222. 12 Q/R/P0 candidates,
+15-state architecture, dev seeds tuning 9001/9002+9301/9302 and validation 9004–9008+9304–9308,
+300 s fully-aided 60–300 s scoring, pooled NIS/NEES gates and tails, outage-fairness tolerance
+(≤1.10× mean, ≤1.50× per-seed), 2% incumbent protection, tie-breaks, confirmatory validation,
+fallback to option (2). Early diagnostic flag: no simple scaling tested on non-selection seed 9601
+met both the NEES mean lower bound and ≤0.5% tail; the formal grid may fail. nav-engineer is
+running tuning/validation; nav_conventional.yaml remains unchanged until a winning candidate is
+validated. Gate A still awaits 30-D ablation (task-7); critic not yet created. The semantic
+ablation (step-only 41.105 / no-step 7.151; no implementation defect found) is accepted as D038
+evidence. D032 remains preserved.
