@@ -1,0 +1,15 @@
+{
+  "amendment": "v0.6 protocol acceptance (includes D038 fallback diagnostic-gate amendment; D039 §4.12 remains separate/inactive)",
+  "approved": false,
+  "critic_approved": false,
+  "lead_approved": false,
+  "gate_c_accepted": false,
+  "critic": "",
+  "lead": "",
+  "approval_date": "",
+  "protocol_version": "v0.6",
+  "protocol_sha256": "",
+  "reviewed_draft_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "diagnostic_gate_section": "4.13",
+  "notes": "TEMPLATE ONLY — not an acceptance; keep all approval booleans false until critic review/Gate C and lead accept v0.6 before the formal 50-pair data."
+}

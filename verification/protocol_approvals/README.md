@@ -1,0 +1,71 @@
+# Protocol approval records
+
+This directory holds formal approval records for protocol amendments that gate final verification
+runs. **No D039 or v0.6 approval record exists yet.** The default gate remains the accepted v0.5
+protocol (stronger fully-aided NIS/NEES gate and v0.5 no-drift criterion).
+
+## D039 no-drift equivalence amendment (v0.6 §4.12)
+
+- Reviewed draft archive: `verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md`
+  (SHA-256 `ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46`; exact version
+  reviewed by the lead/orchestrator; archived so later D038 merges cannot lose it).
+- Current v0.6 draft (for critic review; D038 closed; D040 30-D primary):
+  `verification/protocol_drafts/protocol_v0.6_draft.md`.
+- Activation requires **all** of:
+  1. critic review and approval, and lead approval, **before** the formal 50-pair data;
+  2. the accepted live protocol (not v0.5) containing §4.12, with its hash recorded;
+  3. `verification/protocol_approvals/D039_no_drift_equivalence_approval.json` filled from the
+     template with `approved`, `critic_approved`, `lead_approved` all `true`, non-empty
+     `critic`/`lead`/`approval_date`, `no_drift_section: "4.12"`, and the exact accepted
+     `protocol_version`/`protocol_sha256` and reviewed `reviewed_draft_sha256`;
+  4. `protocol_constants.D039_NO_DRIFT_EQUIVALENCE_APPROVED = True` set only after the above;
+  5. the runner invoked with `--no-drift-rule equivalence` for **both** the fully-aided and
+     outage runs.
+- If any item is missing or inconsistent, `approval_guard.load_d039_approval` raises and the
+  runner refuses to run with the equivalence rule. Setting the flag alone is insufficient.
+- Default (no approval): `--no-drift-rule v0.5` (the accepted criterion). The equivalence
+  diagnostics are still computed and reported alongside the original v0.5 result in every
+  fully-aided gate summary.
+- Run metadata records `protocol_version`, `protocol_sha256`, `no_drift_rule`,
+  `d039_no_drift_equivalence_approved`, `d039_reviewed_draft_sha256`, and the approval record
+  hash/fields when the amendment is used.
+- The 6-seed AI analog remains a diagnostic; the D-axis slope is reported descriptively, not
+  added to the gate. No other threshold/seed/window/endpoint changes.
+
+**Do not create the approval JSON until the critic and lead have approved the amendment before the
+formal 50-pair run.** The template has all approval booleans false and is not accepted by the
+guard.
+
+
+## v0.6 protocol acceptance (includes D038 fallback diagnostic-gate amendment)
+
+- Critic-review draft archive: `verification/protocol_drafts/V06_critic_review_1c4f8064.md`
+  (SHA-256 `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c`; exact v0.6
+  draft sent for critic review, including D040 frozen 30-D primary / 31-D ablation-sensitivity
+  with no separate 31-D 50-pair run).
+- v0.6 acceptance must be recorded **before** any formal 50-pair/DNN run, after critic
+  review/Gate C and lead acceptance. Fill
+  `verification/protocol_approvals/V06_protocol_acceptance.json` from the template with
+  `approved`, `critic_approved`, `lead_approved`, `gate_c_accepted` all `true`, named
+  critic/lead, approval date, `diagnostic_gate_section: "4.13"`, accepted
+  `protocol_version: "v0.6"`, accepted `protocol_sha256` (of the accepted live protocol after
+  critic review/any accepted edits) and `reviewed_draft_sha256` (the archived reviewed draft
+  above; D040 30-D primary, 31-D ablation/sensitivity). Set
+  `protocol_constants.V06_PROTOCOL_APPROVED = True` only after the record exists.
+- Activation requires the accepted live protocol to be v0.6 containing §4.13, the archived
+  reviewed v0.6 draft hash to match, the complete acceptance record to match the accepted
+  protocol/reviewed draft, and the runner invoked with `--admissibility-rule v0.6` on **both**
+  fully-aided and outage runs. `approval_guard.load_v06_acceptance` rejects any missing or
+  mismatched condition; the runner default remains `--admissibility-rule v0.5`. D040 freezes the
+  30-D checkpoint as primary; the runner refuses a final 50-pair run with the 31-D sensitivity
+  checkpoint (no separate 31-D 50-pair run).
+- The v0.6 acceptance covers the D038 fallback diagnostic-gate rule (tracking/no-divergence/
+  no-drift admissibility for both filters; conventional NIS/NEES mandatory diagnostics). It does
+  **not** activate D039 §4.12; D039 has its own archive, flag, approval record and
+  `--no-drift-rule equivalence` requirement.
+- Run metadata records protocol version/hash, admissibility rule, v0.6 acceptance record
+  hash/fields, reviewed v0.6 draft hash, no-drift rule, reviewed D039 draft hash, and the
+  original/conventional consistency diagnostics.
+- The accepted v0.5 protocol remains live until v0.6 acceptance; no final 50-pair/DNN runs before
+  Gate C and v0.6 acceptance. D032 remains the final baseline; D040 freezes the 30-D checkpoint
+  as primary (31-D reported as ablation/sensitivity only, no separate 50-pair run).

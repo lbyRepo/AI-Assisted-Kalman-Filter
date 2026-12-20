@@ -1,11 +1,23 @@
 # Data-preparation status — verification-engineer
 
-Date: 2026-12-20 (Asia/Singapore), late update. Phase: data-only pre-work after Gate N and the
-certified D029 addendum; Gate A not yet certified and Gate C not yet created. Protocol v0.4 was
-accepted for the data gate; v0.5 adds the frozen D032 baseline and the D035 training/verification
-distribution mismatch (no threshold/window changes). This report covers data acquisition, audit,
-choice of i2Nav measurement stream/R, and the draft pre-registration protocol. It does **not**
-contain final learned-filter results.
+Date: 2026-12-21 (Asia/Singapore), late update. Phase: data-only pre-work after Gate N and the
+certified D029 addendum; **Gate A evidence delivered and awaiting orchestrator certification**
+(30-D primary per D040), and Gate C not yet created. **Protocol v0.5 is the current accepted
+protocol** (SHA-256 66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8); v0.4
+snapshot/hash preserved. **D038 failed at its pre-registered tuning stage and is closed; D032
+remains the final frozen baseline** (SHA-256 `62ef439f…`; configs unchanged; no validation run).
+**D040 freezes the 30-D checkpoint (SHA-256 `611d1e98…`) as the primary learned verification
+checkpoint; 31-D (`1042e59d…`) is reported only as an ablation/sensitivity, with no separate
+31-D 50-pair run; D006 is superseded for verification.** The v0.6 draft is **authorized for
+critic review but not accepted/in force**; it includes D036 split reporting/early smoke, D037
+A/B, D038 failure/D032 final and the fallback diagnostic-gate amendment (tracking/no-divergence/
+no-drift admissibility for both filters; conventional-MBKF NIS/NEES mandatory diagnostics;
+original NEES failure/thresholds and D038 evidence preserved), D040 30-D primary, and the D039
+no-drift equivalence wording as a **separate, inactive** §4.12. The live protocol remains v0.5 until critic review/Gate
+C and lead acceptance; the runner defaults to v0.5 and its v0.6 approval guard refuses unapproved
+v0.6 use. D039 is separate and inactive. No final DNN or real-pilot outage runs. This report
+covers data acquisition, audit, choice of i2Nav measurement stream/R, the data-side protocol
+status, and the D038 failure record; it does **not** contain final learned-filter results.
 
 ## 1. Files delivered
 
@@ -19,12 +31,25 @@ contain final learned-filter results.
 | `artifacts/verification/i2nav_pilot_prepared_metadata.json` | Per-sequence windows, alignment offsets, R matrices, noise parameters. |
 | `verification/scripts/protocol_constants.py` | Frozen seed mapping, outage window, bootstrap seeds and thresholds. |
 | `verification/scripts/mc_metrics.py` | Error/metric definitions, reacquisition, NIS/NEES, paired/cluster bootstrap, fully-aided gate. |
-| `verification/scripts/run_sim_verification.py` | Simulation runner for the 50-trial fully-aided and outage experiments; supports batched groups (default 10) and a single-trial reference path (prepared; final runs pending Gate A/Gate C and frozen checkpoint). |
+| `verification/scripts/run_sim_verification.py` | Simulation runner for the 50-trial fully-aided and outage experiments; supports batched groups (default 10) and a single-trial reference path; final outage runs require a passing fully-aided summary matching config/checkpoint hashes and the D040 frozen primary 30-D checkpoint (prepared; final runs pending Gate A/Gate C, v0.6 acceptance and the frozen inputs). |
+| `verification/scripts/plot_mc.py` | Grey/blue/red Monte Carlo component plots, NIS/NEES diagnostic plots, boxplots and paired-difference plots; refuses a claimed sigma for the learned filter. |
+| `verification/scripts/consistency_windows.py` | Windowed conventional-MBKF NIS/NEES diagnostics across seeds/windows from figdata. |
+| `verification/scripts/plot_data_audit.py` | Data-audit sanity figures (truth/GNSS trajectory, GNSS−truth residuals, reported std) per sequence. |
 | `verification/scripts/check_batch_equivalence.py` | Compares batched vs single-trial per-trial metrics/figure data. |
 | `verification/reports/batch_runner_crosscheck.md` | Dev-seed batched-vs-single equivalence evidence. |
 | `verification/tests/test_i2nav_prep.py`, `test_protocol.py` | Causal-velocity, R, decimation, frame-alignment, seed-mapping and protocol-contract tests. |
-| `verification/protocol.md` (v0.5; v0.4 snapshot in `verification/protocol_history/`) | Gate V pre-registration: D029 distribution, plotting contract, no-covariance DLKF label, claim separation, primary-independence/building00/window counts, D032 baseline freeze, D035 training/verification mismatch and thresholds. |
+| `verification/protocol.md` (v0.5, current accepted; v0.4 snapshot in `verification/protocol_history/`) | Gate V pre-registration: D029 distribution, plotting contract, no-covariance DLKF label, claim separation, primary-independence/building00/window counts, D032 baseline freeze, D035 training/verification mismatch and thresholds. |
+| `verification/protocol_drafts/protocol_v0.6_draft.md` (acceptance-target archive `V06_critic_review_1c4f8064.md`; SHA-256 `1c4f8064…`) | DRAFT FOR CRITIC REVIEW, not accepted: D036 split reporting/early smoke, D037 A/B, D038 failure/D032 final and diagnostic-gate amendment §4.13, D040 frozen 30-D primary / 31-D sensitivity (no separate 31-D 50-pair run), D039 §4.12 separate/inactive; v0.5 remains live. |
+| `verification/protocol_history/d038_failure_evidence.md` | D038 pre-registration/tuning failure, D032 final, original NEES failure, evidence hashes. |
+| `verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md` | Exact reviewed D039 draft archive (SHA-256 ae26d1df…); preserved separately for later D038 merges. |
+| `verification/protocol_approvals/` | D039 and v0.6 approval templates/README only; no approval records; both flags false; `approval_guard` validates flags, accepted protocol/reviewed-draft hashes and approval records before v0.6 or D039 can be used. |
+| `verification/protocol_history/` | Accepted v0.4/v0.5 snapshots and hashes, D036 smoke evidence, D038 NEES evidence. |
+| `verification/reports/real_pilot_consistency_investigation.md` | Probable-cause record for the real-pilot conventional consistency failure (no tuning). |
+| `verification/reports/final_run_plan.md` | Exact post-Gate A/C/v0.6 commands, v0.6 admissibility and D039 conditional guards. |
+| `verification/reports/v06_gate_and_d039_guard.md` | Implementation note for critic review: v0.6/D039 approval guards, runner flags, gate behavior, metadata fields, tests. |
+| `verification/scripts/dev_seed_consistency_control.py` | Dev-seed conventional-MBKF NIS/NEES control (no learned filter, no verification seeds). |
 | `artifacts/verification/smoke_sim/` | Labelled pipeline smoke test only (dev seeds 9001/9301, **zero dummy policy**, not a learned result, not verification seeds). |
+| `verification/reports/real_pilot_consistency_investigation.md` | Real-pilot conventional consistency investigation and probable causes (no tuning). |
 
 ## 2. Acquisition status (D030)
 
@@ -116,16 +141,16 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
   limited pilot and must not be extrapolated to the paper's 2 h/9 h real claims.
 - **Frozen treatment:** constant full 6×6 R with within-epoch p–v covariance, residual cross-time
   and velocity timing correlations documented, diagonal-R and position-only sensitivities
-  retained. Gate V waits for Gate C, the AI pilot-scale checkpoint/API, and the frozen D032
-  baseline; pilot-window selection and thresholds are frozen before results (changes logged and
-  orchestrator-approved).
+  retained. Gate V waits for Gate C, the frozen AI pilot-scale checkpoint/API, the final D032
+  baseline, and critic/lead acceptance of v0.6; pilot-window selection and thresholds are frozen
+  before results (changes logged and orchestrator-approved).
 - Planned checks/sensitivities and thresholds are in `verification/protocol.md` §4–6.
-- Real-pilot runner pending the AI API/checkpoint; the prep module and tests are ready.
+- Real-pilot runner implemented; dry-run passes on all six sequences; D037 labels/guards added. D038 failed and D032 is final; the final real-pilot run waits for Gate A/Gate C, the frozen checkpoint and v0.6 acceptance; no final real-pilot outage run.
 
 ## 6. Protocol and claim separation (lead decisions; orchestrator data gate accepted 2026-12-20)
 
-- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 22 passed). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`.
-- `verification/protocol.md` v0.4 records the D029 certified distribution and seed streams,
+- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 50 passed). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`; v0.5 (SHA-256 66a56262…) is the current accepted protocol.
+- `verification/protocol.md` v0.5 records the D029 certified distribution and seed streams,
   D030 subset, D031 R construction, the grey/red/blue Monte Carlo plot contract
   (SensorFusionDemo Lesson 4, MIT; see `docs/references.md`), the **no-covariance learned-filter
   label**, D017 reacquisition definition, NIS/NEES criteria for the conventional MBKF only, and
@@ -138,7 +163,11 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
   SHA-256 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; incumbent
   `q_incumbent_a1e4_g30` retained; evidence
   `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json`. Verification will
-  not change this hash.
+  not change this hash. **D038 failed at the pre-registered tuning stage, so D032 remains final**
+  (no validation run; evidence `artifacts/logs/nav_d038_{prereg,tuning}.json`;
+  `verification/protocol_history/d038_failure_evidence.md`). The v0.6 draft (for critic review,
+  not accepted) proposes the D038 fallback diagnostic-gate amendment and preserves the original
+  stronger-gate NEES failure/thresholds; D039 is separate/inactive.
 - v0.5 adds the D032 baseline freeze hash, the D035 training/verification distribution mismatch,
   and the Gate A/Gate C status; no seed, window or threshold changed from v0.4.
 
@@ -148,7 +177,9 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
 python3 data/scripts/fetch_i2nav_robot.py
 python3 data/scripts/audit_i2nav_robot.py
 python3 verification/scripts/i2nav_prep.py
-python3 -m pytest verification/tests -q                      # 22 passed (after v0.5 tests)
+python3 -m pytest verification/tests -q                      # 47 passed (protocol, no-drift, D-axis, v0.6/D039 approval guards)
+python3 verification/scripts/plot_data_audit.py              # six data-audit sanity figures
+python3 verification/scripts/consistency_windows.py ...      # windowed conventional NIS/NEES diagnostics
 PYTHONPATH=src python3 verification/scripts/run_sim_verification.py ... --dev-pairs ... --batch-size ...
 python3 verification/scripts/check_batch_equivalence.py --dir-a ... --dir-b ... --out ...   # dev-seed equivalence
 # labelled pipeline smoke test only (dev seeds, zero dummy policy):
@@ -157,23 +188,31 @@ PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --outdir artifacts/verification/smoke_sim
 ```
 
-Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64.
+Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 50 passed (including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair and runner-refusal tests).
 
 ## 8. Open items / blockers
 
-- Gate A is not yet certified and Gate C has not yet been created; no final DNN outage comparison
-  has been run.
-- `docs/ai_api.md` and the AI pilot checkpoint artifacts are now available, but the pilot training
-  is still in progress and Gate A is not yet certified; the selected checkpoint path/SHA-256 and
-  AI config hash must be frozen after Gate A. The verification runner uses the documented
-  `dlkf.nn.load_policy` loader (to be aligned) and records the checkpoint hash.
-- D032 conventional baseline is frozen (hash above); final numbers wait for Gate A and Gate C.
+- Gate A evidence has been delivered and awaits orchestrator certification (D040: Gate A
+  certification uses the 30-D primary checkpoint); Gate C has not yet been created; no final
+  DNN/outage comparison has been run.
+- D040 freezes the primary 30-D checkpoint: `artifacts/checkpoints/ai/pilot_30d/best.pt` SHA-256
+  `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779` (config hash `c220cb95…`;
+  CNN bypass; 2,152,252 params). The 31-D checkpoint (`pilot_31d/best.pt` SHA-256
+  `1042e59d…`; config hash `7e6d3717…`; 2,154,845 params) is reported only as an
+  ablation/sensitivity, with no separate 31-D 50-pair run; both pilot results preserved and D006
+  superseded by D040 for verification.
+- D032 conventional baseline is final after D038's failed tuning; D038 is closed (result record
+  SHA-256 `2a673a62…`; no validation run). Final numbers wait for Gate A, Gate C and
+  critic/lead acceptance of v0.6. The v0.6 draft is for critic review; live protocol remains
+  v0.5; v0.6/D039 approval flags are false with guarded records; D040 freezes primary 30-D.
 - `run_sim_verification.py` now supports batched groups (default batch size 10) and a
   single-trial reference path. Dev-seed cross-checks (`verification/reports/batch_runner_crosscheck.md`)
   show bit-identical outputs for the zero policy and floating-point-equivalent outputs
-  (max metric difference ~3.7e-14) with the in-progress pilot checkpoint; final equivalence will be
-  repeated with the frozen Gate A checkpoint. No verification seeds were used for these checks.
-- Real-pilot runner not yet written; it will use the tested prep module and the AI checkpoint.
+  (max metric difference ~3.7e-14) with the in-progress 31-D pilot checkpoint (historical; D040
+  primary is now 30-D); final equivalence will be repeated with the frozen primary 30-D
+  checkpoint. No verification seeds were used for these checks.
+- Real-pilot runner is implemented and dry-run-tested; the final real-pilot run waits for Gate
+  A/C, the frozen checkpoint and v0.6 acceptance; D037 A/B labels/guards are in place.
 - UrbanNav not processed (no RTK/RTKLIB-equivalent PV; documented limitation).
 - The real-pilot fully-aided gate and NIS/NEES limitation interpretation are subject to
   orchestrator/critic confirmation (protocol §11).
@@ -205,8 +244,46 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
     learned IMU correction/gain adaptation helps on out-of-distribution trials; it cannot support
     the paper's claims or paper-scale conclusions. Simulation remains the primary claim but is
     pilot-scale; the critic audits training sufficiency.
-- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes (zero policy bit-identical; in-progress pilot checkpoint max metric diff ~3.7e-14). Default final batch size 10; final cross-check to be repeated with the frozen Gate A checkpoint.
-- **Protocol v0.5** (live `verification/protocol.md`, SHA-256 `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`) is ready for orchestrator/critic review; v0.4 snapshot/hash preserved. No seed/window/threshold changed.
-- **Gate status:** Gate A not yet certified; Gate C not yet created. Final DNN comparisons
-  until Gate A certification, Gate C acceptance, the frozen AI pilot-scale checkpoint/API and
-  the frozen D032 baseline (the latter is now done).
+- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes (zero policy bit-identical; in-progress 31-D pilot checkpoint max metric diff ~3.7e-14, historical). Default final batch size 10; final cross-check to be repeated with the frozen primary 30-D checkpoint (D040).
+- **Protocol v0.5** (live `verification/protocol.md`, SHA-256 `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`) was accepted by the orchestrator; v0.4 snapshot/hash preserved. No seed/window/threshold changed.
+- **Gate status:** Gate A evidence delivered and awaiting orchestrator certification (30-D
+  primary per D040); Gate C not yet created. **D038 failed and is closed; D032 is final.**
+  No final DNN comparisons until Gate A certification, Gate C acceptance, v0.6 acceptance and
+  the frozen primary 30-D checkpoint. v0.6 is authorized for critic review, not accepted; live
+  protocol remains v0.5.
+
+
+## 10. D038 failure, D032 final, and v0.6 critic-review state
+
+- **D038 failure/closure:** pre-registered consistency regrid on dev seeds (<10,000) failed at
+  tuning; no candidate met NEES15 mean 11.25–18.75 and tail ≤0.005; tuning stopped before
+  validation; **D038 closed 2026-12-21T00:22Z**; D032 remains final (SHA-256 `62ef439f…`; configs
+  unchanged). Evidence: `artifacts/logs/nav_d038_prereg.json` (0ca9f2e3…),
+  `nav_d038_tuning.json` (3b864407…), `nav_d038_result.json` (2a673a62…); original NEES
+  failure/thresholds and component-ablation/no-defect evidence preserved in
+  `verification/protocol_history/d038_failure_evidence.md` and §4.11.
+- **Original stronger-gate evidence preserved:** D032 fails the original v0.5 conventional
+  NIS/NEES gate (dev-seed 300 s 15-D NEES 41.40/62.21/31.44; real-pilot smoke NIS 2.94 / 9-D
+  PVA NEES 112.8). No baseline covariance-consistency claim is made.
+- **v0.6 draft for critic review:** authorized 2026-12-21; not accepted/in force; live protocol
+  remains v0.5. Acceptance-target archive: `verification/protocol_drafts/V06_critic_review_1c4f8064.md`
+  (SHA-256 `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c`; recorded in
+  `verification/protocol_history/README.md` and the approval template); it includes D036/D037, the D038 fallback diagnostic-gate amendment
+  (§4.6/§4.9/§4.13: tracking/no-divergence/no-drift admissibility for both filters; conventional
+  NIS/NEES mandatory diagnostics across seeds/window lengths; no learned covariance claim), D032
+  final baseline, D040 frozen 30-D primary (31-D sensitivity only, no separate 31-D 50-pair
+  run), and D039 §4.12 separate/inactive.
+- **v0.6 approval guard:** `V06_PROTOCOL_APPROVED` default false; no v0.6 acceptance record;
+  template in `verification/protocol_approvals/`. `approval_guard.load_v06_acceptance` requires
+  critic review/Gate C + lead acceptance record, accepted live protocol v0.6 containing §4.13,
+  reviewed-draft archive hash, matching accepted protocol hash and explicit
+  `--admissibility-rule v0.6` on both runs. Run metadata records protocol version/hash,
+  admissibility rule, v0.6 acceptance record, reviewed draft hashes and diagnostics.
+- **D039 separate/inactive:** exact reviewed draft archive
+  `verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md` (ae26d1df…); flag false; no
+  approval record; requires its own critic+lead approval before the formal 50-pair data, even if
+  v0.6 is accepted. `--no-drift-rule equivalence` is guarded; default v0.5 criterion; original
+  CI/magnitude always reported alongside; 6-seed analog diagnostic; D-axis diagnostic only.
+- **Pending work:** no final 50-pair/DNN or real-pilot outage runs until critic review/Gate C and
+  v0.6 acceptance; continue data-only/batch-runner preparation and tests. The labelled
+  zero-policy smoke is preserved as D036 evidence and is not a Gate V result.

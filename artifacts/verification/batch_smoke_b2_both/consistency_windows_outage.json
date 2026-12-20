@@ -1,0 +1,322 @@
+{
+  "n_trials": 2,
+  "windows": {
+    "aided_60_120": [
+      60.0,
+      120.0
+    ],
+    "outage_120_180": [
+      120.0,
+      180.0
+    ],
+    "post_180_300": [
+      180.0,
+      300.0
+    ],
+    "aided_60_180": [
+      60.0,
+      180.0
+    ],
+    "aided_120_300": [
+      120.0,
+      300.0
+    ],
+    "full_60_300": [
+      60.0,
+      300.0
+    ]
+  },
+  "pre_registered_bands": {
+    "nis_mean": [
+      4.5,
+      7.5
+    ],
+    "nees15_mean": [
+      11.25,
+      18.75
+    ],
+    "tail_max": 0.005
+  },
+  "aggregate": {
+    "aided_60_120": {
+      "nis_n": 120,
+      "nis_mean": 5.969075158462615,
+      "nis_fraction_above_0p95": 0.058333333333333334,
+      "nis_fraction_above_0p999": 0.0,
+      "nis_in_pre_registered_band": true,
+      "nees_n": 6000,
+      "nees_mean": 31.31063130427892,
+      "nees_fraction_above_0p999": 0.29,
+      "nees_fraction_within_0p95": 0.5748333333333333,
+      "nees_in_pre_registered_band": false
+    },
+    "outage_120_180": {
+      "nis_n": 0,
+      "nees_n": 6000,
+      "nees_mean": 77.92359663828374,
+      "nees_fraction_above_0p999": 0.8383333333333334,
+      "nees_fraction_within_0p95": 0.09383333333333334,
+      "nees_in_pre_registered_band": false
+    },
+    "post_180_300": {
+      "nis_n": 240,
+      "nis_mean": 6.429753718056535,
+      "nis_fraction_above_0p95": 0.06666666666666667,
+      "nis_fraction_above_0p999": 0.008333333333333333,
+      "nis_in_pre_registered_band": true,
+      "nees_n": 12000,
+      "nees_mean": 28.753801154209455,
+      "nees_fraction_above_0p999": 0.22166666666666668,
+      "nees_fraction_within_0p95": 0.6198333333333333,
+      "nees_in_pre_registered_band": false
+    },
+    "aided_60_180": {
+      "nis_n": 120,
+      "nis_mean": 5.969075158462615,
+      "nis_fraction_above_0p95": 0.058333333333333334,
+      "nis_fraction_above_0p999": 0.0,
+      "nis_in_pre_registered_band": true,
+      "nees_n": 12000,
+      "nees_mean": 54.617113971281334,
+      "nees_fraction_above_0p999": 0.5641666666666667,
+      "nees_fraction_within_0p95": 0.3343333333333333,
+      "nees_in_pre_registered_band": false
+    },
+    "aided_120_300": {
+      "nis_n": 240,
+      "nis_mean": 6.429753718056535,
+      "nis_fraction_above_0p95": 0.06666666666666667,
+      "nis_fraction_above_0p999": 0.008333333333333333,
+      "nis_in_pre_registered_band": true,
+      "nees_n": 18000,
+      "nees_mean": 45.14373298223421,
+      "nees_fraction_above_0p999": 0.4272222222222222,
+      "nees_fraction_within_0p95": 0.4445,
+      "nees_in_pre_registered_band": false
+    },
+    "full_60_300": {
+      "nis_n": 360,
+      "nis_mean": 6.276194198191894,
+      "nis_fraction_above_0p95": 0.06388888888888888,
+      "nis_fraction_above_0p999": 0.005555555555555556,
+      "nis_in_pre_registered_band": true,
+      "nees_n": 24000,
+      "nees_mean": 41.68545756274539,
+      "nees_fraction_above_0p999": 0.3929166666666667,
+      "nees_fraction_within_0p95": 0.47708333333333336,
+      "nees_in_pre_registered_band": false
+    }
+  },
+  "per_trial": [
+    {
+      "window": [
+        60.0,
+        120.0
+      ],
+      "nis_n": 60,
+      "nis_mean": 5.674355126025566,
+      "nis_median": 5.569972037552783,
+      "nis_fraction_above_0p95": 0.03333333333333333,
+      "nis_fraction_above_0p999": 0.0,
+      "nees_n": 3000,
+      "nees_mean": 37.03239601103555,
+      "nees_median": 30.44981539795294,
+      "nees_fraction_above_0p999": 0.395,
+      "nees_fraction_within_0p95": 0.39866666666666667,
+      "window_name": "aided_60_120",
+      "trial_file": "trial00_9301_conventional.npz"
+    },
+    {
+      "window": [
+        120.0,
+        180.0
+      ],
+      "nis_n": 0,
+      "nees_n": 3000,
+      "nees_mean": 99.53873734075258,
+      "nees_median": 64.61857186906273,
+      "nees_fraction_above_0p999": 0.9413333333333334,
+      "nees_fraction_within_0p95": 0.058666666666666666,
+      "window_name": "outage_120_180",
+      "trial_file": "trial00_9301_conventional.npz"
+    },
+    {
+      "window": [
+        180.0,
+        300.0
+      ],
+      "nis_n": 120,
+      "nis_mean": 6.383634771474093,
+      "nis_median": 5.870324175067798,
+      "nis_fraction_above_0p95": 0.058333333333333334,
+      "nis_fraction_above_0p999": 0.008333333333333333,
+      "nees_n": 6000,
+      "nees_mean": 22.624832164414585,
+      "nees_median": 17.958020152695973,
+      "nees_fraction_above_0p999": 0.10516666666666667,
+      "nees_fraction_within_0p95": 0.7558333333333334,
+      "window_name": "post_180_300",
+      "trial_file": "trial00_9301_conventional.npz"
+    },
+    {
+      "window": [
+        60.0,
+        180.0
+      ],
+      "nis_n": 60,
+      "nis_mean": 5.674355126025566,
+      "nis_median": 5.569972037552783,
+      "nis_fraction_above_0p95": 0.03333333333333333,
+      "nis_fraction_above_0p999": 0.0,
+      "nees_n": 6000,
+      "nees_mean": 68.28556667589406,
+      "nees_median": 57.13029419817093,
+      "nees_fraction_above_0p999": 0.6681666666666667,
+      "nees_fraction_within_0p95": 0.22866666666666666,
+      "window_name": "aided_60_180",
+      "trial_file": "trial00_9301_conventional.npz"
+    },
+    {
+      "window": [
+        120.0,
+        300.0
+      ],
+      "nis_n": 120,
+      "nis_mean": 6.383634771474093,
+      "nis_median": 5.870324175067798,
+      "nis_fraction_above_0p95": 0.058333333333333334,
+      "nis_fraction_above_0p999": 0.008333333333333333,
+      "nees_n": 9000,
+      "nees_mean": 48.26280055652725,
+      "nees_median": 23.888473986653917,
+      "nees_fraction_above_0p999": 0.3838888888888889,
+      "nees_fraction_within_0p95": 0.5234444444444445,
+      "window_name": "aided_120_300",
+      "trial_file": "trial00_9301_conventional.npz"
+    },
+    {
+      "window": [
+        60.0,
+        300.0
+      ],
+      "nis_n": 180,
+      "nis_mean": 6.14720822299125,
+      "nis_median": 5.688934021427642,
+      "nis_fraction_above_0p95": 0.05,
+      "nis_fraction_above_0p999": 0.005555555555555556,
+      "nees_n": 12000,
+      "nees_mean": 45.45519942015433,
+      "nees_median": 27.33452202017343,
+      "nees_fraction_above_0p999": 0.38666666666666666,
+      "nees_fraction_within_0p95": 0.49225,
+      "window_name": "full_60_300",
+      "trial_file": "trial00_9301_conventional.npz"
+    },
+    {
+      "window": [
+        60.0,
+        120.0
+      ],
+      "nis_n": 60,
+      "nis_mean": 6.263795190899661,
+      "nis_median": 5.5406692539416635,
+      "nis_fraction_above_0p95": 0.08333333333333333,
+      "nis_fraction_above_0p999": 0.0,
+      "nees_n": 3000,
+      "nees_mean": 25.588866597522294,
+      "nees_median": 17.007447189906493,
+      "nees_fraction_above_0p999": 0.185,
+      "nees_fraction_within_0p95": 0.751,
+      "window_name": "aided_60_120",
+      "trial_file": "trial01_9302_conventional.npz"
+    },
+    {
+      "window": [
+        120.0,
+        180.0
+      ],
+      "nis_n": 0,
+      "nees_n": 3000,
+      "nees_mean": 56.308455935814905,
+      "nees_median": 43.50853316691118,
+      "nees_fraction_above_0p999": 0.7353333333333333,
+      "nees_fraction_within_0p95": 0.129,
+      "window_name": "outage_120_180",
+      "trial_file": "trial01_9302_conventional.npz"
+    },
+    {
+      "window": [
+        180.0,
+        300.0
+      ],
+      "nis_n": 120,
+      "nis_mean": 6.475872664638977,
+      "nis_median": 5.473422639031542,
+      "nis_fraction_above_0p95": 0.075,
+      "nis_fraction_above_0p999": 0.008333333333333333,
+      "nees_n": 6000,
+      "nees_mean": 34.882770144004326,
+      "nees_median": 28.15649264494191,
+      "nees_fraction_above_0p999": 0.33816666666666667,
+      "nees_fraction_within_0p95": 0.48383333333333334,
+      "window_name": "post_180_300",
+      "trial_file": "trial01_9302_conventional.npz"
+    },
+    {
+      "window": [
+        60.0,
+        180.0
+      ],
+      "nis_n": 60,
+      "nis_mean": 6.263795190899661,
+      "nis_median": 5.5406692539416635,
+      "nis_fraction_above_0p95": 0.08333333333333333,
+      "nis_fraction_above_0p999": 0.0,
+      "nees_n": 6000,
+      "nees_mean": 40.948661266668594,
+      "nees_median": 32.12222813402939,
+      "nees_fraction_above_0p999": 0.46016666666666667,
+      "nees_fraction_within_0p95": 0.44,
+      "window_name": "aided_60_180",
+      "trial_file": "trial01_9302_conventional.npz"
+    },
+    {
+      "window": [
+        120.0,
+        300.0
+      ],
+      "nis_n": 120,
+      "nis_mean": 6.475872664638977,
+      "nis_median": 5.473422639031542,
+      "nis_fraction_above_0p95": 0.075,
+      "nis_fraction_above_0p999": 0.008333333333333333,
+      "nees_n": 9000,
+      "nees_mean": 42.024665407941185,
+      "nees_median": 34.62863561343228,
+      "nees_fraction_above_0p999": 0.47055555555555556,
+      "nees_fraction_within_0p95": 0.3655555555555556,
+      "window_name": "aided_120_300",
+      "trial_file": "trial01_9302_conventional.npz"
+    },
+    {
+      "window": [
+        60.0,
+        300.0
+      ],
+      "nis_n": 180,
+      "nis_mean": 6.405180173392538,
+      "nis_median": 5.489243937987344,
+      "nis_fraction_above_0p95": 0.07777777777777778,
+      "nis_fraction_above_0p999": 0.005555555555555556,
+      "nees_n": 12000,
+      "nees_mean": 37.91571570533646,
+      "nees_median": 30.13890933897941,
+      "nees_fraction_above_0p999": 0.39916666666666667,
+      "nees_fraction_within_0p95": 0.46191666666666664,
+      "window_name": "full_60_300",
+      "trial_file": "trial01_9302_conventional.npz"
+    }
+  ],
+  "mode": "outage",
+  "note": "Conventional-MBKF diagnostics only; no learned covariance; pre-registered bands shown for reference; D038 pending; no tuning."
+}

@@ -151,12 +151,13 @@ def aided_metrics(
     if idx.numel() > 2:
         tt = (t[idx] - t[idx].mean()).double().numpy()
         denom = float(np.sum(tt ** 2))
-        for k, name in enumerate(("slope_n_m_s", "slope_e_m_s")):
+        for k, name in enumerate(("slope_n_m_s", "slope_e_m_s", "slope_d_m_s")):
             y = err["dp"][idx, k].double().numpy()
             out[name] = float(np.sum(tt * (y - y.mean())) / denom) if denom > 0 else float("nan")
     else:
         out["slope_n_m_s"] = float("nan")
         out["slope_e_m_s"] = float("nan")
+        out["slope_d_m_s"] = float("nan")
     return out
 
 
@@ -511,6 +512,142 @@ def bootstrap_mean_ci(values: Sequence[float], seed: int = pc.BOOTSTRAP_SEED, n_
     }
 
 
+def _ci_dict(dist: np.ndarray, point: float) -> Dict[str, Any]:
+    return {
+        "n": int(len(dist)),
+        "mean": float(point),
+        "ci95_low": float(np.percentile(dist, 2.5)),
+        "ci95_high": float(np.percentile(dist, 97.5)),
+    }
+
+
+def no_drift_diagnostics(
+    slopes_n: Sequence[float],
+    slopes_e: Sequence[float],
+    clusters: Sequence[Any],
+    slopes_d: Optional[Sequence[float]] = None,
+    *,
+    bound_m_s: float = 0.002,
+    seed_trial: int = pc.BOOTSTRAP_SEED,
+    seed_cluster: int = pc.CLUSTER_BOOTSTRAP_SEED,
+    n_boot: int = pc.BOOTSTRAP_RESAMPLES,
+) -> Dict[str, Any]:
+    """Original v0.5 slope-CI result and the proposed D039 equivalence result.
+
+    Per-run OLS slopes (N/E axes) are aggregated with equal weight over the 50
+    trials.  Trial-level bootstrap: 50 trial indices resampled with replacement
+    (seed_trial).  Trajectory-clustered bootstrap: the 5 geometry clusters
+    resampled with replacement (seed_cluster), each selected cluster keeping all
+    of its trials.  The original v0.5 criterion is |mean| <= bound AND the
+    trial-level 95% CI contains 0.  The proposed conservative equivalence
+    criterion (NOT in force unless approved) is |mean| <= bound AND BOTH the
+    trial-level and cluster-level 95% CIs lie entirely within ±bound.  TOST
+    one-sided bootstrap p-values are reported for both schemes.
+    """
+    n_in = len(slopes_n)
+    if len(slopes_e) != n_in or len(clusters) != n_in:
+        raise ValueError("slopes_n, slopes_e and clusters must have equal length")
+    sn = np.asarray(slopes_n, dtype=float)
+    se = np.asarray(slopes_e, dtype=float)
+    cl = np.asarray(clusters)
+    keep = np.isfinite(sn) & np.isfinite(se)
+    sn, se, cl = sn[keep], se[keep], cl[keep]
+    n = int(keep.sum())
+    out: Dict[str, Any] = {
+        "n": n,
+        "input_n": int(n_in),
+        "bound_m_s": float(bound_m_s),
+        "trial_bootstrap": {"resamples": int(n_boot), "seed": int(seed_trial), "unit": "trial"},
+        "cluster_bootstrap": {"resamples": int(n_boot), "seed": int(seed_cluster), "unit": "geometry cluster"},
+        "note": "the equivalence criterion is a proposed D039 pre-data amendment; the v0.5 criterion remains in force unless approved",
+    }
+    if n < 1:
+        out.update({"n_axis": {}, "e_axis": {}, "original_v05_pass": False, "proposed_equivalence_pass": False})
+        return out
+    # Shared trial-level and cluster-level resampling schemes (same for N/E and both filters).
+    rng_t = np.random.default_rng(seed_trial)
+    idx_t = rng_t.integers(0, n, size=(int(n_boot), n))
+    unique = list(dict.fromkeys(cl.tolist()))
+    groups = [np.where(cl == u)[0] for u in unique]
+    rng_c = np.random.default_rng(seed_cluster)
+    picks = rng_c.integers(0, len(unique), size=(int(n_boot), len(unique)))
+    # Precompute the selected trial-index sets for each cluster-bootstrap replicate.
+    cluster_rows = [np.concatenate([groups[i] for i in pick]) for pick in picks]
+
+    def one_axis(v: np.ndarray) -> Dict[str, Any]:
+        point = float(v.mean())
+        dist_t = v[idx_t].mean(axis=1)
+        dist_c = np.array([v[rows].mean() for rows in cluster_rows])
+        ci_t = _ci_dict(dist_t, point)
+        ci_c = _ci_dict(dist_c, point)
+        original = {
+            "mean": point,
+            "ci_trial": ci_t,
+            "ci_trial_contains_zero": bool(ci_t["ci95_low"] <= 0.0 <= ci_t["ci95_high"]),
+            "magnitude_pass": bool(abs(point) <= bound_m_s),
+        }
+        original["pass"] = bool(original["magnitude_pass"] and original["ci_trial_contains_zero"])
+        t_low = float((1.0 + np.sum(dist_t <= -bound_m_s)) / (int(n_boot) + 1))
+        t_high = float((1.0 + np.sum(dist_t >= bound_m_s)) / (int(n_boot) + 1))
+        c_low = float((1.0 + np.sum(dist_c <= -bound_m_s)) / (int(n_boot) + 1))
+        c_high = float((1.0 + np.sum(dist_c >= bound_m_s)) / (int(n_boot) + 1))
+        within_t = bool(ci_t["ci95_low"] > -bound_m_s and ci_t["ci95_high"] < bound_m_s)
+        within_c = bool(ci_c["ci95_low"] > -bound_m_s and ci_c["ci95_high"] < bound_m_s)
+        equiv = {
+            "mean": point,
+            "ci_trial": ci_t,
+            "ci_cluster": ci_c,
+            "trial_within_bounds": within_t,
+            "cluster_within_bounds": within_c,
+            "tost_p_low_trial": t_low,
+            "tost_p_high_trial": t_high,
+            "tost_p_low_cluster": c_low,
+            "tost_p_high_cluster": c_high,
+            "magnitude_pass": bool(abs(point) <= bound_m_s),
+            # 95% CI containment = two one-sided tests at 0.025 each (stricter than TOST at 0.05).
+            "tost_alpha_one_sided": 0.025,
+        }
+        equiv["pass"] = bool(equiv["magnitude_pass"] and within_t and within_c)
+        return {"mean": point, "original_v05": original, "proposed_equivalence": equiv}
+
+    out["n_axis"] = one_axis(sn)
+    out["e_axis"] = one_axis(se)
+    out["original_v05_pass"] = bool(
+        out["n_axis"]["original_v05"]["pass"] and out["e_axis"]["original_v05"]["pass"]
+    )
+    out["proposed_equivalence_pass"] = bool(
+        out["n_axis"]["proposed_equivalence"]["pass"] and out["e_axis"]["proposed_equivalence"]["pass"]
+    )
+    # D-axis is reported as a diagnostic only and is never part of the no-drift gate.
+    if slopes_d is not None:
+        if len(slopes_d) != n_in:
+            raise ValueError("slopes_d must have the same length as slopes_n")
+        sd = np.asarray(slopes_d, dtype=float)
+        keep_d = keep & np.isfinite(sd)
+        if not bool(np.all(keep_d == keep)):
+            out["d_axis_diagnostic"] = {
+                "note": "D-axis diagnostic only; not part of the no-drift gate; non-finite D slopes present",
+                "n": int(keep_d.sum()),
+            }
+        else:
+            vd = sd[keep]
+            pt = float(vd.mean())
+            dt = vd[idx_t].mean(axis=1)
+            dc = np.array([vd[rows].mean() for rows in cluster_rows])
+            cit = _ci_dict(dt, pt)
+            cic = _ci_dict(dc, pt)
+            out["d_axis_diagnostic"] = {
+                "note": "D-axis diagnostic only; not part of the no-drift gate",
+                "n": int(len(vd)),
+                "mean": pt,
+                "ci_trial": cit,
+                "ci_cluster": cic,
+                "original_ci_trial_contains_zero": bool(cit["ci95_low"] <= 0.0 <= cit["ci95_high"]),
+                "magnitude_within_bound": bool(abs(pt) <= bound_m_s),
+            }
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Gate evaluation
 # ---------------------------------------------------------------------------
@@ -530,9 +667,18 @@ def aggregate_from_per_run(rows: List[Dict[str, Any]], key_mse: str, key_rms: st
 
 
 def simulation_aided_gate(
-    rows: List[Dict[str, Any]], slopes_n: Sequence[float], slopes_e: Sequence[float]
+    rows: List[Dict[str, Any]], slopes_n: Sequence[float], slopes_e: Sequence[float],
+    slopes_d: Optional[Sequence[float]] = None,
+    *, no_drift_rule: str = "v0.5",
 ) -> Dict[str, Any]:
-    """Evaluate Section 4.6 thresholds from per-run fully-aided metrics."""
+    """Evaluate Section 4.6 thresholds from per-run fully-aided metrics.
+
+    ``no_drift_rule='v0.5'`` (default) applies the accepted pre-registered
+    criterion.  ``'equivalence'`` applies the proposed D039 rule; it must only
+    be used after critic/lead approval of the v0.6 amendment.
+    """
+    if no_drift_rule not in ("v0.5", "equivalence"):
+        raise ValueError("no_drift_rule must be 'v0.5' or 'equivalence'")
     th = pc.SIM_AIDED_THRESHOLDS
     out: Dict[str, Any] = {"thresholds": th, "per_run": {}, "pass": True}
     for label, key_mse, key_rms in [
@@ -557,22 +703,27 @@ def simulation_aided_gate(
         "threshold": float(th["drift_half_split_factor"] * r1 + th["drift_half_split_margin_m"]) if math.isfinite(r1) else float("nan"),
         "pass": bool(math.isfinite(r1) and r2 <= th["drift_half_split_factor"] * r1 + th["drift_half_split_margin_m"]),
     }
-    sn = np.asarray(slopes_n, dtype=float); se = np.asarray(slopes_e, dtype=float)
-    sn = sn[np.isfinite(sn)]; se = se[np.isfinite(se)]
-    ci_n = bootstrap_mean_ci(sn, seed=pc.BOOTSTRAP_SEED)
-    ci_e = bootstrap_mean_ci(se, seed=pc.BOOTSTRAP_SEED)
+    clusters = [r.get("geometry_seed", i) for i, r in enumerate(rows)]
+    nd = no_drift_diagnostics(
+        slopes_n, slopes_e, clusters, slopes_d=slopes_d, bound_m_s=float(th["drift_mean_slope_abs_m_s"]),
+        seed_trial=pc.BOOTSTRAP_SEED, seed_cluster=pc.CLUSTER_BOOTSTRAP_SEED,
+        n_boot=pc.BOOTSTRAP_RESAMPLES,
+    )
+    original_pass = bool(nd.get("original_v05_pass", False))
+    equiv_pass = bool(nd.get("proposed_equivalence_pass", False))
     out["drift_slopes"] = {
-        "mean_slope_n_m_s": float(ci_n.get("mean", float("nan"))),
-        "mean_slope_e_m_s": float(ci_e.get("mean", float("nan"))),
-        "ci_n": ci_n,
-        "ci_e": ci_e,
+        "rule": no_drift_rule,
+        "mean_slope_n_m_s": float(nd.get("n_axis", {}).get("mean", float("nan"))),
+        "mean_slope_e_m_s": float(nd.get("e_axis", {}).get("mean", float("nan"))),
+        "ci_n": nd.get("n_axis", {}).get("original_v05", {}).get("ci_trial", {}),
+        "ci_e": nd.get("e_axis", {}).get("original_v05", {}).get("ci_trial", {}),
         "threshold_abs": th["drift_mean_slope_abs_m_s"],
-        "pass": bool(
-            abs(ci_n.get("mean", float("nan"))) <= th["drift_mean_slope_abs_m_s"]
-            and abs(ci_e.get("mean", float("nan"))) <= th["drift_mean_slope_abs_m_s"]
-            and ci_n.get("ci95_low", -1) <= 0 <= ci_n.get("ci95_high", 1)
-            and ci_e.get("ci95_low", -1) <= 0 <= ci_e.get("ci95_high", 1)
-        ),
+        "pass": bool(equiv_pass if no_drift_rule == "equivalence" else original_pass),
+        "original_v05_pass": original_pass,
+        "proposed_equivalence_pass": equiv_pass,
+        "d_axis_diagnostic": nd.get("d_axis_diagnostic"),
+        "no_drift_diagnostics": nd,
+        "note": "the equivalence result is reported always; the gate uses it only if the D039 v0.6 amendment is approved and no_drift_rule='equivalence'",
     }
     # Per-run sanity / no divergence
     rms2 = np.array([r.get("rms_2d_m", np.nan) for r in rows], dtype=float)
@@ -603,3 +754,67 @@ def simulation_aided_gate(
 
 
 __all__ = [name for name in globals() if not name.startswith("_")]
+
+# ---------------------------------------------------------------------------
+# Real-pilot gate helpers (Sections 5.3/5.4)
+# ---------------------------------------------------------------------------
+def real_aided_gate(row: Dict[str, Any]) -> Dict[str, Any]:
+    """Per-sequence real-pilot fully-aided gate (D035/§5.3 thresholds)."""
+    th = pc.REAL_AIDED_THRESHOLDS
+    def f(key):
+        v = row.get(key, float("nan"))
+        try:
+            return float(v)
+        except Exception:
+            return float("nan")
+    half1, half2 = f("half1_2d_rms_m"), f("half2_2d_rms_m")
+    checks = {
+        "rms_2d_m": bool(f("rms_2d_m") <= th["per_sequence_2d_rms_m"]),
+        "rms_3d_m": bool(f("rms_3d_m") <= th["per_sequence_3d_rms_m"]),
+        "velocity_rms_m_s": bool(f("velocity_rms_m_s") <= th["per_sequence_velocity_rms_m_s"]),
+        "attitude_rms_rad": bool(f("attitude_rms_rad") <= th["per_sequence_attitude_rms_rad"]),
+        "max_2d_error_m": bool(f("max_2d_error_m") <= th["max_2d_error_m"]),
+        "half_split": bool(math.isfinite(half1) and math.isfinite(half2) and
+                           half2 <= th["drift_half_split_factor"] * half1 + th["drift_half_split_margin_m"]),
+        "slope_n_m_s": bool(abs(f("slope_n_m_s")) <= th["drift_slope_abs_m_s"]),
+        "slope_e_m_s": bool(abs(f("slope_e_m_s")) <= th["drift_slope_abs_m_s"]),
+        "finite": bool(all(math.isfinite(f(k)) for k in (
+            "rms_2d_m", "rms_3d_m", "velocity_rms_m_s", "attitude_rms_rad",
+            "max_2d_error_m", "slope_n_m_s", "slope_e_m_s"))),
+    }
+    return {"checks": checks, "pass": bool(all(checks.values())), "thresholds": th}
+
+
+def consistency_aggregate(rows: List[Dict[str, Any]], dim: int) -> Dict[str, Any]:
+    """Aggregate per-run NIS/NEES summaries (conventional MBKF only)."""
+    nis_n = sum(r.get("nis_stats", {}).get("n", 0) for r in rows)
+    nees_n = sum(r.get("nees_stats", {}).get("n", 0) for r in rows)
+    out: Dict[str, Any] = {"nis_n": int(nis_n), "nees_n": int(nees_n), "nees_dim": int(dim)}
+    if nis_n:
+        nis_sum = sum(r["nis_stats"].get("mean", float("nan")) * r["nis_stats"]["n"] for r in rows)
+        above95 = sum(r["nis_stats"].get("fraction_above_0p95", 0.0) * r["nis_stats"]["n"] for r in rows)
+        above999 = sum(r["nis_stats"].get("fraction_above_0p999", 0.0) * r["nis_stats"]["n"] for r in rows)
+        out.update({
+            "nis_mean": float(nis_sum / nis_n),
+            "nis_fraction_above_0p95": float(above95 / nis_n),
+            "nis_fraction_above_0p999": float(above999 / nis_n),
+            "nis_mean_range": list(pc.NIS_MEAN_RANGE),
+            "nis_pass_mean": bool(pc.NIS_MEAN_RANGE[0] <= nis_sum / nis_n <= pc.NIS_MEAN_RANGE[1]),
+            "nis_pass_tail": bool(above999 / nis_n <= pc.TAIL_FRACTION_MAX),
+        })
+    if nees_n:
+        nees_sum = sum(r["nees_stats"].get("mean", float("nan")) * r["nees_stats"]["n"] for r in rows)
+        nees_above = sum(r["nees_stats"].get("fraction_above_0p999", 0.0) * r["nees_stats"]["n"] for r in rows)
+        nees_within = sum(r["nees_stats"].get("fraction_within_0p95", 0.0) * r["nees_stats"]["n"] for r in rows)
+        mean_nees = nees_sum / nees_n
+        rng = pc.NEES_MEAN_RANGE_15 if dim == 15 else pc.NEES_MEAN_RANGE_9
+        out.update({
+            "nees_mean": float(mean_nees),
+            "nees_fraction_above_0p999": float(nees_above / nees_n),
+            "nees_fraction_within_0p95": float(nees_within / nees_n),
+            "nees_mean_range": list(rng),
+            "nees_pass_mean": bool(rng[0] <= mean_nees <= rng[1]),
+            "nees_pass_tail": bool(nees_above / nees_n <= pc.TAIL_FRACTION_MAX),
+        })
+    return out
+

@@ -1,3 +1,11 @@
+
+> **D040 update (2026-12-21).** The cross-checks below used the then-in-progress 31-D checkpoint
+> (`pilot_31d/best.pt`). D040 freezes the **30-D** checkpoint
+> (`artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256 `611d1e98…`) as the primary verification
+> model; 31-D is reported only as an ablation/sensitivity with no separate 31-D 50-pair run. The
+> historical 31-D cross-check evidence is retained, and the final batch-equivalence check will be
+> repeated with the frozen primary 30-D checkpoint before the 50-pair runs.
+
 # Batched vs single-trial simulation runner cross-check
 
 Date: 2026-12-20. Owner: verification-engineer. Scope: **runner-equivalence check on dev seeds

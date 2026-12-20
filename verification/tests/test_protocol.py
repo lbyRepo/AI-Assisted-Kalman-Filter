@@ -160,3 +160,83 @@ def test_protocol_history_records_accepted_v04_and_live_v05_hash():
 
     live = hashlib.sha256(pc.PROTOCOL_PATH.read_bytes()).hexdigest()
     assert live in text
+
+
+def test_accepted_v05_snapshot_hash_preserved_and_is_live():
+    import hashlib
+
+    snap = pc.ROOT / "verification" / "protocol_history" / "protocol_v0.5.md"
+    assert hashlib.sha256(snap.read_bytes()).hexdigest() == pc.PROTOCOL_V05_SHA256
+    assert hashlib.sha256(pc.PROTOCOL_PATH.read_bytes()).hexdigest() == pc.PROTOCOL_V05_SHA256
+    assert pc.PROTOCOL_VERSION == "v0.5"
+
+
+def test_v06_draft_for_critic_review_and_not_the_live_protocol():
+    text = pc.PROTOCOL_DRAFT_PATH.read_text(encoding="utf-8")
+    norm = " ".join(text.split())
+    assert pc.PROTOCOL_DRAFT_VERSION == "v0.6"
+    assert "DRAFT" in text and "FOR CRITIC REVIEW" in text
+    for item in [
+        "D038 fallback diagnostic-gate amendment",
+        "D032 remains the final",
+        "D038",
+        "D039",
+        "SEPARATE, INACTIVE" if False else "separate, INACTIVE",
+        "D037",
+        "no gate-qualified real-pilot outage",
+        "tracking/no-divergence/no-drift",
+        "both** filters",
+        "mandatory conventional-only diagnostics",
+        "no baseline covariance-consistency claim",
+        "v0.5 is the current accepted protocol",
+        "not in force",
+        "D032",
+    ]:
+        assert item in text or item in norm, f"v0.6 draft missing: {item}"
+    # The live protocol must remain the accepted v0.5, not the v0.6 draft.
+    live = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
+    assert "v0.6 DRAFT" not in live
+    assert "4.13 D038 fallback diagnostic-gate amendment" not in live
+    assert pc.PROTOCOL_VERSION == "v0.5"
+
+
+def test_evidence_records_exist_and_preserve_early_smoke_and_nees_numbers():
+    smoke = (pc.ROOT / "verification" / "protocol_history" / "real_pilot_smoke_evidence_D036.md").read_text()
+    nees = (pc.ROOT / "verification" / "protocol_history" / "nees_diagnostic_evidence_D038.md").read_text()
+    assert "2.94" in smoke and "112.8" in smoke and "0.119" in smoke
+    assert "not a Gate V result" in smoke
+    assert "41.40" in nees and "62.21" in nees and "31.44" in nees and "15.67" in nees
+    assert "no learned filter" in nees
+
+
+def test_v06_draft_contains_d039_no_drift_equivalence_wording_only():
+    draft = pc.PROTOCOL_DRAFT_PATH.read_text(encoding="utf-8")
+    norm = " ".join(draft.split())
+    for item in [
+        "4.12 Proposed no-drift equivalence amendment",
+        "D039",
+        "NOT in force",
+        "20261220",
+        "20261221",
+        "trial-level",
+        "trajectory-clustered",
+        "TOST",
+        "α = 0.025",
+        "original v0.5",
+        "N and E",
+        "10,000",
+    ]:
+        assert item in draft or item in norm, f"v0.6 draft missing D039 item: {item}"
+    # The accepted live protocol remains v0.5 and retains the original CI-contains-0 criterion.
+    live = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
+    assert "4.12 Proposed no-drift" not in live
+    assert "95 % paired" in live
+    assert "must contain 0" in live
+
+
+def test_d039_equivalence_not_active_in_v05():
+    assert pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED is False
+    assert pc.PROTOCOL_VERSION == "v0.5"
+    live = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
+    assert "must contain 0" in live
+    assert "D039" not in live

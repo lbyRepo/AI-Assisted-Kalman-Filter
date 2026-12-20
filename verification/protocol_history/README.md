@@ -1,11 +1,62 @@
 # Protocol version history
 
-`verification/protocol.md` is the live pre-registration. Accepted snapshots are kept here.
+`verification/protocol.md` is the live pre-registration. Accepted snapshots are kept here;
+drafts and review archives are under `verification/protocol_drafts/`.
 
-| Version | Snapshot | SHA-256 | Status |
+| Version | File | SHA-256 | Status |
 |---|---|---|---|
 | v0.4 | `protocol_v0.4.md` | `ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a` | Accepted by orchestrator for the data gate (2026-12-20); all five lead clarifications satisfied. |
-| v0.5 | `../protocol.md` | `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8` | Adds D032 baseline freeze hash, D035 training/verification distribution mismatch and Gate A/Gate C status; accepted v0.4 hash preserved. |
+| v0.5 | `protocol_v0.5.md` (also the current live `../protocol.md`) | `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8` | **Accepted by orchestrator (2026-12-20); CURRENT ACCEPTED PROTOCOL.** Adds D032 baseline freeze hash, D035 training/verification mismatch and Gate A/Gate C status. |
+| v0.6 | `../protocol_drafts/protocol_v0.6_draft.md` (exact acceptance-target archive: `../protocol_drafts/V06_critic_review_1c4f8064.md`) | `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c` | **DRAFT FOR CRITIC REVIEW; not accepted/in force; v0.5 remains live.** Authorized by lead/orchestrator 2026-12-21. Includes D036 split reporting/early smoke, D037 A/B, D038 failure and D038 fallback diagnostic-gate amendment (§4.6/§4.9/§4.13; for critic review), D032 final baseline, D040 (**frozen 30-D primary learned checkpoint; 31-D reported ablation/sensitivity only with no separate 31-D 50-pair run; D006 superseded**), and D039 §4.12 as a **separate, inactive** section. Requires critic review/Gate C and lead acceptance; v0.6 acceptance does not activate D039. |
+| v0.6 pre-D040 archive | `../protocol_drafts/V06_critic_review_738b7f97.md` | `738b7f9769534b6a2ab12109ec44b8a265115120c2f4d4513540898b5d53012e` | Historical exact v0.6 draft before D040 (31-D primary). Superseded for critic review by `V06_critic_review_1c4f8064.md`; retained for history. |
+| D039 reviewed archive | `../protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md` | `ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46` | Exact v0.6 draft reviewed by the lead/orchestrator for the D039 §4.12 no-drift equivalence wording; preserved separately so later D038 merges cannot lose the reviewed hash. Not accepted. |
 
-The v0.4 snapshot is kept byte-identical to the accepted version. v0.5 extends v0.4; no
-threshold or window in v0.4 is changed.
+The v0.4 and v0.5 snapshots are kept byte-identical to the accepted versions. v0.5 remains the
+current accepted protocol until critic review/Gate C and lead acceptance of v0.6. The D039
+amendment (§4.12) is separate and inactive until its own critic+lead approval record, flag and
+`--no-drift-rule equivalence`; v0.6 acceptance does not activate it. D040 freezes the 30-D
+checkpoint (`artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
+`611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`; config hash
+`c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`) as the primary learned
+checkpoint; 31-D (`artifacts/checkpoints/ai/pilot_31d/best.pt`, SHA-256
+`1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`; config hash
+`7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`) is reported only as an
+ablation/sensitivity with **no separate 31-D 50-pair run**; both pilot results are preserved and
+D006's 31-D-primary arrangement is superseded by D040 for verification.
+
+## D038 failure evidence (D032 final)
+
+- `d038_failure_evidence.md` — D038 pre-registration/tuning failure, D032 final baseline,
+  original NEES failure/thresholds, component ablation/no-defect evidence, and evidence hashes.
+- `nees_diagnostic_evidence_D038.md` — verification NEES extraction validation and the
+  dev-seed-only conventional-baseline NEES diagnostic (method evidence).
+- D038 failed at the tuning stage (`artifacts/logs/nav_d038_tuning.json` SHA-256
+  `3b86440786cd245cdd21e000e713c6ba50fa7f3c0f3793ee513b86da7f59d334`); D038 result record
+  `artifacts/logs/nav_d038_result.json` SHA-256
+  `2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab`; D032 config SHA-256
+  `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` remains final; no validation
+  run; no verification seeds/real/DNN data used. D038 is closed (2026-12-21T00:22Z).
+
+## Evidence records (D036/D038)
+
+- `real_pilot_smoke_evidence_D036.md` — labelled zero-policy street00 smoke; conventional
+  tracking-pass + pre-registered consistency-fail; preserved numbers and failed checks.
+- `d038_failure_evidence.md` — D038/D032 record as above.
+- `verification/reports/real_pilot_consistency_investigation.md` — probable causes and
+  investigation record for the real-pilot conventional consistency failure.
+
+## Approval records
+
+- `verification/protocol_approvals/` — D039 and v0.6 approval templates/README only. **No
+  approval record exists; both flags (`D039_NO_DRIFT_EQUIVALENCE_APPROVED`,
+  `V06_PROTOCOL_APPROVED`) are False.** The runner defaults to the accepted v0.5 protocol and
+  refuses unapproved `--admissibility-rule v0.6` or `--no-drift-rule equivalence`; the
+  `approval_guard` checks flags, accepted protocol hash/version, reviewed-draft archive hashes
+  and complete critic/lead (and Gate C for v0.6) records.
+
+## Other records
+
+- `verification/reports/batch_runner_crosscheck.md` — dev-seed batched-vs-single runner
+  equivalence.
+- `verification/reports/data_preparation_status.md` — data-gate status and late updates.
+- `verification/reports/final_run_plan.md` — post-Gate A/C/v0.6 commands and conditional guards.

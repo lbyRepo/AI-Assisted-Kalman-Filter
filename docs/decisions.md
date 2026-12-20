@@ -651,3 +651,19 @@ Gate A is certified using 30-D as the frozen verification candidate (SHA-256
 ablation. All docs (AGENTS.md, contracts/D006, state, AI docs/gate report, verification protocol
 v0.6, critic brief) are updated to 30-D primary + 31-D ablation/sensitivity. Critic audits the
 selection and both checkpoints.
+
+## D041 — Protocol v0.6 acceptance target frozen for Gate C review
+2026-12-21. Status: Accepted as the single Gate C acceptance target (not protocol acceptance).
+The frozen target is `verification/protocol_drafts/V06_critic_review_1c4f8064.md`, SHA-256
+`1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c`;
+`verification/protocol_drafts/protocol_v0.6_draft.md` is byte-identical. Earlier targets
+(738b7f97, ec2d812a) are superseded history. Contents: D040 frozen 30-D primary checkpoint
+611d1e98… with 31-D ablation/sensitivity only; D038 failure/closed and D032 final baseline;
+D038 fallback diagnostic-gate amendment; D036 split reporting; D037 real-pilot A/B; D039
+no-drift equivalence words separate and INACTIVE. Approval guards remain false
+(V06_PROTOCOL_APPROVED=False, D039_NO_DRIFT_EQUIVALENCE_APPROVED=False), the runner defaults to
+v0.5 and refuses unapproved v0.6/equivalence, and final 50-pair runs require the frozen 30-D
+primary. Verification tests: 50 passed. No edits to the target after freeze without a documented
+decision and critic recheck. Live accepted protocol remains v0.5 (SHA 66a56262…). The draft's
+status text saying Gate A awaits certification predates Gate A certification; approval metadata
+will reference docs/reports/gate_a_certification.md and no technical content changes are needed.

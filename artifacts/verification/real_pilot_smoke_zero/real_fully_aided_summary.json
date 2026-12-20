@@ -1,0 +1,401 @@
+{
+  "run_info": {
+    "created_local": "2026-12-20T23:49:54+08:00",
+    "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --mode fully_aided --policy zero --sequences street00 --outdir artifacts/verification/real_pilot_smoke_zero",
+    "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+    "git": {
+      "commit": "141a108936bc4749a3d8c6211b8c1b918e5d0157",
+      "dirty": true,
+      "status_lines": [
+        "M verification/scripts/mc_metrics.py",
+        " M verification/scripts/run_sim_verification.py",
+        "?? artifacts/checkpoints/",
+        "?? artifacts/logs/ai/",
+        "?? artifacts/logs/ai_smoke_31d_stdout.log",
+        "?? artifacts/verification/real_pilot/",
+        "?? configs/ai_pilot_30d.yaml",
+        "?? configs/ai_pilot_31d.yaml",
+        "?? configs/ai_sim_train.yaml",
+        "?? configs/ai_smoke.yaml",
+        "?? configs/ai_train_30d.yaml",
+        "?? configs/ai_train_31d.yaml",
+        "?? docs/ai_api.md",
+        "?? src/dlkf/nn/",
+        "?? tests/test_nn_config.py",
+        "?? tests/test_nn_helpers.py",
+        "?? tests/test_nn_losses.py",
+        "?? tests/test_nn_model.py",
+        "?? tests/test_nn_training.py",
+        "?? verification/scripts/run_real_pilot.py"
+      ]
+    },
+    "environment": {
+      "python": "3.13.9",
+      "torch": "2.10.0",
+      "numpy": "2.3.5",
+      "torch_threads": 4,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "mode": "fully_aided",
+    "dry_run": false,
+    "sequences": [
+      "street00"
+    ],
+    "qualified_sequences": [
+      "building02",
+      "playground00",
+      "street00",
+      "street01",
+      "street02"
+    ],
+    "stress_sequence": "building00",
+    "pilot_duration_s": 300.0,
+    "burnin_s": 60.0,
+    "protocol_version": "v0.5",
+    "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+    "config_hashes": {
+      "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+    },
+    "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "policy": {
+      "policy_mode": "zero_dummy_smoke",
+      "checkpoint": null
+    },
+    "learned_config_overrides": {
+      "track_covariance": false
+    },
+    "notes": [
+      "Real pilot is secondary/limited; the 50-run simulation is the primary claim.",
+      "Qualified five use the same OEM7 receiver for test GNSS and reference truth (correlated-reference caveat).",
+      "building00 is descriptive stress-only; not part of the pass/fail gate.",
+      "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
+      "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
+      "No final run before Gate C, frozen pilot checkpoint and frozen D032 baseline."
+    ]
+  },
+  "per_sequence": [
+    {
+      "sequence": "street00",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "descriptive_only": false,
+      "mode": "fully_aided",
+      "t0": 32.31910599999537,
+      "t1": 332.3191059999954,
+      "outage_window": null,
+      "scoring_window": [
+        92.31910599999537,
+        332.3191059999954
+      ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 96825.0,
+        "pilot_end_abs_sow_s": 97125.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60267,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12002,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48227,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1401,
+        "n_truth_total": 277082,
+        "n_imu50_total": 70074,
+        "full_common_overlap_s": 1372.991399999999
+      },
+      "R": [
+        [
+          0.0036996806250000004,
+          0.0,
+          0.0,
+          0.0036996806250000004,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.003005232400000001,
+          0.0,
+          0.0,
+          0.003005232400000001,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.016787089225000003,
+          0.0,
+          0.0,
+          0.016787089225000003
+        ],
+        [
+          0.0036996806250000004,
+          0.0,
+          0.0,
+          0.007399361250000001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.003005232400000001,
+          0.0,
+          0.0,
+          0.006010464800000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.016787089225000003,
+          0.0,
+          0.0,
+          0.033574178450000006
+        ]
+      ],
+      "R_sigma_pos_ned_m": [
+        0.060825000000000004,
+        0.05482000000000001,
+        0.129565
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.08601953993134352,
+        0.07752718748929309,
+        0.1832325802088701
+      ],
+      "R_quantile": 95.0,
+      "lever_arm_body": [
+        0.0,
+        -0.07,
+        -0.365
+      ],
+      "init_diagnostics": {
+        "oracle": false,
+        "gnss_index": 0,
+        "gnss_time": 32.31910599999537,
+        "imu_index": 99,
+        "imu_time": 32.31504099999438,
+        "mapping_time_error": -0.0040650000009918585,
+        "alignment_samples": 50,
+        "roll_rad": 0.0006724088079314382,
+        "pitch_rad": 0.040466027256725476,
+        "yaw_rad": 1.554355620896062,
+        "yaw_source": "gnss_velocity_heading",
+        "gnss_speed_m_s": 1.1592030629461192,
+        "accel_mean_m_s2": [
+          0.39784141777272725,
+          -0.006607172449472696,
+          -9.826122703573304
+        ],
+        "gyro_mean_rad_s": [
+          -0.0008661986007099465,
+          -0.0007685599846843287,
+          0.0030771631581623265
+        ]
+      },
+      "init_sha256": "2bd6ed151cc4fecee4a1cb5d40e513cb3339341dcfa3d1ca6414e4d510d0439f",
+      "policy_calls_inside_outage": 0,
+      "policy_calls": 300,
+      "filters": {
+        "conventional": {
+          "mse_2d": 0.01419141480838222,
+          "rms_2d_m": 0.11912772476792385,
+          "mse_3d": 0.041306370720451735,
+          "rms_3d_m": 0.20323968785759275,
+          "velocity_mse_3d": 0.0018573396385091147,
+          "velocity_rms_m_s": 0.043096863441660284,
+          "attitude_mse": 0.0010557012071377384,
+          "attitude_rms_rad": 0.03249155593593108,
+          "max_2d_error_m": 0.25287291067409046,
+          "peak_2d_error_m": 0.25287291067409046,
+          "half1_2d_rms_m": 0.1257868439797397,
+          "half2_2d_rms_m": 0.11207363426953311,
+          "half1_mse_2d": 0.015822330118383375,
+          "half2_mse_2d": 0.012560499498381065,
+          "slope_n_m_s": 0.00010134028807161259,
+          "slope_e_m_s": 0.000624165945993884,
+          "gate": {
+            "checks": {
+              "rms_2d_m": true,
+              "rms_3d_m": true,
+              "velocity_rms_m_s": true,
+              "attitude_rms_rad": true,
+              "max_2d_error_m": true,
+              "half_split": true,
+              "slope_n_m_s": true,
+              "slope_e_m_s": true,
+              "finite": true
+            },
+            "pass": true,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "conventional",
+          "sequence": "street00",
+          "nis_stats": {
+            "n": 240,
+            "dof": 6,
+            "mean": 2.94485490618679,
+            "median": 1.9367000105623726,
+            "fraction_above_0p95": 0.025,
+            "fraction_above_0p999": 0.004166666666666667,
+            "chi2_0p95": 12.591587243743977,
+            "chi2_0p999": 22.457744484825326
+          },
+          "nees_stats": {
+            "n": 12002,
+            "mean": 112.81485759276924,
+            "median": 76.24693241330385,
+            "p95": 286.4629972554758,
+            "dim": 9,
+            "fraction_above_0p999": 0.8611064822529578,
+            "fraction_within_0p95": 0.07232127978670222,
+            "chi2_0p95_low": 2.7003894999803584,
+            "chi2_0p95_high": 19.02276779864163,
+            "chi2_0p999": 27.87716487125657
+          }
+        },
+        "learned": {
+          "mse_2d": 273595412.613903,
+          "rms_2d_m": 16540.719833607694,
+          "mse_3d": 274515151.8686898,
+          "rms_3d_m": 16568.498781382994,
+          "velocity_mse_3d": 19099.973552861025,
+          "velocity_rms_m_s": 138.20265392842867,
+          "attitude_mse": 0.01659987858263293,
+          "attitude_rms_rad": 0.12884051607562325,
+          "max_2d_error_m": 31747.780882709496,
+          "peak_2d_error_m": 31747.780882709496,
+          "half1_2d_rms_m": 6200.544739560781,
+          "half2_2d_rms_m": 22555.355686854313,
+          "half1_mse_2d": 38446755.067294866,
+          "half2_mse_2d": 508744070.1605112,
+          "slope_n_m_s": 51.78697129039276,
+          "slope_e_m_s": 126.30706444081295,
+          "gate": {
+            "checks": {
+              "rms_2d_m": false,
+              "rms_3d_m": false,
+              "velocity_rms_m_s": false,
+              "attitude_rms_rad": false,
+              "max_2d_error_m": false,
+              "half_split": false,
+              "slope_n_m_s": false,
+              "slope_e_m_s": false,
+              "finite": true
+            },
+            "pass": false,
+            "thresholds": {
+              "per_sequence_2d_rms_m": 1.0,
+              "per_sequence_3d_rms_m": 1.5,
+              "per_sequence_velocity_rms_m_s": 0.25,
+              "per_sequence_attitude_rms_rad": 0.04,
+              "max_2d_error_m": 10.0,
+              "drift_half_split_factor": 1.5,
+              "drift_half_split_margin_m": 0.2,
+              "drift_slope_abs_m_s": 0.01
+            }
+          },
+          "filter": "learned",
+          "sequence": "street00"
+        }
+      },
+      "figdata_dir": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/verification/real_pilot/figdata/fully_aided"
+    }
+  ],
+  "qualified_sequences": [
+    "street00"
+  ],
+  "stress_sequences": [],
+  "primary_independent_evidence": false,
+  "note": "Real pilot is secondary/limited (correlated-reference caveat); simulation is the primary independent evidence.",
+  "qualified_conventional_gate_pass": true,
+  "all_conventional_gates": {
+    "street00": {
+      "checks": {
+        "rms_2d_m": true,
+        "rms_3d_m": true,
+        "velocity_rms_m_s": true,
+        "attitude_rms_rad": true,
+        "max_2d_error_m": true,
+        "half_split": true,
+        "slope_n_m_s": true,
+        "slope_e_m_s": true,
+        "finite": true
+      },
+      "pass": true,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    }
+  },
+  "qualified_learned_gate_pass": false,
+  "all_learned_gates": {
+    "street00": {
+      "checks": {
+        "rms_2d_m": false,
+        "rms_3d_m": false,
+        "velocity_rms_m_s": false,
+        "attitude_rms_rad": false,
+        "max_2d_error_m": false,
+        "half_split": false,
+        "slope_n_m_s": false,
+        "slope_e_m_s": false,
+        "finite": true
+      },
+      "pass": false,
+      "thresholds": {
+        "per_sequence_2d_rms_m": 1.0,
+        "per_sequence_3d_rms_m": 1.5,
+        "per_sequence_velocity_rms_m_s": 0.25,
+        "per_sequence_attitude_rms_rad": 0.04,
+        "max_2d_error_m": 10.0,
+        "drift_half_split_factor": 1.5,
+        "drift_half_split_margin_m": 0.2,
+        "drift_slope_abs_m_s": 0.01
+      }
+    }
+  },
+  "conventional_consistency": {
+    "nis_n": 240,
+    "nees_n": 12002,
+    "nees_dim": 9,
+    "nis_mean": 2.94485490618679,
+    "nis_fraction_above_0p95": 0.025,
+    "nis_fraction_above_0p999": 0.004166666666666667,
+    "nis_mean_range": [
+      4.5,
+      7.5
+    ],
+    "nis_pass_mean": false,
+    "nis_pass_tail": true,
+    "nees_mean": 112.81485759276924,
+    "nees_fraction_above_0p999": 0.8611064822529578,
+    "nees_fraction_within_0p95": 0.07232127978670222,
+    "nees_mean_range": [
+      6.75,
+      11.25
+    ],
+    "nees_pass_mean": false,
+    "nees_pass_tail": false
+  },
+  "conventional_consistency_pass": false
+}

@@ -1,0 +1,14 @@
+{
+  "amendment": "D039 no-drift equivalence rule (v0.6 §4.12)",
+  "approved": false,
+  "critic_approved": false,
+  "lead_approved": false,
+  "critic": "",
+  "lead": "",
+  "approval_date": "",
+  "protocol_version": "v0.6",
+  "protocol_sha256": "",
+  "reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+  "no_drift_section": "4.12",
+  "notes": "TEMPLATE ONLY — not an approval; keep approved/critic_approved/lead_approved false until critic and lead approve before the formal 50-pair run."
+}

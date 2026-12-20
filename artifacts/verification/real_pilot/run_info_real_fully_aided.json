@@ -1,0 +1,80 @@
+{
+  "created_local": "2026-12-20T23:49:44+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --dry-run --outdir artifacts/verification/real_pilot",
+  "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+  "git": {
+    "commit": "141a108936bc4749a3d8c6211b8c1b918e5d0157",
+    "dirty": true,
+    "status_lines": [
+      "M verification/scripts/mc_metrics.py",
+      " M verification/scripts/run_sim_verification.py",
+      "?? artifacts/checkpoints/",
+      "?? artifacts/logs/ai/",
+      "?? artifacts/logs/ai_smoke_31d_stdout.log",
+      "?? artifacts/verification/real_pilot/",
+      "?? configs/ai_pilot_30d.yaml",
+      "?? configs/ai_pilot_31d.yaml",
+      "?? configs/ai_sim_train.yaml",
+      "?? configs/ai_smoke.yaml",
+      "?? configs/ai_train_30d.yaml",
+      "?? configs/ai_train_31d.yaml",
+      "?? docs/ai_api.md",
+      "?? src/dlkf/nn/",
+      "?? tests/test_nn_config.py",
+      "?? tests/test_nn_helpers.py",
+      "?? tests/test_nn_losses.py",
+      "?? tests/test_nn_model.py",
+      "?? tests/test_nn_training.py",
+      "?? verification/scripts/run_real_pilot.py"
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "torch_threads": 4,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "mode": "fully_aided",
+  "dry_run": true,
+  "sequences": [
+    "building00",
+    "building02",
+    "playground00",
+    "street00",
+    "street01",
+    "street02"
+  ],
+  "qualified_sequences": [
+    "building02",
+    "playground00",
+    "street00",
+    "street01",
+    "street02"
+  ],
+  "stress_sequence": "building00",
+  "pilot_duration_s": 300.0,
+  "burnin_s": 60.0,
+  "protocol_version": "v0.5",
+  "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+  "config_hashes": {
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+  "policy": {
+    "policy_mode": "dry_run"
+  },
+  "learned_config_overrides": {
+    "track_covariance": false
+  },
+  "notes": [
+    "Real pilot is secondary/limited; the 50-run simulation is the primary claim.",
+    "Qualified five use the same OEM7 receiver for test GNSS and reference truth (correlated-reference caveat).",
+    "building00 is descriptive stress-only; not part of the pass/fail gate.",
+    "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
+    "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
+    "No final run before Gate C, frozen pilot checkpoint and frozen D032 baseline."
+  ]
+}

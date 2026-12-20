@@ -1,0 +1,89 @@
+{
+  "description": "Dev-seed conventional-MBKF consistency control (diagnostic only; no learned filter, no verification seeds)",
+  "created_local": "2026-12-20T23:54:00+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/dev_seed_consistency_control.py",
+  "config": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_conventional.yaml",
+  "config_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+  "sim_config": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/sim_mixed.yaml",
+  "sim_config_sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+  "pairs": [
+    {
+      "geometry_seed": 9004,
+      "trial_seed": 9304,
+      "nis": {
+        "n": 241,
+        "dof": 6,
+        "mean": 7.260563623546347,
+        "median": 6.352864662505543,
+        "fraction_above_0p95": 0.1078838174273859,
+        "fraction_above_0p999": 0.008298755186721992,
+        "chi2_0p95": 12.591587243743977,
+        "chi2_0p999": 22.457744484825326
+      },
+      "nees_15d": {
+        "n": 12001,
+        "mean": 62.214839691063624,
+        "median": 42.89090173299188,
+        "p95": 186.19623752481255,
+        "dim": 15,
+        "fraction_above_0p999": 0.6031997333555537,
+        "fraction_within_0p95": 0.2114823764686276,
+        "chi2_0p95_low": 6.262137795043251,
+        "chi2_0p95_high": 27.488392863442975,
+        "chi2_0p999": 37.69729821835383
+      },
+      "nees_9d_pva_marginal": {
+        "n": 12001,
+        "mean": 28.598443055790895,
+        "median": 24.954648807347525,
+        "p95": 64.41335515210771,
+        "dim": 9,
+        "fraction_above_0p999": 0.41288225981168236,
+        "fraction_within_0p95": 0.3351387384384635,
+        "chi2_0p95_low": 2.7003894999803584,
+        "chi2_0p95_high": 19.02276779864163,
+        "chi2_0p999": 27.87716487125657
+      },
+      "start_imu_index": 0
+    },
+    {
+      "geometry_seed": 9005,
+      "trial_seed": 9305,
+      "nis": {
+        "n": 241,
+        "dof": 6,
+        "mean": 6.512810174156156,
+        "median": 5.8259624449242695,
+        "fraction_above_0p95": 0.06224066390041494,
+        "fraction_above_0p999": 0.0,
+        "chi2_0p95": 12.591587243743977,
+        "chi2_0p999": 22.457744484825326
+      },
+      "nees_15d": {
+        "n": 12001,
+        "mean": 31.443905314222558,
+        "median": 24.296315033501926,
+        "p95": 77.86993111253973,
+        "dim": 15,
+        "fraction_above_0p999": 0.2846429464211316,
+        "fraction_within_0p95": 0.5648695942004833,
+        "chi2_0p95_low": 6.262137795043251,
+        "chi2_0p95_high": 27.488392863442975,
+        "chi2_0p999": 37.69729821835383
+      },
+      "nees_9d_pva_marginal": {
+        "n": 12001,
+        "mean": 14.019056180232798,
+        "median": 11.805336419436866,
+        "p95": 38.492937291391094,
+        "dim": 9,
+        "fraction_above_0p999": 0.06707774352137322,
+        "fraction_within_0p95": 0.8165152903924673,
+        "chi2_0p95_low": 2.7003894999803584,
+        "chi2_0p95_high": 19.02276779864163,
+        "chi2_0p999": 27.87716487125657
+      },
+      "start_imu_index": 0
+    }
+  ]
+}

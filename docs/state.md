@@ -505,3 +505,15 @@ Findings so far:
 - Protocol v0.6 draft drift: current draft SHA ec2d812a... (D040 relabel + frozen-primary wording) vs archived critic-review 738b7f97...; verification asked to freeze an acceptance-target draft after all edits and report its hash; D040 supersedes the earlier target. No v0.6 acceptance until critic + lead review.
 - Critic probes planned: independent frames/Earth/gravity/lever-arm/Jacobian finite-difference checks; PSD/Q units; truth replay; D005 reference instrumentation/mutation; D007 causality; outage no-call/hidden-freeze; D024 velocity causality/R cross-cov; D029 draws/stream independence/training seed audit; checkpoint loads/parity; D032/D038 pre-reg integrity/hashes; D039 math/approval guards; grey/red/blue/no-covariance plots; 50-pair design/admissibility. No production/test/data edits; only docs/critic_report*.md + artifacts/critic/**.
 Gate C remains active; no final 50-pair or real-pilot outage runs until critic reports and critical findings are closed. Gate A certified; task-3 complete; D038 closed; D032 final; D039 inactive; D040 30-D primary.
+
+
+## Protocol v0.6 acceptance target frozen (2026-12-21, D041)
+
+Frozen target: verification/protocol_drafts/V06_critic_review_1c4f8064.md SHA-256
+1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c (protocol_v0.6_draft.md
+byte-identical); 50 verification tests pass. Contents: D040 30-D primary/31-D ablation; D038
+closed/D032 final/fallback diagnostic gate; D036/D037; D039 separate/inactive. Guard flags false;
+runner defaults v0.5, refuses unapproved v0.6/equivalence; final 50-pair runs require frozen 30-D
+primary. Sent to critic for Gate C; no target edits after freeze without documented decision +
+critic recheck. D040 relabel complete across AI/nav/verification/state (historical/initial-plan
+mentions retained). Gate A certified; task-3 complete; Gate C active; no final runs.

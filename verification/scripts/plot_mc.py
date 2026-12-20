@@ -22,11 +22,15 @@ import argparse
 import csv
 import glob
 import json
+import os
 import pathlib
 import sys
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+_MPL_CACHE = pathlib.Path(__file__).resolve().parents[2] / ".cache" / "mpl"
+_MPL_CACHE.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", str(_MPL_CACHE))
 import matplotlib
 
 matplotlib.use("Agg")
@@ -43,7 +47,6 @@ BLUE = "#1f77b4"
 RED = "#d62728"
 ORANGE = "#e67e22"
 OUTAGE_SHADE = "#f6c7a0"
-SPRINT = 1.0 / 0.0  # unused sentinel; kept out of serialized data
 
 LEARNED_ANNOTATION = (
     "No covariance P: the DLKF outputs only a learned 9x6 gain and 6-D IMU corrections. "
@@ -119,12 +122,10 @@ def _component_figure(
         claimed = np.mean(claimed_full[:, :, idx], axis=0) * scale
     comp_names = ["N", "E", "D"] if quantity != "attitude" else ["δψ_N", "δψ_E", "δψ_D"]
     ylabels = {
-        "position": "position error (true − estimate) [m]",
-        "velocity": "velocity error (true − estimate) [m/s]",
-        "attitude": "attitude error (true − estimate) [deg]",
+        "position": "position error [m]",
+        "velocity": "velocity error [m/s]",
+        "attitude": "attitude error [deg]",
     }[quantity]
-    if unit:
-        ylabels = f"{ylabels}"
     fig, axes = plt.subplots(3, 1, figsize=(11.0, 9.0), sharex=True)
     for k, ax in enumerate(axes):
         for i in range(n):
@@ -162,6 +163,8 @@ def _component_figure(
                 ax.axvline(outage_window[1] + float(np.median(unc)), color=ORANGE, ls="--", lw=1.0, zorder=3,
                            label="median reacquisition (uncensored)")
         handles, labels = ax.get_legend_handles_labels()
+        handles = [Line2D([0], [0], color=GREY, lw=0.8)] + handles
+        labels = [f"individual run ({n})"] + labels
         # add a rug legend entry
         if "reacquisition_time_s" in data and outage_window is not None:
             handles.append(Line2D([0], [0], marker="|", color=ORANGE, linestyle="none", markersize=8))
@@ -174,7 +177,7 @@ def _component_figure(
     else:
         axes[-1].set_xlabel("Time since sequence start [s]")
     title = (
-        f"Monte Carlo 50 paired runs — {'conventional MBKF' if filter_name == 'conventional' else 'learned DLKF'} — "
+        f"Monte Carlo {n} paired runs — {'conventional MBKF' if filter_name == 'conventional' else 'learned DLKF'} — "
         f"{quantity} error"
     )
     fig.suptitle(title, fontsize=12)
@@ -238,7 +241,6 @@ def plot_conventional_consistency(fig_dir: pathlib.Path, out_dir: pathlib.Path) 
                    label=f"mean = {vals.mean():.2f}")
         ax.set_xlabel("NIS (6-D)")
         ax.set_ylabel("density")
-        ax.set_title("Conventional MBKF NIS aconsistency (only the MBKF has a covariance claim)")
         ax.set_title("Conventional MBKF NIS (6-D) — conventional baseline only")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8, loc="upper right")
@@ -259,8 +261,10 @@ def plot_conventional_consistency(fig_dir: pathlib.Path, out_dir: pathlib.Path) 
         pass
     # NEES time series from 10 Hz fig data
     if "nees_fig" in data:
-        t = data["t_fig"]
-        nees_fig = data["nees_fig"]
+        # Consistency is evaluated after the pre-registered 60 s burn-in.
+        burn = data["t_fig"] >= 60.0
+        t = data["t_fig"][burn]
+        nees_fig = data["nees_fig"][:, burn]
         n = nees_fig.shape[0]
         mean = np.nanmean(nees_fig, axis=0)
         q05 = np.nanpercentile(nees_fig, 5, axis=0)
@@ -274,7 +278,7 @@ def plot_conventional_consistency(fig_dir: pathlib.Path, out_dir: pathlib.Path) 
         ax.set_xlim(float(t[0]), float(t[-1]))
         ax.set_xlabel("Time since sequence start [s]")
         ax.set_ylabel("NEES (15-D)")
-        ax.set_title("Conventional MBKF NEES (15-D) — conventional baseline only")
+        ax.set_title("Conventional MBKF NEES (15-D, after 60 s burn-in) — conventional baseline only")
         ax.grid(alpha=0.25)
         ax.legend(fontsize=8, loc="upper left")
         fig.tight_layout()
@@ -297,7 +301,7 @@ def plot_conventional_consistency(fig_dir: pathlib.Path, out_dir: pathlib.Path) 
             ax.axvline(float(vals.mean()), color=BLUE, ls="-", lw=1.2, label=f"mean = {vals.mean():.2f}")
             ax.set_xlabel("NEES (15-D)")
             ax.set_ylabel("density")
-            ax.set_title("Conventional MBKF NEES (15-D) — conventional baseline only")
+            ax.set_title("Conventional MBKF NEES (15-D, after 60 s burn-in) — conventional baseline only")
             ax.grid(alpha=0.25)
             ax.legend(fontsize=8, loc="upper right")
             fig.tight_layout()
@@ -345,7 +349,7 @@ def plot_outage_boxes_and_differences(out_dir: pathlib.Path, csv_path: pathlib.P
     ax.set_xticks([1, 2])
     ax.set_xticklabels(["conventional MBKF", "learned DLKF (pilot-scale)"])
     ax.set_ylabel("2D position RMS during 60 s outage [m]")
-    ax.set_title("Primary endpoint — 50 paired trials (60 s outage)")
+    ax.set_title(f"Primary endpoint — {len(conv)} paired trials (60 s outage)")
     if np.nanmax(np.r_[conv, learn]) / max(np.nanmin(np.r_[conv, learn]), 1e-9) > 10:
         ax.set_yscale("log")
     pp = summary.get("paired_primary", {})

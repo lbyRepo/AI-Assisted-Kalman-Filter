@@ -47,6 +47,7 @@ from dlkf.nav import (  # noqa: E402
     simulate,
 )
 from dlkf.nav.state import NavState  # noqa: E402
+import approval_guard as AG  # noqa: E402
 import mc_metrics as M  # noqa: E402
 import protocol_constants as pc  # noqa: E402
 
@@ -116,7 +117,7 @@ class ZeroPolicy:
 def load_policy(args):
     if args.policy == "zero":
         return ZeroPolicy(), {"policy_mode": "zero_dummy_smoke", "checkpoint": None}
-    from dlkf.nn.checkpoints import load_policy as ai_load_policy, load_checkpoint
+    from dlkf.nn import load_policy as ai_load_policy, load_checkpoint
 
     ckpt = load_checkpoint(args.checkpoint, map_location="cpu")
     policy = ai_load_policy(args.checkpoint, dtype=torch.float64, device="cpu")
@@ -276,6 +277,7 @@ def _score_outcome(
             P = res.P_hist[0].cpu().numpy()  # (T,15,15)
             sd = np.sqrt(np.maximum(np.diagonal(P, axis1=1, axis2=2)[:, :9], 0.0))
             npz["claimed_sigma_fig"] = sd[fig_idx]
+            npz["t_imu_full"] = res.t_imu.cpu().numpy()
             npz["t_gnss"] = ds.t_gnss.copy()
             nis = res.updates["nis"][0].cpu().numpy()
             npz["nis"] = nis
@@ -513,8 +515,40 @@ def main() -> int:
     ap.add_argument("--dev-pair", default=None, help="GEOMETRY:SEED smoke pair on dev seeds (<10000)")
     ap.add_argument("--dev-pairs", default=None, help="comma-separated GEOMETRY:SEED dev pairs (<10000)")
     ap.add_argument("--batch-size", type=int, default=10)
+    ap.add_argument("--no-drift-rule", choices=["v0.5", "equivalence"], default="v0.5",
+                    help="no-drift slope rule; 'equivalence' is the proposed D039 v0.6 amendment and is refused unless approved in protocol_constants")
+    ap.add_argument("--admissibility-rule", choices=["v0.5", "v0.6"], default="v0.5",
+                    help="v0.5 accepts the stronger conventional NIS/NEES gate; v0.6 uses the D038 fallback diagnostic-gate rule and is refused unless v0.6 is accepted in protocol_constants")
+    ap.add_argument("--confirm-aided-gate", action="store_true",
+                    help="required for final outage runs after a passing fully-aided gate summary")
     ap.add_argument("--torch-threads", type=int, default=4)
     args = ap.parse_args()
+    v06_acceptance_meta = None
+    if args.admissibility_rule == "v0.6":
+        try:
+            v06_acceptance_meta = AG.load_v06_acceptance(
+                protocol_path=pc.PROTOCOL_PATH,
+                approval_path=pc.V06_APPROVAL_PATH,
+                approved_flag=pc.V06_PROTOCOL_APPROVED,
+                protocol_version=pc.PROTOCOL_VERSION,
+                reviewed_draft_path=pc.V06_REVIEWED_DRAFT_PATH,
+                reviewed_draft_sha256=pc.V06_REVIEWED_DRAFT_SHA256,
+            )
+        except ValueError as exc:
+            raise SystemExit(f"refusing --admissibility-rule v0.6: {exc}")
+    d039_approval_meta = None
+    if args.no_drift_rule == "equivalence":
+        try:
+            d039_approval_meta = AG.load_d039_approval(
+                protocol_path=pc.PROTOCOL_PATH,
+                approval_path=pc.D039_APPROVAL_PATH,
+                approved_flag=pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED,
+                protocol_version=pc.PROTOCOL_VERSION,
+                reviewed_draft_path=pc.D039_REVIEWED_DRAFT_PATH,
+                reviewed_draft_sha256=pc.D039_REVIEWED_DRAFT_SHA256,
+            )
+        except ValueError as exc:
+            raise SystemExit(f"refusing --no-drift-rule equivalence: {exc}")
     if args.policy == "checkpoint" and not args.checkpoint:
         ap.error("--checkpoint is required for --policy checkpoint")
     torch.set_num_threads(int(args.torch_threads))
@@ -533,6 +567,10 @@ def main() -> int:
         FilterConfig.from_yaml(args.learned_config), track_covariance=False
     )
     policy, policy_meta = load_policy(args)
+    ckpt_role = (
+        pc.model_checkpoint_role(policy_meta.get("checkpoint_sha256"))
+        if args.policy == "checkpoint" else "zero_dummy_smoke"
+    )
 
     dev_specs = args.dev_pairs if args.dev_pairs else args.dev_pair
     if dev_specs:
@@ -584,11 +622,29 @@ def main() -> int:
              pathlib.Path(args.learned_config)]
         ),
         "policy": policy_meta,
+        "checkpoint_role": ckpt_role,
+        "primary_model_label": pc.PRIMARY_MODEL_LABEL,
+        "primary_model_frozen": bool(pc.PRIMARY_MODEL_FROZEN),
+        "primary_model_checkpoint_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
+        "ablation_model_checkpoint_sha256": pc.ABLATION_MODEL_CHECKPOINT_SHA256,
+        "no_separate_31d_50pair_run": bool(pc.NO_SEPARATE_31D_50PAIR_RUN),
         "learned_config_overrides": {"track_covariance": False},
         "pairs": pair_list,
         "modes": modes,
         "batch_size": int(args.batch_size),
-        "protocol_version": "v0.5",
+        "protocol_version": pc.PROTOCOL_VERSION,
+        "protocol_sha256": file_sha256(pc.PROTOCOL_PATH),
+        "admissibility_rule": args.admissibility_rule,
+        "v06_protocol_approved": bool(pc.V06_PROTOCOL_APPROVED),
+        "v06_reviewed_draft_path": str(pc.V06_REVIEWED_DRAFT_PATH),
+        "v06_reviewed_draft_sha256": pc.V06_REVIEWED_DRAFT_SHA256,
+        "v06_acceptance": v06_acceptance_meta,
+        "conventional_consistency_gate_required": bool(args.admissibility_rule == "v0.5"),
+        "no_drift_rule": args.no_drift_rule,
+        "d039_no_drift_equivalence_approved": bool(pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED),
+        "d039_reviewed_draft_path": str(pc.D039_REVIEWED_DRAFT_PATH),
+        "d039_reviewed_draft_sha256": pc.D039_REVIEWED_DRAFT_SHA256,
+        "no_drift_approval": d039_approval_meta,
         "notes": [
             "No training or tuning; frozen configs/checkpoints only.",
             "Both filters receive the same simulated dataset and data-only init per trial.",
@@ -597,6 +653,96 @@ def main() -> int:
             "Dev-pair runs (<10000) are smoke/cross-check only and are not verification results.",
         ],
     }
+    # Final outage runs must be preceded by a passing fully-aided gate summary for
+    # the same frozen configs/checkpoint and all 50 pairs.  Dev-seed / zero-policy
+    # smoke runs are exempt (they are not verification results).
+    is_final_like = (not dev_specs) and args.policy == "checkpoint"
+    if is_final_like and ckpt_role != "primary_30d":
+        raise SystemExit(
+            "refusing final 50-pair run: D040 requires the frozen primary 30-D checkpoint "
+            f"(SHA-256 {pc.PRIMARY_MODEL_CHECKPOINT_SHA256}); got checkpoint role {ckpt_role!r} "
+            "(SHA-256 " + str((policy_meta or {}).get("checkpoint_sha256")) + "). "
+            "31-D is sensitivity only and must not get a separate 50-pair run."
+        )
+    if args.mode in ("outage", "both") and is_final_like:
+        if args.mode == "both":
+            print("WARNING: --mode both runs the outage without a gate file; the protocol requires "
+                  "running --mode fully_aided first and then --mode outage with --confirm-aided-gate")
+        elif not args.confirm_aided_gate:
+            raise SystemExit(
+                "refusing final outage run: run --mode fully_aided first, review the gate, then pass "
+                "--confirm-aided-gate"
+            )
+        else:
+            gate_path = outdir / "fully_aided_sim_summary.json"
+            if not gate_path.exists():
+                raise SystemExit(f"refusing final outage run: {gate_path} does not exist")
+            gs = json.loads(gate_path.read_text(encoding="utf-8"))
+            if bool(gs.get("dev_smoke", False)):
+                raise SystemExit("refusing outage: fully-aided summary is a dev-smoke run")
+            if int(gs.get("n_trials", -1)) != len(pair_list):
+                raise SystemExit(
+                    f"refusing outage: fully-aided summary has {gs.get('n_trials')} trials, expected {len(pair_list)}"
+                )
+            if gs.get("config_hashes") != run_info["config_hashes"]:
+                raise SystemExit("refusing outage: config hashes differ from the fully-aided summary")
+            if (gs.get("policy") or {}).get("checkpoint_sha256") != policy_meta.get("checkpoint_sha256"):
+                raise SystemExit("refusing outage: checkpoint hash differs from the fully-aided summary")
+            learned_pass = bool(gs.get("filters", {}).get("learned", {}).get("gate", {}).get("pass", False))
+            conv_pass = bool(gs.get("filters", {}).get("conventional", {}).get("gate", {}).get("pass", False))
+            cons = gs.get("conventional_consistency", {})
+            cons_pass = bool(
+                cons.get("nis_pass_mean", False) and cons.get("nis_pass_tail", False)
+                and cons.get("nees_pass_mean", False) and cons.get("nees_pass_tail", False)
+            )
+            if gs.get("admissibility_rule") != args.admissibility_rule:
+                raise SystemExit(
+                    f"refusing outage: fully-aided summary used admissibility rule "
+                    f"{gs.get('admissibility_rule')!r}, current run requests {args.admissibility_rule!r}"
+                )
+            if args.admissibility_rule == "v0.6":
+                gate_v06 = gs.get("v06_acceptance") or {}
+                cur_v06 = v06_acceptance_meta or {}
+                if gate_v06.get("approval_sha256") != cur_v06.get("approval_sha256"):
+                    raise SystemExit(
+                        "refusing outage: fully-aided summary v0.6 acceptance record differs from current approval"
+                    )
+            for fname in ("learned", "conventional"):
+                used_rule = (
+                    gs.get("filters", {}).get(fname, {}).get("gate", {})
+                    .get("drift_slopes", {}).get("rule")
+                )
+                if used_rule != args.no_drift_rule:
+                    raise SystemExit(
+                        f"refusing outage: fully-aided summary used no-drift rule {used_rule!r}, "
+                        f"current run requests {args.no_drift_rule!r}"
+                    )
+            if args.no_drift_rule == "equivalence":
+                gate_ap = gs.get("no_drift_approval") or {}
+                cur_ap = d039_approval_meta or {}
+                if gate_ap.get("approval_sha256") != cur_ap.get("approval_sha256"):
+                    raise SystemExit(
+                        "refusing outage: fully-aided summary approval record differs from current D039 approval"
+                    )
+            if not learned_pass:
+                raise SystemExit("refusing outage: learned fully-aided gate did not pass")
+            if not conv_pass:
+                raise SystemExit("refusing outage: conventional fully-aided gate did not pass")
+            if args.admissibility_rule == "v0.5":
+                if not cons_pass:
+                    raise SystemExit("refusing outage: conventional NIS/NEES consistency did not pass")
+            else:
+                print(
+                    "v0.6 diagnostic-gate rule: conventional NIS/NEES are mandatory diagnostics; "
+                    f"original stronger-gate consistency pass={cons_pass} (not blocking under v0.6)"
+                )
+            run_info["fully_aided_gate_summary"] = str(gate_path)
+            run_info["fully_aided_gate_summary_sha256"] = file_sha256(gate_path)
+            run_info["fully_aided_conventional_consistency_gate_required"] = bool(args.admissibility_rule == "v0.5")
+            run_info["fully_aided_conventional_consistency_pass"] = bool(cons_pass)
+            run_info["fully_aided_conventional_consistency"] = cons
+            run_info["fully_aided_admissibility_rule"] = args.admissibility_rule
+            run_info["fully_aided_no_drift_rule"] = args.no_drift_rule
     save_json(outdir / f"run_info_{args.mode}.json", run_info)
     print(json.dumps({"mode": args.mode, "n_trials": len(pair_list), "batch_size": args.batch_size,
                       "policy": policy_meta.get("policy_mode")}))
@@ -645,6 +791,19 @@ def main() -> int:
             "mode": mode,
             "n_trials": len(outcomes),
             "dev_smoke": bool(any(o.get("dev_smoke") for o in outcomes)),
+            "checkpoint_role": ckpt_role,
+            "primary_model_label": pc.PRIMARY_MODEL_LABEL,
+            "primary_model_frozen": bool(pc.PRIMARY_MODEL_FROZEN),
+            "primary_model_checkpoint_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
+            "ablation_model_checkpoint_sha256": pc.ABLATION_MODEL_CHECKPOINT_SHA256,
+            "no_separate_31d_50pair_run": bool(pc.NO_SEPARATE_31D_50PAIR_RUN),
+            "admissibility_rule": args.admissibility_rule,
+            "v06_acceptance": v06_acceptance_meta,
+            "v06_reviewed_draft_sha256": pc.V06_REVIEWED_DRAFT_SHA256,
+            "conventional_consistency_gate_required": bool(args.admissibility_rule == "v0.5"),
+            "no_drift_rule": args.no_drift_rule,
+            "no_drift_approval": d039_approval_meta,
+            "d039_reviewed_draft_sha256": pc.D039_REVIEWED_DRAFT_SHA256,
             "config_hashes": run_info["config_hashes"],
             "policy": policy_meta,
             "batch_size": int(args.batch_size),
@@ -662,7 +821,10 @@ def main() -> int:
                 frows = [o["filters"][fname] for o in outcomes]
                 slopes_n = [r.get("slope_n_m_s", np.nan) for r in frows]
                 slopes_e = [r.get("slope_e_m_s", np.nan) for r in frows]
-                summary["filters"][fname]["gate"] = M.simulation_aided_gate(frows, slopes_n, slopes_e)
+                slopes_d = [r.get("slope_d_m_s", np.nan) for r in frows]
+                summary["filters"][fname]["gate"] = M.simulation_aided_gate(
+                    frows, slopes_n, slopes_e, slopes_d, no_drift_rule=args.no_drift_rule
+                )
             summary["conventional_consistency"] = aggregate_consistency(
                 [o["filters"]["conventional"] for o in outcomes], dim=15
             )
