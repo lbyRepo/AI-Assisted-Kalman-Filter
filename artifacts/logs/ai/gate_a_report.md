@@ -57,8 +57,8 @@ PYTHONPATH=src python3 artifacts/logs/ai/pilot_31d/checkpoint_learning_diagnosti
 ## Tests
 
 * Final command: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` →
-  **114 passed** (71 nav + 43 AI; ≈66.6 s). Orchestrator independently reran it:
-  114 passed in 66.20 s.
+  **114 passed** (71 nav + 43 AI; 66.64 s, final rerun after doc/config-comment
+  cleanup 75.97 s). Orchestrator independently reran it: 114 passed in 66.20 s.
 * AI coverage: 31-D/30-D forward shapes and CNN bypass, hidden carry/freeze across
   outages with the real policy, no policy call during outage (B=1 and mixed B=2),
   train/eval parity + dropout semantics, gradients to gain/correction heads at step 0

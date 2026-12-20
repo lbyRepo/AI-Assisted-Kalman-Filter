@@ -365,7 +365,8 @@ hashes are reported in the Gate A report.
 ## 7. Tests (Gate A)
 
 Command: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` from the repository root.
-Result at this gate: **114 passed** (71 navigation tests + 43 AI tests; ≈67 s).  AI test
+Result at this gate: **114 passed** (71 navigation tests + 43 AI tests; ≈66–76 s across
+runs, including the final rerun after documentation/config-comment cleanup).  AI test
 files:
 
 | File | Coverage |
