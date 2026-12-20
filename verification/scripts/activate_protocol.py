@@ -44,6 +44,14 @@ V06_TEMPLATE_REL = "verification/protocol_approvals/V06_protocol_acceptance.temp
 D039_APPROVAL_REL = "verification/protocol_approvals/D039_no_drift_equivalence_approval.json"
 ACTIVATION_RECORD_REL = "verification/protocol_approvals/ACTIVATION_RECORD.json"
 GATE_A_CERT_REL = "docs/reports/gate_a_certification.md"
+CRITIC_REPORT_SHA = "591bdb555c8ee4cdeab2ad33a1b290e3aef4116deedaa701bc78959ad3716c7f"
+TEMPORARY_GATE_C_SUBSTANCE = (
+    "`gate_c_accepted=true` is a TEMPORARY activation-authorization value, for a Gate C whose "
+    "critic report (SHA 591bdb55…) recommends acceptance and whose lead approval of v0.6/D039 is "
+    "recorded; final Gate C acceptance remains contingent on the critic's activation re-audit; no "
+    "final-like or verification-seed runs occurred between activation and final closure; the flag "
+    "alone must not be cited as Gate C acceptance."
+)
 
 
 def _sha(path: pathlib.Path) -> str:
@@ -93,6 +101,27 @@ def validate_v06_record(rec: Dict[str, Any]) -> List[str]:
         errs.append("v0.6 approval must record scheduled D031 S1/S2 sensitivities")
     if not str(rec.get("gate_a_certification", "")).strip():
         errs.append("v0.6 approval must reference Gate A certification")
+    # Lead-required temporary-gate_c safeguards (never cite gate_c_accepted alone as final acceptance).
+    for key in (
+        "gate_c_accepted_is_temporary_activation_authorization",
+        "gate_c_final_acceptance_contingent_on_critic_activation_reaudit",
+        "no_final_like_or_verification_seed_runs_between_activation_and_final_closure",
+        "gate_c_flag_alone_not_final_acceptance",
+    ):
+        if rec.get(key) is not True:
+            errs.append(f"v0.6 approval missing safeguard {key}=true")
+    if rec.get("critic_report_sha256") != CRITIC_REPORT_SHA:
+        errs.append("v0.6 approval critic_report_sha256 must equal SHA 591bdb55…")
+    notes = str(rec.get("notes", ""))
+    for phrase in (
+        "TEMPORARY activation-authorization value",
+        "final Gate C acceptance remains contingent on the critic's activation re-audit",
+        "no final-like or verification-seed runs occurred between activation and final closure",
+        "the flag alone must not be cited as Gate C acceptance",
+        "591bdb55",
+    ):
+        if phrase not in notes:
+            errs.append(f"v0.6 approval notes missing temporary-gate_c safeguard phrase: {phrase!r}")
     return errs
 
 
@@ -277,6 +306,16 @@ def activate(root: pathlib.Path, *, confirm_lead_approval: bool, snapshot_dir: p
             if d039_active else {"status": "inactive; no complete approval record"}
         ),
         "gate_a_certification": GATE_A_CERT_REL,
+        "gate_c_acceptance_status": {
+            "status": "TEMPORARY activation-authorization only; final Gate C acceptance PENDING critic activation re-audit and separate orchestrator closure",
+            "gate_c_accepted_flag_in_v06_approval": True,
+            "critic_report": "docs/critic_report.md",
+            "critic_report_sha256": CRITIC_REPORT_SHA,
+            "substance": TEMPORARY_GATE_C_SUBSTANCE,
+            "flag_alone_not_final_acceptance": True,
+            "no_final_like_or_verification_seed_runs_between_activation_and_final_closure": True,
+            "final_gate_c_acceptance_recorded_separately_by_orchestrator": True,
+        },
         "pre_activation_snapshot": str(snap),
         "note": "No verification seeds, real-pilot or verification result data consumed. Final 50-pair/real-pilot runs still require Gate C acceptance and the approved run workflow.",
     }

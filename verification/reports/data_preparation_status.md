@@ -2,10 +2,13 @@
 
 Date: 2026-12-21 (Asia/Singapore), late update. Phase: data-only pre-work after Gate N and the
 certified D029 addendum; **Gate A CERTIFIED (2026-12-21; 30-D primary per D040; evidence
-`docs/reports/gate_a_certification.md`)** and Gate C active (critic audit in progress; no final
-runs yet). **Protocol v0.5 is the current accepted
-protocol** (SHA-256 66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8); v0.4
-snapshot/hash preserved. **D038 failed at its pre-registered tuning stage and is closed; D032
+`docs/reports/gate_a_certification.md`)** and Gate C active (**final Gate C acceptance PENDING the
+critic's activation re-audit + orchestrator closure; no final runs**). **Protocol v0.6 is ACTIVE**
+after clean activation at 2026-12-21T01:04:00+08:00: live `verification/protocol.md` is
+byte-identical to the frozen target `V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`);
+`V06_PROTOCOL_APPROVED=True`, `D039_NO_DRIFT_EQUIVALENCE_APPROVED=True`; approval records/activation
+record authoritative (D041; temporary-gate_c safeguards; see
+`verification/reports/gate_c_ordering_event_evidence.md`). v0.5 snapshot/hash preserved. **D038 failed at its pre-registered tuning stage and is closed; D032
 remains the final frozen baseline** (SHA-256 `62ef439f…`; configs unchanged; no validation run).
 **D040 freezes the 30-D checkpoint (SHA-256 `611d1e98…`) as the primary learned verification
 checkpoint; 31-D (`1042e59d…`) is reported only as an ablation/sensitivity, with no separate
@@ -15,9 +18,9 @@ accepted/in force**; it includes D036 split reporting/early smoke, D037
 A/B, D038 failure/D032 final and the fallback diagnostic-gate amendment (tracking/no-divergence/
 no-drift admissibility for both filters; conventional-MBKF NIS/NEES mandatory diagnostics;
 original NEES failure/thresholds and D038 evidence preserved), D040 30-D primary, and the D039
-no-drift equivalence wording as a **separate, inactive** §4.12. The live protocol remains v0.5 until critic review/Gate
-C and lead acceptance; the runner defaults to v0.5 and its v0.6 approval guard refuses unapproved
-v0.6 use. D039 is separate and inactive. No final DNN or real-pilot outage runs. This report
+no-drift equivalence wording as a **separate, inactive** §4.12. D039 is active under its own approval record; S3 is omitted per D044; D037-B is conditionally
+approved (pending Gate C closure + learned real tracking-only gate) and has not been run. No final
+DNN or real-pilot outage runs. This report
 covers data acquisition, audit, choice of i2Nav measurement stream/R, the data-side protocol
 status, and the D038 failure record; it does **not** contain final learned-filter results.
 
@@ -156,7 +159,7 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
 
 ## 6. Protocol and claim separation (lead decisions; orchestrator data gate accepted 2026-12-20)
 
-- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 66 passed). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`; v0.5 (SHA-256 66a56262…) is the current accepted protocol.
+- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 68 collected, activated 67 passed + 1 state-aware skip). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`; v0.5 (SHA-256 66a56262…) remains preserved in `protocol_history/protocol_v0.5.md` and was the live accepted protocol before clean v0.6 activation (2026-12-21T01:04:00+08:00). v0.6 is now active (live byte-identical frozen target 1c4f8064…).
 - `verification/protocol.md` v0.5 records the D029 certified distribution and seed streams,
   D030 subset, D031 R construction, the grey/red/blue Monte Carlo plot contract
   (SensorFusionDemo Lesson 4, MIT; see `docs/references.md`), the **no-covariance learned-filter
@@ -195,7 +198,7 @@ PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --outdir artifacts/verification/smoke_sim
 ```
 
-Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 66 passed (including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair, M-2 runner guards, M-3 S1/S2, m-5 covariance PD, m-6 caption and activation-procedure tests).
+Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 68 collected (activated state: 67 passed, 1 state-aware skip; pre-acceptance refusal test not applicable once v0.6+D039 are active), including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair, M-2 runner guards, M-3 S1/S2, m-5 covariance PD, m-6 caption, temporary-gate_c safeguards and activation-procedure tests.
 
 ## 8. Open items / blockers
 
@@ -257,7 +260,7 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
   (critic audit in progress). **D038 failed and is closed; D032 is final.**
   No final DNN comparisons until Gate A certification, Gate C acceptance, v0.6 acceptance and
   the frozen primary 30-D checkpoint. v0.6 is authorized for critic review, not accepted; live
-  protocol remains v0.5.
+  protocol was v0.5 before clean activation; v0.6 is now active (live byte-identical target 1c4f8064…), D039 active, final Gate C acceptance pending critic activation re-audit.
 
 
 ## 10. D038 failure, D032 final, and v0.6 critic-review state
@@ -272,8 +275,10 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
 - **Original stronger-gate evidence preserved:** D032 fails the original v0.5 conventional
   NIS/NEES gate (dev-seed 300 s 15-D NEES 41.40/62.21/31.44; real-pilot smoke NIS 2.94 / 9-D
   PVA NEES 112.8). No baseline covariance-consistency claim is made.
-- **v0.6 draft for critic review:** authorized 2026-12-21; not accepted/in force; live protocol
-  remains v0.5. Acceptance-target archive: `verification/protocol_drafts/V06_critic_review_1c4f8064.md`
+- **v0.6 active after clean activation (2026-12-21T01:04:00+08:00):** live protocol is byte-identical
+  to `verification/protocol_drafts/V06_critic_review_1c4f8064.md` (target never edited); V06/D039
+  approval records and activation record present; temporary-gate_c safeguards recorded; final Gate C
+  acceptance pending critic activation re-audit + orchestrator closure. Archive: `V06_critic_review_1c4f8064.md`
   (SHA-256 `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c`; recorded in
   `verification/protocol_history/README.md` and the approval template); it includes D036/D037, the D038 fallback diagnostic-gate amendment
   (§4.6/§4.9/§4.13: tracking/no-divergence/no-drift admissibility for both filters; conventional
@@ -299,8 +304,18 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
   approval record; requires its own critic+lead approval before the formal 50-pair data, even if
   v0.6 is accepted. `--no-drift-rule equivalence` is guarded; default v0.5 criterion; original
   CI/magnitude always reported alongside; 6-seed analog diagnostic; D-axis diagnostic only.
-- **Pending work:** no final 50-pair/DNN or real-pilot outage runs until critic review/Gate C and
-  v0.6 acceptance; continue data-only/batch-runner preparation and tests. The labelled
+- **Activation (2026-12-21):** clean activation at 01:04:00+08:00 after transparent rollback of a
+  01:02:22 first attempt that completed before the lead HOLD; target 1c4f8064… never edited. V06
+  approval/activation record carry the temporary-gate_c safeguard: `gate_c_accepted=true` is a
+  TEMPORARY activation-authorization value; final Gate C acceptance remains contingent on the
+  critic's activation re-audit and is recorded separately by the orchestrator; flag alone must not
+  be cited as Gate C acceptance. First attempt/rollback evidence:
+  `verification/protocol_history/activation_attempt_20261221T010222/`; clean attempt:
+  `verification/protocol_history/activation_clean_20261221T010400/`; ordering evidence:
+  `verification/reports/gate_c_ordering_event_evidence.md`.
+- **Pending work:** final Gate C acceptance after critic activation re-audit. **No final
+  50-pair/DNN or real-pilot outage runs until then**; D037-B conditional approval recorded in
+  `verification/protocol_approvals/D037B_exploratory_approval.json` and not yet run. The labelled
   zero-policy smoke is preserved as D036 evidence and is not a Gate V result.
 
 

@@ -7,14 +7,14 @@ drafts and review archives are under `verification/protocol_drafts/`.
 |---|---|---|---|
 | v0.4 | `protocol_v0.4.md` | `ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a` | Accepted by orchestrator for the data gate (2026-12-20); all five lead clarifications satisfied. |
 | v0.5 | `protocol_v0.5.md` (also the current live `../protocol.md`) | `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8` | **Accepted by orchestrator (2026-12-20); CURRENT ACCEPTED PROTOCOL.** Adds D032 baseline freeze hash, D035 training/verification mismatch and Gate A/Gate C status. |
-| v0.6 | `../protocol_drafts/protocol_v0.6_draft.md` (exact acceptance-target archive: `../protocol_drafts/V06_critic_review_1c4f8064.md`) | `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c` | **DRAFT FOR CRITIC REVIEW; not accepted/in force; v0.5 remains live.** Authorized by lead/orchestrator 2026-12-21. Includes D036 split reporting/early smoke, D037 A/B, D038 failure and D038 fallback diagnostic-gate amendment (§4.6/§4.9/§4.13; for critic review), D032 final baseline, D040 (**frozen 30-D primary learned checkpoint; 31-D reported ablation/sensitivity only with no separate 31-D 50-pair run; D006 superseded**), and D039 §4.12 as a **separate, inactive** section. Requires critic review/Gate C and lead acceptance; v0.6 acceptance does not activate D039. |
+| v0.6 | `../protocol_drafts/protocol_v0.6_draft.md` (exact archive: `../protocol_drafts/V06_critic_review_1c4f8064.md`; **live `../protocol.md` is byte-identical after clean activation 2026-12-21T01:04:00+08:00**) | `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c` | **ACCEPTED/ACTIVE after clean activation (lead-approved 2026-12-21; target never edited).** Includes D036 split reporting/early smoke, D037 A/B, D038 failure and D038 fallback diagnostic-gate amendment (§4.6/§4.9/§4.13), D032 final baseline, D040 frozen 30-D primary (31-D ablation/sensitivity only, no separate 31-D 50-pair run, D006 superseded), and D039 §4.12 **active under its separate approval record**. Approval/activation records authoritative; `gate_c_accepted=true` is a TEMPORARY activation-authorization value; final Gate C acceptance pending critic activation re-audit + orchestrator closure. |
 | v0.6 pre-D040 archive | `../protocol_drafts/V06_critic_review_738b7f97.md` | `738b7f9769534b6a2ab12109ec44b8a265115120c2f4d4513540898b5d53012e` | Historical exact v0.6 draft before D040 (31-D primary). Superseded for critic review by `V06_critic_review_1c4f8064.md`; retained for history. |
 | D039 reviewed archive | `../protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md` | `ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46` | Exact v0.6 draft reviewed by the lead/orchestrator for the D039 §4.12 no-drift equivalence wording; preserved separately so later D038 merges cannot lose the reviewed hash. Not accepted. |
 
-The v0.4 and v0.5 snapshots are kept byte-identical to the accepted versions. v0.5 remains the
-current accepted protocol until critic review/Gate C and lead acceptance of v0.6. The D039
-amendment (§4.12) is separate and inactive until its own critic+lead approval record, flag and
-`--no-drift-rule equivalence`; v0.6 acceptance does not activate it. D040 freezes the 30-D
+The v0.4 and v0.5 snapshots are kept byte-identical to the accepted versions. v0.5 was live before
+clean v0.6 activation; v0.6 is now active (live byte-identical target 1c4f8064…). The D039
+amendment (§4.12) is active under its own critic+lead approval record, flag and
+`--no-drift-rule equivalence`. D040 freezes the 30-D
 checkpoint (`artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
 `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`; config hash
 `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`) as the primary learned
@@ -74,9 +74,11 @@ D006's 31-D-primary arrangement is superseded by D040 for verification.
   its status line; approval metadata will reference Gate A certification with no technical
   content change. No edits to the target after freeze without a documented decision + critic
   recheck.
-- **Live accepted protocol remains v0.5** (SHA-256 `66a56262…`); v0.6 is not accepted. D039 is
-  separate and inactive. **Gate C is active** (critic audit); no final 50-pair or real-pilot
-  outage runs until Gate C acceptance.
+- **Clean activation (2026-12-21T01:04:00+08:00):** live protocol is byte-identical v0.6 target
+  `1c4f8064…`; flags true; V06/D039 approval records and activation record present; temporary
+  `gate_c_accepted` safeguards recorded. **Final Gate C acceptance is PENDING** the critic
+  activation re-audit + separate orchestrator closure; no final 50-pair or real-pilot outage runs
+  until then. First attempt/rollback evidence preserved separately.
 
 
 ## D039/M-1 sign-convention record (2026-12-21; non-frozen)
@@ -101,3 +103,29 @@ verification record: `verification/reports/d039_sign_convention_note.md`.
   conventional-only sensitivities, S3 omission (D044), m-1/m-5/m-6 and AI config hash trace are
   recorded in `verification/reports/gate_c_batch2_fix_report.md` and `data_preparation_status.md`;
   tests 66 passed. No final runs.
+
+
+## Activation record (2026-12-21) and ordering event
+
+- **Clean activation** 2026-12-21T01:04:00+08:00: live `verification/protocol.md` is byte-identical
+  to frozen target `V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`), target never edited;
+  `PROTOCOL_VERSION="v0.6"`, `V06_PROTOCOL_APPROVED=True`,
+  `D039_NO_DRIFT_EQUIVALENCE_APPROVED=True`. Authoritative records:
+  `verification/protocol_approvals/V06_protocol_acceptance.json` (SHA `2a92858a…`),
+  `D039_no_drift_equivalence_approval.json` (`671960ef…`), `D037B_exploratory_approval.json`
+  (`5e2322d1…`), `ACTIVATION_RECORD.json` (`3b15510c…`); clean copy/manifest:
+  `activation_clean_20261221T010400/`.
+- **Transparent ordering event:** first activation completed at 01:02:22 from the prior ACTIVATE
+  NOW instruction; lead HOLD requiring temporary `gate_c_accepted` safeguards arrived immediately
+  after; rolled back at 01:03:15 to pre-activation state (live v0.5 `66a56262…`, flags false, no
+  active V06/D039 approval records), safeguards added to approval record/activation metadata/script/
+  tests, then clean re-activation at 01:04:00. First attempt/rollback preserved distinctly in
+  `activation_attempt_20261221T010222/`. **No final-like/verification-seed runs occurred**; target
+  `1c4f8064…` unchanged. Evidence:
+  `verification/reports/gate_c_ordering_event_evidence.md`.
+- **Temporary-gate_c safeguard:** `gate_c_accepted=true` is a TEMPORARY activation-authorization
+  value only; final Gate C acceptance remains contingent on the critic's activation re-audit and is
+  recorded separately by the orchestrator; the flag alone must not be cited as Gate C acceptance.
+- Approval records, activation record and run metadata are authoritative; live target historical
+  status is covered by D041/activation metadata. Final Gate C acceptance still PENDING critic
+  activation re-audit; no final 50-pair or real-pilot outage runs.

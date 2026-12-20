@@ -86,3 +86,23 @@ verification activation → critic activation re-audit → Gate C acceptance →
 - All D040/M-2/M-3/m-5/m-6 guards remain state-independent and stay enforced after activation.
 
 Prepared by verification-engineer; not activated. No final 50-pair or real-pilot outage runs.
+
+
+## Activation outcome (clean attempt 2026-12-21T01:04:00+08:00)
+
+- Clean activation executed after transparent rollback of a first attempt at 01:02:22 (which
+  completed before the lead HOLD requiring temporary-gate_c safeguards). Rollback/clean details:
+  `verification/reports/gate_c_ordering_event_evidence.md`,
+  `verification/protocol_history/activation_attempt_20261221T010222/`,
+  `verification/protocol_history/activation_clean_20261221T010400/`.
+- Live `verification/protocol.md` = byte-identical frozen target `1c4f8064…`; target unchanged;
+  `PROTOCOL_VERSION="v0.6"`, `V06_PROTOCOL_APPROVED=True`, `D039_NO_DRIFT_EQUIVALENCE_APPROVED=True`;
+  V06/D039/D037-B approval records and `ACTIVATION_RECORD.json` present; pre-activation snapshots
+  retained (`pre_activation_20261221T010400+0800`, plus earlier snapshots).
+- **Temporary-gate_c safeguard:** `gate_c_accepted=true` is a TEMPORARY activation-authorization
+  value only; final Gate C acceptance remains contingent on the critic's activation re-audit and is
+  recorded separately by the orchestrator; flag alone must not be cited as Gate C acceptance.
+  Activation script validation requires the safeguard fields/notes.
+- Tests: activated state 67 passed, 1 state-aware skip (68 collected). No verification
+  seeds/data/results consumed; no final 50-pair/real-pilot runs; Gate V waits for final Gate C
+  acceptance after critic activation re-audit.

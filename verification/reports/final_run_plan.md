@@ -1,25 +1,26 @@
-# Final Gate V run plan (after critic/Gate C, v0.6 acceptance and primary 30-D checkpoint freeze; NO runs yet)
+# Final Gate V run plan (post-clean-activation; Gate C final closure pending critic activation re-audit; NO runs yet)
 
-Status: preparation only. **Gate A is CERTIFIED (2026-12-21; 30-D primary, 31-D
-ablation/sensitivity). Do not execute final 50-pair/DNN or real-pilot outage runs while Gate C is
-not accepted, v0.6 is not accepted, or the protocol/approval activation is incomplete.** The
-frozen primary 30-D checkpoint is available; the v0.6 acceptance target is frozen (D041). D038 failed at its pre-registered tuning stage; **D032 remains the final
-frozen baseline**. **D040: the 30-D checkpoint is the frozen primary learned checkpoint; 31-D is
-reported as an ablation/sensitivity only, with no separate 31-D 50-pair run.** The live accepted protocol is v0.5 (SHA-256
-`66a56262…`); the v0.6 draft is authorized for critic review but is **not accepted/in force**.
-D039 (§4.12) is separate and inactive. No final results exist. **Final-like `--mode both` is
-refused (M-2); final 50-pair runs are two-step only: `--mode fully_aided`, review gate, then
-`--mode outage --confirm-aided-gate`. Dev pairs must have both geometry/trial seeds <10000; zero
-policy is allowed only with dev pairs. D031/M-3 sensitivities S1/S2 are conventional-only and
-scheduled below; S3 is omitted per lead-approved D044. Activation follows the approved workflow
-(see `verification/protocol_drafts/activation_procedure.md`); no activation until lead approves.
+Status: **v0.6 and D039 are ACTIVE** after clean activation 2026-12-21T01:04:00+08:00 (live
+`verification/protocol.md` byte-identical to frozen target `V06_critic_review_1c4f8064.md`, SHA-256
+`1c4f8064…`; flags true; approval/activation records and pre-activation snapshots present; target
+never edited; temporary-gate_c safeguards in V06 approval record and ACTIVATION_RECORD — see
+`verification/reports/gate_c_ordering_event_evidence.md`). Gate A is CERTIFIED (30-D primary).
+**Final Gate C acceptance is PENDING the critic's activation re-audit and separate orchestrator
+closure; do NOT execute final 50-pair/DNN or real-pilot outage runs before Gate C acceptance.**
+D038 failed/closed; **D032 remains final**; **D040 30-D primary** (31-D ablation/sensitivity only,
+no separate 31-D 50-pair run); D039 equivalence active; S3 omitted per D044; D037-B conditionally
+approved (not yet run). Final-like `--mode both` is refused (M-2); final runs are two-step only
+(`--mode fully_aided`, review gate, then `--mode outage --confirm-aided-gate`); dev-pair geometry
+and trial seeds must be <10000; zero policy allowed only with dev pairs. No final results exist.
 
 ## Preconditions and freezes (record before any run)
 
-1. **Gate A certified (done, 2026-12-21)**; **Gate C accepted** with no unresolved critical
-   findings. The v0.6 acceptance target is frozen at
-   `verification/protocol_drafts/V06_critic_review_1c4f8064.md` (D041); no target edits after
-   freeze without a documented decision + critic recheck.
+1. **Gate A certified (done, 2026-12-21)**; **final Gate C acceptance** with no unresolved
+   critical/major findings, recorded separately by the orchestrator after the critic activation
+   re-audit. The v0.6 acceptance target is frozen at
+   `verification/protocol_drafts/V06_critic_review_1c4f8064.md` (D041); target never edited. The
+   temporary `gate_c_accepted` value in the V06 approval is NOT final Gate C acceptance and must
+   not be cited as such; wait for the separate Gate C closure record before Gate V runs.
 2. **Frozen primary 30-D checkpoint (D040)** path and SHA-256:
    `artifacts/checkpoints/ai/pilot_30d/best.pt` SHA-256
    `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`; AI config hash
@@ -31,35 +32,30 @@ scheduled below; S3 is omitted per lead-approved D044. Activation follows the ap
    ablation/sensitivity from the completed controlled pilot comparison/validation-seed evidence;
    **NO separate 31-D 50-pair run**. The runner refuses a final 50-pair run with any checkpoint
    other than the frozen primary 30-D (D040).
-3. **v0.6 accepted by critic/Gate C and lead before the formal 50-pair data.** Update the live
-   protocol from v0.5 to v0.6 and its SHA-256; fill
-   `verification/protocol_approvals/V06_protocol_acceptance.json` from the template with
-   `approved`, `critic_approved`, `lead_approved`, `gate_c_accepted` true, accepted
-   `protocol_version`/`protocol_sha256`, `diagnostic_gate_section: "4.13"`, and the reviewed-
-   draft hash `1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c` (archive
-   `verification/protocol_drafts/V06_critic_review_1c4f8064.md`); set
-   `protocol_constants.V06_PROTOCOL_APPROVED = True` and `PROTOCOL_VERSION = "v0.6"`. The runner
-   refuses `--admissibility-rule v0.6` otherwise.
+3. **v0.6 accepted and ACTIVE (done at clean activation 01:04:00+08:00):** live protocol is the
+   byte-identical frozen target `V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`);
+   `protocol_constants.PROTOCOL_VERSION="v0.6"`, `V06_PROTOCOL_APPROVED=True`; approval record
+   `verification/protocol_approvals/V06_protocol_acceptance.json` and
+   `ACTIVATION_RECORD.json` present; target never edited. `gate_c_accepted=true` is a TEMPORARY
+   activation-authorization value; final Gate C closure requires the critic activation re-audit.
    - D032 final baseline SHA-256 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`
      (configs unchanged; D038 failed; no retune).
-   - Under the v0.6 diagnostic-gate rule, conventional NIS/NEES are mandatory diagnostics, not
-     admissibility gates; the original stronger-gate result is still reported and must be
-     prominent. No learned-filter covariance/NIS/NEES claim.
-4. **D039 no-drift amendment (separate, inactive):** only if critic+lead approve it **before** the
-   formal 50-pair data: fill `verification/protocol_approvals/D039_no_drift_equivalence_approval.json`
-   from the template with the accepted protocol hash and reviewed-draft hash
-   `ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46` (archive
-   `verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md`), set
-   `D039_NO_DRIFT_EQUIVALENCE_APPROVED = True`, and pass `--no-drift-rule equivalence` to both
-   the fully-aided and outage runs. **v0.6 acceptance does not activate D039**; until its own
-   approval, the v0.5 no-drift criterion is the gate (original CI/magnitude result always reported
-   alongside the equivalence diagnostics). If not approved, run the current v0.5 criterion and
-   report honestly. No post-hoc switching. M-1 note: the AI 6-seed positive E value was
-   estimate−truth; the frozen convention is `e = true − estimate`, and the critic's independent
-   30-D run gives learned E mean −3.966e-4 m/s, CI [−7.70e-4, −7.13e-5] (magnitudes/CI/TOST/
-   equivalence unchanged; live v0.5 learned E-axis gate still fails). Evidence:
-   `artifacts/critic/d039_analog_30d/` and `verification/reports/d039_sign_convention_note.md`.
-   The frozen target has no numeric sign claim and is unchanged.
+   - Under the v0.6 diagnostic-gate rule, conventional NIS/NEES are mandatory per-window
+     conventional-only diagnostics, not admissibility gates; the original stronger-gate result is
+     still reported and must be prominent. No learned-filter covariance/NIS/NEES claim.
+   - AI config trace: frozen target lists run-recorded hashes (30-D `c220cb95…`; 31-D `7e6d3717…`);
+     current files are comment-only different (30-D `fe054418…`; 31-D `9f66056c…`); run metadata
+     records both (`ai_config_hash_trace`), checkpoint `611d1e98…` authoritative; no refusal.
+4. **D039 no-drift amendment (ACTIVE; separate approval record):** approved pre-data by critic+lead
+   and activated with v0.6 (reviewed archive `D039_v0.6draft_reviewed_ae26d1df.md`, SHA-256
+   `ae26d1df…`; approval record `D039_no_drift_equivalence_approval.json`;
+   `D039_NO_DRIFT_EQUIVALENCE_APPROVED=True`). Pass `--no-drift-rule equivalence` to **both**
+   fully-aided and outage runs. Original v0.5 CI/magnitude result is always reported alongside the
+   equivalence result; D-axis descriptive only; frozen `e=true−estimate`. M-1: AI 6-seed positive
+   E value was estimate−truth; critic independent 30-D run: E mean −3.966e-4 m/s, CI
+   [−7.70e-4, −7.13e-5] (magnitudes/CI/TOST/equivalence unchanged; live v0.5 learned E-axis gate
+   still fails). Evidence: `artifacts/critic/d039_analog_30d/`,
+   `verification/reports/d039_sign_convention_note.md`. Frozen target has no numeric sign claim.
 5. No verification seed (10 000–10 004 / 20 000–20 049) used for training, validation, selection,
    tuning or normalization. No D032/D038 retuning.
 6. Record exact commands, config/checkpoint/protocol hashes, environment (Python 3.13.9, torch
@@ -106,16 +102,15 @@ verification result; re-run only if the frozen checkpoint changes.
 
 ## 2. Simulation primary — fully-aided 50-pair gate (no outage; primary 30-D model)
 
-Run under the accepted v0.6 protocol (after v0.6 acceptance) with the D038 fallback diagnostic-gate
-rule and the frozen primary 30-D checkpoint (D040). Add `--no-drift-rule equivalence` only if D039
-was separately approved before the data.
+Run under the active v0.6 protocol with the D038 fallback diagnostic-gate rule, active D039
+equivalence rule and frozen primary 30-D checkpoint (D040) — only after final Gate C acceptance.
 
 ```bash
 PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --mode fully_aided --policy checkpoint --checkpoint <FROZEN_PRIMARY_30D_CKPT> \
-  --admissibility-rule v0.6 \
+  --admissibility-rule v0.6 --no-drift-rule equivalence \
   --batch-size 10 --outdir artifacts/verification/mc
-# D039 conditional: add --no-drift-rule equivalence ONLY if separately approved before data.
+# Active rules: v0.6 diagnostic gate + D039 equivalence; original v0.5 no-drift result still reported.
 ```
 
 Review `artifacts/verification/mc/fully_aided_sim_summary.json`:
@@ -156,9 +151,8 @@ acceptance record (the runner enforces this with `--confirm-aided-gate`):
 ```bash
 PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --mode outage --policy checkpoint --checkpoint <FROZEN_PRIMARY_30D_CKPT> \
-  --admissibility-rule v0.6 --confirm-aided-gate \
+  --admissibility-rule v0.6 --no-drift-rule equivalence --confirm-aided-gate \
   --batch-size 10 --outdir artifacts/verification/mc
-# D039 conditional: add --no-drift-rule equivalence only if separately approved before data.
 ```
 
 Then generate diagnostics and plots:
@@ -189,9 +183,11 @@ and D038/D032 limitations must be prominent. No gate-qualified real-pilot outage
 A). D037 B exploratory outage only if Gate C + critic approval, the learned real tracking-only
 fully-aided gate passes, and `--confirm-full-aided-pass --confirm-exploratory-approval` are given;
 run it in a clearly labelled exploratory outdir and keep it out of the primary claim. D032/D031 R
-and frozen checkpoint only; no tuning. **S1/S2 conventional-only sensitivities are scheduled
-separately above** (separate outdirs/labels; learned 9×6 unchanged and not run; S3 omitted per
-D044).
+and frozen 30-D checkpoint only; no tuning. D037-B conditional lead approval is recorded in
+`verification/protocol_approvals/D037B_exploratory_approval.json`; it remains gated on final Gate C
+acceptance after the critic activation re-audit and on the learned real tracking-only fully-aided
+gate, and has not been run. **S1/S2 conventional-only sensitivities are scheduled separately**
+(separate outdirs/labels; learned 9×6 unchanged and not run; S3 omitted per D044).
 
 ## 4b. 31-D ablation/sensitivity — reported only; NO separate 50-pair run (D040)
 
@@ -218,4 +214,7 @@ sensitivity does not change primary claims.
     result; no covariance validation.
   - D039 original vs equivalence no-drift results if approved (and original result always).
   - D037 B exploratory label if run.
-- Submit to orchestrator/critic; no Gate V claim before Gate C, v0.6 acceptance and frozen inputs.
+- Submit to orchestrator/critic; no Gate V claim before final Gate C acceptance (after critic
+  activation re-audit), active v0.6/D039 records and frozen inputs. Record the activation ordering
+  event/safeguards and the temporary-gate_c status in the final report; final Gate C acceptance is
+  the separate orchestrator closure record, not the temporary flag.

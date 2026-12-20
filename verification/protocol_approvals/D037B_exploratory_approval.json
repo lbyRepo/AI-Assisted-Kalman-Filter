@@ -1,0 +1,21 @@
+{
+  "decision": "D037-B exploratory real-pilot outage \u2014 conditionally approved (lead, 2026-12-21)",
+  "approved_by": "lead",
+  "approval_date": "2026-12-21",
+  "status": "conditional; not yet run",
+  "conditions": [
+    "Gate C accepted (after critic activation re-audit of the activated v0.6/D039 state).",
+    "Frozen D032 baseline, D031 measurement stream/R, and frozen primary 30-D checkpoint (SHA-256 611d1e98\u2026).",
+    "Learned filter must first pass its real tracking-only fully-aided thresholds on the qualified five sequences; conventional consistency failure does not waive this.",
+    "Pre-declared sequence/window/outage selection frozen before the run (qualified five; 300 s from moving start; 60 s artificial outage [t_start+120, t_start+180); D031 R; same init; no tuning).",
+    "Runner attestations --confirm-full-aided-pass and --confirm-exploratory-approval; no gate-qualified real-pilot outage; explicitly exploratory, non-primary, correlated-reference/pilot-scale caveats; no covariance-validation claim; no retuning.",
+    "No final 50-pair/real-pilot outage runs before Gate C acceptance."
+  ],
+  "label": "EXPLORATORY \u2014 NOT GATE-QUALIFIED (D037 B); correlated OEM7 reference; pilot-scale learned model; not part of the primary claim",
+  "references": [
+    "docs/decisions.md D037",
+    "docs/critic_report.md",
+    "verification/reports/final_run_plan.md",
+    "verification/protocol_approvals/V06_protocol_acceptance.json"
+  ]
+}

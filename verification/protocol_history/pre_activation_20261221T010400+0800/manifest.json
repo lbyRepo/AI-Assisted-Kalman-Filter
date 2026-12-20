@@ -1,0 +1,39 @@
+{
+  "created_local": "2026-12-21T01:04:00+08:00",
+  "purpose": "pre-activation snapshot (protocol/test/approval state only; no verification data or results)",
+  "git": {
+    "commit": "f845749f713788956c969ea2ff9f46bf112962c2",
+    "dirty": true,
+    "status_lines": [
+      "M verification/scripts/activate_protocol.py",
+      " M verification/tests/test_activation_protocol.py",
+      "?? verification/protocol_approvals/D037B_exploratory_approval.json",
+      "?? verification/protocol_approvals/D039_no_drift_equivalence_approval.json",
+      "?? verification/protocol_approvals/V06_protocol_acceptance.json",
+      "?? verification/protocol_history/activation_attempt_20261221T010222/",
+      "?? verification/protocol_history/pre_activation_20261221T010222+0800/"
+    ]
+  },
+  "target_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "v05_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+  "d039_archive_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+  "files": {
+    "verification/protocol.md": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+    "verification/scripts/protocol_constants.py": "4f57dee9b6c7f93997dc2971a420ba11e181cfdd4be18e64ecf9ed872567bcce",
+    "verification/protocol_history/protocol_v0.5.md": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+    "verification/protocol_drafts/V06_critic_review_1c4f8064.md": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+    "verification/protocol_drafts/protocol_v0.6_draft.md": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+    "verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+    "verification/scripts/approval_guard.py": "98ca7ee4bb50f8f7e3410531203db842ee147086ba9dd1cb749d2f6f2b6f11bd",
+    "verification/tests/test_protocol.py": "60d1e8b7e427218231794388a3193d4efded136f5e0c8366971e11c39fe07b17",
+    "verification/tests/test_d039_approval.py": "75783babaa400b7365746e629164a2b8db282ee1eabe87b677c267593225e12e",
+    "verification/tests/test_d040_primary_model.py": "751acf30e52a6c75387a3fad74a60da416aeda6eb67d2088cf52d15ecb11876e",
+    "verification/tests/test_runner_guards.py": "e3599cea918e0fd2199ecbce6800307ca9b5dc021ca51f28e2a8cd770307d204"
+  },
+  "approval_records": {
+    "verification/protocol_approvals/V06_protocol_acceptance.json": "2a92858a70afa98ff0ef7fae34ae18bc5ef2da7608b84d5a2b92909ba434f166",
+    "verification/protocol_approvals/V06_protocol_acceptance.template.json": "539e3c76f79fbeb601b907e4a9526ff7ebb87bc853c221a0c08481b3dd0c9117",
+    "verification/protocol_approvals/D039_no_drift_equivalence_approval.json": "671960efc42bf65bb0dc8d9b29b12faeb210bd469cd3d9d1c05a1d0850b3d6ec",
+    "verification/protocol_approvals/README.md": "45f2e748aa8e318235e39499401001e589467a744de14aa6f6baf24e1e10cbe5"
+  }
+}

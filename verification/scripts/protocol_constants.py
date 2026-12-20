@@ -109,9 +109,10 @@ REAL_RULES = {
 }
 LEVER_ARM_BODY_FRD = (0.0, -0.07, -0.365)
 CONVENTIONAL_BASELINE_SHA256 = "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb"
-PROTOCOL_VERSION = "v0.5"
+PROTOCOL_VERSION = "v0.6"
 PROTOCOL_V04_SHA256 = "ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a"
 PROTOCOL_V05_SHA256 = "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8"
+PROTOCOL_V06_SHA256 = "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c"
 PROTOCOL_DRAFT_VERSION = "v0.6"
 PROTOCOL_DRAFT_PATH = ROOT / "verification" / "protocol_drafts" / "protocol_v0.6_draft.md"
 # D031/M-3 real-pilot sensitivities (S3 omitted per lead-approved D044).
@@ -129,7 +130,7 @@ D038_STATUS = "D038 failed/closed at pre-registered tuning (no validation); D032
 D038_RESULT_SHA256 = "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab"
 # D039: must be set True only after critic/lead approval of the v0.6 equivalence amendment
 # (before the formal 50-pair data); the runner guards --no-drift-rule equivalence on this.
-D039_NO_DRIFT_EQUIVALENCE_APPROVED = False
+D039_NO_DRIFT_EQUIVALENCE_APPROVED = True
 # Exact v0.6 draft reviewed by lead/orchestrator for the D039 no-drift equivalence amendment.
 # Archived separately so later D038 merges cannot lose the reviewed version.
 D039_REVIEWED_DRAFT_SHA256 = "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46"
@@ -138,7 +139,7 @@ D039_APPROVAL_PATH = ROOT / "verification" / "protocol_approvals" / "D039_no_dri
 D039_APPROVAL_TEMPLATE_PATH = ROOT / "verification" / "protocol_approvals" / "D039_no_drift_equivalence_approval.template.json"
 # v0.6 acceptance guard (includes D038 fallback diagnostic-gate amendment).  Must remain False
 # until critic review/Gate C and lead acceptance of v0.6; live protocol remains v0.5 until then.
-V06_PROTOCOL_APPROVED = False
+V06_PROTOCOL_APPROVED = True
 V06_REVIEWED_DRAFT_SHA256 = "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c"
 V06_REVIEWED_DRAFT_PATH = ROOT / "verification" / "protocol_drafts" / "V06_critic_review_1c4f8064.md"
 V06_APPROVAL_PATH = ROOT / "verification" / "protocol_approvals" / "V06_protocol_acceptance.json"

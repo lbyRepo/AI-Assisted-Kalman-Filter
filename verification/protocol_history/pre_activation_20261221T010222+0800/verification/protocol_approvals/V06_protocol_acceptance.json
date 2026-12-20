@@ -1,0 +1,23 @@
+{
+  "amendment": "v0.6 protocol acceptance (includes D038 fallback diagnostic-gate amendment; D039 \u00a74.12 remains separate/inactive)",
+  "approved": true,
+  "critic_approved": true,
+  "lead_approved": true,
+  "gate_c_accepted": true,
+  "critic": "critic",
+  "lead": "lead",
+  "approval_date": "2026-12-21",
+  "protocol_version": "v0.6",
+  "protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "reviewed_draft_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "diagnostic_gate_section": "4.13",
+  "notes": "v0.6 accepted by lead on 2026-12-21 at frozen target SHA-256 1c4f8064\u2026 with no text changes; target/live are byte-identical and the target is not edited. Gate C was recommended for ACCEPT by the critic report (docs/critic_report.md SHA-256 591bdb55\u2026; commit 64643f6), and lead approved v0.6 acceptance and activation on 2026-12-21. gate_c_accepted=true records that recommendation/approval; final Gate C closure still follows the critic activation re-audit of the activated state \u2014 activation does not bypass or replace that re-audit. Original NEES failure/D038 evidence remains prominent; NIS/NEES are mandatory conventional-only per-window diagnostics (original NEES failure/thresholds preserved; no baseline covariance-consistency claim); M-2 two-step gate guard applies; D032 final, D040 30-D primary, D037 A/B, D039 active per its own approval record, S3 omitted per D044. No verification seeds/data/results consumed or modified; no final 50-pair/real-pilot runs before Gate C acceptance after the critic activation re-audit. Historical status via D041/activation metadata.",
+  "d031_sensitivities": [
+    "s1_diag_r",
+    "s2_pos_only"
+  ],
+  "s3_omission": "S3 quality-screened GNSS sensitivity omitted per lead-approved D044; raw GNSS remains primary; S1 diagonal-R and S2 conventional-only position-only/velocity-inflated are implemented and scheduled for Gate V",
+  "gate_a_certification": "docs/reports/gate_a_certification.md",
+  "critic_report": "docs/critic_report.md",
+  "critic_report_sha256": "591bdb555c8ee4cdeab2ad33a1b290e3aef4116deedaa701bc78959ad3716c7f"
+}

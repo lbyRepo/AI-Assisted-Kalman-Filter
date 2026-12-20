@@ -1,11 +1,17 @@
 # Protocol approval records
 
 This directory holds formal approval records for protocol amendments that gate final verification
-runs. **No D039 or v0.6 approval record exists yet.** The default gate remains the accepted v0.5
-protocol (stronger fully-aided NIS/NEES gate and v0.5 no-drift criterion). **Gate A is certified
-(2026-12-21; 30-D primary); the v0.6 acceptance target is frozen at
-`V06_critic_review_1c4f8064.md` (D041) and is under Gate C/critic review; live protocol remains
-v0.5. Approval metadata will reference `docs/reports/gate_a_certification.md`.**
+runs. **v0.6 and D039 were cleanly activated on 2026-12-21T01:04:00+08:00** (see
+`ACTIVATION_RECORD.json` and `../protocol_history/activation_clean_20261221T010400/`):
+V06_protocol_acceptance.json, D039_no_drift_equivalence_approval.json, D037B_exploratory_approval.json
+and ACTIVATION_RECORD.json are authoritative. `gate_c_accepted=true` in the V06 record is a
+**TEMPORARY activation-authorization value** only; final Gate C acceptance remains contingent on the
+critic's activation re-audit and separate orchestrator closure; the flag alone must not be cited as
+Gate C acceptance. Gate A certified (30-D primary). Frozen target `1c4f8064…` never edited; live is
+byte-identical. First activation attempt/rollback preserved in
+`../protocol_history/activation_attempt_20261221T010222/`; ordering evidence in
+`../reports/gate_c_ordering_event_evidence.md`. No final 50-pair/real-pilot runs before Gate C
+acceptance; D037-B conditional approval not yet run; S3 omitted per D044.
 
 ## D039 no-drift equivalence amendment (v0.6 §4.12)
 

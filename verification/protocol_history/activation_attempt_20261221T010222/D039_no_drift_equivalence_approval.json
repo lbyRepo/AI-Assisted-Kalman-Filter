@@ -1,0 +1,14 @@
+{
+  "amendment": "D039 no-drift equivalence rule (v0.6 \u00a74.12)",
+  "approved": true,
+  "critic_approved": true,
+  "lead_approved": true,
+  "critic": "critic",
+  "lead": "lead",
+  "approval_date": "2026-12-21",
+  "protocol_version": "v0.6",
+  "protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+  "no_drift_section": "4.12",
+  "notes": "D039 \u00a74.12 equivalence rule approved by lead for pre-data activation exactly as reviewed (reviewed archive D039_v0.6draft_reviewed_ae26d1df.md, SHA-256 ae26d1df\u2026): N/E axes; per-run OLS over [60,300) s; equal-weight mean of 50 slopes; trial-level seed 20261220 and trajectory-clustered seed 20261221 95% CIs; |mean slope| <= 0.002 m/s and both 95% CIs entirely within \u00b10.002 m/s; TOST alpha=0.025 one-sided; D-axis descriptive only; frozen e=true\u2212estimate convention; original v0.5 CI/magnitude result always reported; no post-hoc activation; target/reviewed hashes recorded; no verification seed/data/result consumed. Activated with v0.6 on 2026-12-21; Gate C activation re-audit and acceptance follow; no final 50-pair runs before Gate C acceptance."
+}

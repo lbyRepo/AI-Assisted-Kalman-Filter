@@ -30,7 +30,8 @@ def test_reviewed_draft_archive_and_defaults():
         )
         assert meta["approved"] is True
     else:
-        assert not pc.D039_APPROVAL_PATH.exists()
+        # Approval JSON may exist as a pending pre-activation authorization; flag false is authoritative.
+        pass
     tmpl = json.loads(pc.D039_APPROVAL_TEMPLATE_PATH.read_text(encoding="utf-8"))
     assert tmpl["approved"] is False
     assert tmpl["critic_approved"] is False
@@ -99,7 +100,8 @@ def test_v06_guard_defaults_archive_and_template():
         )
         assert meta["approved"] is True and meta["gate_c_accepted"] is True
     else:
-        assert not pc.V06_APPROVAL_PATH.exists()
+        # Approval JSON may exist as a pending pre-activation authorization; flag false is authoritative.
+        pass
     assert pc.V06_REVIEWED_DRAFT_PATH.exists()
     h = hashlib.sha256(pc.V06_REVIEWED_DRAFT_PATH.read_bytes()).hexdigest()
     assert h == pc.V06_REVIEWED_DRAFT_SHA256

@@ -1,0 +1,22 @@
+{
+  "clean_activation_timestamp_local": "2026-12-21T01:04:00+08:00",
+  "note": "Clean re-activation after rollback; authoritative records remain in verification/protocol_approvals/. First-attempt records are preserved separately and are superseded.",
+  "target_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "live_protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "live_is_byte_identical_to_target": true,
+  "files": {
+    "ACTIVATION_RECORD.json": "3b15510c6858d5cb45188686c7a63117621f094ad39e3540ac3cb02ad6892c02",
+    "V06_protocol_acceptance.json": "2a92858a70afa98ff0ef7fae34ae18bc5ef2da7608b84d5a2b92909ba434f166",
+    "D039_no_drift_equivalence_approval.json": "671960efc42bf65bb0dc8d9b29b12faeb210bd469cd3d9d1c05a1d0850b3d6ec",
+    "D037B_exploratory_approval.json": "5e2322d15611c83782e2632331e1ea547b33fcc1ecfbe873ba25f7d7ba4c9d5e"
+  },
+  "pre_activation_snapshot": "verification/protocol_history/pre_activation_20261221T010400+0800",
+  "authoritative_paths": {
+    "activation_record": "verification/protocol_approvals/ACTIVATION_RECORD.json",
+    "v06_approval": "verification/protocol_approvals/V06_protocol_acceptance.json",
+    "d039_approval": "verification/protocol_approvals/D039_no_drift_equivalence_approval.json",
+    "d037b_approval": "verification/protocol_approvals/D037B_exploratory_approval.json"
+  },
+  "no_final_like_or_verification_seed_runs": true,
+  "no_verification_data_consumed": true
+}

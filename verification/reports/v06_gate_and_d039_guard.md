@@ -1,19 +1,27 @@
 # v0.6 diagnostic-gate and D039 approval guards — implementation note for critic review
 
-Date: 2026-12-21. Owner: verification-engineer. Status: **both amendments inactive**; live accepted
-protocol is v0.5 (SHA-256 `66a56262…`); **Gate A certified 2026-12-21; Gate C active; v0.6 target
-frozen (D041); no final 50-pair/DNN runs.**
+Date: 2026-12-21. Owner: verification-engineer. Status: **v0.6 and D039 are ACTIVE** after clean
+activation 2026-12-21T01:04:00+08:00 (live byte-identical target SHA `1c4f8064…`; flags true;
+approval/activation records present); **Gate A certified; Gate C active — final Gate C acceptance
+PENDING critic activation re-audit + orchestrator closure; no final 50-pair/DNN runs.** See
+`gate_c_ordering_event_evidence.md` for the transparent first-attempt/rollback/clean-activation
+ordering event and temporary-gate_c safeguards.
 
-## Current defaults
+## Current state (activated cleanly 2026-12-21T01:04:00+08:00)
 
-- `protocol_constants.PROTOCOL_VERSION = "v0.5"`; live `verification/protocol.md` is the accepted
-  v0.5 (SHA-256 `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`).
-- `V06_PROTOCOL_APPROVED = False`; `D039_NO_DRIFT_EQUIVALENCE_APPROVED = False`.
-- No approval records exist in `verification/protocol_approvals/` (templates only).
-- Runner defaults: `--admissibility-rule v0.5 --no-drift-rule v0.5`. The current v0.5 outage gate
-  requires both filters' tracking/no-divergence/no-drift gates **and** the conventional NIS/NEES
-  consistency pass; under D032 this would fail (D032 is final; D038 failed), so no final outage
-  run is possible under v0.5 without accepting v0.6 (or explicitly accepting a different rule).
+- `protocol_constants.PROTOCOL_VERSION = "v0.6"`; live `verification/protocol.md` is byte-identical
+  to frozen target `V06_critic_review_1c4f8064.md` (SHA-256 `1c4f8064…`).
+- `V06_PROTOCOL_APPROVED = True`; `D039_NO_DRIFT_EQUIVALENCE_APPROVED = True`; approval records
+  `V06_protocol_acceptance.json`, `D039_no_drift_equivalence_approval.json`, activation record
+  `ACTIVATION_RECORD.json`, conditional D037-B record, and pre-activation snapshots are present.
+- `gate_c_accepted=true` is a **TEMPORARY activation-authorization value** only; final Gate C
+  acceptance remains contingent on the critic's activation re-audit and separate orchestrator
+  closure; the flag alone must not be cited as Gate C acceptance. No final-like/verification-seed
+  runs occurred between activation and final closure.
+- Runner use after Gate C acceptance: `--admissibility-rule v0.6 --no-drift-rule equivalence` on
+  both fully-aided and outage runs (two-step plan; final-like `--mode both` refused). v0.5 default
+  still available for non-final/dev guards; v0.6 no longer requires conventional consistency to
+  pass for outage (mandatory diagnostics reported; original stronger-gate result reported).
 
 ## Archived reviewed drafts
 
@@ -89,7 +97,7 @@ The gate summary records the same fields plus `conventional_consistency` (origin
   `refusing --admissibility-rule v0.6: v0.6 protocol approval flag is not set ...`.
 - `--no-drift-rule equivalence` currently exits with
   `refusing --no-drift-rule equivalence: D039 equivalence flag is not set ...`.
-- Tests (`verification/tests`, 66 passed): `test_d039_approval.py` covers archive/defaults, D039
+- Tests (`verification/tests`, 68 collected; activated 67 passed + 1 state-aware skip): `test_d039_approval.py` covers archive/defaults, D039
   and v0.6 guard accept/reject cases, missing approval/Gate C/hash mismatches, and runner
   refusals; `test_d040_primary_model.py` covers D040 hashes/frozen primary/no-31-D-50-pair and
   the runner refusal; `test_no_drift.py` covers original/equivalence and D-axis diagnostic;

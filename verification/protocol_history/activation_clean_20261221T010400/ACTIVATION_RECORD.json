@@ -1,0 +1,73 @@
+{
+  "created_local": "2026-12-21T01:04:00+08:00",
+  "status": "activated",
+  "mode": "frozen target byte-identical; approval records/activation record/run metadata authoritative (D041)",
+  "frozen_target": "verification/protocol_drafts/V06_critic_review_1c4f8064.md",
+  "frozen_target_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "accepted_live_protocol": "verification/protocol.md",
+  "accepted_live_protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "live_is_byte_identical_to_frozen_target": true,
+  "v06_approval": {
+    "path": "verification/protocol_approvals/V06_protocol_acceptance.json",
+    "sha256": "2a92858a70afa98ff0ef7fae34ae18bc5ef2da7608b84d5a2b92909ba434f166",
+    "record": {
+      "amendment": "v0.6 protocol acceptance (includes D038 fallback diagnostic-gate amendment; D039 \u00a74.12 remains separate/inactive)",
+      "approved": true,
+      "critic_approved": true,
+      "lead_approved": true,
+      "gate_c_accepted": true,
+      "critic": "critic",
+      "lead": "lead",
+      "approval_date": "2026-12-21",
+      "protocol_version": "v0.6",
+      "protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+      "reviewed_draft_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+      "diagnostic_gate_section": "4.13",
+      "notes": "`gate_c_accepted=true` is a TEMPORARY activation-authorization value, for a Gate C whose critic report (SHA 591bdb55\u2026) recommends acceptance and whose lead approval of v0.6/D039 is recorded; final Gate C acceptance remains contingent on the critic's activation re-audit; no final-like or verification-seed runs occurred between activation and final closure; the flag alone must not be cited as Gate C acceptance. v0.6 accepted by lead on 2026-12-21 at frozen target SHA-256 1c4f8064\u2026 with no text changes; target/live are byte-identical and the target is never edited. Critic report docs/critic_report.md SHA-256 591bdb55\u2026 (commit 64643f6) recommends ACCEPT; lead approved v0.6 acceptance and activation on 2026-12-21. Original NEES failure/D038 evidence remains prominent; NIS/NEES are mandatory conventional-only per-window diagnostics (original NEES failure/thresholds preserved; no baseline covariance-consistency claim); M-2 two-step gate guard applies; D032 final, D040 30-D primary, D037 A/B, D039 active per its own approval record, S3 omitted per D044. No verification seeds/data/results consumed or modified; no final 50-pair/real-pilot runs before Gate C acceptance after the critic activation re-audit. Historical status via D041/activation metadata; final Gate C acceptance is recorded separately by the orchestrator citing report SHA + activation re-audit closure.",
+      "d031_sensitivities": [
+        "s1_diag_r",
+        "s2_pos_only"
+      ],
+      "s3_omission": "S3 quality-screened GNSS sensitivity omitted per lead-approved D044; raw GNSS remains primary; S1 diagonal-R and S2 conventional-only position-only/velocity-inflated are implemented and scheduled for Gate V",
+      "gate_a_certification": "docs/reports/gate_a_certification.md",
+      "critic_report": "docs/critic_report.md",
+      "critic_report_sha256": "591bdb555c8ee4cdeab2ad33a1b290e3aef4116deedaa701bc78959ad3716c7f",
+      "gate_c_accepted_is_temporary_activation_authorization": true,
+      "gate_c_final_acceptance_contingent_on_critic_activation_reaudit": true,
+      "no_final_like_or_verification_seed_runs_between_activation_and_final_closure": true,
+      "gate_c_flag_alone_not_final_acceptance": true
+    }
+  },
+  "d039_active": true,
+  "d039_approval": {
+    "path": "verification/protocol_approvals/D039_no_drift_equivalence_approval.json",
+    "sha256": "671960efc42bf65bb0dc8d9b29b12faeb210bd469cd3d9d1c05a1d0850b3d6ec",
+    "record": {
+      "amendment": "D039 no-drift equivalence rule (v0.6 \u00a74.12)",
+      "approved": true,
+      "critic_approved": true,
+      "lead_approved": true,
+      "critic": "critic",
+      "lead": "lead",
+      "approval_date": "2026-12-21",
+      "protocol_version": "v0.6",
+      "protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+      "reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+      "no_drift_section": "4.12",
+      "notes": "D039 \u00a74.12 equivalence rule approved by lead for pre-data activation exactly as reviewed (reviewed archive D039_v0.6draft_reviewed_ae26d1df.md, SHA-256 ae26d1df\u2026): N/E axes; per-run OLS over [60,300) s; equal-weight mean of 50 slopes; trial-level seed 20261220 and trajectory-clustered seed 20261221 95% CIs; |mean slope| <= 0.002 m/s and both 95% CIs entirely within \u00b10.002 m/s; TOST alpha=0.025 one-sided; D-axis descriptive only; frozen e=true\u2212estimate convention; original v0.5 CI/magnitude result always reported; no post-hoc activation; target/reviewed hashes recorded; no verification seed/data/result consumed. Temporary-gate_c activation-authorization safeguard applies: final Gate C acceptance remains contingent on the critic's activation re-audit; no final-like or verification-seed runs occurred between activation and final closure; the gate_c_accepted flag alone must not be cited as Gate C acceptance. Activated with v0.6 on 2026-12-21; no final 50-pair runs before Gate C acceptance after activation re-audit."
+    }
+  },
+  "gate_a_certification": "docs/reports/gate_a_certification.md",
+  "gate_c_acceptance_status": {
+    "status": "TEMPORARY activation-authorization only; final Gate C acceptance PENDING critic activation re-audit and separate orchestrator closure",
+    "gate_c_accepted_flag_in_v06_approval": true,
+    "critic_report": "docs/critic_report.md",
+    "critic_report_sha256": "591bdb555c8ee4cdeab2ad33a1b290e3aef4116deedaa701bc78959ad3716c7f",
+    "substance": "`gate_c_accepted=true` is a TEMPORARY activation-authorization value, for a Gate C whose critic report (SHA 591bdb55\u2026) recommends acceptance and whose lead approval of v0.6/D039 is recorded; final Gate C acceptance remains contingent on the critic's activation re-audit; no final-like or verification-seed runs occurred between activation and final closure; the flag alone must not be cited as Gate C acceptance.",
+    "flag_alone_not_final_acceptance": true,
+    "no_final_like_or_verification_seed_runs_between_activation_and_final_closure": true,
+    "final_gate_c_acceptance_recorded_separately_by_orchestrator": true
+  },
+  "pre_activation_snapshot": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/verification/protocol_history/pre_activation_20261221T010400+0800",
+  "note": "No verification seeds, real-pilot or verification result data consumed. Final 50-pair/real-pilot runs still require Gate C acceptance and the approved run workflow."
+}

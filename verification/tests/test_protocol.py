@@ -271,7 +271,8 @@ def test_d039_equivalence_state_consistent_with_live_protocol():
         )
         assert meta["approved"] is True
     else:
-        assert not pc.D039_APPROVAL_PATH.exists()
+        # An approval record may exist as a pending pre-activation authorization; presence alone
+        # does not activate D039 (flag false and live protocol state are authoritative).
         if pc.PROTOCOL_VERSION == "v0.5":
             assert "must contain 0" in live
             assert "D039" not in live

@@ -1,0 +1,17 @@
+{
+  "first_activation_timestamp_local": "2026-12-21T01:02:22+08:00",
+  "rolled_back_local": "2026-12-21T01:03:15+08:00",
+  "reason": "Lead HOLD requiring explicit temporary gate_c_accepted safeguards arrived just after first activation completed from prior ACTIVATE NOW instruction; rolled back to incorporate safeguards and re-activated cleanly.",
+  "first_activation_live_protocol_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "target_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "target_never_edited": true,
+  "no_final_like_or_verification_seed_runs": true,
+  "files": {
+    "activation_record": "29b18874729b7bacafde5392afe2fda922c5e671ecadc3a9d39ba15a687de50f",
+    "v06_approval": "dcd171722bd6264e266ccaf0cef6dbd1186f712310165aa11cf48f19e28190fe",
+    "d039_approval": "b5b4e78704f382e8eca55b7dc5f3410e06de0667e9c731e79ce88597152470c3",
+    "first_pre_activation_snapshot": "dir",
+    "target": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c"
+  },
+  "note": "First-attempt approval records/activation record lack the later temporary-gate_c safeguard wording; they are superseded by the clean re-activation. No verification data/results were read or written by activation."
+}

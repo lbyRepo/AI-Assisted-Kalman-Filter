@@ -1,0 +1,31 @@
+{
+  "rollback_timestamp_local": "2026-12-21T01:03:15+08:00",
+  "state_observed_after_rollback": {
+    "live_protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+    "protocol_version": "v0.5",
+    "v06_approval_flag": false,
+    "d039_approval_flag": false,
+    "active_v06_approval_record": false,
+    "active_d039_approval_record": false,
+    "activation_record_present": false,
+    "target_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+    "target_edited": false
+  },
+  "actions": [
+    "first-attempt ACTIVATION_RECORD.json and approval records copied to verification/protocol_history/activation_attempt_20261221T010222/",
+    "live protocol restored from verification/protocol_history/protocol_v0.5.md (hash 66a56262\u2026)",
+    "protocol_constants.py restored from pre_activation_20261221T010222+0800/verification/scripts/protocol_constants.py (v0.5, flags false)",
+    "active V06/D039 approval JSONs removed (preserved in first-attempt archive); D037B conditional approval record retained",
+    "no final-like/verification-seed runs occurred during first-activation/rollback interval"
+  ],
+  "evidence_paths": [
+    "verification/protocol_history/activation_attempt_20261221T010222/first_activation_evidence.json",
+    "verification/protocol_history/activation_attempt_20261221T010222/README.md",
+    "verification/protocol_history/activation_attempt_20261221T010222/ACTIVATION_RECORD.json",
+    "verification/protocol_history/activation_attempt_20261221T010222/V06_protocol_acceptance.json",
+    "verification/protocol_history/activation_attempt_20261221T010222/D039_no_drift_equivalence_approval.json",
+    "verification/protocol_history/pre_activation_20261221T010222+0800"
+  ],
+  "first_pre_activation_snapshot": "verification/protocol_history/pre_activation_20261221T010222+0800",
+  "clean_attempt_started_local": "2026-12-21T01:04:00+08:00"
+}
