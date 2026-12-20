@@ -127,6 +127,14 @@ critical findings.
   verify data-only alignment was used throughout and reference PVA was not substituted to make
   mid-trajectory windows work. Verify the verification report explicitly reports the
   training/verification distribution mismatch instead of treating the pilot as representative.
+- D036: audit the real-pilot consistency limitation. Verify the zero-policy early smoke is
+  labelled not-Gate-V, its numbers/failed consistency check are preserved in protocol history,
+  no frozen R/Q/baseline/threshold was retuned after seeing real data, fully-aided reporting is
+  split into tracking/no-drift vs covariance consistency, and a tracking pass is not presented
+  as a consistent-filter pass. Verify the real pilot is described as a limited correlated-
+  reference integration check (no real-data covariance-validation claim), the likely causes were
+  investigated without tuning, and any real-pilot outage analysis is clearly labelled partial/
+  exploratory and not gate-qualified.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.

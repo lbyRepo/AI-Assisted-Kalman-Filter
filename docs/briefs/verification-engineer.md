@@ -116,6 +116,15 @@ the Gate N addendum. Data-only work continues meanwhile.
    on 60 s t=0-start windows; verification uses 300 s trajectories, 60 s outages at 120-180 s,
    and different initialization histories), state the out-of-distribution risks and
    interpretation limits, and do not silently treat the pilot as representative.
+   D036 (lead): split fully-aided reporting into tracking/no-divergence/no-drift vs covariance
+   consistency (NIS/NEES). The early zero-policy real-pilot smoke (conventional only) tracking
+   numbers and failed consistency checks are preserved in protocol history, not retuned. Do not
+   claim real-data covariance validation; the real pilot is a limited correlated-reference
+   integration check. Investigate/document likely causes without tuning; route suspected
+   implementation defects to nav-engineer/critic. Any real-pilot outage analysis is at most a
+   clearly labelled partial/exploratory integration check after tracking-only preconditions
+   (both filters), not gate-qualified; Gate V primary simulation may proceed once Gate A/C are
+   complete. No final DNN outage comparisons before Gate C.
 
 ## Metrics/protocol pre-registration
 

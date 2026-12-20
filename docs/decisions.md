@@ -444,3 +444,37 @@ for lead decision. D032 baseline SHA-256
 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` and the baseline decision are
 part of Gate C evidence. Gate A is certified only after the orchestrator independently reruns the
 tests and reviews the pilot checkpoint/report; the lead then creates the critic.
+
+## D036 — Real-pilot consistency limitation and split fully-aided reporting (lead guidance)
+2026-12-20. Status: Accepted (lead).
+A labelled zero-policy smoke on street00 (conventional filter only; no AI checkpoint; not a Gate V
+result) passed the real-pilot tracking thresholds (2D 0.119 m, 3D 0.203 m, velocity 0.043 m/s,
+attitude 0.0325 rad) but failed the pre-registered consistency checks (NIS mean 2.94, expected
+4.5–7.5; 9-D PVA NEES mean 112.8, expected 6.75–11.25; 86% above the χ²₉ 99.9% bound). The lead
+directed:
+- Treat this as a documented real-pilot limitation, **not** permission to retune the frozen
+  R/Q/baseline or alter pre-registered thresholds after seeing real data. Preserve the numbers
+  and the failed consistency check in the protocol history.
+- Split the fully-aided report into (i) tracking/no-divergence/no-drift against the reference and
+  (ii) covariance consistency (NIS/NEES). The simulation primary gate requires the conventional
+  MBKF tracking and consistency checks to pass, and the learned filter to pass
+  tracking/no-divergence/no-drift (no covariance consistency claim; D026). For the real pilot,
+  report both: tracking passed while the pre-registered consistency checks failed. A tracking
+  pass must not be silently reported as a full consistent-filter pass.
+- Do not claim real-data covariance validation. Simulation remains the primary independent
+  fully-aided/consistency evidence; the real pilot is a limited integration check with a
+  correlated reference (five GNSS/INS truth sequences share the OEM7 receiver) and a conservative
+  constant R.
+- Verification investigates and documents likely causes without tuning: shared OEM7
+  receiver/reference correlation, conservative R/within-epoch covariance model, cross-time timing
+  correlation, lever-arm/time alignment, initialization/transient handling, and extraction of the
+  9-D PVA NEES. Suspected implementation defects are routed to nav-engineer and critic, not
+  patched in verification.
+- Gate V can proceed for the primary simulation claim once Gate A/C are complete; the final Gate V
+  report must state the real-pilot consistency failure honestly and label real-data conclusions
+  partial. A real-pilot outage analysis, if run, is only a clearly labelled partial/exploratory
+  integration check after the tracking-only preconditions (both filters) pass; it is not
+  gate-qualified, not covariance validation, and its exact scope/gating is audited by the critic.
+  No final DNN outage comparisons before Gate C (D019/D034).
+The critic must audit D036 explicitly, including the split reporting, no tuning, the preserved
+earlier smoke numbers, the cause investigation, and the partial/exploratory labelling.

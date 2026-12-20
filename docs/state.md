@@ -286,3 +286,19 @@ Verification tests: 22 passed. A batch runner (per-geometry B=10) was cross-chec
 single-trial path on dev seeds (<10,000) with a labelled in-progress pilot snapshot; equivalence
 at machine precision, no performance interpretation. Final equivalence must be repeated with the
 frozen Gate A checkpoint. No final DNN runs yet.
+
+
+## D036 real-pilot consistency early warning (2026-12-20)
+
+A zero-policy smoke on street00 (conventional filter only; no AI checkpoint; not a Gate V result)
+passed real tracking thresholds (2D 0.119 m, 3D 0.203 m, velocity 0.043 m/s, attitude 0.0325 rad)
+but failed pre-registered NIS (2.94 vs 4.5–7.5) and 9-D PVA NEES (112.8 vs 6.75–11.25) checks.
+Lead guidance recorded in D036: documented limitation, no R/Q/baseline/threshold retuning;
+split fully-aided reporting into tracking vs consistency; never call a tracking pass a fully
+consistent pass; no real-data covariance validation claim; simulation remains the primary
+independent consistency evidence; real pilot is a limited integration check with correlated
+reference and conservative R. Verification to investigate likely causes without tuning and route
+suspected implementation defects to nav-engineer/critic. Gate V primary simulation may proceed
+once Gate A/C are complete; real-data conclusions are partial. Any real-pilot outage analysis is
+at most a clearly labelled partial/exploratory integration check after tracking-only preconditions
+(both filters), not gate-qualified; critic audits. No final DNN outage comparisons before Gate C.
