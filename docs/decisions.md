@@ -207,13 +207,17 @@ be labelled as requiring that alignment and the limitation reported. Verificatio
 audits.
 
 ## D024 — Real-data GNSS velocity construction
-2026-12-20. Status: Pending verification.
-i2Nav F9P `.pos` provides no velocity. Options: (a) central/backward differences of GNSS positions
-with an R inflation derived from GNSS accuracy, applied to both filters; (b) position-only update
-mode with documented DNN adaptation (not zero-shot with the 6-D model). Zero-shot with the
-simulation-trained 6-D model requires a 6-D measurement; option (a) is the default if differences
-are numerically sane, with noise/correlation documented and identical for both filters. No use of
-reference velocity. Verification decides and logs; critic audits.
+2026-12-20. Status: Accepted (lead-confirmed conditions).
+i2Nav F9P `.pos` provides no velocity. Both filters must consume exactly the same GNSS-derived
+measurement stream. If velocity is needed, derive it **causally** from GNSS positions only using
+current and earlier (and, if causal backward differencing, no future) epochs; never use reference
+velocity. The derivative is applied to both filters, and its noise/correlation is propagated or
+recorded in R (or an equivalent documented measurement-noise model). A position-only variant is
+only a documented sensitivity and must not silently change the learned filter's 9×6 gain
+interface. If this makes a fair zero-shot DNN comparison on i2Nav impossible, the simulated
+50-trial experiment remains the primary claim and i2Nav is reported as a limited pilot. The
+verification engineer decides and logs the construction; the critic audits. Future-GNSS central
+differences are disallowed for causal inference.
 
 ## D025 — Paper's published tables/equations are reference only
 2026-12-20. Status: Accepted.

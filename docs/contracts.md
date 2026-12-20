@@ -20,8 +20,8 @@ This document turns that plan into testable contracts.
 | orchestrator | `docs/contracts.md`, `docs/state.md`, `docs/decisions.md`, `README.md`, final synthesis; integration review | production code, tests, data, verification results |
 | nav-engineer | `src/dlkf/nav/**`, navigation configs, navigation tests, `docs/nav_api.md`, simulation/CLI for nav smoke runs, mechanism-analysis scripts | `src/dlkf/nn/**`, training code, verification data/scripts, critic reports |
 | ai-engineer | `src/dlkf/nn/**`, training configs, AI tests, `docs/ai_api.md`, checkpoints/logs under `artifacts/` | navigation core, simulator, verification data/scripts, critic reports |
-| critic | `docs/critic_report*.md`, issue list, re-audit notes | production code, tests, data, checkpoints (read-only audit) |
-| verification-engineer | `verification/**`, `data/**` prep scripts/manifests, verification artifacts under `artifacts/verification/**`, `verification reports` | `src/dlkf/**`, simulator, DNN, checkpoints; must not tune the baseline or DNN to pass |
+| critic | `docs/critic_report*.md`, issue list, re-audit notes, `artifacts/critic/**` audit evidence (read-only audit of everything else) | production code, tests, data, checkpoints |
+| verification-engineer | `verification/**`, `data/**` prep scripts/manifests, verification artifacts under `artifacts/verification/**`, verification reports | `src/dlkf/**`, simulator, DNN, checkpoints; must not tune the baseline or DNN to pass |
 
 Only one specialist writes production files at a time. Transfer of write ownership is requested
 through the orchestrator. The critic never edits production code. Verification may not change the
@@ -394,9 +394,15 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
    reacquisition; both filters scored the same way. Report censored cases.
 4. **Real-data pilot** on i2Nav-Robot primary (zero-shot simulation-trained model), and UrbanNav
    secondary if accessible/processing feasible; no pooling IMUs; document position-only GNSS
-   and derived-velocity handling. If real sensor-specific training is done: freeze sequence-level
-   split, AI retrains, critic audits split, verification tests. Report honest limitations;
-   paper-scale real training is not claimed.
+   and derived-velocity handling. Both filters must consume exactly the same GNSS-derived
+   measurement stream. Derived velocity must be causal (no future GNSS epochs) and from GNSS
+   positions only (never reference velocity), with its noise/correlation represented in R or an
+   equivalent documented model; a position-only variant is a documented sensitivity only and
+   must not silently change the learned filter's 9×6 interface. If this makes a fair zero-shot
+   comparison impossible, the simulated 50-trial experiment is the primary claim and i2Nav is a
+   limited pilot. If real sensor-specific training is done: freeze sequence-level split, AI
+   retrains, critic audits split, verification tests. Report honest limitations; paper-scale real
+   training is not claimed.
 5. Exact commands, configs, seeds, metrics, environment, artifact paths, and limitations in the
    verification report (`verification/reports/`). Plots optional but useful.
 
