@@ -426,3 +426,21 @@ verification seed, no 50-run outage result and no DNN result influenced the grid
 optional 0.5×/2× step-bias amplitude sensitivity was not run (not a Gate A blocker). The critic
 must audit the order, seeds, pre-registration, selection, validation and frozen hash as an
 explicit D032 audit item.
+
+## D035 — Pilot training/verification distribution mismatch and interpretation limits
+2026-12-20. Status: Accepted (lead instruction).
+The 60 s training windows and the use of only t=0-start training windows are accepted **only** as
+documented pilot deviations, not as the paper-faithful configuration. The AI Gate A report and
+docs/ai_api.md must state: (i) the exact initialization protocol for training windows versus the
+50-run verification runs, including whether verification states/lengths are out-of-distribution
+for a model trained only on t=0-start 60 s windows; (ii) that data-only alignment
+(`align_gnss_aided`) was used throughout and reference PVA was not substituted to make
+mid-trajectory windows work (record the failed mid-trajectory evidence and why those windows were
+dropped); and (iii) the resulting limits on interpreting the learned-filter outage comparison.
+Verification must explicitly report the training/verification distribution mismatch rather than
+silently treating the pilot as representative. Simulation remains the primary claim but is
+labelled pilot-scale (D034). No 30-D ablation launch yet; AI sends a bounded plan/ETA after Gate A
+for lead decision. D032 baseline SHA-256
+`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` and the baseline decision are
+part of Gate C evidence. Gate A is certified only after the orchestrator independently reruns the
+tests and reviews the pilot checkpoint/report; the lead then creates the critic.

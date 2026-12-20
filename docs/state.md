@@ -256,3 +256,17 @@ the pre-registered base). R×2/R×0.5 were NIS-ineligible; all Q alternatives we
 protection margin or worse. Evidence: `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json`
 and docs/nav_assumptions.md. No verification seed, 50-run outage result or DNN result was used.
 The 0.5×/2× step-bias sensitivity was not run. The critic must audit D032 explicitly.
+
+
+## Gate A / D035 interpretation limits (2026-12-20)
+
+Lead accepted the 60 s windows and t=0-only training starts **only as documented pilot
+deviations**, not paper-faithful. Gate A report/docs/ai_api.md must state the training-window
+initialization protocol vs the 50-run verification initialization, whether verification
+states/lengths are OOD for the t=0-only 60 s training, evidence that data-only alignment was used
+throughout (no reference PVA substitution to make mid-trajectory windows work), and the resulting
+limits on interpreting the learned outage comparison. Verification must explicitly report the
+training/verification distribution mismatch. 30-D ablation not launched; AI to send a bounded plan
+after Gate A. Gate A certification requires an independent orchestrator test rerun and pilot
+checkpoint/report review; then the lead creates the critic. D032 baseline SHA
+`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` and decision are Gate C evidence.
