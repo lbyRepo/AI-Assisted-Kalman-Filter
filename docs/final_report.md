@@ -1,7 +1,7 @@
 # Deep-Learning-Assisted Kalman Filter for GNSS/MEMS IMU Integration — reproduction testbed and verification report
 
-**Status: DRAFT (Gate C and Gate V accepted; Gate M mechanism report delivered and under critic audit). Not a final result.** This report is owned by
-the orchestrator; Gate C/V are accepted and Gate M mechanism evidence is under final critic review. Frozen contracts:
+**Status: RELEASE CANDIDATE — Gate C, Gate V and Gate M accepted (D049/D053/D055); awaiting lead final approval. Not yet FINAL or released.** This report is owned by
+the orchestrator; all gate evidence has been independently audited and accepted, and lead final approval (to be recorded as D056) is the remaining release step. Frozen contracts:
 [`contracts.md`](contracts.md), decisions [`decisions.md`](decisions.md), live state
 [`state.md`](state.md), role map [`../AGENTS.md`](../AGENTS.md).
 
@@ -18,8 +18,9 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
    suite (69 collected: 68 passed + 1 state-aware skip after activation) pass; frame/mechanism/Jacobian finite-difference checks, ideal-replay tests,
    data-only initialization tests, no-policy-call and hidden-freeze tests, deterministic
    training/resume and checkpoint API/parity pass. Both filters pass the pre-registered 50-pair
-   fully-aided admissibility gate under v0.6; Gate V is accepted (D053) and Gate M mechanism
-   evidence complete (critic audit pending). The implementation reproduces the paper's DLKF
+   fully-aided admissibility gate under v0.6; Gate V is accepted (D053) and Gate M is accepted
+   (D055; critic audit `docs/critic_report_gate_m.md` SHA-256 `dcfdc075…`). The implementation
+   reproduces the paper's DLKF
    mechanism, but the trained pilot model does not outperform the conventional baseline (below).
 2. **Does the learned filter help during the 60 s GNSS outage?** **No — it is significantly
    worse in the gate-qualified primary experiment.** Across 50 paired trials on held-out
@@ -214,8 +215,11 @@ and the formal 50-pair fully-aided run passed both for both filters.
   m-14 closed; no Critical/Major); 69 collected (68 passed + 1 state-aware skip); 116 nav+AI
   tests (114 at Gate V + 2 Gate M hook tests).
   Simulation 50-pair fully-aided + outage, consistency windows, plots, real-pilot primary and
-  S1/S2 are complete and audited; D037-B not run; Gate M mechanism report delivered and under
-  critic audit. The first activation/rollback ordering event is documented in section 9.
+  S1/S2 are complete and audited; D037-B not run. **Gate M is ACCEPTED (D055)**: mechanism report
+  `docs/nav_gate_m_mechanism.md` SHA-256 `f8741b11…`, evidence/verdicts/manifest hashes in §8,
+  critic Gate M audit `docs/critic_report_gate_m.md` SHA-256 `dcfdc075…` (no Critical/Major;
+  m-15/m-16 closed; 81/81 manifest files match). The first activation/rollback ordering event is
+  documented in section 9.
 
 ### 5.2 50-paired-trial outage experiment (gate-qualified primary)
 
@@ -293,7 +297,7 @@ Artifacts: `artifacts/verification/real_pilot/` and
 `artifacts/verification/real_pilot_s{1_diag_r,2_pos_only}/`; `run_info_*` files record commands,
 R modes, checkpoints/config hashes and labels.
 
-### 5.4 Mechanism (Gate M; report `docs/nav_gate_m_mechanism.md` SHA-256 `5a81489e…`; critic audit pending)
+### 5.4 Mechanism (Gate M — accepted D055; report `docs/nav_gate_m_mechanism.md` SHA-256 `f8741b11…`; critic audit `docs/critic_report_gate_m.md` SHA-256 `dcfdc075…`)
 
 Gate M is the nav-engineer's read-only mechanism investigation on the frozen Gate V evidence plus
 a diagnostic matrix on the six pre-declared dev/validation pairs (9601–9606/9701–9706; optional
@@ -361,8 +365,10 @@ horizon/outage length, so OOD amplifies an already-present gap rather than creat
    filter.
 7. **Implementation/leakage excluded.** Exact/no-hook reproduction, default-off hook integration
    checks, zero policy calls inside outages, hidden freeze, seed/hash isolation, no truth inputs,
-   and 116 passing tests; independently audited by critic probes. No pipeline, seed, checkpoint or
-   timing defect explains the result.
+   and 116 passing tests; independently audited by the critic Gate M audit
+   (`docs/critic_report_gate_m.md` SHA-256 `dcfdc075…`; raw-NPZ recomputation of aggregates,
+   bias residual, gain staticity and early windows; 81/81 manifest files matched). No pipeline,
+   seed, checkpoint or timing defect explains the result.
 
 **Why the fully-aided learned error is worse:** the deficit is present early and in-distribution
 (early 2D 0.636 vs 0.272 m; after 60 s the learned attitude grows while conventional flattens),
@@ -458,18 +464,19 @@ paper-scale follow-up requires a separate lead-approved, pre-registered protocol
   Gate V report and run_info files (exact commands, seeds, config/checkpoint/approval hashes).
 - Gate C: `docs/critic_report.md`, `docs/critic_report_activation_addendum.md`; Gate V:
   `docs/critic_report_gate_v.md`; `artifacts/critic/**` (independent critic probes/reports).
-- Gate M: `docs/nav_gate_m_mechanism.md` SHA-256 `5a81489e…`,
+- Gate M: mechanism report `docs/nav_gate_m_mechanism.md` SHA-256 `f8741b11…`;
   `artifacts/logs/nav_gate_m/mechanism_evidence.json` SHA-256 `53dab75b…`,
-  `mechanism_verdicts.json` SHA-256 `9c3275ec…`, `final_manifest.json` SHA-256 `88d7ee10…`;
-  plan `docs/nav_gate_m_plan.md`; task-6 addendum v2 `docs/nav_gate_m_task6_protocol_addendum.md`
-  SHA-256 `e82f17c4…`; code scope commit `fae7ccc`; `scripts/nav_gate_m_analyze.py`; critic
-  mechanism/final-claims review (to be cited with Gate M acceptance record). Diagnostic evidence
-  only; primary/real results frozen.
+  `mechanism_verdicts.json` SHA-256 `3fb603e5…`, `final_manifest.json` SHA-256 `f17412e2…`,
+  `run_manifest.json` SHA-256 `3d4c7d3d…`, `m15_erratum.json` SHA-256 `fff28728…`;
+  `scripts/nav_gate_m_analyze.py` SHA-256 `4cbfa8f4…`; code scope commit `fae7ccc`; task-6
+  addendum v2 `docs/nav_gate_m_task6_protocol_addendum.md` SHA-256 `e82f17c4…`; critic Gate M
+  audit `docs/critic_report_gate_m.md` SHA-256 `dcfdc075…`. Diagnostic evidence only; primary/
+  real results frozen.
 - Protocol approvals/activation: `verification/protocol_approvals/**`,
   `verification/protocol_history/**` (first attempt, rollback, clean activation, pre-activation
   snapshots).
-- Gate V report and Gate M mechanism evidence are linked above; final critic claim/limit review
-  and lead final approval are the remaining release steps.
+- All gate reports and evidence are linked above; lead final approval (D056) is the remaining
+  release step.
 
 ## 9. Gate C acceptance and protocol activation (2026-12-21)
 
@@ -488,5 +495,5 @@ protocol is byte-identical to the frozen v0.6 target (`1c4f8064…`); approval/a
 are under `verification/protocol_approvals/`. Gate V was authorized to start under the activated
 v0.6 protocol and D039 equivalence rule after task-4 closure.
 
-**DRAFT END — Gate M mechanism/final-claims critic review and lead final approval are the
-remaining release steps.**
+**RELEASE CANDIDATE END — Gate C, Gate V and Gate M are accepted (D049/D053/D055); lead final
+approval (D056) is the remaining release step before this report is marked FINAL and released.**

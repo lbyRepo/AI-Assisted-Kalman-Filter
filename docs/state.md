@@ -1148,3 +1148,16 @@ outside 60–300 s scoring; "overdetermined"→multi-cause; "due to"→"consiste
 table footnote; add scripts/nav_gate_m_analyze.py; then update pending→audited after nav fixes,
 cite critic Gate M report/D055). No reruns/code/primary changes. Awaiting nav revised hashes,
 critic re-check, then Gate M acceptance (D055), task-6 complete, final report to lead.
+
+
+## GATE M ACCEPTED (2026-12-21, D055); final report RC awaiting lead approval
+
+Lead formally accepted Gate M; critic Gate M audit final docs/critic_report_gate_m.md SHA
+dcfdc075… (m-15/m-16 closed; no Critical/Major; 81/81 manifest files; metadata-only hash
+reconciliation; conclusions unchanged). Accepted nav hashes: mechanism report f8741b11…; evidence
+53dab75b…; verdicts 3fb603e5…; final_manifest f17412e2…; run_manifest 3d4c7d3d…; m15_erratum
+fff28728…; analyze script 4cbfa8f4…; code scope fae7ccc. D055 recorded. Final report RC
+docs/final_report.md SHA e5dab9fc…; status RELEASE CANDIDATE (NOT FINAL); awaiting lead final
+approval (D056). Nav to mark task-6 complete. Critic to verify final report SHA/claims; after lead
+approval mark FINAL, update README/final links, and release. Gate V accepted/frozen; primary
+negative preserved; no retraining/tuning/primary reruns.

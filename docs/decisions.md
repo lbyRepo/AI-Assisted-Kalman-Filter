@@ -976,3 +976,33 @@ runner; exact code-scope hashes; reproduction gate first + no-hook dev replay; h
 same-seed conventional 9601–9606; zero_held in matrix; 120/30 contrast; optional 9004–9008;
 quantifications; artifacts/logs/nav_gate_m/ DIAGNOSTIC + manifest; no verification seeds/primary/
 50-pair/31-D/retraining/tuning; D050 framing; mechanism report for critic audit/final review.
+
+## D055 — Final Gate M acceptance
+2026-12-21. Status: Accepted (lead formal acceptance; task-6 completion to be marked by nav-engineer).
+Gate M is accepted based on the nav-engineer mechanism investigation and the independent critic
+Gate M audit. Accepted evidence hashes: mechanism report `docs/nav_gate_m_mechanism.md` SHA-256
+`f8741b11e14956a29daa5688dadc8537110a27021ac1aeb673adb5106985fa40`; mechanism evidence
+`artifacts/logs/nav_gate_m/mechanism_evidence.json` SHA-256
+`53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449`; verdicts
+`mechanism_verdicts.json` SHA-256 `3fb603e5a1fbd2ae577f2d02218f6620f4411a1b064058b3b4218abc725553d6`;
+`final_manifest.json` SHA-256 `f17412e2bc1745ce495aebf90b5c3f46a4a5c9b2e37af5afe9ef5a6c35bc4d8b`
+(81/81 files match); `run_manifest.json` SHA-256 `3d4c7d3dfa5487ea0fe56a037d335f0dd9f847df08a82cab7c735d0adfe017e2`;
+`m15_erratum.json` SHA-256 `fff287280ad5287208292f10967b59aa7c8ea1dfa869e6706953bc455313ab58`;
+`scripts/nav_gate_m_analyze.py` SHA-256 `4cbfa8f42984d9dc47551220a4f9f215b390e863174c0844b71239c607bc8e2c`;
+code scope commit `fae7ccc` (hook `39adf1c1…`; tests `78fa1401…`); task-6 addendum v2 SHA
+`e82f17c4…`; critic Gate M audit `docs/critic_report_gate_m.md` SHA-256
+`dcfdc0759b1947d3083bdd2c1f2f988b05325eb090e8c2efa664ddcae14fb8ab`. No Critical/Major; m-15
+(metadata reconciliation, verified metadata-only relative to audited `7e058891…`/`dd07e888…`) and
+m-16 report edits closed. The critic report final hash `dcfdc075…` supersedes `ffb836ca…` cited in
+the lead's earlier acceptance message after this metadata-only reconciliation; conclusions and
+D050 framing are unchanged. Mechanism findings: reproduction exact / fully aided within 1.3e-5;
+no implementation/leakage defect; 9-state shell has no bias states and its trained gain/correction
+are effectively static and far below the D029 total bias (residual/true 1.025/1.066 vs
+conventional 0.639/0.804); attitude grows over 300 s; held outage correction is not the primary
+cause (+0.3 m); learned gain helps over K_init but loses to D032; baseline D032 is NEES-deficient
+but still better; OOD amplifies an in-present in-distribution gap. Six-seed matrix is descriptive/
+unpowered; 50-pair Gate V primary remains authoritative; optional 9004–9008 not run. No
+retraining/tuning/architecture swap/31-D/50-pair/primary reruns; D050 framing preserved.
+Final report release candidate `docs/final_report.md` SHA-256
+`e5dab9fc3ad776a850a4b90b49adf79a3f1d20ce607427bf9d5242d1a3bb4d30`; lead final approval (D056)
+pending. Task-6 to be marked completed by nav-engineer.
