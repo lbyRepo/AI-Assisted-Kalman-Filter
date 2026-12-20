@@ -738,3 +738,20 @@ S3 omission (D044) is recorded in D031/decisions/state, protocol_constants, fina
 approval metadata and Gate V report without editing the frozen target; the target's historical
 status lines ("Gate A awaits certification", "Gate C not yet created") are recorded as historical
 in approval metadata per D041. Do not change the target unless a real text error is found.
+
+
+**D042 completion evidence (AI, 2026-12-21).** M-1/m-2/m-8 fixes delivered and committed
+(ae0c53e). Errata archive: `artifacts/logs/ai/errata_M1_estimate_minus_truth/` (originals,
+manifest.json, README, audit_scan, regen_checks, test_run); manifest SHA-256
+980eefc7be7ba9263579d6be7f48ec5761e5a9c0bf3c82be8d543eaaaa3e576e; refreshed
+`final_artifact_hashes.txt` SHA-256
+0eef65260e26df39c45c3db55325eb60b6496187f3aacf0399401262525afb7d (all `shasum -c` OK); 114 tests
+passed in 63.94 s. Corrected scripts/artifacts: analyze_pilot (both pilots), compare_pilots,
+float32_vs_float64_check, burnin_validation summaries; originals archived. Frozen-convention
+slopes: 30-D N +8.717e-5 CI [−1.963e-4, 3.568e-4], E −3.966e-4 CI [−7.700e-4, −7.125e-5]; 31-D
+N +8.812e-5 CI [−1.959e-4, 3.573e-4], E −3.959e-4 CI [−7.696e-4, −6.954e-5]. No
+training/checkpoint/src/frozen-target change. Stale D038-pending wording and D040 config comments
+corrected; run-recorded vs current config hashes documented (c220…/7e6d… vs fe054…/9f66…; YAML
+equal). m-8 audit: compare_pilots has no signed output; float32 vectors corrected;
+checkpoint_learning_diagnostics no signed trajectory error; losses.py sign-invariant internal
+only, unchanged. M-1 closes after critic re-audit.

@@ -669,3 +669,15 @@ equal (verified). Frozen target's run-recorded hashes are accurate; no target ed
 record both run-recorded and current-file hashes (comment-only note) in Gate V run_info/final
 report; checkpoint 611d1e98 remains authoritative. `final_artifact_hashes.txt` has corrected burnin
 and updated doc hashes; AI to refresh after final D038-wording edits; critic to verify.
+
+
+## AI M-1/m-2/m-8 delivered pending critic re-audit (2026-12-21 ~00:56)
+
+AI reports complete (committed ae0c53e): scripts/regenerated summaries/float32 vectors in frozen
+`e=true−estimate` convention; errata archive
+`artifacts/logs/ai/errata_M1_estimate_minus_truth/` (manifest SHA 980eefc7…); refreshed
+`final_artifact_hashes.txt` SHA 0eef6526… (all shasum -c OK); 114 tests passed; no
+training/checkpoint/src/frozen-target change. Corrected slopes 30-D N +8.717e-5/E −3.966e-4,
+31-D N +8.812e-5/E −3.959e-4. Stale D038 wording and D040 config comments fixed; run-recorded vs
+current config hashes documented. m-8 audit complete. Sent to critic for M-1 closure. Verification
+M-2/M-3/m-1/m-5/m-6/activation still finishing; no final runs.
