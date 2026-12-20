@@ -498,3 +498,29 @@ earlier smoke numbers, the cause investigation, and the partial/exploratory labe
 - Record this as a protocol amendment/decision before running (verification protocol amendment
   v0.6, preserving the prior failed consistency numbers in protocol history). Critic audits this
   decision and the exploratory pre-registration before the exploratory run.
+
+## D038 — Gate V admissibility amendment for NEES diagnostics (lead decision)
+2026-12-20. Status: Accepted (lead).
+A dev-seed-only diagnostic (no DNN, no verification seeds, no tuning) showed the frozen D032
+conventional baseline passes NIS but fails NEES over 300 s fully-aided windows (15-D means 41.4,
+62.2, 31.4 vs expected 15; 9-D PVA means 17.2, 28.6, 14.0; NIS 6.34, 7.26, 6.51); the extraction
+reproduces nav-engineer's 120 s evidence. The lead decided:
+- Preserve the original pre-registered NIS/NEES results and the failure. Do NOT retune D032
+  R/Q/P0, do not alter D031, and do not hide the dev-seed evidence.
+- Prepare protocol v0.6 as a pre-registered amendment **before** any final 50-seed or DNN
+  comparison runs. For Gate V admissibility, define the fully-aided gate by
+  tracking/no-divergence/no-secular-drift thresholds for both filters; keep NIS and NEES as
+  mandatory conventional-MBKF diagnostics reported across seeds and window lengths, not as a
+  retroactive pass/fail requirement for the outage comparison. The learned filter has no
+  covariance (D026). The original NEES check/failure stays in the record and final report.
+- Rationale: the conventional 15-state MBKF is the paper's baseline with the known model
+  deficiency (bias random walk absorbing GM/on-off errors); a consistency failure is exactly the
+  kind of limitation the DLKF claims to address. The comparison must not become "only a
+  consistent MBKF may be tested." The primary 50-run outage endpoint is unchanged.
+- Nav-engineer confirms whether any implementation defect contributes; there is no refit of the
+  frozen baseline to make NEES pass. Critic audits this amendment and the mechanism explanation
+  before Gate V. No verification seed or final DNN result was used for this amendment.
+- This supersedes the earlier implication (D036 real-pilot guidance) that the simulation primary
+  gate requires NEES to pass; the conventional NIS/NEES failure remains a reported limitation and
+  part of the scientific interpretation. Simulation remains primary; real-pilot A/B (D037)
+  continues separately.

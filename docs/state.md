@@ -317,3 +317,20 @@ correlated-reference/pilot-scale caveats; it is not primary or Gate V-qualified.
 filter must pass the real tracking-only fully-aided thresholds before any exploratory outage
 comparison; the conventional consistency failure does not waive that. Protocol amendment must be
 recorded before running (v0.6). Simulation 50-pair remains primary.
+
+
+## D038 NEES amendment (lead, 2026-12-20)
+
+The frozen D032 conventional baseline passes NIS but fails 300 s fully-aided NEES on dev seeds
+(15-D means 41.4/62.2/31.4; 9-D PVA 17.2/28.6/14.0; NIS 6.34/7.26/6.51); extraction matches
+nav-engineer's 120 s evidence. Lead decision: preserve the failure and original thresholds; no
+D032/D031 retune; protocol v0.6 pre-registered amendment before final runs defines Gate V
+admissibility by tracking/no-divergence/no-drift for both filters, with NIS/NEES as mandatory
+conventional-MBKF diagnostics reported across seeds/window lengths (not retroactive pass/fail for
+the outage comparison). Rationale: the 15-state MBKF has the known model deficiency the DLKF
+claims to address; do not require a perfectly consistent MBKF to test the learned filter. Original
+NEES check/failure stays in the record/final report. Nav-engineer confirms whether any
+implementation defect contributes (no refit). Critic audits v0.6 and the mechanism explanation.
+Primary 50-run endpoint unchanged; simulation primary; real pilot remains limited/exploratory per
+D037. D032 baseline SHA 62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb remains
+frozen.

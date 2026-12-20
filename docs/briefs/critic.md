@@ -138,6 +138,14 @@ critical findings.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.
+- D038: audit the NEES amendment. Verify the original dev-seed NEES failure and thresholds are
+  preserved (no retune of D032/D031); protocol v0.6 was a pre-registered amendment before any
+  final 50-seed/DNN run; Gate V admissibility uses tracking/no-drift/no-divergence for both
+  filters, with NIS/NEES retained as mandatory conventional-MBKF diagnostics across seeds and
+  window lengths rather than pass/fail for the outage comparison; the learned filter has no
+  covariance. Verify nav-engineer's confirmation on whether any implementation defect contributes,
+  and that the rationale (known MBKF model deficiency vs DLKF claim) is scientifically sound and
+  does not unfairly advantage the learned filter.
 - D037: verify no gate-qualified real-pilot outage analysis is claimed under the current
   protocol; the real fully-aided result is reported as tracking-pass + consistency-fail. For the
   authorized exploratory (B) path, verify it occurs only after Gate C + critic approval, uses the
