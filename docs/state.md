@@ -753,3 +753,16 @@ acceptance remains contingent on critic activation re-audit; no final-like/verif
 between activation and final closure; flag alone not cited as Gate C acceptance. Verification
 notified; critic to audit wording + no runs; final Gate C acceptance recorded separately after
 re-audit. No final runs.
+
+
+## Activation ordering transparency (2026-12-21 01:02)
+
+Verification's first activation completed at 01:02:22 before the lead's safeguard HOLD arrived
+(live v0.6 target copy, flags true, V06/D039 records present). No final-like/verification-seed runs
+occurred. Verification is rolling back to pre-activation state (v0.5 live, flags false), preserving
+the first attempt + rollback in protocol_history, adding the exact temporary `gate_c_accepted`
+safeguards to the V06 approval record notes, ACTIVATION_RECORD/activation metadata, activation
+script/validation and tests, then re-activating cleanly and rerunning tests. Target 1c4f8064… was
+never edited. Critic to audit the first attempt/rollback/re-activation and confirm no runs between
+initial activation and final closure. No Gate V/final runs. This interval will be documented in
+the final report.
