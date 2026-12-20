@@ -1,6 +1,6 @@
 # Deep-Learning-Assisted Kalman Filter for GNSS/MEMS IMU Integration — reproduction testbed and verification report
 
-**Status: DRAFT (Gate C accepted; Gate V simulation and real-pilot primary complete; Gate M mechanism finalization pending). Not a final result.** This report is owned by
+**Status: DRAFT (Gate C accepted; Gate V complete and frozen; Gate M mechanism finalization pending). Not a final result.** This report is owned by
 the orchestrator and will be completed after Gate V/Gate M. Frozen contracts:
 [`contracts.md`](contracts.md), decisions [`decisions.md`](decisions.md), live state
 [`state.md`](state.md), role map [`../AGENTS.md`](../AGENTS.md).
@@ -14,7 +14,7 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
 1. **Does the implementation work?** **Yes**, at the implemented and independently audited
    scope. Gate N and its D029 addendum, Gate A and Gate C were certified; Gate C was accepted on
    2026-12-21 (critic report SHA-256 `591bdb55…` + activation addendum `6ed8e622…`). The 114
-   navigation+AI tests and the verification suite (68 collected: 67 passed + 1 state-aware skip
+   navigation+AI tests and the verification suite (69 collected: 68 passed + 1 state-aware skip
    after activation) pass; frame/mechanism/Jacobian finite-difference checks, ideal-replay tests,
    data-only initialization tests, no-policy-call and hidden-freeze tests, deterministic
    training/resume and checkpoint API/parity pass. Both filters pass the pre-registered 50-pair
@@ -184,20 +184,24 @@ and the formal 50-pair fully-aided run passed both for both filters.
 
 - Gate N: 67 tests; D029 addendum: 71 tests; Gate A: 114 tests (independent rerun).
 - Data gate: 18 verification tests at data acceptance; 66 tests at Gate C acceptance; final
-  activated suite: 68 collected (67 passed + 1 state-aware skip) covering
+  Gate V suite: 69 collected (68 passed + 1 state-aware skip) covering
   protocol/guards/M-2/M-3/plot/activation suites; six-sequence mirror manifest/audit.
 - Gate C: **ACCEPTED 2026-12-21** (D049). Critic report `docs/critic_report.md` SHA-256
   `591bdb55…` plus activation re-audit addendum `docs/critic_report_activation_addendum.md`
   SHA-256 `6ed8e622…`; no Critical findings; no open Major (M-1/M-2/M-3 closed); activation
-  re-audit 55/55; 67 passed + 1 state-aware skip; 114 nav+AI tests. The first-activation/rollback
+  re-audit 55/55; at activation 68 collected (67 passed + 1 state-aware skip), 69 after Gate V
+  additions; 114 nav+AI tests. The first-activation/rollback
   ordering event (01:02:22–01:04:00) is audited as a documented process deviation with no final
   or verification-seed runs/data in the interval; records are preserved. v0.6 and D039 are
   activated (live protocol = frozen target `1c4f8064…`; approval/activation records in
   `verification/protocol_approvals/`).
-- Gate V: simulation 50-pair fully-aided + outage complete and independently audited by the
-  critic (54/54 simulation checks); real-pilot primary and S1/S2 complete and audited; verification
-  final report/consolidated audit pending; Gate M mechanism finalization pending. The first
-  activation/rollback ordering event is documented in section 9.
+- Gate V: **COMPLETE** (task-5 completed; verification commit 93bee84). Report
+  `verification/reports/verification_report.md` SHA-256 `e0950417…`; summary
+  `artifacts/verification/gate_v_summary.json` SHA-256 `355a67a4…`; 69 collected (68 passed + 1
+  state-aware skip); 114 nav+AI tests. Simulation 50-pair fully-aided + outage, consistency
+  windows, plots, real-pilot primary and S1/S2 are complete; critic audited simulation MC 54/54 and
+  real-pilot/S1/S2 (consolidated Gate V audit pending); Gate M mechanism finalization pending. The
+  first activation/rollback ordering event is documented in section 9.
 
 ### 5.2 50-paired-trial outage experiment (gate-qualified primary)
 

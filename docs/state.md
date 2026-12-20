@@ -941,3 +941,19 @@ additions (D052): outage-only zero-held-correction diagnostic hook+test, same-se
 control, 15→9 gain caveat, pre-declared optional seeds, 120 s/30 s contrast + analog
 reproductions, full quantifications, labels/limits; nav-engineer updating plan/addendum; no
 execution/claim before task-6.
+
+
+## GATE V COMPLETE (2026-12-21 ~01:28; task-5 completed)
+
+Verification commit 93bee84; task-5 completed (rev 5); no further runs. Report
+verification/reports/verification_report.md SHA e09504173579775ea9b17100952d9543c4d0cb46f22d0f11f29fa97224301e6c;
+summary artifacts/verification/gate_v_summary.json SHA
+355a67a435b63adf6c1dfcc30a48daf10ec5ca5d5fb42483b7a5676a729b5c44. Final: 50-pair outage primary
+conv 19.96 m vs learned 36.14 m; paired +16.19 m (trial CI [10.56,21.87], cluster [9.64,22.97]);
+13/50 wins; negative preserved, no retune. Conventional NEES 43.67 full/65.16 outage window
+fails (diagnostic; original v0.5 retained; no baseline consistency claim). Real pilot: learned
+qualified 0/5 attitude; conv 4/5 (playground00 R limitation); consistency fail (NIS 61.60/NEES
+4394.77/tail 0.877); no gate-qualified real outage; D037-B not run. S1 gate fail (playground00
+0.790)/consistency fail; S2 gate pass all five/consistency fail; S3 omitted D044. Tests 69
+collected (68 passed + 1 state-aware skip); nav+AI 114. Critic consolidated Gate V audit pending;
+lead asked to assign task-6 to nav-engineer for Gate M. Final-report draft updated with results.

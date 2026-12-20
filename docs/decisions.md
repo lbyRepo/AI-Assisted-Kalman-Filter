@@ -899,3 +899,16 @@ decomposition, training adequacy/OOD, leakage/reproduction); separate diagnostic
 no retraining/tuning/31-D/50-pair/verification seeds; claims/data-sufficiency wording; critic
 pre-execution review and post-execution audit. No execution/claim until lead assigns task-6 after
 task-5.
+
+
+**Gate V completion (2026-12-21).** Task-5 completed; verification report
+`verification/reports/verification_report.md` SHA-256 e0950417…, summary
+`artifacts/verification/gate_v_summary.json` SHA-256 355a67a4…. The gate-qualified simulation
+primary is preserved as an honest negative: conventional mean 2D outage RMS 19.96 m vs learned
+36.14 m; paired +16.19 m (trial 95% CI [10.56, 21.87]; cluster [9.64, 22.97]); 13/50 wins; no
+retune/rerun. Conventional NIS 6.55 in band but NEES 43.67 (outage-window 65.16) fails as
+mandatory diagnostic; no baseline covariance-consistency claim. Real pilot: learned 0/5 qualified
+tracking (attitude), conventional 4/5 (playground00 R limitation; S2 passes all five),
+consistency fails; no gate-qualified real outage; D037-B not run. S1/S2 conventional-only; S3
+omitted D044. Verification suite 69 collected (68 passed + 1 state-aware skip); 114 nav+AI tests.
+Critic consolidated Gate V audit and task-6/Gate M remain.
