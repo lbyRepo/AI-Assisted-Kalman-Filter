@@ -1116,3 +1116,19 @@ Non-material per-seed convention note: AI's per-run pos2d is per-axis RMS (1/√
 after normalization, 300 s outage per-seed matches to ~1e-16. No anomaly. Matrix running on
 primary dev pairs only; outputs artifacts/logs/nav_gate_m/ labelled DIAGNOSTIC not Gate V. Next:
 mechanism analysis/report for critic audit and final synthesis.
+
+
+## Gate M task-6 delivery complete; critic audit pending (2026-12-21 ~01:50)
+
+Nav code commit fae7ccc; evidence commit 235cec7; manifest refresh ed20a45. Deliverables:
+docs/nav_gate_m_mechanism.md SHA 5a81489e…; mechanism_evidence.json 53dab75b…;
+mechanism_verdicts.json 9c3275ec…; final_manifest.json 88d7ee10…. Full pytest 116 passed; nav 73;
+selftest pass; no edits after first run; optional 9004–9008 not run; no verification seeds/
+primary 50-pair/31-D/retraining/tuning. Headline: reproduction exact; 300 s outage learned_normal
+39.76 m mean (agg 40.85) vs same-seed conv 26.29 m (agg 27.25), conv wins 4/6; fully aided learned
+0.6395 m/0.01617 rad vs conv 0.2147 m/0.00417 rad, conv 6/6; 120/30 learned 8.72 vs conv 6.13 m.
+Mechanism: no bias states; static/weak gain+correction; residual/true learned 1.025/1.066 vs conv
+0.639/0.804; attitude growth; K_init 0.692 m vs conv 0.215 m; held outage correction not primary
+(+0.3 m); gain helps over K_init; OOD amplifies in-distribution gap; implementation/leakage
+excluded. D050 framing. Final report updated with Gate M mechanism; critic auditing mechanism/
+claims; task-6 not marked complete pending audit/acceptance.
