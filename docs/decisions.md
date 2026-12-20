@@ -557,3 +557,12 @@ critic review (added explicitly to Gate C task-4). Any clarification must come t
 documented pre-registered amendment before the 50-run verification, with critic/lead review, not
 after seeing final results. The formal 50-pair fully-aided gate remains as pre-registered; if it
 fails, the learned outage result is not gate-qualified.
+
+**Update (lead, later 2026-12-21):** the lead approved **in principle** a pre-data v0.6
+equivalence-test amendment: replace "95% CI of mean OLS slope contains 0" with "the 95% CI of
+the mean OLS slope lies entirely within ±0.002 m/s per axis", retaining the |mean slope| ≤
+0.002 m/s magnitude limit and always reporting the original "CI contains 0" result and the
+magnitude. The 6-seed analog remains diagnostic. The amendment must be prepared as a pre-data
+draft, reviewed by the critic and lead before the formal 50-run, recorded in protocol v0.6, and
+must not change any outcome if approved late. The critic's Gate C audit scope includes this
+question (task-4).

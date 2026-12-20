@@ -138,6 +138,12 @@ critical findings.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.
+- D039: audit the learned-filter no-drift criterion and the lead-approved-in-principle pre-data
+  v0.6 equivalence-test amendment (95% CI of mean OLS slope entirely within ±0.002 m/s per axis,
+  retaining the magnitude limit; always report the original CI-contains-0 result and magnitude;
+  6-seed analog remains diagnostic). Verify it is a pre-data draft, reviewed by critic and lead
+  before the formal 50-run, recorded in v0.6, and cannot be applied after final results; if not
+  approved, the current criterion applies.
 - D039: audit the learned-filter no-drift criterion. The 6-seed 300 s fully-aided analog
   (validation seeds) showed a tiny E-axis slope (mean +3.96e-4 m/s, 95% run-bootstrap CI
   [6.95e-5, 7.70e-4], excluding zero) despite being far below the 2e-3 m/s effect-size bound and

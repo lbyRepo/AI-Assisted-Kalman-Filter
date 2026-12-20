@@ -369,3 +369,14 @@ question for critic (Gate C task-4). Any clarification must be a documented pre-
 amendment before the 50-run verification with critic/lead review. Gate A certification waits for
 task-7 (30-D ablation) and, per the lead's latest instruction, D038 delivery before critic
 creation. No computation changes.
+
+
+## D039 update (lead, 2026-12-21)
+
+Lead approved in principle a pre-data v0.6 equivalence-test amendment: the no-drift criterion
+would be "95% CI of the mean OLS slope lies entirely within ±0.002 m/s per axis" while retaining
+the |mean slope| ≤ 0.002 m/s magnitude limit; the original "CI contains 0" result and the
+magnitude must always be reported. The 6-seed analog remains diagnostic. Verification may prepare
+the draft; it must be reviewed by the critic and lead before the formal 50-run, recorded in v0.6,
+and must not change any outcome if approved late. No criterion change is in force yet. Gate C
+critic audit (task-4) includes this question.
