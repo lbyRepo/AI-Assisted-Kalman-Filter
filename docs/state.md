@@ -742,3 +742,14 @@ V06 approval record requires gate_c_accepted=true; it will carry notes that Gate
 by critic report SHA 591bdb55…, lead approved v0.6/activation on 2026-12-21, and final Gate C
 closure follows the critic activation re-audit. Critic standing by for activation re-audit; Gate V
 and final runs remain blocked until Gate C acceptance.
+
+
+## Lead safeguard on guard representation (2026-12-21, pre-activation)
+
+Before activation, lead accepts `gate_c_accepted=true` ONLY as a temporary activation-authorization
+value, explicitly recorded in the V06 approval record and ACTIVATION_RECORD/activation metadata:
+critic report SHA 591bdb55… recommends acceptance; lead approval of v0.6/D039 recorded; final Gate C
+acceptance remains contingent on critic activation re-audit; no final-like/verification-seed runs
+between activation and final closure; flag alone not cited as Gate C acceptance. Verification
+notified; critic to audit wording + no runs; final Gate C acceptance recorded separately after
+re-audit. No final runs.

@@ -796,3 +796,14 @@ D032/D031 and sensitivities unchanged; no tuning; non-gate-qualified labels and
 correlated-reference/pilot-scale caveats prominent; not part of the primary claim. Lead endorsed
 D040 30-D primary/31-D ablation, D005/D007/D024/D026/D027/D030/D031/D036, and S3 omission per
 D044. m-3 final-report test count fixed to 66 verification tests and accepted.
+
+
+**D046 safeguard (lead, 2026-12-21, before activation).** The lead accepts the transparent
+`gate_c_accepted` representation only with explicit safeguards: the approval record and activation
+metadata must state that `gate_c_accepted=true` is a **temporary activation-authorization value**
+for a Gate C whose critic report (SHA 591bdb55…) recommends acceptance and whose lead approval of
+v0.6/D039 is recorded, while final Gate C acceptance remains contingent on the critic's activation
+re-audit; no final-like or verification-seed runs occurred between activation and final closure;
+the flag alone must not be cited as Gate C acceptance. After the activation re-audit, final Gate C
+acceptance is recorded separately, citing the report SHA and closure; only then is Gate V
+authorized.
