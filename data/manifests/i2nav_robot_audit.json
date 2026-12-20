@@ -1,0 +1,3265 @@
+{
+  "description": "i2Nav-Robot mirror subset data audit (data-only pre-work)",
+  "notes": [
+    "GNSS is the OEM7 RTK .pos file (positions + std only, no velocity).",
+    "All raw text timestamps are GPS seconds of week (README and upstream gpstime.py).",
+    "Reference PVA is at the ADIS16465 IMU centre; GNSS is at the antenna with lever arm [0,-0.07,-0.365] FRD.",
+    "Truth local NED is relative to its own origin (first truth epoch); alignment is a constant translation fixed at the first common epoch.",
+    "Residual statistics use the reference for audit only and are NOT filter inputs."
+  ],
+  "lever_body_frd_m": [
+    0.0,
+    -0.07,
+    -0.365
+  ],
+  "sequences": {
+    "building00": {
+      "truth_type": "MM/INS",
+      "gnss_reference_independence": "MM/INS truth (LiDAR map matching + navigation-grade INS); GNSS is independent of truth",
+      "imu": {
+        "timing": {
+          "n": 248928,
+          "t0": 9036.239167,
+          "t1": 10280.54051,
+          "duration_s": 1244.301343000001,
+          "dt_median": 0.004998999998861109,
+          "dt_mean": 0.004998659619085117,
+          "dt_p01_p50_p99": [
+            0.004995999999664491,
+            0.004998999998861109,
+            0.00500099999953818
+          ],
+          "dt_min": 0.004977999999027816,
+          "dt_max": 0.005018999998355866,
+          "rate_hz_from_median": 200.04000804717418,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "mean_specific_force_frd_m_s2": [
+          -0.15441318747325095,
+          -0.04815165790473522,
+          -9.777631886607539
+        ],
+        "gravity_norm_mean_frd_m_s2": 9.778969645347567,
+        "mean_gyro_frd_rad_s": [
+          -0.0018488622670898027,
+          -0.0015287701175611356,
+          -0.007589699206835717
+        ],
+        "dtheta_std_rad": [
+          0.0003107199901729617,
+          0.00036764904468503795,
+          0.0008137639220914451
+        ],
+        "dvel_std_m_s": [
+          0.015652770627081918,
+          0.010653444675989526,
+          0.00805445291241345
+        ],
+        "units": "t [GPS SOW s], dtheta [rad] (x,y,z FRD), dvel [m/s] (x,y,z FRD); rates = increments / dt",
+        "frame": "ADIS16465 FRD (calibration file: front-right-down)"
+      },
+      "gnss": {
+        "timing": {
+          "n": 1244,
+          "t0": 9037.0,
+          "t1": 10280.0,
+          "duration_s": 1243.0,
+          "dt_median": 1.0,
+          "dt_mean": 1.0,
+          "dt_p01_p50_p99": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dt_min": 1.0,
+          "dt_max": 1.0,
+          "rate_hz_from_median": 1.0,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "format": "t, lat [deg], lon [deg], alt [m], std_lat [m], std_lon [m], std_alt [m]",
+        "lat_lon_alt_range": {
+          "lat_deg": [
+            30.5289266963,
+            30.5301017682
+          ],
+          "lon_deg": [
+            114.3496306194,
+            114.3516339984
+          ],
+          "alt_m": [
+            -22.1107,
+            116.3805
+          ]
+        },
+        "truth_type_available": true,
+        "note": "OEM7 RTK positions only; no velocity; F9P not present in mirror"
+      },
+      "truth": {
+        "duplicate_timestamps_removed": 0,
+        "timing": {
+          "n": 244171,
+          "t0": 9064.0045,
+          "t1": 10264.9851,
+          "duration_s": 1200.9806000000008,
+          "dt_median": 0.004999999999199645,
+          "dt_mean": 0.004918624728672649,
+          "dt_p01_p50_p99": [
+            0.0021999999989930075,
+            0.004999999999199645,
+            0.005000000001018634
+          ],
+          "dt_min": 0.0005999999993946403,
+          "dt_max": 0.005100000000311411,
+          "rate_hz_from_median": 200.0000000320142,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 10,
+        "format": "t, pos_NED [m], vel_NED [m/s], roll,pitch,yaw [deg]",
+        "position_ned_range": {
+          "min": [
+            -74.4518,
+            -3.7707,
+            -0.3592
+          ],
+          "max": [
+            2.6203,
+            183.4271,
+            5.9127
+          ]
+        },
+        "speed_m_s": {
+          "min": 0.0018220867158288598,
+          "mean": 1.39355445781637,
+          "max": 2.1435754640319993
+        },
+        "attitude_deg_range": {
+          "roll": [
+            -4.7036,
+            5.6168
+          ],
+          "pitch": [
+            -9.3686,
+            8.0827
+          ],
+          "yaw": [
+            0.0,
+            359.9997
+          ]
+        },
+        "position_derivative_vs_velocity_rms_m_s": [
+          0.012709518897050862,
+          0.012728170571883093,
+          0.009233423559677956
+        ],
+        "heading_minus_yaw_median_deg": 0.18039306790190696,
+        "heading_minus_yaw_p10_p90_deg": [
+          -1.976520528662089,
+          2.3929360310665997
+        ],
+        "truth_first_position_ned": [
+          0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "frame_alignment": {
+        "ned_origin": "first valid OEM7 GNSS epoch",
+        "origin_geodetic_deg_m": [
+          30.5300814742,
+          114.3496549807,
+          17.4999
+        ],
+        "first_truth_time": 9064.0045,
+        "first_common_gnss_index": 28,
+        "first_common_gnss_time": 9065.0,
+        "truth_frame_offset_ned_m": [
+          -0.2504741315955078,
+          2.00845474122009,
+          0.3113299573146277
+        ],
+        "note": "constant translation fixed at the first common GNSS/truth epoch; uses the truth attitude at that single epoch, never filter inputs; truth positions are NOT used in initialization/features"
+      },
+      "gnss_vs_truth_audit": {
+        "n_common": 1200,
+        "median_residual_ned_m": [
+          0.03327859119102827,
+          -0.6780704925597334,
+          -0.12100985275212081
+        ],
+        "robust_mad_axis_m": [
+          0.14212672604776486,
+          0.14244529419954766,
+          0.46296031474322863
+        ],
+        "outlier_5sigma_count": 419,
+        "outlier_5sigma_fraction": 0.3491666666666667,
+        "outlier_time_intervals": [
+          [
+            9155.0,
+            9155.0
+          ],
+          [
+            9158.0,
+            9158.0
+          ],
+          [
+            9204.0,
+            9204.0
+          ],
+          [
+            9207.0,
+            9207.0
+          ],
+          [
+            9213.0,
+            9213.0
+          ],
+          [
+            9362.0,
+            9379.0
+          ],
+          [
+            9440.0,
+            9548.0
+          ],
+          [
+            9582.0,
+            9670.0
+          ],
+          [
+            9852.0,
+            9876.0
+          ],
+          [
+            9878.0,
+            9880.0
+          ],
+          [
+            9979.0,
+            10016.0
+          ],
+          [
+            10044.0,
+            10056.0
+          ],
+          [
+            10059.0,
+            10064.0
+          ],
+          [
+            10076.0,
+            10188.0
+          ]
+        ],
+        "median_2d_residual_m": 0.5088255604058265,
+        "p75_2d_residual_m": 3.6505256577653684,
+        "clean_rms_ned_m": [
+          0.5640854871066195,
+          0.24244980776723865,
+          0.3880778126476628
+        ],
+        "clean_std_ned_m": [
+          0.5632190780398224,
+          0.2400866912023449,
+          0.3855236820492763
+        ],
+        "clean_count": 781,
+        "clean_median_residual_ned_m": [
+          0.045183943491851855,
+          -0.6745161160639697,
+          -0.026599837012208777
+        ],
+        "pos_slope_vs_truth_clean": [
+          [
+            0.25041837832673675,
+            0.0048705438911190654,
+            -0.0021701500517190427,
+            0.1306607204992673
+          ],
+          [
+            -0.5725491660764818,
+            0.0014530691774905396,
+            -0.0015234481812912766,
+            0.08490166751306717
+          ],
+          [
+            0.202338180813173,
+            0.0021409321127117877,
+            -0.002702447254631825,
+            -0.006665608966875933
+          ]
+        ],
+        "lever_variants_clean_median_ned": {
+          "calibrated": [
+            0.045183943491851855,
+            -0.6745161160639697,
+            -0.026599837012208777
+          ],
+          "zero": [
+            0.04370785868584193,
+            -0.6566308989567986,
+            -0.3903422872261847
+          ],
+          "negated": [
+            0.046591386101276555,
+            -0.6470887829827419,
+            -0.755593762527236
+          ]
+        },
+        "gnss_std": {
+          "median_ned_m": [
+            0.02985,
+            0.028,
+            0.09975
+          ],
+          "p95_ned_m": [
+            1.4912649999999998,
+            1.0109899999999998,
+            3.0838299999999985
+          ],
+          "max_ned_m": [
+            66.6111,
+            23.9736,
+            84.1564
+          ],
+          "frac_below_0.05": 0.26416666666666666,
+          "frac_below_0.1": 0.4666666666666667,
+          "frac_below_0.2": 0.58,
+          "frac_below_0.5": 0.7966666666666666,
+          "frac_below_1.0": 0.8925,
+          "outlier_rate_below_0.1": 0.07678571428571429,
+          "outlier_rate_below_0.5": 0.25313807531380755
+        },
+        "lag_trimmed_rms_m": {
+          "-0.50": 1.0208431457238845,
+          "-0.25": 0.995953561791195,
+          "-0.10": 1.0004680693353334,
+          "-0.05": 1.0053565501610509,
+          "+0.00": 1.0118899236052339,
+          "+0.05": 1.020126417104517,
+          "+0.10": 1.029942997766522,
+          "+0.25": 1.068145209399092,
+          "+0.50": 1.1583808291555686
+        }
+      },
+      "imu_vs_truth_audit": {
+        "specific_force_affine_fit": [
+          {
+            "slope": 1.0982773440600522,
+            "offset": -0.0033417364223025372,
+            "corr": 0.23438115184714733,
+            "rms_resid_m_s2": 3.119498279885854,
+            "meas_std_m_s2": 3.208882401201499,
+            "pred_std_m_s2": 0.6848011182269468
+          },
+          {
+            "slope": 1.6930153264397427,
+            "offset": -0.0006632619891552387,
+            "corr": 0.3990863847340671,
+            "rms_resid_m_s2": 1.9988870265602494,
+            "meas_std_m_s2": 2.1800174104194645,
+            "pred_std_m_s2": 0.5138850507698535
+          },
+          {
+            "slope": 2.1347137197337416,
+            "offset": 11.082879555063993,
+            "corr": 0.1421023305193054,
+            "rms_resid_m_s2": 1.6326952876228207,
+            "meas_std_m_s2": 1.6494337868858988,
+            "pred_std_m_s2": 0.1097985097425634
+          }
+        ],
+        "specific_force_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.2762464123934639,
+            "offset": -0.11259239843632307,
+            "corr": 0.48306145547977586,
+            "rms_resid_m_s2": 0.3428923164883172,
+            "meas_std_m_s2": 0.39161446223305063,
+            "pred_std_m_s2": 0.6848011182269468
+          },
+          {
+            "slope": 0.21454488123973803,
+            "offset": -0.03918940665467615,
+            "corr": 0.4567656342573928,
+            "rms_resid_m_s2": 0.21472330434616682,
+            "meas_std_m_s2": 0.24137412913635917,
+            "pred_std_m_s2": 0.5138850507698535
+          },
+          {
+            "slope": 0.06881140561862377,
+            "offset": -9.104852949574113,
+            "corr": 0.19013911980811823,
+            "rms_resid_m_s2": 0.03901121456319118,
+            "meas_std_m_s2": 0.03973611426117843,
+            "pred_std_m_s2": 0.1097985097425634
+          }
+        ],
+        "gyro_affine_fit": [
+          {
+            "slope": 1.308811232358913,
+            "offset": -0.000929057000453931,
+            "corr": 0.7189090831087034,
+            "rms_resid_rad_s": 0.04342132046589454,
+            "meas_std_rad_s": 0.06246736215457379,
+            "pred_std_rad_s": 0.03431232322924377
+          },
+          {
+            "slope": 1.1506726895882498,
+            "offset": -0.0011564749278682176,
+            "corr": 0.5875652697711011,
+            "rms_resid_rad_s": 0.06069593812268333,
+            "meas_std_rad_s": 0.07500949109266632,
+            "pred_std_rad_s": 0.0383019187541736
+          },
+          {
+            "slope": 1.034470242578676,
+            "offset": 0.00045706204140730575,
+            "corr": 0.8911202956256234,
+            "rms_resid_rad_s": 0.07484391786185425,
+            "meas_std_rad_s": 0.1649390425472167,
+            "pred_std_rad_s": 0.14208289644803818
+          }
+        ],
+        "gyro_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.07752014941033207,
+            "offset": -0.0018265570568474557,
+            "corr": 0.2683808855138026,
+            "rms_resid_rad_s": 0.009547298694469082,
+            "meas_std_rad_s": 0.009910901136846388,
+            "pred_std_rad_s": 0.03431232322924377
+          },
+          {
+            "slope": 0.1727978829580929,
+            "offset": -0.0015199679204567123,
+            "corr": 0.4279797534793383,
+            "rms_resid_rad_s": 0.013976629384070412,
+            "meas_std_rad_s": 0.015464494336818168,
+            "pred_std_rad_s": 0.0383019187541736
+          },
+          {
+            "slope": 0.7330073891789943,
+            "offset": -0.001969391728494568,
+            "corr": 0.8720837611345184,
+            "rms_resid_rad_s": 0.05844097240171621,
+            "meas_std_rad_s": 0.11942409389308783,
+            "pred_std_rad_s": 0.14208289644803818
+          }
+        ],
+        "static_gravity_check": {
+          "n_static_samples": 45,
+          "condition": "speed<0.05 m/s and |gyro|<0.05 rad/s (10 Hz query samples)",
+          "truth_roll_pitch_yaw_mean_deg": [
+            1.162257892596675,
+            -0.7456323772608359,
+            -96.49556427427822
+          ],
+          "predicted_f_body_mean_m_s2": [
+            -0.12744859959160987,
+            -0.19863624852800402,
+            -9.790819655455898
+          ],
+          "measured_f_body_lp_mean_m_s2": [
+            -0.15534812152053343,
+            -0.20212876764026846,
+            -9.788326834415269
+          ],
+          "residual_mean_m_s2": [
+            -0.027899521928923535,
+            -0.003492519112264405,
+            0.0024928210406260673
+          ],
+          "residual_std_m_s2": [
+            0.11036581885000775,
+            0.012582381845724825,
+            0.003409643624088932
+          ]
+        },
+        "gravity_ned_m_s2": [
+          0.0,
+          0.0,
+          9.793664063324488
+        ],
+        "note": "truth used only for audit; earth/transport/Coriolis terms approximated; slopes~1 and high correlations indicate correct axes/units"
+      },
+      "candidate_windows_metadata_only": {
+        "0.1": [
+          {
+            "t_start": 9749.0,
+            "t_end": 9849.0,
+            "n": 101,
+            "duration_s": 100.0
+          },
+          {
+            "t_start": 9660.0,
+            "t_end": 9744.0,
+            "n": 85,
+            "duration_s": 84.0
+          },
+          {
+            "t_start": 10189.0,
+            "t_end": 10264.0,
+            "n": 76,
+            "duration_s": 75.0
+          },
+          {
+            "t_start": 9065.0,
+            "t_end": 9131.0,
+            "n": 67,
+            "duration_s": 66.0
+          },
+          {
+            "t_start": 9882.0,
+            "t_end": 9943.0,
+            "n": 62,
+            "duration_s": 61.0
+          },
+          {
+            "t_start": 9315.0,
+            "t_end": 9353.0,
+            "n": 39,
+            "duration_s": 38.0
+          },
+          {
+            "t_start": 9275.0,
+            "t_end": 9310.0,
+            "n": 36,
+            "duration_s": 35.0
+          },
+          {
+            "t_start": 9549.0,
+            "t_end": 9579.0,
+            "n": 31,
+            "duration_s": 30.0
+          }
+        ],
+        "0.2": [
+          {
+            "t_start": 9647.0,
+            "t_end": 9849.0,
+            "n": 203,
+            "duration_s": 202.0
+          },
+          {
+            "t_start": 9882.0,
+            "t_end": 9972.0,
+            "n": 91,
+            "duration_s": 90.0
+          },
+          {
+            "t_start": 9065.0,
+            "t_end": 9149.0,
+            "n": 85,
+            "duration_s": 84.0
+          },
+          {
+            "t_start": 9275.0,
+            "t_end": 9359.0,
+            "n": 85,
+            "duration_s": 84.0
+          },
+          {
+            "t_start": 10189.0,
+            "t_end": 10264.0,
+            "n": 76,
+            "duration_s": 75.0
+          },
+          {
+            "t_start": 9159.0,
+            "t_end": 9203.0,
+            "n": 45,
+            "duration_s": 44.0
+          },
+          {
+            "t_start": 9549.0,
+            "t_end": 9581.0,
+            "n": 33,
+            "duration_s": 32.0
+          },
+          {
+            "t_start": 10136.0,
+            "t_end": 10158.0,
+            "n": 23,
+            "duration_s": 22.0
+          }
+        ],
+        "0.5": [
+          {
+            "t_start": 9647.0,
+            "t_end": 9851.0,
+            "n": 205,
+            "duration_s": 204.0
+          },
+          {
+            "t_start": 9275.0,
+            "t_end": 9439.0,
+            "n": 165,
+            "duration_s": 164.0
+          },
+          {
+            "t_start": 9882.0,
+            "t_end": 9978.0,
+            "n": 97,
+            "duration_s": 96.0
+          },
+          {
+            "t_start": 9065.0,
+            "t_end": 9154.0,
+            "n": 90,
+            "duration_s": 89.0
+          },
+          {
+            "t_start": 9496.0,
+            "t_end": 9581.0,
+            "n": 86,
+            "duration_s": 85.0
+          },
+          {
+            "t_start": 10189.0,
+            "t_end": 10264.0,
+            "n": 76,
+            "duration_s": 75.0
+          },
+          {
+            "t_start": 9159.0,
+            "t_end": 9203.0,
+            "n": 45,
+            "duration_s": 44.0
+          },
+          {
+            "t_start": 10120.0,
+            "t_end": 10158.0,
+            "n": 39,
+            "duration_s": 38.0
+          }
+        ]
+      }
+    },
+    "building02": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos comes from the same receiver, so GNSS is not fully independent of truth",
+      "imu": {
+        "timing": {
+          "n": 374411,
+          "t0": 181295.711679,
+          "t1": 183167.171644,
+          "duration_s": 1871.4599649999873,
+          "dt_median": 0.004998000018531457,
+          "dt_mean": 0.0049984240939077145,
+          "dt_p01_p50_p99": [
+            0.00499600000330247,
+            0.004998000018531457,
+            0.005000999983167276
+          ],
+          "dt_min": 0.0049780000117607415,
+          "dt_max": 0.005019000003812835,
+          "rate_hz_from_median": 200.0800312709535,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "mean_specific_force_frd_m_s2": [
+          -0.15770911549930022,
+          -0.08717630767910464,
+          -9.786194894845066
+        ],
+        "gravity_norm_mean_frd_m_s2": 9.787853819588019,
+        "mean_gyro_frd_rad_s": [
+          -0.0012564369171243833,
+          -0.0011486371248596837,
+          0.00026512548400328185
+        ],
+        "dtheta_std_rad": [
+          0.00024453927214514566,
+          0.0003298343315373298,
+          0.0006969719857089346
+        ],
+        "dvel_std_m_s": [
+          0.01480655597757413,
+          0.009044940713264712,
+          0.007327813224006072
+        ],
+        "units": "t [GPS SOW s], dtheta [rad] (x,y,z FRD), dvel [m/s] (x,y,z FRD); rates = increments / dt",
+        "frame": "ADIS16465 FRD (calibration file: front-right-down)"
+      },
+      "gnss": {
+        "timing": {
+          "n": 1872,
+          "t0": 181296.0,
+          "t1": 183167.0,
+          "duration_s": 1871.0,
+          "dt_median": 1.0,
+          "dt_mean": 1.0,
+          "dt_p01_p50_p99": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dt_min": 1.0,
+          "dt_max": 1.0,
+          "rate_hz_from_median": 1.0,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "format": "t, lat [deg], lon [deg], alt [m], std_lat [m], std_lon [m], std_alt [m]",
+        "lat_lon_alt_range": {
+          "lat_deg": [
+            30.5274698412,
+            30.5295232565
+          ],
+          "lon_deg": [
+            114.3537701345,
+            114.3573146222
+          ],
+          "alt_m": [
+            8.3384,
+            33.6609
+          ]
+        },
+        "truth_type_available": true,
+        "note": "OEM7 RTK positions only; no velocity; F9P not present in mirror"
+      },
+      "truth": {
+        "duplicate_timestamps_removed": 0,
+        "timing": {
+          "n": 422001,
+          "t0": 181133.0,
+          "t1": 183243.0,
+          "duration_s": 2110.0,
+          "dt_median": 0.005000000004656613,
+          "dt_mean": 0.005,
+          "dt_p01_p50_p99": [
+            0.004999999975552782,
+            0.005000000004656613,
+            0.005000000004656613
+          ],
+          "dt_min": 0.004999999975552782,
+          "dt_max": 0.005000000004656613,
+          "rate_hz_from_median": 199.99999981373549,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 10,
+        "format": "t, pos_NED [m], vel_NED [m/s], roll,pitch,yaw [deg]",
+        "position_ned_range": {
+          "min": [
+            -95.0647,
+            -157.5941,
+            -0.6291
+          ],
+          "max": [
+            132.8203,
+            182.4319,
+            1.9735
+          ]
+        },
+        "speed_m_s": {
+          "min": 0.0,
+          "mean": 1.1950503320787698,
+          "max": 2.194645180889157
+        },
+        "attitude_deg_range": {
+          "roll": [
+            -5.8408,
+            4.5964
+          ],
+          "pitch": [
+            -5.4394,
+            5.0689
+          ],
+          "yaw": [
+            0.0001,
+            360.0
+          ]
+        },
+        "position_derivative_vs_velocity_rms_m_s": [
+          0.008804625568321763,
+          0.009209413828877836,
+          0.010287766605640104
+        ],
+        "heading_minus_yaw_median_deg": 0.35978382316893437,
+        "heading_minus_yaw_p10_p90_deg": [
+          -1.159693539290894,
+          1.9068542416485919
+        ],
+        "truth_first_position_ned": [
+          0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "frame_alignment": {
+        "ned_origin": "first valid OEM7 GNSS epoch",
+        "origin_geodetic_deg_m": [
+          30.5283257304,
+          114.3554138786,
+          17.3992
+        ],
+        "first_truth_time": 181133.0,
+        "first_common_gnss_index": 0,
+        "first_common_gnss_time": 181296.0,
+        "truth_frame_offset_ned_m": [
+          -0.005284129767407723,
+          0.06894642689351711,
+          0.3651622488897623
+        ],
+        "note": "constant translation fixed at the first common GNSS/truth epoch; uses the truth attitude at that single epoch, never filter inputs; truth positions are NOT used in initialization/features"
+      },
+      "gnss_vs_truth_audit": {
+        "n_common": 1872,
+        "median_residual_ned_m": [
+          0.01615817848144019,
+          -0.00397638631310937,
+          -0.005205878506652514
+        ],
+        "robust_mad_axis_m": [
+          0.03895606024910819,
+          0.04736512870736084,
+          0.08038310868157326
+        ],
+        "outlier_5sigma_count": 280,
+        "outlier_5sigma_fraction": 0.14957264957264957,
+        "outlier_time_intervals": [
+          [
+            181554.0,
+            181563.0
+          ],
+          [
+            182034.0,
+            182035.0
+          ],
+          [
+            182037.0,
+            182037.0
+          ],
+          [
+            182107.0,
+            182112.0
+          ],
+          [
+            182115.0,
+            182187.0
+          ],
+          [
+            182478.0,
+            182602.0
+          ],
+          [
+            182604.0,
+            182604.0
+          ],
+          [
+            182746.0,
+            182807.0
+          ]
+        ],
+        "median_2d_residual_m": 0.09256113587018681,
+        "p75_2d_residual_m": 0.26696543620470436,
+        "clean_rms_ned_m": [
+          0.09381190918393456,
+          0.0599074023038774,
+          0.10599412926395363
+        ],
+        "clean_std_ned_m": [
+          0.09380141599200209,
+          0.059826208495152564,
+          0.1059450891277022
+        ],
+        "clean_count": 1592,
+        "clean_median_residual_ned_m": [
+          0.01614445078101423,
+          -0.004567884921738374,
+          -0.0021967677630580803
+        ],
+        "pos_slope_vs_truth_clean": [
+          [
+            -0.057930010996805885,
+            -0.0002557810206279805,
+            0.0005367516486587795,
+            0.09615029311630871
+          ],
+          [
+            -0.012941524788531644,
+            0.00026829492283779834,
+            -2.520816440879821e-05,
+            0.006587920118295804
+          ],
+          [
+            0.0518071368153335,
+            -6.710429072437525e-05,
+            -0.00027157030426205777,
+            -0.062018625430367104
+          ]
+        ],
+        "lever_variants_clean_median_ned": {
+          "calibrated": [
+            0.01614445078101423,
+            -0.004567884921738374,
+            -0.0021967677630580803
+          ],
+          "zero": [
+            0.013826858745140669,
+            -0.01151180682390418,
+            -0.3676560270532959
+          ],
+          "negated": [
+            0.01396041933029446,
+            -0.010583444752338522,
+            -0.7331274130455766
+          ]
+        },
+        "gnss_std": {
+          "median_ned_m": [
+            0.0125,
+            0.014,
+            0.0404
+          ],
+          "p95_ned_m": [
+            0.27406999999999954,
+            0.141645,
+            0.5445849999999994
+          ],
+          "max_ned_m": [
+            4.4361,
+            4.1955,
+            7.4229
+          ],
+          "frac_below_0.05": 0.5528846153846154,
+          "frac_below_0.1": 0.7777777777777778,
+          "frac_below_0.2": 0.875,
+          "frac_below_0.5": 0.936965811965812,
+          "frac_below_1.0": 0.9855769230769231,
+          "outlier_rate_below_0.1": 0.03708791208791209,
+          "outlier_rate_below_0.5": 0.09236031927023945
+        },
+        "lag_trimmed_rms_m": {
+          "-0.50": 0.38506701828254697,
+          "-0.25": 0.2002568257288821,
+          "-0.10": 0.10087506133475133,
+          "-0.05": 0.07965665167915559,
+          "+0.00": 0.074399299115053,
+          "+0.05": 0.08739567657170691,
+          "+0.10": 0.11333178941353989,
+          "+0.25": 0.21827602415346525,
+          "+0.50": 0.4123612270198396
+        }
+      },
+      "imu_vs_truth_audit": {
+        "specific_force_affine_fit": [
+          {
+            "slope": 1.3419087436532828,
+            "offset": 0.0415709518168648,
+            "corr": 0.28933906862693043,
+            "rms_resid_m_s2": 2.88759967471993,
+            "meas_std_m_s2": 3.0166310199915327,
+            "pred_std_m_s2": 0.6504385740413507
+          },
+          {
+            "slope": 1.6079439382440601,
+            "offset": 0.04069731750994329,
+            "corr": 0.3470263230997545,
+            "rms_resid_m_s2": 1.6914971227581888,
+            "meas_std_m_s2": 1.8035798932473044,
+            "pred_std_m_s2": 0.38924845816064807
+          },
+          {
+            "slope": 2.341924556103021,
+            "offset": 13.139187161550701,
+            "corr": 0.15700789957162167,
+            "rms_resid_m_s2": 1.4512537761580488,
+            "meas_std_m_s2": 1.4694792172250135,
+            "pred_std_m_s2": 0.0985171980708761
+          }
+        ],
+        "specific_force_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.05785364465141695,
+            "offset": -0.14882003225448998,
+            "corr": 0.183591590896917,
+            "rms_resid_m_s2": 0.20148322687815817,
+            "meas_std_m_s2": 0.20496713355074767,
+            "pred_std_m_s2": 0.6504385740413507
+          },
+          {
+            "slope": 0.26421732534980374,
+            "offset": -0.06376724370401046,
+            "corr": 0.5105313266302535,
+            "rms_resid_m_s2": 0.17321803834946503,
+            "meas_std_m_s2": 0.2014493159324316,
+            "pred_std_m_s2": 0.38924845816064807
+          },
+          {
+            "slope": 0.006728631539248408,
+            "offset": -9.719497089683292,
+            "corr": 0.021774676633363858,
+            "rms_resid_m_s2": 0.03043575660867296,
+            "meas_std_m_s2": 0.030442974527686986,
+            "pred_std_m_s2": 0.0985171980708761
+          }
+        ],
+        "gyro_affine_fit": [
+          {
+            "slope": 1.4161356901387498,
+            "offset": -0.0013567086103499426,
+            "corr": 0.6591450235905496,
+            "rms_resid_rad_s": 0.03687845104394545,
+            "meas_std_rad_s": 0.049039459832167,
+            "pred_std_rad_s": 0.022825578179428894
+          },
+          {
+            "slope": 1.2055088828854383,
+            "offset": -0.0011985778382504091,
+            "corr": 0.5425678837076164,
+            "rms_resid_rad_s": 0.053982459341707006,
+            "meas_std_rad_s": 0.06426391761644094,
+            "pred_std_rad_s": 0.02892350133203153
+          },
+          {
+            "slope": 1.0636136086192411,
+            "offset": 0.0002222897106812364,
+            "corr": 0.8629923033683322,
+            "rms_resid_rad_s": 0.07076903904257417,
+            "meas_std_rad_s": 0.14007650122890877,
+            "pred_std_rad_s": 0.11365494147845943
+          }
+        ],
+        "gyro_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.08250126411209102,
+            "offset": -0.0012603013708208416,
+            "corr": 0.2966762626050066,
+            "rms_resid_rad_s": 0.006061680039127718,
+            "meas_std_rad_s": 0.006347454418351785,
+            "pred_std_rad_s": 0.022825578179428894
+          },
+          {
+            "slope": 0.03565154635167656,
+            "offset": -0.0011473975379453002,
+            "corr": 0.12564894593410206,
+            "rms_resid_rad_s": 0.0081416942833773,
+            "meas_std_rad_s": 0.00820673457087743,
+            "pred_std_rad_s": 0.02892350133203153
+          },
+          {
+            "slope": 0.6391331127964746,
+            "offset": 0.00028768398444964165,
+            "corr": 0.8238249120014239,
+            "rms_resid_rad_s": 0.04998141428076269,
+            "meas_std_rad_s": 0.08817484816689235,
+            "pred_std_rad_s": 0.11365494147845943
+          }
+        ],
+        "static_gravity_check": {
+          "n_static_samples": 1702,
+          "condition": "speed<0.05 m/s and |gyro|<0.05 rad/s (10 Hz query samples)",
+          "truth_roll_pitch_yaw_mean_deg": [
+            0.04036130088351013,
+            -0.8655216722514989,
+            -26.17586464995746
+          ],
+          "predicted_f_body_mean_m_s2": [
+            -0.14793605749768385,
+            -0.006895237040293096,
+            -9.791165486255537
+          ],
+          "measured_f_body_lp_mean_m_s2": [
+            -0.15202721978575826,
+            -0.0072517055677211876,
+            -9.789927896034063
+          ],
+          "residual_mean_m_s2": [
+            -0.00409116228807486,
+            -0.00035646852742815955,
+            0.0012375902214998124
+          ],
+          "residual_std_m_s2": [
+            0.03537662691995124,
+            0.0012327380728155719,
+            0.0012853282126808457
+          ]
+        },
+        "gravity_ned_m_s2": [
+          0.0,
+          0.0,
+          9.793662675609275
+        ],
+        "note": "truth used only for audit; earth/transport/Coriolis terms approximated; slopes~1 and high correlations indicate correct axes/units"
+      },
+      "candidate_windows_metadata_only": {
+        "0.1": [
+          {
+            "t_start": 181564.0,
+            "t_end": 181859.0,
+            "n": 296,
+            "duration_s": 295.0
+          },
+          {
+            "t_start": 181296.0,
+            "t_end": 181513.0,
+            "n": 218,
+            "duration_s": 217.0
+          },
+          {
+            "t_start": 182975.0,
+            "t_end": 183167.0,
+            "n": 193,
+            "duration_s": 192.0
+          },
+          {
+            "t_start": 182553.0,
+            "t_end": 182739.0,
+            "n": 187,
+            "duration_s": 186.0
+          },
+          {
+            "t_start": 182188.0,
+            "t_end": 182336.0,
+            "n": 149,
+            "duration_s": 148.0
+          },
+          {
+            "t_start": 182808.0,
+            "t_end": 182939.0,
+            "n": 132,
+            "duration_s": 131.0
+          },
+          {
+            "t_start": 181970.0,
+            "t_end": 182038.0,
+            "n": 69,
+            "duration_s": 68.0
+          },
+          {
+            "t_start": 182042.0,
+            "t_end": 182106.0,
+            "n": 65,
+            "duration_s": 64.0
+          }
+        ],
+        "0.2": [
+          {
+            "t_start": 181564.0,
+            "t_end": 182109.0,
+            "n": 546,
+            "duration_s": 545.0
+          },
+          {
+            "t_start": 182188.0,
+            "t_end": 182483.0,
+            "n": 296,
+            "duration_s": 295.0
+          },
+          {
+            "t_start": 181296.0,
+            "t_end": 181540.0,
+            "n": 245,
+            "duration_s": 244.0
+          },
+          {
+            "t_start": 182553.0,
+            "t_end": 182752.0,
+            "n": 200,
+            "duration_s": 199.0
+          },
+          {
+            "t_start": 182975.0,
+            "t_end": 183167.0,
+            "n": 193,
+            "duration_s": 192.0
+          },
+          {
+            "t_start": 182791.0,
+            "t_end": 182948.0,
+            "n": 158,
+            "duration_s": 157.0
+          }
+        ],
+        "0.5": [
+          {
+            "t_start": 181296.0,
+            "t_end": 182120.0,
+            "n": 825,
+            "duration_s": 824.0
+          },
+          {
+            "t_start": 182553.0,
+            "t_end": 183167.0,
+            "n": 615,
+            "duration_s": 614.0
+          },
+          {
+            "t_start": 182188.0,
+            "t_end": 182501.0,
+            "n": 314,
+            "duration_s": 313.0
+          }
+        ]
+      }
+    },
+    "playground00": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos comes from the same receiver, so GNSS is not fully independent of truth",
+      "imu": {
+        "timing": {
+          "n": 265330,
+          "t0": 198869.145107,
+          "t1": 200195.673488,
+          "duration_s": 1326.528381000011,
+          "dt_median": 0.005000000004656613,
+          "dt_mean": 0.0049995604739776316,
+          "dt_p01_p50_p99": [
+            0.004996999981813133,
+            0.005000000004656613,
+            0.005001000012271106
+          ],
+          "dt_min": 0.004979999997885898,
+          "dt_max": 0.005020000011427328,
+          "rate_hz_from_median": 199.99999981373549,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "mean_specific_force_frd_m_s2": [
+          -0.1555159295766428,
+          0.05628629774654581,
+          -9.788335235765333
+        ],
+        "gravity_norm_mean_frd_m_s2": 9.789732378333499,
+        "mean_gyro_frd_rad_s": [
+          -0.0010655018540560498,
+          -0.0012241652835995175,
+          -0.018657285170879293
+        ],
+        "dtheta_std_rad": [
+          0.00023962900837147652,
+          0.0002995071740122883,
+          0.0006339110012453603
+        ],
+        "dvel_std_m_s": [
+          0.013357208063642241,
+          0.009719034434235363,
+          0.007892740461683133
+        ],
+        "units": "t [GPS SOW s], dtheta [rad] (x,y,z FRD), dvel [m/s] (x,y,z FRD); rates = increments / dt",
+        "frame": "ADIS16465 FRD (calibration file: front-right-down)"
+      },
+      "gnss": {
+        "timing": {
+          "n": 1326,
+          "t0": 198870.0,
+          "t1": 200195.0,
+          "duration_s": 1325.0,
+          "dt_median": 1.0,
+          "dt_mean": 1.0,
+          "dt_p01_p50_p99": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dt_min": 1.0,
+          "dt_max": 1.0,
+          "rate_hz_from_median": 1.0,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "format": "t, lat [deg], lon [deg], alt [m], std_lat [m], std_lon [m], std_alt [m]",
+        "lat_lon_alt_range": {
+          "lat_deg": [
+            30.5301933768,
+            30.5317078191
+          ],
+          "lon_deg": [
+            114.3493139292,
+            114.3502456004
+          ],
+          "alt_m": [
+            12.4221,
+            12.956
+          ]
+        },
+        "truth_type_available": true,
+        "note": "OEM7 RTK positions only; no velocity; F9P not present in mirror"
+      },
+      "truth": {
+        "duplicate_timestamps_removed": 0,
+        "timing": {
+          "n": 357201,
+          "t0": 198501.0,
+          "t1": 200287.0,
+          "duration_s": 1786.0,
+          "dt_median": 0.005000000004656613,
+          "dt_mean": 0.005,
+          "dt_p01_p50_p99": [
+            0.004999999975552782,
+            0.005000000004656613,
+            0.005000000004656613
+          ],
+          "dt_min": 0.004999999975552782,
+          "dt_max": 0.005000000004656613,
+          "rate_hz_from_median": 199.99999981373549,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 10,
+        "format": "t, pos_NED [m], vel_NED [m/s], roll,pitch,yaw [deg]",
+        "position_ned_range": {
+          "min": [
+            -68.1525,
+            -6.9149,
+            -0.1305
+          ],
+          "max": [
+            99.8936,
+            82.5726,
+            0.0569
+          ]
+        },
+        "speed_m_s": {
+          "min": 0.0,
+          "mean": 0.9569348888292767,
+          "max": 2.0961178306574277
+        },
+        "attitude_deg_range": {
+          "roll": [
+            -3.5497,
+            1.7915
+          ],
+          "pitch": [
+            -2.2658,
+            0.582
+          ],
+          "yaw": [
+            0.0001,
+            360.0
+          ]
+        },
+        "position_derivative_vs_velocity_rms_m_s": [
+          0.009783745784947022,
+          0.009832497775767795,
+          0.010112192807532679
+        ],
+        "heading_minus_yaw_median_deg": 0.2535248408190692,
+        "heading_minus_yaw_p10_p90_deg": [
+          -1.4592107580425397,
+          1.954666387205687
+        ],
+        "truth_first_position_ned": [
+          0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "frame_alignment": {
+        "ned_origin": "first valid OEM7 GNSS epoch",
+        "origin_geodetic_deg_m": [
+          30.5308075786,
+          114.3493863612,
+          12.7677
+        ],
+        "first_truth_time": 198501.0,
+        "first_common_gnss_index": 0,
+        "first_common_gnss_time": 198870.0,
+        "truth_frame_offset_ned_m": [
+          0.007222312558461255,
+          -0.06962827541315886,
+          0.3649996450966337
+        ],
+        "note": "constant translation fixed at the first common GNSS/truth epoch; uses the truth attitude at that single epoch, never filter inputs; truth positions are NOT used in initialization/features"
+      },
+      "gnss_vs_truth_audit": {
+        "n_common": 1326,
+        "median_residual_ned_m": [
+          -0.004155308275922143,
+          -0.005667946367516663,
+          0.0002692215861978906
+        ],
+        "robust_mad_axis_m": [
+          0.02730069242583216,
+          0.02087971009327563,
+          0.040180181684524995
+        ],
+        "outlier_5sigma_count": 197,
+        "outlier_5sigma_fraction": 0.14856711915535445,
+        "outlier_time_intervals": [
+          [
+            199977.0,
+            199980.0
+          ],
+          [
+            199993.0,
+            199993.0
+          ],
+          [
+            199995.0,
+            200002.0
+          ],
+          [
+            200004.0,
+            200005.0
+          ],
+          [
+            200014.0,
+            200195.0
+          ]
+        ],
+        "median_2d_residual_m": 0.040854510376473085,
+        "p75_2d_residual_m": 0.10462912071890587,
+        "clean_rms_ned_m": [
+          0.02089293402468289,
+          0.022443487689594095,
+          0.06970904983719373
+        ],
+        "clean_std_ned_m": [
+          0.02000883039570926,
+          0.022389390856892438,
+          0.06889909017189036
+        ],
+        "clean_count": 1129,
+        "clean_median_residual_ned_m": [
+          -0.009522956331149857,
+          -0.0029075667785747328,
+          -0.004131082920030017
+        ],
+        "pos_slope_vs_truth_clean": [
+          [
+            0.03356610876966806,
+            -0.00016423587598344766,
+            -0.0002731682516751207,
+            -0.09488188080705688
+          ],
+          [
+            -0.023944426531602125,
+            0.00010754088020589856,
+            -0.00016536298922333157,
+            0.06609947750538879
+          ],
+          [
+            0.16558787073826478,
+            -0.00013996816177134445,
+            0.00031039553729778286,
+            -0.49382072475925526
+          ]
+        ],
+        "lever_variants_clean_median_ned": {
+          "calibrated": [
+            -0.009522956331149857,
+            -0.0029075667785747328,
+            -0.004131082920030017
+          ],
+          "zero": [
+            -0.009678301141967438,
+            -0.004092268325550208,
+            -0.3686996445185933
+          ],
+          "negated": [
+            -0.012574834493474185,
+            -0.004816817402556239,
+            -0.7333724699061356
+          ]
+        },
+        "gnss_std": {
+          "median_ned_m": [
+            0.0109,
+            0.0099,
+            0.0321
+          ],
+          "p95_ned_m": [
+            0.0155,
+            0.0159,
+            0.0412
+          ],
+          "max_ned_m": [
+            0.0178,
+            0.0217,
+            0.0544
+          ],
+          "frac_below_0.05": 0.9909502262443439,
+          "frac_below_0.1": 1.0,
+          "frac_below_0.2": 1.0,
+          "frac_below_0.5": 1.0,
+          "frac_below_1.0": 1.0,
+          "outlier_rate_below_0.1": 0.14856711915535445,
+          "outlier_rate_below_0.5": 0.14856711915535445
+        },
+        "lag_trimmed_rms_m": {
+          "-0.50": 0.36789726586738897,
+          "-0.25": 0.18644831878884796,
+          "-0.10": 0.0764780186016833,
+          "-0.05": 0.043824516833201224,
+          "+0.00": 0.031276224042121485,
+          "+0.05": 0.0552466474989957,
+          "+0.10": 0.09007999296201924,
+          "+0.25": 0.20018535172477997,
+          "+0.50": 0.38164982062680125
+        }
+      },
+      "imu_vs_truth_audit": {
+        "specific_force_affine_fit": [
+          {
+            "slope": 1.2106591626361498,
+            "offset": 0.04499286137202699,
+            "corr": 0.2431187782022681,
+            "rms_resid_m_s2": 2.585562095614402,
+            "meas_std_m_s2": 2.6655374811803707,
+            "pred_std_m_s2": 0.5352804783353232
+          },
+          {
+            "slope": 2.0504814546015573,
+            "offset": -0.03316642616581126,
+            "corr": 0.3128676346902799,
+            "rms_resid_m_s2": 1.856046879752144,
+            "meas_std_m_s2": 1.9541516683060967,
+            "pred_std_m_s2": 0.2981693928111129
+          },
+          {
+            "slope": 2.4305505466028774,
+            "offset": 14.014234734923178,
+            "corr": 0.11300568614111076,
+            "rms_resid_m_s2": 1.5590458893324568,
+            "meas_std_m_s2": 1.5690969892419209,
+            "pred_std_m_s2": 0.0729533817509226
+          }
+        ],
+        "specific_force_lowpass_1s_affine_fit": [
+          {
+            "slope": -0.003425593948150664,
+            "offset": -0.15606345238587138,
+            "corr": -0.013752100459716329,
+            "rms_resid_m_s2": 0.13332364563469185,
+            "meas_std_m_s2": 0.13333625452490105,
+            "pred_std_m_s2": 0.5352804783353232
+          },
+          {
+            "slope": 0.142330488707543,
+            "offset": 0.04842246393488916,
+            "corr": 0.3712891585699709,
+            "rms_resid_m_s2": 0.10613013804910516,
+            "meas_std_m_s2": 0.11430065871002054,
+            "pred_std_m_s2": 0.2981693928111129
+          },
+          {
+            "slope": 0.0007741300348436666,
+            "offset": -9.781616585211587,
+            "corr": 0.0020313040680670436,
+            "rms_resid_m_s2": 0.027802478383114455,
+            "meas_std_m_s2": 0.027802535742532525,
+            "pred_std_m_s2": 0.0729533817509226
+          }
+        ],
+        "gyro_affine_fit": [
+          {
+            "slope": 1.5210767700409227,
+            "offset": -8.564512989670084e-05,
+            "corr": 0.5488329974649218,
+            "rms_resid_rad_s": 0.04061018946382586,
+            "meas_std_rad_s": 0.048580732076460124,
+            "pred_std_rad_s": 0.017528838339860166
+          },
+          {
+            "slope": 1.4005688476510445,
+            "offset": -0.00210633860923837,
+            "corr": 0.36200283558083923,
+            "rms_resid_rad_s": 0.05569517483705703,
+            "meas_std_rad_s": 0.05974742482507111,
+            "pred_std_rad_s": 0.01544282327970046
+          },
+          {
+            "slope": 1.0533200932817397,
+            "offset": 0.0010640299607338236,
+            "corr": 0.7863003210799907,
+            "rms_resid_rad_s": 0.07797880489045889,
+            "meas_std_rad_s": 0.12621105641738767,
+            "pred_std_rad_s": 0.09421617874547862
+          }
+        ],
+        "gyro_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.06783123834538063,
+            "offset": -0.0010439549868885344,
+            "corr": 0.2700533198904951,
+            "rms_resid_rad_s": 0.004239258569318193,
+            "meas_std_rad_s": 0.004402844637610194,
+            "pred_std_rad_s": 0.017528838339860166
+          },
+          {
+            "slope": 0.03171865672810249,
+            "offset": -0.0012302247071314804,
+            "corr": 0.11573515968564653,
+            "rms_resid_rad_s": 0.004203856776177649,
+            "meas_std_rad_s": 0.004232297357622402,
+            "pred_std_rad_s": 0.01544282327970046
+          },
+          {
+            "slope": 0.517966563308032,
+            "offset": -0.00881989548389245,
+            "corr": 0.7829389301982385,
+            "rms_resid_rad_s": 0.03877560000174711,
+            "meas_std_rad_s": 0.06233031521431009,
+            "pred_std_rad_s": 0.09421617874547862
+          }
+        ],
+        "static_gravity_check": {
+          "n_static_samples": 722,
+          "condition": "speed<0.05 m/s and |gyro|<0.05 rad/s (10 Hz query samples)",
+          "truth_roll_pitch_yaw_mean_deg": [
+            -0.5141267079376701,
+            -1.1173087198384064,
+            42.49686721877771
+          ],
+          "predicted_f_body_mean_m_s2": [
+            -0.19097089828200195,
+            0.08785633323742661,
+            -9.791039526457928
+          ],
+          "measured_f_body_lp_mean_m_s2": [
+            -0.1902779683617306,
+            0.0872360327774561,
+            -9.789574057031409
+          ],
+          "residual_mean_m_s2": [
+            0.0006929299202716314,
+            -0.0006203004599704315,
+            0.0014654694265122156
+          ],
+          "residual_std_m_s2": [
+            0.024351028777912863,
+            0.0019248322615243656,
+            0.0008177115865153976
+          ]
+        },
+        "gravity_ned_m_s2": [
+          0.0,
+          0.0,
+          9.793664637241038
+        ],
+        "note": "truth used only for audit; earth/transport/Coriolis terms approximated; slopes~1 and high correlations indicate correct axes/units"
+      },
+      "candidate_windows_metadata_only": {
+        "0.1": [
+          {
+            "t_start": 198870.0,
+            "t_end": 200195.0,
+            "n": 1326,
+            "duration_s": 1325.0
+          }
+        ],
+        "0.2": [
+          {
+            "t_start": 198870.0,
+            "t_end": 200195.0,
+            "n": 1326,
+            "duration_s": 1325.0
+          }
+        ],
+        "0.5": [
+          {
+            "t_start": 198870.0,
+            "t_end": 200195.0,
+            "n": 1326,
+            "duration_s": 1325.0
+          }
+        ]
+      }
+    },
+    "street00": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos comes from the same receiver, so GNSS is not fully independent of truth",
+      "imu": {
+        "timing": {
+          "n": 280293,
+          "t0": 96792.680894,
+          "t1": 98193.859903,
+          "duration_s": 1401.1790089999995,
+          "dt_median": 0.0049989999970421195,
+          "dt_mean": 0.004998997506172133,
+          "dt_p01_p50_p99": [
+            0.004996999996365048,
+            0.0049989999970421195,
+            0.005000999997719191
+          ],
+          "dt_min": 0.004978999990271404,
+          "dt_max": 0.005019000003812835,
+          "rate_hz_from_median": 200.0400081199629,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "mean_specific_force_frd_m_s2": [
+          -0.157262167057313,
+          -0.07188708662561791,
+          -9.786623319886639
+        ],
+        "gravity_norm_mean_frd_m_s2": 9.788150752198295,
+        "mean_gyro_frd_rad_s": [
+          -5.8468233801863615e-05,
+          -0.001130110815530774,
+          0.005042267941467352
+        ],
+        "dtheta_std_rad": [
+          0.00018542775542732603,
+          0.00020247570000950712,
+          0.0005378024895985864
+        ],
+        "dvel_std_m_s": [
+          0.008579302727375704,
+          0.006482980744816327,
+          0.005246382255779836
+        ],
+        "units": "t [GPS SOW s], dtheta [rad] (x,y,z FRD), dvel [m/s] (x,y,z FRD); rates = increments / dt",
+        "frame": "ADIS16465 FRD (calibration file: front-right-down)"
+      },
+      "gnss": {
+        "timing": {
+          "n": 1401,
+          "t0": 96793.0,
+          "t1": 98193.0,
+          "duration_s": 1400.0,
+          "dt_median": 1.0,
+          "dt_mean": 1.0,
+          "dt_p01_p50_p99": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dt_min": 1.0,
+          "dt_max": 1.0,
+          "rate_hz_from_median": 1.0,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "format": "t, lat [deg], lon [deg], alt [m], std_lat [m], std_lon [m], std_alt [m]",
+        "lat_lon_alt_range": {
+          "lat_deg": [
+            30.5305898684,
+            30.5323302672
+          ],
+          "lon_deg": [
+            114.3528698659,
+            114.3548155884
+          ],
+          "alt_m": [
+            12.6734,
+            16.959
+          ]
+        },
+        "truth_type_available": true,
+        "note": "OEM7 RTK positions only; no velocity; F9P not present in mirror"
+      },
+      "truth": {
+        "duplicate_timestamps_removed": 1,
+        "timing": {
+          "n": 277082,
+          "t0": 96820.0086,
+          "t1": 98199.9893,
+          "duration_s": 1379.9807,
+          "dt_median": 0.005000000004656613,
+          "dt_mean": 0.004980423414091909,
+          "dt_p01_p50_p99": [
+            0.004899999999906868,
+            0.005000000004656613,
+            0.005000000004656613
+          ],
+          "dt_min": 0.0007000000041443855,
+          "dt_max": 0.005100000009406358,
+          "rate_hz_from_median": 199.99999981373549,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 10,
+        "format": "t, pos_NED [m], vel_NED [m/s], roll,pitch,yaw [deg]",
+        "position_ned_range": {
+          "min": [
+            -101.9524,
+            -73.7807,
+            -1.0926
+          ],
+          "max": [
+            91.1147,
+            113.0319,
+            3.041
+          ]
+        },
+        "speed_m_s": {
+          "min": 0.0001,
+          "mean": 1.2084647801229471,
+          "max": 2.012979001380789
+        },
+        "attitude_deg_range": {
+          "roll": [
+            -3.4964,
+            5.1537
+          ],
+          "pitch": [
+            -5.2524,
+            3.7453
+          ],
+          "yaw": [
+            0.0002,
+            359.9997
+          ]
+        },
+        "position_derivative_vs_velocity_rms_m_s": [
+          0.009092541638377548,
+          0.009089523592206042,
+          0.007677092458905479
+        ],
+        "heading_minus_yaw_median_deg": 0.24370946551740222,
+        "heading_minus_yaw_p10_p90_deg": [
+          -1.2458176888327652,
+          1.722256597238891
+        ],
+        "truth_first_position_ned": [
+          0.0019,
+          0.0005,
+          -0.0001
+        ]
+      },
+      "frame_alignment": {
+        "ned_origin": "first valid OEM7 GNSS epoch",
+        "origin_geodetic_deg_m": [
+          30.5315100233,
+          114.3536385273,
+          15.726
+        ],
+        "first_truth_time": 96820.0086,
+        "first_common_gnss_index": 28,
+        "first_common_gnss_time": 96821.0,
+        "truth_frame_offset_ned_m": [
+          -0.06934573777576587,
+          -0.001066426259729845,
+          0.37197876410025926
+        ],
+        "note": "constant translation fixed at the first common GNSS/truth epoch; uses the truth attitude at that single epoch, never filter inputs; truth positions are NOT used in initialization/features"
+      },
+      "gnss_vs_truth_audit": {
+        "n_common": 1373,
+        "median_residual_ned_m": [
+          -0.030238578620569,
+          -0.004964025821536211,
+          -0.010162231943745936
+        ],
+        "robust_mad_axis_m": [
+          0.0343888653157387,
+          0.04316419845192194,
+          0.08282784423481106
+        ],
+        "outlier_5sigma_count": 2,
+        "outlier_5sigma_fraction": 0.0014566642388929353,
+        "outlier_time_intervals": [
+          [
+            97448.0,
+            97449.0
+          ]
+        ],
+        "median_2d_residual_m": 0.08592538591102233,
+        "p75_2d_residual_m": 0.15446128607066628,
+        "clean_rms_ned_m": [
+          0.04368920844986243,
+          0.05330566278706617,
+          0.13940569197020666
+        ],
+        "clean_std_ned_m": [
+          0.042483780205616106,
+          0.05292149129263332,
+          0.13385363236728154
+        ],
+        "clean_count": 1371,
+        "clean_median_residual_ned_m": [
+          -0.030183002425929084,
+          -0.00500159502720976,
+          -0.01013741401711754
+        ],
+        "pos_slope_vs_truth_clean": [
+          [
+            -0.03379649351793898,
+            -3.6054136706953582e-06,
+            -9.139060889665719e-05,
+            -0.00471252025277197
+          ],
+          [
+            0.020844171618365402,
+            -3.829495547509062e-05,
+            -0.00031475012523851886,
+            -0.011471949501863761
+          ],
+          [
+            -0.02290838611768255,
+            0.001053458577297478,
+            -0.00033327887322,
+            -0.007635765674018299
+          ]
+        ],
+        "lever_variants_clean_median_ned": {
+          "calibrated": [
+            -0.030183002425929084,
+            -0.00500159502720976,
+            -0.01013741401711754
+          ],
+          "zero": [
+            -0.030718530621712148,
+            -0.005600031088738078,
+            -0.3755672970574175
+          ],
+          "negated": [
+            -0.025010315870238387,
+            -0.006798678651492196,
+            -0.7416229033597412
+          ]
+        },
+        "gnss_std": {
+          "median_ned_m": [
+            0.0218,
+            0.0238,
+            0.0519
+          ],
+          "p95_ned_m": [
+            0.07931999999999996,
+            0.06415999999999994,
+            0.1663
+          ],
+          "max_ned_m": [
+            0.0903,
+            0.093,
+            0.2291
+          ],
+          "frac_below_0.05": 0.4697742170429716,
+          "frac_below_0.1": 0.6540422432629279,
+          "frac_below_0.2": 0.9541150764748726,
+          "frac_below_0.5": 1.0,
+          "frac_below_1.0": 1.0,
+          "outlier_rate_below_0.1": 0.0,
+          "outlier_rate_below_0.5": 0.0014566642388929353
+        },
+        "lag_trimmed_rms_m": {
+          "-0.50": 0.3467066398987555,
+          "-0.25": 0.18136636478986057,
+          "-0.10": 0.08816174190512097,
+          "-0.05": 0.06452734468360288,
+          "+0.00": 0.0542524842847598,
+          "+0.05": 0.06470441984493722,
+          "+0.10": 0.08884508299466248,
+          "+0.25": 0.18269550252866928,
+          "+0.50": 0.3485395631983161
+        }
+      },
+      "imu_vs_truth_audit": {
+        "specific_force_affine_fit": [
+          {
+            "slope": 1.0802135400744426,
+            "offset": 0.026979356488333193,
+            "corr": 0.2331845255983135,
+            "rms_resid_m_s2": 1.6775860945703203,
+            "meas_std_m_s2": 1.7251439927510683,
+            "pred_std_m_s2": 0.37240496310638255
+          },
+          {
+            "slope": 1.7849023859303117,
+            "offset": 0.06514451354614811,
+            "corr": 0.43636932887545443,
+            "rms_resid_m_s2": 1.1711675129476786,
+            "meas_std_m_s2": 1.301633287127179,
+            "pred_std_m_s2": 0.31822067605651977
+          },
+          {
+            "slope": 4.346266887460825,
+            "offset": 32.76114887737147,
+            "corr": 0.243845199908398,
+            "rms_resid_m_s2": 1.0292803380353692,
+            "meas_std_m_s2": 1.061317078133616,
+            "pred_std_m_s2": 0.05954468093764152
+          }
+        ],
+        "specific_force_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.4066625334084056,
+            "offset": -0.09571761632554622,
+            "corr": 0.6547330386179685,
+            "rms_resid_m_s2": 0.17483438333629844,
+            "meas_std_m_s2": 0.23130518366749436,
+            "pred_std_m_s2": 0.37240496310638255
+          },
+          {
+            "slope": 0.27479794227639975,
+            "offset": -0.05392815760776672,
+            "corr": 0.5288343738528504,
+            "rms_resid_m_s2": 0.14034250143622437,
+            "meas_std_m_s2": 0.1653568513957238,
+            "pred_std_m_s2": 0.31822067605651977
+          },
+          {
+            "slope": 0.04615779508113208,
+            "offset": -9.334727928235626,
+            "corr": 0.13266454882165934,
+            "rms_resid_m_s2": 0.0205341791053557,
+            "meas_std_m_s2": 0.02071729942402166,
+            "pred_std_m_s2": 0.05954468093764152
+          }
+        ],
+        "gyro_affine_fit": [
+          {
+            "slope": 1.3235072164167272,
+            "offset": 0.00015051601655350613,
+            "corr": 0.7492532456866196,
+            "rms_resid_rad_s": 0.024739337824655903,
+            "meas_std_rad_s": 0.03735459798079189,
+            "pred_std_rad_s": 0.02114688415088679
+          },
+          {
+            "slope": 1.1341728263304218,
+            "offset": -0.0008764324418479632,
+            "corr": 0.5313329709795852,
+            "rms_resid_rad_s": 0.034731172411331106,
+            "meas_std_rad_s": 0.04099703289394064,
+            "pred_std_rad_s": 0.01920613400636984
+          },
+          {
+            "slope": 1.0238302835207906,
+            "offset": 0.00032307472689922844,
+            "corr": 0.9343190179851607,
+            "rms_resid_rad_s": 0.03875435176267405,
+            "meas_std_rad_s": 0.10872680026825055,
+            "pred_std_rad_s": 0.09922105146759695
+          }
+        ],
+        "gyro_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.14532965608887422,
+            "offset": -5.951643558491279e-05,
+            "corr": 0.40224242965779505,
+            "rms_resid_rad_s": 0.0069949859604334875,
+            "meas_std_rad_s": 0.007640341183336141,
+            "pred_std_rad_s": 0.02114688415088679
+          },
+          {
+            "slope": 0.11262585823554568,
+            "offset": -0.00112855162794856,
+            "corr": 0.3069256613560537,
+            "rms_resid_rad_s": 0.006707492876701637,
+            "meas_std_rad_s": 0.007047658759770349,
+            "pred_std_rad_s": 0.01920613400636984
+          },
+          {
+            "slope": 0.7946205711007136,
+            "offset": 0.0015021618573703795,
+            "corr": 0.9201542103339695,
+            "rms_resid_rad_s": 0.033550351604229214,
+            "meas_std_rad_s": 0.08568464687433097,
+            "pred_std_rad_s": 0.09922105146759695
+          }
+        ],
+        "static_gravity_check": {
+          "n_static_samples": 251,
+          "condition": "speed<0.05 m/s and |gyro|<0.05 rad/s (10 Hz query samples)",
+          "truth_roll_pitch_yaw_mean_deg": [
+            0.12295131119458622,
+            -0.9054973714528823,
+            91.23616568981487
+          ],
+          "predicted_f_body_mean_m_s2": [
+            -0.15477173333818595,
+            -0.02101351492292069,
+            -9.792411101801504
+          ],
+          "measured_f_body_lp_mean_m_s2": [
+            -0.15685058037297633,
+            -0.02429965253958495,
+            -9.788955883481455
+          ],
+          "residual_mean_m_s2": [
+            -0.0020788470347902197,
+            -0.003286137616664238,
+            0.0034552183200476966
+          ],
+          "residual_std_m_s2": [
+            0.07280015924853997,
+            0.0010320476108944547,
+            0.0019853304976734177
+          ]
+        },
+        "gravity_ned_m_s2": [
+          0.0,
+          0.0,
+          9.793665192464552
+        ],
+        "note": "truth used only for audit; earth/transport/Coriolis terms approximated; slopes~1 and high correlations indicate correct axes/units"
+      },
+      "candidate_windows_metadata_only": {
+        "0.1": [
+          {
+            "t_start": 97882.0,
+            "t_end": 98193.0,
+            "n": 312,
+            "duration_s": 311.0
+          },
+          {
+            "t_start": 97450.0,
+            "t_end": 97760.0,
+            "n": 311,
+            "duration_s": 310.0
+          },
+          {
+            "t_start": 96898.0,
+            "t_end": 97088.0,
+            "n": 191,
+            "duration_s": 190.0
+          },
+          {
+            "t_start": 96821.0,
+            "t_end": 96878.0,
+            "n": 58,
+            "duration_s": 57.0
+          },
+          {
+            "t_start": 97873.0,
+            "t_end": 97880.0,
+            "n": 8,
+            "duration_s": 7.0
+          },
+          {
+            "t_start": 97821.0,
+            "t_end": 97827.0,
+            "n": 7,
+            "duration_s": 6.0
+          },
+          {
+            "t_start": 97832.0,
+            "t_end": 97837.0,
+            "n": 6,
+            "duration_s": 5.0
+          },
+          {
+            "t_start": 97840.0,
+            "t_end": 97841.0,
+            "n": 2,
+            "duration_s": 1.0
+          }
+        ],
+        "0.2": [
+          {
+            "t_start": 97188.0,
+            "t_end": 97804.0,
+            "n": 617,
+            "duration_s": 616.0
+          },
+          {
+            "t_start": 97821.0,
+            "t_end": 98193.0,
+            "n": 373,
+            "duration_s": 372.0
+          },
+          {
+            "t_start": 96821.0,
+            "t_end": 97140.0,
+            "n": 320,
+            "duration_s": 319.0
+          }
+        ],
+        "0.5": [
+          {
+            "t_start": 96821.0,
+            "t_end": 98193.0,
+            "n": 1373,
+            "duration_s": 1372.0
+          }
+        ]
+      }
+    },
+    "street01": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos comes from the same receiver, so GNSS is not fully independent of truth",
+      "imu": {
+        "timing": {
+          "n": 249722,
+          "t0": 109719.230421,
+          "t1": 110967.522008,
+          "duration_s": 1248.2915869999997,
+          "dt_median": 0.0049989999970421195,
+          "dt_mean": 0.004998744947361254,
+          "dt_p01_p50_p99": [
+            0.00499600000330247,
+            0.0049989999970421195,
+            0.005000999997719191
+          ],
+          "dt_min": 0.004978999990271404,
+          "dt_max": 0.005019000003812835,
+          "rate_hz_from_median": 200.0400081199629,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "mean_specific_force_frd_m_s2": [
+          -0.15943435847913384,
+          -0.04300458972691399,
+          -9.785056829561848
+        ],
+        "gravity_norm_mean_frd_m_s2": 9.78645011570366,
+        "mean_gyro_frd_rad_s": [
+          -0.0026987453464883877,
+          -0.0019723749352243405,
+          -0.005261920227396539
+        ],
+        "dtheta_std_rad": [
+          0.00018577338317015313,
+          0.00021701459788025222,
+          0.000841874566320579
+        ],
+        "dvel_std_m_s": [
+          0.01008750613427425,
+          0.006979101751686367,
+          0.005565519558799889
+        ],
+        "units": "t [GPS SOW s], dtheta [rad] (x,y,z FRD), dvel [m/s] (x,y,z FRD); rates = increments / dt",
+        "frame": "ADIS16465 FRD (calibration file: front-right-down)"
+      },
+      "gnss": {
+        "timing": {
+          "n": 1248,
+          "t0": 109720.0,
+          "t1": 110967.0,
+          "duration_s": 1247.0,
+          "dt_median": 1.0,
+          "dt_mean": 1.0,
+          "dt_p01_p50_p99": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dt_min": 1.0,
+          "dt_max": 1.0,
+          "rate_hz_from_median": 1.0,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "format": "t, lat [deg], lon [deg], alt [m], std_lat [m], std_lon [m], std_alt [m]",
+        "lat_lon_alt_range": {
+          "lat_deg": [
+            30.5301818945,
+            30.5323192507
+          ],
+          "lon_deg": [
+            114.3526960623,
+            114.3560543718
+          ],
+          "alt_m": [
+            10.4432,
+            17.9258
+          ]
+        },
+        "truth_type_available": true,
+        "note": "OEM7 RTK positions only; no velocity; F9P not present in mirror"
+      },
+      "truth": {
+        "duplicate_timestamps_removed": 0,
+        "timing": {
+          "n": 304001,
+          "t0": 109461.0,
+          "t1": 110981.0,
+          "duration_s": 1520.0,
+          "dt_median": 0.005000000004656613,
+          "dt_mean": 0.005,
+          "dt_p01_p50_p99": [
+            0.004999999990104698,
+            0.005000000004656613,
+            0.005000000004656613
+          ],
+          "dt_min": 0.004999999990104698,
+          "dt_max": 0.005000000004656613,
+          "rate_hz_from_median": 199.99999981373549,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 10,
+        "format": "t, pos_NED [m], vel_NED [m/s], roll,pitch,yaw [deg]",
+        "position_ned_range": {
+          "min": [
+            -145.9723,
+            -89.9639,
+            -2.2342
+          ],
+          "max": [
+            91.3514,
+            232.747,
+            5.2293
+          ]
+        },
+        "speed_m_s": {
+          "min": 0.0,
+          "mean": 1.0922139829664022,
+          "max": 2.1705090002117013
+        },
+        "attitude_deg_range": {
+          "roll": [
+            -5.3082,
+            5.3866
+          ],
+          "pitch": [
+            -9.1295,
+            6.4079
+          ],
+          "yaw": [
+            0.0001,
+            359.9999
+          ]
+        },
+        "position_derivative_vs_velocity_rms_m_s": [
+          0.01748866450871482,
+          0.011205702698005637,
+          0.009411843908462784
+        ],
+        "heading_minus_yaw_median_deg": 0.33039436382763004,
+        "heading_minus_yaw_p10_p90_deg": [
+          -0.926880124418075,
+          1.601127376420469
+        ],
+        "truth_first_position_ned": [
+          0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      "frame_alignment": {
+        "ned_origin": "first valid OEM7 GNSS epoch",
+        "origin_geodetic_deg_m": [
+          30.5314974484,
+          114.3536320608,
+          15.6687
+        ],
+        "first_truth_time": 109461.0,
+        "first_common_gnss_index": 0,
+        "first_common_gnss_time": 109720.0,
+        "truth_frame_offset_ned_m": [
+          -0.06756353718581318,
+          -0.009862891163914806,
+          0.36532573386066036
+        ],
+        "note": "constant translation fixed at the first common GNSS/truth epoch; uses the truth attitude at that single epoch, never filter inputs; truth positions are NOT used in initialization/features"
+      },
+      "gnss_vs_truth_audit": {
+        "n_common": 1248,
+        "median_residual_ned_m": [
+          -0.013584317278180436,
+          0.021303618562669158,
+          0.001082713443948502
+        ],
+        "robust_mad_axis_m": [
+          0.03851886399233662,
+          0.03350430356151326,
+          0.06717778416087343
+        ],
+        "outlier_5sigma_count": 96,
+        "outlier_5sigma_fraction": 0.07692307692307693,
+        "outlier_time_intervals": [
+          [
+            110582.0,
+            110677.0
+          ]
+        ],
+        "median_2d_residual_m": 0.07055701423908678,
+        "p75_2d_residual_m": 0.15766839991445436,
+        "clean_rms_ned_m": [
+          0.05657785235191815,
+          0.061904857776618596,
+          0.08307503274425132
+        ],
+        "clean_std_ned_m": [
+          0.05607478707594181,
+          0.061526414572276734,
+          0.0805693431103594
+        ],
+        "clean_count": 1152,
+        "clean_median_residual_ned_m": [
+          -0.009686799324654771,
+          0.02309716649593163,
+          -0.005468159770981418
+        ],
+        "pos_slope_vs_truth_clean": [
+          [
+            -0.05609607337682863,
+            -0.0003061264711349648,
+            0.00022863296411033095,
+            0.011954305654526631
+          ],
+          [
+            0.03636667074480244,
+            0.00019603460780691581,
+            -0.00011520883157005138,
+            0.002136345254321221
+          ],
+          [
+            -0.07525817638048919,
+            -0.00012548944356427603,
+            0.0005150256367795922,
+            0.01700672325862195
+          ]
+        ],
+        "lever_variants_clean_median_ned": {
+          "calibrated": [
+            -0.009686799324654771,
+            0.02309716649593163,
+            -0.005468159770981418
+          ],
+          "zero": [
+            -0.013312762679030143,
+            0.018376098340262104,
+            -0.3705860332418068
+          ],
+          "negated": [
+            -0.0008315331686334915,
+            0.014829625190273532,
+            -0.7351396615130732
+          ]
+        },
+        "gnss_std": {
+          "median_ned_m": [
+            0.012,
+            0.01235,
+            0.03515
+          ],
+          "p95_ned_m": [
+            0.08805999999999994,
+            0.08002499999999993,
+            0.2304999999999997
+          ],
+          "max_ned_m": [
+            0.1179,
+            0.1058,
+            0.302
+          ],
+          "frac_below_0.05": 0.6354166666666666,
+          "frac_below_0.1": 0.8621794871794872,
+          "frac_below_0.2": 0.9278846153846154,
+          "frac_below_0.5": 1.0,
+          "frac_below_1.0": 1.0,
+          "outlier_rate_below_0.1": 0.0,
+          "outlier_rate_below_0.5": 0.07692307692307693
+        },
+        "lag_trimmed_rms_m": {
+          "-0.50": 0.3473342784220722,
+          "-0.25": 0.179932548101798,
+          "-0.10": 0.08253437818574556,
+          "-0.05": 0.05777893970838333,
+          "+0.00": 0.05186727143417467,
+          "+0.05": 0.06932840688926775,
+          "+0.10": 0.09908093861884892,
+          "+0.25": 0.20537186721094047,
+          "+0.50": 0.38885683332850624
+        }
+      },
+      "imu_vs_truth_audit": {
+        "specific_force_affine_fit": [
+          {
+            "slope": 1.1148976530983892,
+            "offset": 0.016626933715706782,
+            "corr": 0.3777312603726631,
+            "rms_resid_m_s2": 1.8424393946742006,
+            "meas_std_m_s2": 1.9898574373666198,
+            "pred_std_m_s2": 0.674170723823457
+          },
+          {
+            "slope": 1.6129272119697662,
+            "offset": 0.012529001041985883,
+            "corr": 0.4102146222140822,
+            "rms_resid_m_s2": 1.2821826130370044,
+            "meas_std_m_s2": 1.405918922007163,
+            "pred_std_m_s2": 0.35756635214212523
+          },
+          {
+            "slope": 5.14699510958594,
+            "offset": 40.59467696174126,
+            "corr": 0.2711533444208392,
+            "rms_resid_m_s2": 1.0742577538887288,
+            "meas_std_m_s2": 1.1160700199343792,
+            "pred_std_m_s2": 0.058796659423557544
+          }
+        ],
+        "specific_force_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.1681866828434444,
+            "offset": -0.1328609356937712,
+            "corr": 0.3557038292410287,
+            "rms_resid_m_s2": 0.29791895789700984,
+            "meas_std_m_s2": 0.3187667053007709,
+            "pred_std_m_s2": 0.674170723823457
+          },
+          {
+            "slope": 0.31726010072183314,
+            "offset": -0.030005533040977042,
+            "corr": 0.5642778035410955,
+            "rms_resid_m_s2": 0.16597432765499245,
+            "meas_std_m_s2": 0.20103845337075607,
+            "pred_std_m_s2": 0.35756635214212523
+          },
+          {
+            "slope": 0.09677552868814979,
+            "offset": -8.838397709940129,
+            "corr": 0.2292637765608144,
+            "rms_resid_m_s2": 0.02415784497096998,
+            "meas_std_m_s2": 0.02481891333279342,
+            "pred_std_m_s2": 0.058796659423557544
+          }
+        ],
+        "gyro_affine_fit": [
+          {
+            "slope": 1.3290690024238578,
+            "offset": -0.0023388622397618798,
+            "corr": 0.6729468921450795,
+            "rms_resid_rad_s": 0.02755854471933463,
+            "meas_std_rad_s": 0.037256843941422625,
+            "pred_std_rad_s": 0.01886424052911505
+          },
+          {
+            "slope": 1.137975017930062,
+            "offset": -0.0016109987010972829,
+            "corr": 0.5694704980469435,
+            "rms_resid_rad_s": 0.03592250961439104,
+            "meas_std_rad_s": 0.04370072409741412,
+            "pred_std_rad_s": 0.021868909883482137
+          },
+          {
+            "slope": 1.0826356967073725,
+            "offset": 0.0006258801559126492,
+            "corr": 0.9496859476502894,
+            "rms_resid_rad_s": 0.052815422055571964,
+            "meas_std_rad_s": 0.16862958656532248,
+            "pred_std_rad_s": 0.1479215485007705
+          }
+        ],
+        "gyro_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.14742332161831956,
+            "offset": -0.0026780263331565857,
+            "corr": 0.3879538270212511,
+            "rms_resid_rad_s": 0.006607011758674578,
+            "meas_std_rad_s": 0.007168453575937328,
+            "pred_std_rad_s": 0.01886424052911505
+          },
+          {
+            "slope": 0.2580195194488169,
+            "offset": -0.0019278438166275653,
+            "corr": 0.5359752010416431,
+            "rms_resid_rad_s": 0.00888787010293867,
+            "meas_std_rad_s": 0.010527736372950451,
+            "pred_std_rad_s": 0.021868909883482137
+          },
+          {
+            "slope": 0.4834859688324585,
+            "offset": -0.0027851318712385303,
+            "corr": 0.7154750432808109,
+            "rms_resid_rad_s": 0.06983501248072255,
+            "meas_std_rad_s": 0.09995875308263259,
+            "pred_std_rad_s": 0.1479215485007705
+          }
+        ],
+        "static_gravity_check": {
+          "n_static_samples": 175,
+          "condition": "speed<0.05 m/s and |gyro|<0.05 rad/s (10 Hz query samples)",
+          "truth_roll_pitch_yaw_mean_deg": [
+            0.1735878970111014,
+            -0.9118625637463085,
+            82.58722463357459
+          ],
+          "predicted_f_body_mean_m_s2": [
+            -0.15585957897245362,
+            -0.029667720547269936,
+            -9.792365675068623
+          ],
+          "measured_f_body_lp_mean_m_s2": [
+            -0.1629831266058595,
+            -0.03260717248150508,
+            -9.790880159099641
+          ],
+          "residual_mean_m_s2": [
+            -0.007123547633405873,
+            -0.0029394519342351533,
+            0.0014855159689897894
+          ],
+          "residual_std_m_s2": [
+            0.125811824860275,
+            0.008710492604088916,
+            0.0050196656154040216
+          ]
+        },
+        "gravity_ned_m_s2": [
+          0.0,
+          0.0,
+          9.793665182525084
+        ],
+        "note": "truth used only for audit; earth/transport/Coriolis terms approximated; slopes~1 and high correlations indicate correct axes/units"
+      },
+      "candidate_windows_metadata_only": {
+        "0.1": [
+          {
+            "t_start": 110025.0,
+            "t_end": 110564.0,
+            "n": 540,
+            "duration_s": 539.0
+          },
+          {
+            "t_start": 110678.0,
+            "t_end": 110868.0,
+            "n": 191,
+            "duration_s": 190.0
+          },
+          {
+            "t_start": 109720.0,
+            "t_end": 109826.0,
+            "n": 107,
+            "duration_s": 106.0
+          },
+          {
+            "t_start": 109868.0,
+            "t_end": 109961.0,
+            "n": 94,
+            "duration_s": 93.0
+          },
+          {
+            "t_start": 110875.0,
+            "t_end": 110967.0,
+            "n": 93,
+            "duration_s": 92.0
+          },
+          {
+            "t_start": 109972.0,
+            "t_end": 110022.0,
+            "n": 51,
+            "duration_s": 50.0
+          }
+        ],
+        "0.2": [
+          {
+            "t_start": 109868.0,
+            "t_end": 110594.0,
+            "n": 727,
+            "duration_s": 726.0
+          },
+          {
+            "t_start": 110678.0,
+            "t_end": 110967.0,
+            "n": 290,
+            "duration_s": 289.0
+          },
+          {
+            "t_start": 109720.0,
+            "t_end": 109860.0,
+            "n": 141,
+            "duration_s": 140.0
+          }
+        ],
+        "0.5": [
+          {
+            "t_start": 109720.0,
+            "t_end": 110967.0,
+            "n": 1248,
+            "duration_s": 1247.0
+          }
+        ]
+      }
+    },
+    "street02": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos comes from the same receiver, so GNSS is not fully independent of truth",
+      "imu": {
+        "timing": {
+          "n": 297561,
+          "t0": 111874.474343,
+          "t1": 113361.943027,
+          "duration_s": 1487.4686840000068,
+          "dt_median": 0.0049989999970421195,
+          "dt_mean": 0.004998886557332998,
+          "dt_p01_p50_p99": [
+            0.004996999996365048,
+            0.0049989999970421195,
+            0.005000999997719191
+          ],
+          "dt_min": 0.004978999990271404,
+          "dt_max": 0.005019000003812835,
+          "rate_hz_from_median": 200.0400081199629,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "mean_specific_force_frd_m_s2": [
+          -0.15065039943076647,
+          -0.04483156487693895,
+          -9.785256279552938
+        ],
+        "gravity_norm_mean_frd_m_s2": 9.786518577542688,
+        "mean_gyro_frd_rad_s": [
+          -0.0006614892475722484,
+          -0.0013330775014520442,
+          0.0004629752123259163
+        ],
+        "dtheta_std_rad": [
+          0.0001905147492076384,
+          0.0002296924873228185,
+          0.000845940396630423
+        ],
+        "dvel_std_m_s": [
+          0.008690801133392516,
+          0.0066498679291198005,
+          0.005313957927991005
+        ],
+        "units": "t [GPS SOW s], dtheta [rad] (x,y,z FRD), dvel [m/s] (x,y,z FRD); rates = increments / dt",
+        "frame": "ADIS16465 FRD (calibration file: front-right-down)"
+      },
+      "gnss": {
+        "timing": {
+          "n": 1487,
+          "t0": 111875.0,
+          "t1": 113361.0,
+          "duration_s": 1486.0,
+          "dt_median": 1.0,
+          "dt_mean": 1.0,
+          "dt_p01_p50_p99": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dt_min": 1.0,
+          "dt_max": 1.0,
+          "rate_hz_from_median": 1.0,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 7,
+        "format": "t, lat [deg], lon [deg], alt [m], std_lat [m], std_lon [m], std_alt [m]",
+        "lat_lon_alt_range": {
+          "lat_deg": [
+            30.5292360067,
+            30.5323223981
+          ],
+          "lon_deg": [
+            114.354770402,
+            114.3575155173
+          ],
+          "alt_m": [
+            14.9452,
+            19.4167
+          ]
+        },
+        "truth_type_available": true,
+        "note": "OEM7 RTK positions only; no velocity; F9P not present in mirror"
+      },
+      "truth": {
+        "duplicate_timestamps_removed": 1,
+        "timing": {
+          "n": 277102,
+          "t0": 111890.0082,
+          "t1": 113269.9888,
+          "duration_s": 1379.9806000000099,
+          "dt_median": 0.005000000004656613,
+          "dt_mean": 0.004980063586923216,
+          "dt_p01_p50_p99": [
+            0.004899999999906868,
+            0.005000000004656613,
+            0.005000000004656613
+          ],
+          "dt_min": 0.0011999999987892807,
+          "dt_max": 0.005100000009406358,
+          "rate_hz_from_median": 199.99999981373549,
+          "n_gaps_gt_1.5x": 0,
+          "gaps": [],
+          "n_gaps": 0,
+          "monotonic": true
+        },
+        "ncols": 10,
+        "format": "t, pos_NED [m], vel_NED [m/s], roll,pitch,yaw [deg]",
+        "position_ned_range": {
+          "min": [
+            -220.846,
+            -61.1334,
+            -1.3154
+          ],
+          "max": [
+            121.5258,
+            202.3571,
+            2.836
+          ]
+        },
+        "speed_m_s": {
+          "min": 0.0,
+          "mean": 1.3383000936148313,
+          "max": 2.2440052718298147
+        },
+        "attitude_deg_range": {
+          "roll": [
+            -5.7342,
+            3.7238
+          ],
+          "pitch": [
+            -9.0754,
+            6.819
+          ],
+          "yaw": [
+            0.0001,
+            359.9999
+          ]
+        },
+        "position_derivative_vs_velocity_rms_m_s": [
+          0.009290752621951297,
+          0.00928427535570519,
+          0.007517199936913868
+        ],
+        "heading_minus_yaw_median_deg": 0.33830828636541965,
+        "heading_minus_yaw_p10_p90_deg": [
+          -1.0230458990809197,
+          1.6817730359997674
+        ],
+        "truth_first_position_ned": [
+          -0.0026,
+          0.0001,
+          0.0017
+        ]
+      },
+      "frame_alignment": {
+        "ned_origin": "first valid OEM7 GNSS epoch",
+        "origin_geodetic_deg_m": [
+          30.5312265904,
+          114.3554060139,
+          17.7714
+        ],
+        "first_truth_time": 111890.0082,
+        "first_common_gnss_index": 16,
+        "first_common_gnss_time": 111891.0,
+        "truth_frame_offset_ned_m": [
+          -0.003159924363330278,
+          0.07072609117148632,
+          0.350972903650365
+        ],
+        "note": "constant translation fixed at the first common GNSS/truth epoch; uses the truth attitude at that single epoch, never filter inputs; truth positions are NOT used in initialization/features"
+      },
+      "gnss_vs_truth_audit": {
+        "n_common": 1379,
+        "median_residual_ned_m": [
+          0.0014703542339873366,
+          0.000962977967731149,
+          -0.043354229376385556
+        ],
+        "robust_mad_axis_m": [
+          0.039758140688779114,
+          0.048007163963481966,
+          0.1135667447770221
+        ],
+        "outlier_5sigma_count": 3,
+        "outlier_5sigma_fraction": 0.002175489485134155,
+        "outlier_time_intervals": [
+          [
+            112920.0,
+            112920.0
+          ],
+          [
+            112922.0,
+            112922.0
+          ],
+          [
+            112956.0,
+            112956.0
+          ]
+        ],
+        "median_2d_residual_m": 0.11151535035347733,
+        "p75_2d_residual_m": 0.22342949903476567,
+        "clean_rms_ned_m": [
+          0.09540348119252141,
+          0.07712847282008417,
+          0.1897681187221971
+        ],
+        "clean_std_ned_m": [
+          0.09535988617411296,
+          0.07611919431373719,
+          0.17832781231539688
+        ],
+        "clean_count": 1376,
+        "clean_median_residual_ned_m": [
+          0.0016846111882564685,
+          0.001077189661133451,
+          -0.043034287941166816
+        ],
+        "pos_slope_vs_truth_clean": [
+          [
+            -0.015614527886670013,
+            -0.0004989469409088581,
+            -0.0005020307732053625,
+            0.033017952867697924
+          ],
+          [
+            0.021231299096728364,
+            0.00026303322526057774,
+            -0.00022152915437995867,
+            -0.01311099418260064
+          ],
+          [
+            -0.07162955974713954,
+            0.00028852943528596855,
+            -0.00022888015622107507,
+            -0.015865298999993355
+          ]
+        ],
+        "lever_variants_clean_median_ned": {
+          "calibrated": [
+            0.0016846111882564685,
+            0.001077189661133451,
+            -0.043034287941166816
+          ],
+          "zero": [
+            0.007510556980188099,
+            -0.007397217066026585,
+            -0.40736484591728256
+          ],
+          "negated": [
+            0.016619947322877415,
+            -0.011901671767528654,
+            -0.7717483423489456
+          ]
+        },
+        "gnss_std": {
+          "median_ned_m": [
+            0.025,
+            0.0243,
+            0.0886
+          ],
+          "p95_ned_m": [
+            0.0743,
+            0.06513999999999996,
+            0.20322999999999997
+          ],
+          "max_ned_m": [
+            1.3433,
+            1.3827,
+            4.6183
+          ],
+          "frac_below_0.05": 0.29369108049311093,
+          "frac_below_0.1": 0.5257432922407542,
+          "frac_below_0.2": 0.8999274836838289,
+          "frac_below_0.5": 0.9963741841914431,
+          "frac_below_1.0": 0.9963741841914431,
+          "outlier_rate_below_0.1": 0.0,
+          "outlier_rate_below_0.5": 0.0
+        },
+        "lag_trimmed_rms_m": {
+          "-0.50": 0.37186600078520043,
+          "-0.25": 0.19884739263312207,
+          "-0.10": 0.09871324882701103,
+          "-0.05": 0.07746612141825729,
+          "+0.00": 0.07270032780991142,
+          "+0.05": 0.08693678851389561,
+          "+0.10": 0.11371792743955426,
+          "+0.25": 0.21636211437426953,
+          "+0.50": 0.39935704632715474
+        }
+      },
+      "imu_vs_truth_audit": {
+        "specific_force_affine_fit": [
+          {
+            "slope": 0.9709554338873632,
+            "offset": -0.03507182063811896,
+            "corr": 0.2845858392148604,
+            "rms_resid_m_s2": 1.7156989921863801,
+            "meas_std_m_s2": 1.789702171057899,
+            "pred_std_m_s2": 0.5245594972943448
+          },
+          {
+            "slope": 1.489287591476373,
+            "offset": 0.01589904487639156,
+            "corr": 0.42707503027445687,
+            "rms_resid_m_s2": 1.2512036801473068,
+            "meas_std_m_s2": 1.3837439472853594,
+            "pred_std_m_s2": 0.39680884441745173
+          },
+          {
+            "slope": 3.7522706852179617,
+            "offset": 26.94167075759224,
+            "corr": 0.24338969041352404,
+            "rms_resid_m_s2": 1.0686330555190158,
+            "meas_std_m_s2": 1.1017646792150044,
+            "pred_std_m_s2": 0.07146557023167359
+          }
+        ],
+        "specific_force_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.3604231501221292,
+            "offset": -0.10304104749407082,
+            "corr": 0.6322040502719473,
+            "rms_resid_m_s2": 0.2317079076460349,
+            "meas_std_m_s2": 0.29905437391611434,
+            "pred_std_m_s2": 0.5245594972943448
+          },
+          {
+            "slope": 0.27857467586731366,
+            "offset": -0.03266470394345083,
+            "corr": 0.524795254951725,
+            "rms_resid_m_s2": 0.1792995617086877,
+            "meas_std_m_s2": 0.2106362322674651,
+            "pred_std_m_s2": 0.39680884441745173
+          },
+          {
+            "slope": 0.10907345237129588,
+            "offset": -8.717374573555775,
+            "corr": 0.2666049121241112,
+            "rms_resid_m_s2": 0.02817976443646158,
+            "meas_std_m_s2": 0.029238007689906906,
+            "pred_std_m_s2": 0.07146557023167359
+          }
+        ],
+        "gyro_affine_fit": [
+          {
+            "slope": 1.2979705124496652,
+            "offset": -0.0006115701704997282,
+            "corr": 0.7407338638545182,
+            "rms_resid_rad_s": 0.026788129220171646,
+            "meas_std_rad_s": 0.039875238941694646,
+            "pred_std_rad_s": 0.022756248720672702
+          },
+          {
+            "slope": 1.1136027696213153,
+            "offset": -0.0016468200908485778,
+            "corr": 0.6806018701605523,
+            "rms_resid_rad_s": 0.034906344563669346,
+            "meas_std_rad_s": 0.047643731188292536,
+            "pred_std_rad_s": 0.029118473330670126
+          },
+          {
+            "slope": 1.0816972599686083,
+            "offset": 0.0006453339209799168,
+            "corr": 0.9601384679298305,
+            "rms_resid_rad_s": 0.049239750433250254,
+            "meas_std_rad_s": 0.17615520242827096,
+            "pred_std_rad_s": 0.15635926283316795
+          }
+        ],
+        "gyro_lowpass_1s_affine_fit": [
+          {
+            "slope": 0.08814989472399361,
+            "offset": -0.0006858723765185035,
+            "corr": 0.27466800722169954,
+            "rms_resid_rad_s": 0.007022331915439951,
+            "meas_std_rad_s": 0.007303220165067106,
+            "pred_std_rad_s": 0.022756248720672702
+          },
+          {
+            "slope": 0.26880650088309965,
+            "offset": -0.0013182841711201615,
+            "corr": 0.5543662276693477,
+            "rms_resid_rad_s": 0.01175106769214449,
+            "meas_std_rad_s": 0.014119249219026806,
+            "pred_std_rad_s": 0.029118473330670126
+          },
+          {
+            "slope": 0.4756096882467474,
+            "offset": 0.0004441945761182755,
+            "corr": 0.7120473386230777,
+            "rms_resid_rad_s": 0.07333036931482052,
+            "meas_std_rad_s": 0.10443965761374735,
+            "pred_std_rad_s": 0.15635926283316795
+          }
+        ],
+        "static_gravity_check": {
+          "n_static_samples": 130,
+          "condition": "speed<0.05 m/s and |gyro|<0.05 rad/s (10 Hz query samples)",
+          "truth_roll_pitch_yaw_mean_deg": [
+            0.13605576923279566,
+            -0.2222293317787292,
+            5.83170340666229
+          ],
+          "predicted_f_body_mean_m_s2": [
+            -0.03798592425319217,
+            -0.02325578321869026,
+            -9.7935090452488
+          ],
+          "measured_f_body_lp_mean_m_s2": [
+            -0.03528004745076507,
+            -0.02698319850309577,
+            -9.793006001059403
+          ],
+          "residual_mean_m_s2": [
+            0.002705876802427107,
+            -0.0037274152844055126,
+            0.0005030441893894934
+          ],
+          "residual_std_m_s2": [
+            0.07521321779492021,
+            0.002908183768601957,
+            0.0020462372919709056
+          ]
+        },
+        "gravity_ned_m_s2": [
+          0.0,
+          0.0,
+          9.793664968433745
+        ],
+        "note": "truth used only for audit; earth/transport/Coriolis terms approximated; slopes~1 and high correlations indicate correct axes/units"
+      },
+      "candidate_windows_metadata_only": {
+        "0.1": [
+          {
+            "t_start": 112324.0,
+            "t_end": 112492.0,
+            "n": 169,
+            "duration_s": 168.0
+          },
+          {
+            "t_start": 112069.0,
+            "t_end": 112183.0,
+            "n": 115,
+            "duration_s": 114.0
+          },
+          {
+            "t_start": 112789.0,
+            "t_end": 112898.0,
+            "n": 110,
+            "duration_s": 109.0
+          },
+          {
+            "t_start": 113100.0,
+            "t_end": 113208.0,
+            "n": 109,
+            "duration_s": 108.0
+          },
+          {
+            "t_start": 111891.0,
+            "t_end": 111957.0,
+            "n": 67,
+            "duration_s": 66.0
+          },
+          {
+            "t_start": 112598.0,
+            "t_end": 112647.0,
+            "n": 50,
+            "duration_s": 49.0
+          },
+          {
+            "t_start": 112659.0,
+            "t_end": 112707.0,
+            "n": 49,
+            "duration_s": 48.0
+          },
+          {
+            "t_start": 112931.0,
+            "t_end": 112955.0,
+            "n": 25,
+            "duration_s": 24.0
+          }
+        ],
+        "0.2": [
+          {
+            "t_start": 112041.0,
+            "t_end": 112555.0,
+            "n": 515,
+            "duration_s": 514.0
+          },
+          {
+            "t_start": 113100.0,
+            "t_end": 113269.0,
+            "n": 170,
+            "duration_s": 169.0
+          },
+          {
+            "t_start": 112598.0,
+            "t_end": 112766.0,
+            "n": 169,
+            "duration_s": 168.0
+          },
+          {
+            "t_start": 112789.0,
+            "t_end": 112919.0,
+            "n": 131,
+            "duration_s": 130.0
+          },
+          {
+            "t_start": 112962.0,
+            "t_end": 113084.0,
+            "n": 123,
+            "duration_s": 122.0
+          },
+          {
+            "t_start": 111891.0,
+            "t_end": 111986.0,
+            "n": 96,
+            "duration_s": 95.0
+          },
+          {
+            "t_start": 112923.0,
+            "t_end": 112955.0,
+            "n": 33,
+            "duration_s": 32.0
+          },
+          {
+            "t_start": 112957.0,
+            "t_end": 112960.0,
+            "n": 4,
+            "duration_s": 3.0
+          }
+        ],
+        "0.5": [
+          {
+            "t_start": 111891.0,
+            "t_end": 112919.0,
+            "n": 1029,
+            "duration_s": 1028.0
+          },
+          {
+            "t_start": 112962.0,
+            "t_end": 113269.0,
+            "n": 308,
+            "duration_s": 307.0
+          },
+          {
+            "t_start": 112923.0,
+            "t_end": 112955.0,
+            "n": 33,
+            "duration_s": 32.0
+          },
+          {
+            "t_start": 112957.0,
+            "t_end": 112960.0,
+            "n": 4,
+            "duration_s": 3.0
+          }
+        ]
+      }
+    }
+  }
+}

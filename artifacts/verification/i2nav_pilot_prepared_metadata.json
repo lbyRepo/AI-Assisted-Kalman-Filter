@@ -1,0 +1,1103 @@
+{
+  "description": "i2Nav real-pilot prepared metadata (data-only pre-work)",
+  "protocol": {
+    "lever_arm_body_frd_m": [
+      0.0,
+      -0.07,
+      -0.365
+    ],
+    "imu_downsample_factor_200_to_50": 4,
+    "pilot_window": "first 300 s after the first causal GNSS epoch with horizontal speed > 1.0 m/s (so data-only alignment uses GNSS velocity heading)",
+    "scoring_burnin_s": 60.0,
+    "R_quantile_percent": 95.0,
+    "R_construction": "full 6x6 with within-epoch p-v cross-covariance; see i2nav_prep.metadata_R"
+  },
+  "sequences": {
+    "building00": {
+      "truth_type": "MM/INS",
+      "gnss_reference_independence": "MM/INS truth (LiDAR map matching + navigation-grade INS); GNSS is independent of truth",
+      "anchor_sow_s": 9036.239167,
+      "n_imu_200": 248928,
+      "n_imu_50": 62232,
+      "dt_imu_50_s": 0.01999499999874388,
+      "n_gnss": 1244,
+      "first_valid_gnss_index_raw_after_velocity": 1,
+      "pilot_start_gnss_index": 28,
+      "pilot_start_gnss_time_rel_s": 28.760833000000275,
+      "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
+      "pilot_window_rel_s": [
+        28.760833000000275,
+        328.7608330000003
+      ],
+      "scoring_window_rel_s": [
+        88.76083300000028,
+        328.7608330000003
+      ],
+      "frame_alignment": {
+        "gnss_index": 27,
+        "gnss_time_sow": 9064.0,
+        "truth_index": 0,
+        "truth_time_sow": 9064.0045,
+        "truth_local_pos_at_alignment": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "offset_ned_m": [
+          -0.1540023977271493,
+          0.9585660732750712,
+          0.3538297101046597
+        ]
+      },
+      "R_metadata": {
+        "R": [
+          [
+            0.14907707102499998,
+            0.0,
+            0.0,
+            0.14907707102499998,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.016797456025,
+            0.0,
+            0.0,
+            0.016797456025,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5356922480999999,
+            0.0,
+            0.0,
+            0.5356922480999999
+          ],
+          [
+            0.14907707102499998,
+            0.0,
+            0.0,
+            0.29815414204999996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.016797456025,
+            0.0,
+            0.0,
+            0.03359491205,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5356922480999999,
+            0.0,
+            0.0,
+            1.0713844961999999
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.386105,
+          0.129605,
+          0.73191
+        ],
+        "sigma_vel_ned_m_s": [
+          0.5460349275000639,
+          0.18328914875136498,
+          1.035077048436492
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.006416057277018249,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "R_metadata_diagonal": {
+        "R": [
+          [
+            0.14907707102499998,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.016797456025,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5356922480999999,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.29815414204999996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.03359491205,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0713844961999999
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.386105,
+          0.129605,
+          0.73191
+        ],
+        "sigma_vel_ned_m_s": [
+          0.5460349275000639,
+          0.18328914875136498,
+          1.035077048436492
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": false,
+        "min_eigenvalue": 0.016797456025,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "first_prepared_gnss_pv": [
+        -0.17863132017320468,
+        2.011427658785528,
+        -0.0532996797256004,
+        -0.09647173386835849,
+        1.049888667945019,
+        -0.04249975279003201
+      ]
+    },
+    "building02": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos is from the same receiver",
+      "anchor_sow_s": 181295.711679,
+      "n_imu_200": 374411,
+      "n_imu_50": 93603,
+      "dt_imu_50_s": 0.01999400000204332,
+      "n_gnss": 1872,
+      "first_valid_gnss_index_raw_after_velocity": 1,
+      "pilot_start_gnss_index": 68,
+      "pilot_start_gnss_time_rel_s": 68.288321,
+      "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
+      "pilot_window_rel_s": [
+        68.288321,
+        368.288321
+      ],
+      "scoring_window_rel_s": [
+        128.288321,
+        368.288321
+      ],
+      "frame_alignment": {
+        "gnss_index": 0,
+        "gnss_time_sow": 181296.0,
+        "truth_index": 32600,
+        "truth_time_sow": 181296.0,
+        "truth_local_pos_at_alignment": [
+          -0.001,
+          -0.0011,
+          -0.0027
+        ],
+        "offset_ned_m": [
+          -0.004262463150601611,
+          0.07003614593524767,
+          0.3678645027767755
+        ]
+      },
+      "R_metadata": {
+        "R": [
+          [
+            0.005756256900000003,
+            0.0,
+            0.0,
+            0.005756256900000003,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.006972250000000008,
+            0.0,
+            0.0,
+            0.006972250000000008,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.04913980562500004,
+            0.0,
+            0.0,
+            0.04913980562500004
+          ],
+          [
+            0.005756256900000003,
+            0.0,
+            0.0,
+            0.011512513800000006,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.006972250000000008,
+            0.0,
+            0.0,
+            0.013944500000000016,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.04913980562500004,
+            0.0,
+            0.0,
+            0.09827961125000008
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.07587000000000002,
+          0.08350000000000005,
+          0.2216750000000001
+        ],
+        "sigma_vel_ned_m_s": [
+          0.10729638297724675,
+          0.1180868324581535,
+          0.313495791439056
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.002198694487823896,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "R_metadata_diagonal": {
+        "R": [
+          [
+            0.005756256900000003,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.006972250000000008,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.04913980562500004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.011512513800000006,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.013944500000000016,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.09827961125000008
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.07587000000000002,
+          0.08350000000000005,
+          0.2216750000000001
+        ],
+        "sigma_vel_ned_m_s": [
+          0.10729638297724675,
+          0.1180868324581535,
+          0.313495791439056
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": false,
+        "min_eigenvalue": 0.005756256900000003,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "first_prepared_gnss_pv": [
+        7.587951098221599,
+        0.09838976924759905,
+        0.008604532270190028,
+        1.0143069247165526,
+        0.01204438846530946,
+        0.01340113014502066
+      ]
+    },
+    "playground00": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos is from the same receiver",
+      "anchor_sow_s": 198869.145107,
+      "n_imu_200": 265330,
+      "n_imu_50": 66333,
+      "dt_imu_50_s": 0.019998000003397465,
+      "n_gnss": 1326,
+      "first_valid_gnss_index_raw_after_velocity": 1,
+      "pilot_start_gnss_index": 29,
+      "pilot_start_gnss_time_rel_s": 29.854893000010634,
+      "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
+      "pilot_window_rel_s": [
+        29.854893000010634,
+        329.85489300001063
+      ],
+      "scoring_window_rel_s": [
+        89.85489300001063,
+        329.85489300001063
+      ],
+      "frame_alignment": {
+        "gnss_index": 0,
+        "gnss_time_sow": 198870.0,
+        "truth_index": 73800,
+        "truth_time_sow": 198870.0,
+        "truth_local_pos_at_alignment": [
+          0.0028,
+          -0.001,
+          0.008
+        ],
+        "offset_ned_m": [
+          0.004332721452779327,
+          -0.06829553279032186,
+          0.3570647242300858
+        ]
+      },
+      "R_metadata": {
+        "R": [
+          [
+            7.568999999999999e-05,
+            0.0,
+            0.0,
+            7.568999999999999e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.099999999999999e-05,
+            0.0,
+            0.0,
+            8.099999999999999e-05,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.000702515025,
+            0.0,
+            0.0,
+            0.000702515025
+          ],
+          [
+            7.568999999999999e-05,
+            0.0,
+            0.0,
+            0.00015137999999999998,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.099999999999999e-05,
+            0.0,
+            0.0,
+            0.00016199999999999998,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.000702515025,
+            0.0,
+            0.0,
+            0.00140503005
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.0087,
+          0.009,
+          0.026505
+        ],
+        "sigma_vel_ned_m_s": [
+          0.012303657992645926,
+          0.012727922061357855,
+          0.03748373047069889
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 2.8911007391520455e-05,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "R_metadata_diagonal": {
+        "R": [
+          [
+            7.568999999999999e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.099999999999999e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.000702515025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.00015137999999999998,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.00016199999999999998,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.00140503005
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.0087,
+          0.009,
+          0.026505
+        ],
+        "sigma_vel_ned_m_s": [
+          0.012303657992645926,
+          0.012727922061357855,
+          0.03748373047069889
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": false,
+        "min_eigenvalue": 7.568999999999999e-05,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "first_prepared_gnss_pv": [
+        -1.6690555343857314,
+        -0.041919200467237294,
+        -0.000599780968966802,
+        -1.1018096840887945,
+        -0.03616106971926923,
+        -0.005699805797610845
+      ]
+    },
+    "street00": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos is from the same receiver",
+      "anchor_sow_s": 96792.680894,
+      "n_imu_200": 280293,
+      "n_imu_50": 70074,
+      "dt_imu_50_s": 0.019996000002720393,
+      "n_gnss": 1401,
+      "first_valid_gnss_index_raw_after_velocity": 1,
+      "pilot_start_gnss_index": 32,
+      "pilot_start_gnss_time_rel_s": 32.31910599999537,
+      "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
+      "pilot_window_rel_s": [
+        32.31910599999537,
+        332.3191059999954
+      ],
+      "scoring_window_rel_s": [
+        92.31910599999537,
+        332.3191059999954
+      ],
+      "frame_alignment": {
+        "gnss_index": 27,
+        "gnss_time_sow": 96820.0,
+        "truth_index": 0,
+        "truth_time_sow": 96820.0086,
+        "truth_local_pos_at_alignment": [
+          0.0019,
+          0.0005,
+          -0.0001
+        ],
+        "offset_ned_m": [
+          -0.07257607966211284,
+          -0.0014608609730491526,
+          0.3745787630369881
+        ]
+      },
+      "R_metadata": {
+        "R": [
+          [
+            0.0036996806250000004,
+            0.0,
+            0.0,
+            0.0036996806250000004,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.003005232400000001,
+            0.0,
+            0.0,
+            0.003005232400000001,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.016787089225000003,
+            0.0,
+            0.0,
+            0.016787089225000003
+          ],
+          [
+            0.0036996806250000004,
+            0.0,
+            0.0,
+            0.007399361250000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.003005232400000001,
+            0.0,
+            0.0,
+            0.006010464800000002,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.016787089225000003,
+            0.0,
+            0.0,
+            0.033574178450000006
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.060825000000000004,
+          0.05482000000000001,
+          0.129565
+        ],
+        "sigma_vel_ned_m_s": [
+          0.08601953993134352,
+          0.07752718748929309,
+          0.1832325802088701
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.0011478966327075817,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "R_metadata_diagonal": {
+        "R": [
+          [
+            0.0036996806250000004,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.003005232400000001,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.016787089225000003,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.007399361250000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.006010464800000002,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.033574178450000006
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.060825000000000004,
+          0.05482000000000001,
+          0.129565
+        ],
+        "sigma_vel_ned_m_s": [
+          0.08601953993134352,
+          0.07752718748929309,
+          0.1832325802088701
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": false,
+        "min_eigenvalue": 0.003005232400000001,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "first_prepared_gnss_pv": [
+        0.022715713105345942,
+        1.77474961911177,
+        -0.010199753219180565,
+        0.019057258088505218,
+        1.159046402029622,
+        -0.006099783067195669
+      ]
+    },
+    "street01": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos is from the same receiver",
+      "anchor_sow_s": 109719.230421,
+      "n_imu_200": 249722,
+      "n_imu_50": 62431,
+      "dt_imu_50_s": 0.0199949999951059,
+      "n_gnss": 1248,
+      "first_valid_gnss_index_raw_after_velocity": 1,
+      "pilot_start_gnss_index": 27,
+      "pilot_start_gnss_time_rel_s": 27.769578999999794,
+      "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
+      "pilot_window_rel_s": [
+        27.769578999999794,
+        327.7695789999998
+      ],
+      "scoring_window_rel_s": [
+        87.7695789999998,
+        327.7695789999998
+      ],
+      "frame_alignment": {
+        "gnss_index": 0,
+        "gnss_time_sow": 109720.0,
+        "truth_index": 51800,
+        "truth_time_sow": 109720.0,
+        "truth_local_pos_at_alignment": [
+          0.0002,
+          0.0072,
+          -0.0005
+        ],
+        "offset_ned_m": [
+          -0.06773350612632839,
+          -0.017073753456679247,
+          0.3658309931322032
+        ]
+      },
+      "R_metadata": {
+        "R": [
+          [
+            0.003935052900000001,
+            0.0,
+            0.0,
+            0.003935052900000001,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0029084449000000012,
+            0.0,
+            0.0,
+            0.0029084449000000012,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.025152374025000004,
+            0.0,
+            0.0,
+            0.025152374025000004
+          ],
+          [
+            0.003935052900000001,
+            0.0,
+            0.0,
+            0.007870105800000003,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0029084449000000012,
+            0.0,
+            0.0,
+            0.0058168898000000024,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.025152374025000004,
+            0.0,
+            0.0,
+            0.05030474805000001
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.06273000000000001,
+          0.05393000000000001,
+          0.158595
+        ],
+        "sigma_vel_ned_m_s": [
+          0.08871361676766427,
+          0.07626853741878103,
+          0.22428719992456103
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.0011109270973937114,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "R_metadata_diagonal": {
+        "R": [
+          [
+            0.003935052900000001,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0029084449000000012,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.025152374025000004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.007870105800000003,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0058168898000000024,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05030474805000001
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.06273000000000001,
+          0.05393000000000001,
+          0.158595
+        ],
+        "sigma_vel_ned_m_s": [
+          0.08871361676766427,
+          0.07626853741878103,
+          0.22428719992456103
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": false,
+        "min_eigenvalue": 0.0029084449000000012,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "first_prepared_gnss_pv": [
+        6.135915329060498,
+        12.503221730089413,
+        -0.041384791164948614,
+        1.0257928801628484,
+        0.38169304933686554,
+        -0.012698355601352861
+      ]
+    },
+    "street02": {
+      "truth_type": "GNSS/INS",
+      "gnss_reference_independence": "GNSS/INS truth uses the OEM7 receiver and a navigation-grade IMU; the test GNSS .pos is from the same receiver",
+      "anchor_sow_s": 111874.474343,
+      "n_imu_200": 297561,
+      "n_imu_50": 74391,
+      "dt_imu_50_s": 0.019995999988168478,
+      "n_gnss": 1487,
+      "first_valid_gnss_index_raw_after_velocity": 1,
+      "pilot_start_gnss_index": 39,
+      "pilot_start_gnss_time_rel_s": 39.525657000005594,
+      "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
+      "pilot_window_rel_s": [
+        39.525657000005594,
+        339.5256570000056
+      ],
+      "scoring_window_rel_s": [
+        99.5256570000056,
+        339.5256570000056
+      ],
+      "frame_alignment": {
+        "gnss_index": 15,
+        "gnss_time_sow": 111890.0,
+        "truth_index": 0,
+        "truth_time_sow": 111890.0082,
+        "truth_local_pos_at_alignment": [
+          -0.0026,
+          0.0001,
+          0.0017
+        ],
+        "offset_ned_m": [
+          -0.002699555599229221,
+          0.06919616019227237,
+          0.35487290525043763
+        ]
+      },
+      "R_metadata": {
+        "R": [
+          [
+            0.005611508099999998,
+            0.0,
+            0.0,
+            0.005611508099999998,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0036614601,
+            0.0,
+            0.0,
+            0.0036614601,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.044318670399999996,
+            0.0,
+            0.0,
+            0.044318670399999996
+          ],
+          [
+            0.005611508099999998,
+            0.0,
+            0.0,
+            0.011223016199999996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0036614601,
+            0.0,
+            0.0,
+            0.0073229202,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.044318670399999996,
+            0.0,
+            0.0,
+            0.08863734079999999
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.07490999999999999,
+          0.06051,
+          0.21051999999999998
+        ],
+        "sigma_vel_ned_m_s": [
+          0.10593873795736855,
+          0.085574062659196,
+          0.297720239150784
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": true,
+        "min_eigenvalue": 0.0013985533097484106,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "R_metadata_diagonal": {
+        "R": [
+          [
+            0.005611508099999998,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0036614601,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.044318670399999996,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.011223016199999996,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0073229202,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.08863734079999999
+          ]
+        ],
+        "sigma_pos_ned_m": [
+          0.07490999999999999,
+          0.06051,
+          0.21051999999999998
+        ],
+        "sigma_vel_ned_m_s": [
+          0.10593873795736855,
+          0.085574062659196,
+          0.297720239150784
+        ],
+        "dt_s": 1.0,
+        "quantile": 95.0,
+        "include_within_epoch_pv_cross": false,
+        "min_eigenvalue": 0.0036614601,
+        "construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+        "limitation": "cross-time correlation of successive differenced velocities is not represented by a static R"
+      },
+      "first_prepared_gnss_pv": [
+        11.538902945586184,
+        4.662279974890783,
+        -0.19268781713899658,
+        0.8535582894625175,
+        0.5256667214627537,
+        -0.08159814368373841
+      ]
+    }
+  }
+}

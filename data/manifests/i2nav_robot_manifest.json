@@ -1,0 +1,334 @@
+{
+  "dataset": "i2Nav-Robot",
+  "official_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+  "official_commit_inspected": "2ffdca6d56e6432d4daf27c070e570171548f32d",
+  "official_data_portal": "OneDrive/Baidu Wangpan links in the official README",
+  "official_portal_status": "anonymous access failed on 2026-12-20: OneDrive link redirected to a Microsoft login page; Baidu Wangpan share required an account/client. GitHub release has no dataset assets (release v1.0.0 has no assets).",
+  "acquisition_source": {
+    "repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+    "commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+    "type": "independent academic repository redistributing raw i2Nav-Robot text files",
+    "code_license": "MIT (repository); raw data retain upstream license"
+  },
+  "license": {
+    "name": "GNU GPL v3 (i2Nav-Robot dataset, academic use only)",
+    "url": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/LICENSE",
+    "note": "raw data are not redistributed by this testbed; only download URLs and checksums"
+  },
+  "sensors": {
+    "imu": "ADI ADIS16465, 200 Hz, incremental dtheta (rad) and dvel (m/s) in FRD",
+    "gnss": "u-blox ZED-F9P (not downloaded) and NovAtel OEM719 RTK position files; only the OEM7 .pos (1 Hz, positions + std, no velocity) is present in the mirror",
+    "truth": "reference PVA at the ADIS16465 IMU centre; local NED position/velocity, Euler roll/pitch/yaw in degrees; 200 Hz",
+    "lever_arm_body": [
+      0.0,
+      -0.07,
+      -0.365
+    ],
+    "lever_arm_source": "calibration/calibration.yaml (adis16465.gnss_lever, FRD)",
+    "time_scale": "GPS seconds of week for all raw text files"
+  },
+  "sequences_available": {
+    "building00": {
+      "duration_s": 1201,
+      "length_m": 1673,
+      "gt": "MM/INS",
+      "gnss": true
+    },
+    "building02": {
+      "duration_s": 2110,
+      "length_m": 2522,
+      "gt": "GNSS/INS",
+      "gnss": true
+    },
+    "playground00": {
+      "duration_s": 1786,
+      "length_m": 1711,
+      "gt": "GNSS/INS",
+      "gnss": true
+    },
+    "street00": {
+      "duration_s": 1380,
+      "length_m": 1668,
+      "gt": "GNSS/INS",
+      "gnss": true
+    },
+    "street01": {
+      "duration_s": 1520,
+      "length_m": 1660,
+      "gt": "GNSS/INS",
+      "gnss": true
+    },
+    "street02": {
+      "duration_s": 1380,
+      "length_m": 1847,
+      "gt": "GNSS/INS",
+      "gnss": true
+    }
+  },
+  "sequences_not_available": {
+    "building01": "not in mirror; official portal inaccessible",
+    "parking00": "not in mirror; official portal inaccessible",
+    "parking01": "not in mirror; upstream GNSS unavailable (indoor)",
+    "parking02": "not in mirror; upstream GNSS unavailable (indoor)"
+  },
+  "downloaded_file_suffixes": [
+    "ADIS16465_IMU.txt",
+    "OEM7_GNSS.pos",
+    "groundtruth.nav"
+  ],
+  "not_downloaded": [
+    "ROS bags",
+    "LiDAR/camera/radar data",
+    "RANGER odometry",
+    "F9P .pos"
+  ],
+  "retrieval_date_local": "2026-12-20T23:34:10+08:00",
+  "files": {
+    "_upstream/README.md": {
+      "url": "https://raw.githubusercontent.com/i2Nav-WHU/i2Nav-Robot/2ffdca6d56e6432d4daf27c070e570171548f32d/README.md",
+      "canonical_page": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/README.md",
+      "bytes": 30025,
+      "sha256": "e7c4e2abd7fcee870018e65c45edc6eb7a39722f3e04d44e08f522091116f2d6",
+      "retrieved_at_utc": "2026-12-20T15:11:24+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime"
+    },
+    "_upstream/LICENSE": {
+      "url": "https://raw.githubusercontent.com/i2Nav-WHU/i2Nav-Robot/2ffdca6d56e6432d4daf27c070e570171548f32d/LICENSE",
+      "canonical_page": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "retrieved_at_utc": "2026-12-20T15:11:25+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime"
+    },
+    "_upstream/calibration.yaml": {
+      "url": "https://raw.githubusercontent.com/i2Nav-WHU/i2Nav-Robot/2ffdca6d56e6432d4daf27c070e570171548f32d/calibration/calibration.yaml",
+      "canonical_page": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/calibration/calibration.yaml",
+      "bytes": 4033,
+      "sha256": "0d1a3923d33a046b8ab8cb183e80e28d1af7baefaff49566be114c4b46c194d2",
+      "retrieved_at_utc": "2026-12-20T15:11:25+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime"
+    },
+    "_upstream/i2nav_robot.json": {
+      "url": "https://raw.githubusercontent.com/i2Nav-WHU/i2Nav-Robot/2ffdca6d56e6432d4daf27c070e570171548f32d/sequence_detail/i2nav_robot.json",
+      "canonical_page": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/sequence_detail/i2nav_robot.json",
+      "bytes": 2756,
+      "sha256": "74875cc85d069ecc81b170322ec083d62f4ce47e95ed270f243272ac924cba7b",
+      "retrieved_at_utc": "2026-12-20T15:11:25+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime"
+    },
+    "_upstream/sha256sum.json": {
+      "url": "https://raw.githubusercontent.com/i2Nav-WHU/i2Nav-Robot/2ffdca6d56e6432d4daf27c070e570171548f32d/sha256sum/sha256sum.json",
+      "canonical_page": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/sha256sum/sha256sum.json",
+      "bytes": 895,
+      "sha256": "69fccaeaa245b6288006a9accd5e3ab35f06e0591c0a023cb8668c195d576223",
+      "retrieved_at_utc": "2026-12-20T15:11:26+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime"
+    },
+    "_upstream/gpstime.py": {
+      "url": "https://raw.githubusercontent.com/i2Nav-WHU/i2Nav-Robot/2ffdca6d56e6432d4daf27c070e570171548f32d/scripts/gpstime.py",
+      "canonical_page": "https://github.com/i2Nav-WHU/i2Nav-Robot/blob/main/scripts/gpstime.py",
+      "bytes": 400,
+      "sha256": "75f2f7b42505456aa04bf9d523a292a6893526675a481651fb675247dec1adf1",
+      "retrieved_at_utc": "2026-12-20T15:11:26+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime"
+    },
+    "building00/building00_ADIS16465_IMU.txt": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/building00/building00_ADIS16465_IMU.txt",
+      "bytes": 27879936,
+      "sha256": "55d950e145338f312e7f7be00118d7b5282dbd5f3199450dde5037b7417f9f16",
+      "retrieved_at_utc": "2026-12-20T15:11:13+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "building00/building00_OEM7_GNSS.pos": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/building00/building00_OEM7_GNSS.pos",
+      "bytes": 114448,
+      "sha256": "af18617249404c0d05b6a6d695b4f044e8e130d45c51e8509d158b0044a5b70d",
+      "retrieved_at_utc": "2026-12-20T15:11:26+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "building00/building00_groundtruth.nav": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/building00/building00_groundtruth.nav",
+      "bytes": 19772608,
+      "sha256": "69283dfa1f98c90afeb1e950d37b05c4034f57157f0e4150f9ad15e1fc988cbc",
+      "retrieved_at_utc": "2026-12-20T15:11:28+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "building02/building02_ADIS16465_IMU.txt": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/building02/building02_ADIS16465_IMU.txt",
+      "bytes": 41934032,
+      "sha256": "d2b4de21a3a8506e9cf96d17e6abe78cf0ddc625ea0efda22983c0cac26b0432",
+      "retrieved_at_utc": "2026-12-20T15:11:32+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "building02/building02_OEM7_GNSS.pos": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/building02/building02_OEM7_GNSS.pos",
+      "bytes": 172224,
+      "sha256": "28e0d7c28f0e789126a098ba8e3a60f2f1a4ec775bee458330f798ab913417b6",
+      "retrieved_at_utc": "2026-12-20T15:11:33+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "building02/building02_groundtruth.nav": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/building02/building02_groundtruth.nav",
+      "bytes": 34644237,
+      "sha256": "33ce2b94a8d702aa8334953a17a298a6e342f8cc7f8bc84ef219152921010486",
+      "retrieved_at_utc": "2026-12-20T15:11:38+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "playground00/playground00_ADIS16465_IMU.txt": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/playground00/playground00_ADIS16465_IMU.txt",
+      "bytes": 29716960,
+      "sha256": "6d9bd055ffa8ea1bd200333a1071f93dd3ea192d422c19d0b16d1dd291ce9149",
+      "retrieved_at_utc": "2026-12-20T15:11:41+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "playground00/playground00_OEM7_GNSS.pos": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/playground00/playground00_OEM7_GNSS.pos",
+      "bytes": 121992,
+      "sha256": "5190038f1535cc6900e85512c835fea30b003b1cc322867a6a7347409a5a8654",
+      "retrieved_at_utc": "2026-12-20T15:11:42+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "playground00/playground00_groundtruth.nav": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/playground00/playground00_groundtruth.nav",
+      "bytes": 29565157,
+      "sha256": "266b977e968dc3969bbd82daa168664ccbf0bdae23f88af8a186ad636659de3a",
+      "retrieved_at_utc": "2026-12-20T15:11:46+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street00/street00_ADIS16465_IMU.txt": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street00/street00_ADIS16465_IMU.txt",
+      "bytes": 31392816,
+      "sha256": "ce9895e68732a8d9b7716d10a7ac57d9a627dc5ffe4a19f93ae060e8e9157492",
+      "retrieved_at_utc": "2026-12-20T15:11:51+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street00/street00_OEM7_GNSS.pos": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street00/street00_OEM7_GNSS.pos",
+      "bytes": 128892,
+      "sha256": "4c8232007bcc7d06d559d80ec293503673a640e5e3e7a6027c62d65e1cb5063a",
+      "retrieved_at_utc": "2026-12-20T15:11:52+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street00/street00_groundtruth.nav": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street00/street00_groundtruth.nav",
+      "bytes": 22512483,
+      "sha256": "39f6981b67f82dff6db6f0a3bc5586817b7b79bbe6672319bd530a3f560e9f62",
+      "retrieved_at_utc": "2026-12-20T15:11:54+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street01/street01_ADIS16465_IMU.txt": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street01/street01_ADIS16465_IMU.txt",
+      "bytes": 27968864,
+      "sha256": "9a6b7bfbd909aa46ff5e0bac8200893a761cdc16e216003af8ca06d7e710cbca",
+      "retrieved_at_utc": "2026-12-20T15:12:00+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street01/street01_OEM7_GNSS.pos": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street01/street01_OEM7_GNSS.pos",
+      "bytes": 114816,
+      "sha256": "a7966ce9bf950420e53842bfb5042d7a408b5ebead5e0c4ca8b5a80429188ef6",
+      "retrieved_at_utc": "2026-12-20T15:12:00+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street01/street01_groundtruth.nav": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street01/street01_groundtruth.nav",
+      "bytes": 25068256,
+      "sha256": "983acea8921298c40f51fbf6d48c66a8f955fb5d7173f11467cebe7a5074bcf7",
+      "retrieved_at_utc": "2026-12-20T15:12:05+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street02/street02_ADIS16465_IMU.txt": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street02/street02_ADIS16465_IMU.txt",
+      "bytes": 33326832,
+      "sha256": "93ef14d4f85bffa0941968b6b25ddc86651b31fd5ca6099326a88bb124036985",
+      "retrieved_at_utc": "2026-12-20T15:12:09+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street02/street02_OEM7_GNSS.pos": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street02/street02_OEM7_GNSS.pos",
+      "bytes": 136804,
+      "sha256": "7130c371eaf32101d5240c20f8c2d71f50e806978c34cada70ae46831a79f49e",
+      "retrieved_at_utc": "2026-12-20T15:12:10+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    },
+    "street02/street02_groundtruth.nav": {
+      "url": "https://raw.githubusercontent.com/hsuhernandez/Robust-MHE-Huber/a37d9815b17c517b7acbed122339d0bb27d98dbb/sequences/street02/street02_groundtruth.nav",
+      "bytes": 22964027,
+      "sha256": "f0e73ecfc293657fe5c9f0ab5c79984010e20d4448cda3fdfb139a2588332a76",
+      "retrieved_at_utc": "2026-12-20T15:12:13+00:00",
+      "note": "reused existing file; checksum recomputed; timestamp is file mtime",
+      "mirror_repo": "https://github.com/hsuhernandez/Robust-MHE-Huber",
+      "mirror_commit": "a37d9815b17c517b7acbed122339d0bb27d98dbb",
+      "upstream_repo": "https://github.com/i2Nav-WHU/i2Nav-Robot",
+      "upstream_commit_at_retrieval": "2ffdca6d56e6432d4daf27c070e570171548f32d"
+    }
+  }
+}
