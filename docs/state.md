@@ -656,3 +656,16 @@ activation must not consume test data; pre-acceptance tests updated state-aware 
 guards; no final runs until Gate C acceptance. Target historical status lines recorded as
 historical in approval metadata (D041). M-2 hardening included. Verification to provide
 condition-by-condition mapping; critic verifies.
+
+
+## Critic m-1 extension and config-hash traceability (2026-12-21)
+
+Stale D038-pending wording routed to AI: docs/ai_api.md L614/L795/L852; gate_a_report.md
+L273-274/L331/L354 (D038 failed/closed, D032 final, training unaffected); verification brief
+stale D038 paragraph updated by orchestrator. Config comments under m-2 changed current AI config
+file hashes: `configs/ai_pilot_30d.yaml` current fe054418… vs run-recorded/checkpoint run_config
+c220cb95…; `configs/ai_pilot_31d.yaml` current 9f66056c… vs run-recorded 7e6d3717…; YAML values
+equal (verified). Frozen target's run-recorded hashes are accurate; no target edit. Verification to
+record both run-recorded and current-file hashes (comment-only note) in Gate V run_info/final
+report; checkpoint 611d1e98 remains authoritative. `final_artifact_hashes.txt` has corrected burnin
+and updated doc hashes; AI to refresh after final D038-wording edits; critic to verify.

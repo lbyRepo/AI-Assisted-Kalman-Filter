@@ -128,16 +128,15 @@ the Gate N addendum. Data-only work continues meanwhile.
    complete. No final DNN outage comparisons before Gate C.
 
 
-   D038 (lead final, NEES): the narrow pre-registered D038 conventional-baseline consistency
-   regrid on dev seeds <10,000 is authorized; the v0.6 NEES-as-diagnostic-only amendment is HELD
-   and must not be finalized while D038 is pending. Preserve the D032 NEES evidence/failure and
-   protocol history. If D038 yields a baseline that satisfies the stronger pre-registered
-   fully-aided NIS/NEES bands and remains a fair outage baseline, freeze it before Gate C and
-   retain/restore the stronger gate; if D038 fails, the lead/critic will revisit the
-   diagnostic-gate amendment. Do not change seeds/windows/thresholds, do not use verification
-   seeds/real-pilot/DNN results, and do not run final DNN/outage analyses meanwhile. Gate V waits
-   for the frozen D038 baseline and Gate C. Keep protocol v0.5 as current; the combined v0.6
-   (including D037 A/B) remains draft until D038 resolves and critic review.
+   D038 outcome (current): the pre-registered D038 consistency regrid FAILED at the tuning stage
+   (no candidate met the pooled NIS+NEES bands; validation was not run). D038 is closed, D032 is
+   the frozen final conventional baseline (SHA 62ef439f…), and no further regrids will be run.
+   Preserve the D032 NEES evidence/failure and D038 evidence. Protocol v0.6 (D038 fallback
+   diagnostic gate, D040 30-D primary, D036/D037, D039 inactive) is frozen for critic review
+   (target 1c4f8064…); live protocol remains v0.5 until critic/lead approval. Do not change
+   seeds/windows/thresholds or use verification-seed/real-pilot/DNN results for tuning; do not
+   run final DNN/outage analyses until Gate C acceptance. Gate V waits for critic review/Gate C
+   and protocol acceptance.
 
 ## Metrics/protocol pre-registration
 
