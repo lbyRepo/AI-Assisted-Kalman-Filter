@@ -607,3 +607,20 @@ a new causal quality-screening rule/scope. Raw GNSS remains primary. Verificatio
 omission explicitly in non-frozen final_run_plan/working/approval docs and Gate V report; frozen
 v0.6 target unchanged; critic to confirm explicit. S1/S2 implementation/tests still required
 before Gate C acceptance; no final runs.
+
+
+## Critic classification/status (2026-12-21)
+
+No Critical findings identified. M-1, M-2, M-3 are Major (gate/reporting integrity), and per D043
+must be closed and re-audited before Gate C acceptance. Critic re-audit expectations: M-1 all AI
+signed error/slope artifacts (frozen target unchanged); M-2 final-like `--mode both` refused or
+gate check enforced + test, two-step `--confirm-aided-gate` path still works; M-3 S1 diagonal-R +
+S2 conventional-only position-only/velocity-inflated flags, learned 9×6 untouched/not run,
+scheduled, tests; S3 omission explicit. D032/D038/NEES independent probe: 44/45 pass (one probe
+endpoint convention reconciled); independent NEES 15-D 41.397/62.209/31.445, 9-D
+17.225/28.598/14.020, NIS 6.336/7.261/6.513; D038 pre-reg hashes/grid/12 candidates/dev-only/0
+eligible/PD+finite/ablation/no validation/D032 preserved verified; D032 p0_x4 and incumbent
+verified. Green: 114 nav+AI tests, 50 verification tests, 39/39 nav/Jacobian/replay, 33/33
+D005/D007/outage/fairness, 70/70 AI/D040/checkpoints/seeds/relabel, 38/38 sim/D029/Allan,
+38/38 D024/D030/D031/D036 data+smoke, 41/42 protocol/guards/no-drift/plots (1 = m-1 being fixed).
+Full critic report follows closure/minor re-audit. No final runs observed.
