@@ -151,3 +151,33 @@ def test_oracle_initializer_is_labelled_test_only():
     truth = ds.truth_state_imu(0)
     assert torch.allclose(init.state.lat, truth.lat) and torch.allclose(init.state.q, truth.q)
     assert torch.allclose(init.P, fc.P0_matrix(15))
+
+
+def test_d029_constant_turn_on_realization_is_shared_by_both_filters():
+    """Both filters consume the same D029 constant-bias realization; no redraw."""
+    fc = FilterConfig.from_yaml(CFG / "nav_conventional.yaml")
+    fl = FilterConfig.from_yaml(CFG / "nav_learned.yaml")
+    ds = _sim(duration=4.0)
+    assert np.abs(ds.bias_a_const).max() > 0.0
+    assert np.abs(ds.bias_g_const).max() > 0.0
+    assert np.allclose(ds.bias_a_const, ds.metadata["turn_on_bias"]["accel_total_constant"])
+    assert np.allclose(ds.bias_g_const, ds.metadata["turn_on_bias"]["gyro_total_constant"])
+    init = align_gnss_aided(ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid, ds.t_gnss, ds.reference, fc)
+    zero_mask = torch.zeros((1, ds.t_gnss.size), dtype=torch.bool)
+
+    class Zero:
+        def __call__(self, cnn, f30, hidden):
+            b = cnn.shape[0]
+            return (torch.zeros(b, 9, 6, dtype=cnn.dtype), torch.zeros(b, 6, dtype=cnn.dtype), hidden)
+
+    rc = run_conventional(ds.imu_raw[None], ds.dt_imu, ds.gnss_pv[None], ds.gnss_valid[None],
+                          zero_mask, init.state, fc, ds.reference, t_imu=ds.t_imu, t_gnss=ds.t_gnss,
+                          P_init=init.P[None], store_features=False)
+    rl = run_learned(ds.imu_raw[None], ds.dt_imu, ds.gnss_pv[None], ds.gnss_valid[None],
+                     zero_mask, Zero(), init.state, None, fl, ds.reference, t_imu=ds.t_imu,
+                     t_gnss=ds.t_gnss, P_init=init.P[None], store_features=False)
+    assert torch.allclose(rc.p_ned, rl.p_ned, atol=1e-12)
+    assert torch.allclose(rc.v_ned, rl.v_ned, atol=1e-12)
+    # no policy calls, no measurement feedback: the common D029 constant bias drives both
+    assert rc.policy_call_count == 0 and rl.policy_call_count == 0
+    assert torch.linalg.vector_norm(rc.v_ned[0, -1] - torch.as_tensor(ds.truth_v_ned_imu[-1], dtype=torch.float64)).item() > 1e-6

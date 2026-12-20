@@ -224,6 +224,7 @@ def test_conventional_bias_convergence_without_imu_noise():
             sensor.white_noise_density = 0.0
             sensor.bias_instability = 0.0
             sensor.step_bias.mode = "none"
+            sensor.random_turn_on_bias_max = 0.0  # known-bias test: no D029 draw
         cfg.imu.accel.turn_on_bias = (0.05, -0.03, 0.02)
         cfg.imu.gyro.turn_on_bias = (0.001, -0.0005, 0.0003)
 
@@ -283,6 +284,7 @@ def test_conventional_true_lever_arm_run_tracks_truth():
             sensor.white_noise_density = 0.0
             sensor.bias_instability = 0.0
             sensor.step_bias.mode = "none"
+            sensor.random_turn_on_bias_max = 0.0  # clean lever-arm run: no D029 draw
         cfg.imu.accel.turn_on_bias = (0.0, 0.0, 0.0)
         cfg.imu.gyro.turn_on_bias = (0.0, 0.0, 0.0)
 

@@ -1,16 +1,56 @@
 {
-  "description": "Fully aided (no outage) frozen conventional baseline consistency check, 120 s, seed 9601/geometry 9601, data-only init, gate disabled. NEES sampled every 0.5 s over 30-110 s.",
+  "description": "Fully aided (no outage) frozen conventional baseline consistency check under D029 distribution (ADIS primary with per-seed constant turn-on draw), 120 s, seed 9601/geometry 9601, data-only init, gate disabled. NEES sampled every 0.5 s over 30-110 s.",
   "desired_state_dim": 15,
-  "nees_mean": 15.44144259046266,
-  "nees_median": 11.645753373571338,
-  "nees_min": 3.6281588825521065,
-  "nees_max": 71.21424746151703,
+  "nees_mean": 15.498592742789356,
+  "nees_median": 11.68357338799429,
+  "nees_min": 3.689055675862085,
+  "nees_max": 71.23360362855432,
   "nees_samples": 160,
   "used_updates": 121,
-  "nis_mean": 5.686823210729131,
-  "nis_median": 4.948726533257867,
+  "nis_mean": 5.687988720916805,
+  "nis_median": 4.9580015885635795,
   "nis_min": 8.412273491674896e-20,
-  "nis_max": 17.674896558986667,
+  "nis_max": 17.67492652475553,
   "gate_enabled": false,
-  "final_P_min_eigenvalue": 4.730787915308212e-10
+  "final_P_min_eigenvalue": 4.730785461864415e-10,
+  "d029_turn_on_bias_metadata": {
+    "d029_stress_feature": true,
+    "model": "fixed turn_on_bias + per-trial uniform random constant draw",
+    "seed_streams": [
+      "accel_turn_on",
+      "gyro_turn_on"
+    ],
+    "accel_bounds_uniform_abs_m_s2": 0.02,
+    "gyro_bounds_uniform_abs_rad_s": 0.0002,
+    "accel_fixed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gyro_fixed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "accel_random_draw": [
+      0.009805880432711885,
+      -0.007958105119722388,
+      0.01405461637432468
+    ],
+    "gyro_random_draw": [
+      -5.619843160985179e-05,
+      0.00019141859521212365,
+      -0.00017394489963282737
+    ],
+    "accel_total_constant": [
+      0.009805880432711885,
+      -0.007958105119722388,
+      0.01405461637432468
+    ],
+    "gyro_total_constant": [
+      -5.619843160985179e-05,
+      0.00019141859521212365,
+      -0.00017394489963282737
+    ]
+  }
 }

@@ -3,7 +3,9 @@
 Owner: nav-engineer.  Scope: navigation core, simulator, features, and the
 conventional baseline.  This file records what the paper leaves under-specified,
 what was chosen, how the baseline was tuned (only on seeds < 10 000), what was
-tested, and what was **not** verified at Gate N.
+tested, and what was **not** verified at Gate N.  The D029 addendum (per-seed
+constant turn-on bias for the ADIS primary profile) is recorded in Sections 2
+and 5; it required no change to the frozen navigation config/filter.
 
 ## 1. Paper under-specification and chosen conventions
 
@@ -18,7 +20,7 @@ tested, and what was **not** verified at Gate N.
 | Raw vs normalized features | approved contract says normalized; D009 gives normalization to the AI policy | nav core passes raw physical units (position m, velocity m/s, angles rad, accel m/s², gyro rad/s) and does no normalization. The AI owns training-derived normalization buffers. |
 | GNSS timestamp alignment | real data has gaps/irregular epochs; paper does not specify | explicit GNSS→nearest-IMU-epoch mapping with returned mapped times/timing errors; no interpolation; optional tolerance; ceil rule available via `map_gnss_to_imu`. |
 | Feedback/reset and feature snapshots | paper says error states are reset after correction | closed-loop feedback every update; `xpred=0`; `xpost` snapshots are pre-reset; features are recorded before the current gain is applied. |
-| IMU error model for simulation | paper simulation used constant biases + white noise; real data BNO055; no GM/step details | primary ADIS16465-class: white ARW/VRW, stationary first-order GM bias with σ = datasheet BI and τ_c = 100 s, on/off step bias; secondary BNO055-like. See `docs/nav_imu_profiles.md` for sources/assumptions. |
+| IMU error model for simulation | paper simulation used constant biases + white noise; real data BNO055; no GM/step details | primary ADIS16465-class: white ARW/VRW, stationary first-order GM bias with σ = datasheet BI and τ_c = 100 s, on/off step bias, and the D029 per-seed constant turn-on bias draw (uniform ±0.02 m/s² accel / ±0.0002 rad/s gyro per axis; stress assumption, not datasheet); secondary BNO055-like with fixed turn-on bias and no D029 draw. Realized per-run bias = fixed turn-on + D029 draw + GM + on/off step + white. See `docs/nav_imu_profiles.md` for sources/assumptions. |
 | Bias random-walk PSD | paper real-data PSDs given but not the simulated source; no GM | GM driving-noise PSD is `2σ²/τ_c` (dimensionally correct); the tuned baseline inflates it for unmodeled steps. See Section 2. |
 | Gating | paper describes no gating | primary configs disable gating for both filters. Gating is a sensitivity with the same NIS rule for both filters; enabling learned gating requires tracked covariance (raises otherwise). |
 | Simulator GNSS | paper used Spirent RF at 100 Hz; our approved scope is loose PV at 50 Hz IMU/1 Hz GNSS | direct PV at the antenna with white/correlated noise/outliers and configurable outages; no RF/pseudorange simulation. |
@@ -68,8 +70,12 @@ propagation and H function.
   CNN row.  This makes features causal; the interval convention is why a 1 s
   window is 50 rows.  Simulator truth, GNSS truth and all drivers share it.
 * No hidden initial-error draw is used.  Initial errors arise from GNSS noise and
-  data-only alignment; per-trial seeds control all IMU/GNSS noise streams and
-  geometry seeds control the trajectory (seed→stream mapping in `docs/nav_api.md`).
+  data-only alignment; per-trial seeds control all IMU/GNSS noise streams and the
+  D029 constant turn-on draw (dedicated streams `accel_turn_on`/`gyro_turn_on`),
+  while geometry seeds control only the trajectory (seed→stream mapping in
+  `docs/nav_api.md`).  The D029 draw is independent of the GM initial state,
+  white noise, on/off schedule and GNSS noise, and is identical for both filters
+  and for all geometries sharing a trial seed.
 
 ## 2. Conventional baseline tuning (seeds < 10 000 only)
 
@@ -86,8 +92,10 @@ ADIS-derived values, P0 from config unchanged (not tuned; no evidence it changes
 outage behaviour after the 120 s convergence period).  GM driving-noise bias PSDs
 are `q_ba=2.492736359e-11 m²/s⁵` and `q_bg=1.880354443e-12 rad²/s³`.
 
-**Grid and selection.**  We scanned bias-PSD multipliers relative to the GM
-driving-noise values.  Tuning results (mean over the two tuning sequences;
+**Grid and selection (initial pre-D029 tuning).**  We scanned bias-PSD multipliers
+relative to the GM driving-noise values.  The grid below was run before D029 was
+added and is retained as the initial tuning record; the D029 re-validation of the
+frozen candidate is below.  Tuning results (mean over the two tuning sequences;
 `NIS` is the mean over all used updates; `out2d` is the 2D position RMS during the
 60 s outage; `pre` is the 3D aided RMS over 30–120 s):
 
@@ -130,31 +138,70 @@ increase NIS above the consistent band.  The tuned values are:
 `q_accel_bias = 2.492736359e-7 m²/s⁵` (10 000 × GM), `q_gyro_bias =
 5.641063329e-11 rad²/s³` (30 × GM).
 
-**Validation evidence** (five disjoint seeds, same protocol; produced by
-`scripts/nav_validate_baseline.py` -> `artifacts/logs/nav_baseline_validation.json`):
+**Pre-D029 tuning/validation summary (historical).**  The initial grid above was
+run on the pre-D029 distribution.  On the initial five-seed validation the tuned
+candidate had aided pre 3D RMS 0.283 m, outage 2D RMS 23.59 ± 9.62 m, post 0.322 m,
+NIS 6.63; the 1e4× accel / 100× gyro alternative was statistically indistinguishable
+(outage 23.93 ± 14.62 m, NIS 6.45); the GM-derivation sensitivity had outage
+19.13 ± 8.55 m but NIS 62.75 and aided pre 3D 0.760 m.
 
-| candidate | aided pre 3D RMS [m] | outage 2D RMS [m] mean ± sd | post-outage 2D RMS [m] | NIS mean over used updates |
-|---|---:|---:|---:|---:|
-| tuned (accel 1e4×, gyro 30× GM) | 0.283 | 23.59 ± 9.62 | 0.322 | 6.63 |
-| alternative (accel 1e4×, gyro 100× GM) | 0.283 | 23.93 ± 14.62 | 0.320 | 6.45 |
-| GM-derivation sensitivity (1×, 1×) | 0.760 | 19.13 ± 8.55 | 0.522 | 62.75 |
+**D029 re-validation (final distribution, frozen config unchanged).**
+`scripts/nav_validate_baseline.py` now evaluates the frozen tuned candidate and
+the GM-derivation sensitivity on both the tuning seeds (9001/9002, trials
+9301/9302) and the five disjoint validation seeds (geometries 9004–9008, trials
+9304–9308) with the ADIS D029 per-seed constant turn-on bias enabled.  Results
+(`artifacts/logs/nav_baseline_validation.json`):
 
-Outage error is dominated by the random on/off step-bias realizations and has a
-large seed-to-seed spread (sd 9–15 m); the tuned and alternative candidates are
-statistically indistinguishable on outage, and the GM-derivation candidate's
-apparent outage advantage is within that spread while its NIS (62.75 for 6 dof)
-is grossly inconsistent and its aided errors are much larger (0.76 m vs 0.28 m).
-The tuned candidate is therefore frozen.  The primary config's fully-aided
-NEES/NIS and bias convergence are tested in `tests/test_nav_filters.py`.
+| subset | candidate | aided pre 3D RMS [m] | outage 2D RMS [m] mean ± sd | post-outage 2D RMS [m] | NIS mean over used updates |
+|---|---|---:|---:|---:|---:|
+| tuning (2 seeds) | frozen tuned (1e4× accel, 30× gyro GM) | 0.2595 | 14.69 ± 15.15 | 0.2455 | 6.17 |
+| validation (5 seeds) | frozen tuned | 0.2833 | 23.52 ± 9.67 | 0.3221 | 6.63 |
+| tuning (2 seeds) | GM-derivation sensitivity | 0.2391 | 25.32 ± 0.31 | 0.3071 | 17.06 |
+| validation (5 seeds) | GM-derivation sensitivity | 0.7602 | 19.09 ± 8.43 | 0.5209 | 62.74 |
 
-Fully-aided consistency evidence for the frozen config (120 s, no outage, data-only
-init, gate disabled, seed 9601/geometry 9601, NEES sampled every 0.5 s over
-30–110 s; `artifacts/logs/nav_nees_nis_evidence.json`): NEES mean 15.44 (expected
-15 for 15 error states; median 11.65), NIS mean 5.69 (expected 6 for 6 dof; median
-4.95, max 17.67 below the 0.999 threshold 22.46), final covariance minimum
-eigenvalue 4.7e-10 > 0.  Constant-bias convergence with noiseless IMU/GNSS:
-accelerometer-bias error < 5e-3 m/s² and gyro-bias error < 5e-5 rad/s after 120 s
-(the test uses tighter observed bounds).
+The frozen conventional config was **not changed** by the D029 addendum: no retune
+of Q/R/P0 was required (tuning NIS 6.17, validation NIS 6.63, NEES consistent;
+pre-outage/aided metrics essentially unchanged from the pre-D029 run).  The
+alternative 1e4×/100× candidate was not re-run in the D029 validation (it was
+statistically equivalent pre-D029; the frozen config is unchanged).  Tuning-seed
+outage spread is large (two seeds, sd 15 m) and outage performance is dominated by
+random on/off step realizations; consistency and aided metrics are the stable
+criteria.
+
+Fully-aided consistency evidence for the frozen config under the final D029
+distribution (120 s, no outage, data-only init, gate disabled, seed
+9601/geometry 9601, NEES sampled every 0.5 s over 30–110 s;
+`artifacts/logs/nav_nees_nis_evidence.json`): NEES mean 15.50 (expected 15 for 15
+error states; median 11.68), NIS mean 5.69 (expected 6 for 6 dof; median 4.96,
+max 17.67 below the 0.999 threshold 22.46), final covariance minimum eigenvalue
+4.73e-10 > 0.  Constant-bias convergence with noiseless IMU/GNSS (D029 draw
+disabled for the known-bias test): accelerometer-bias error < 5e-3 m/s² and
+gyro-bias error < 5e-5 rad/s after 120 s (the test uses tighter observed bounds).
+
+### D029 addendum implementation
+
+* Bounds (stress assumption, not a datasheet claim): each body axis independent,
+  uniform on ±0.02 m/s² (accel) and ±0.0002 rad/s (gyro), per trial seed.
+* Seed streams: dedicated child indices 9/10 of `SeedSequence([seed, 2]).spawn(11)`
+  (`accel_turn_on`, `gyro_turn_on`); first nine streams are unchanged from Gate N
+  and the draw is independent of GM initial state, white noise, on/off schedule and
+  GNSS noise.  Geometry seed never enters the draw.  `sample_turn_on_bias(profile,
+  seed)` exposes the deterministic realization; the same seed gives the same draw
+  for both filters and any geometry.
+* Dataset recording: realized bias = fixed turn-on + D029 draw + GM + on/off step
+  + white; `bias_a_const`/`bias_g_const` contain the total constant component
+  (fixed + draw), `bias_*_total = gm + step + const`, and
+  `metadata["turn_on_bias"]` records bounds, fixed/random/total vectors, stream
+  names and the stress-feature flag.  Raw IMU = ideal + total bias + white.
+* Generic profile feature: `AxisNoiseSpec.random_turn_on_bias_max` (0=off).  Enabled
+  only for the ADIS primary; BNO055 secondary unchanged (fixed turn-on biases,
+  random draw 0), documented in its YAML and `docs/nav_imu_profiles.md`.
+* Tests added: distribution/spread/bounds over 6000 trial seeds, same-seed
+  determinism, different-seed difference, geometry independence, independent
+  GM/white stream correlation check, dataset-level bias component sum and white
+  reconstruction, metadata fields, secondary-profile no-draw behavior, and both
+  filters consuming the same realization (the existing identical-init/mechanisation
+  test now runs under D029).  Verification seeds were not used.
 
 **Not tuned**: R (matches the simulated GNSS noise), P0 (data-only alignment
 uncertainty, identical for both filters), gate (disabled in primary), update stride
@@ -181,7 +228,9 @@ identical rejection.
   drift, Q units, covariance PD, injection: `tests/test_nav_mechanization.py`.
 * Simulator shapes/rates/determinism, paired seed streams, outages/NaNs, motion
   diversity, antenna lever arm truth, 60 s ideal replay, 100 Hz IMU option, origin
-  not truth-derived: `tests/test_nav_simulator.py`.
+  not truth-derived, D029 constant-draw determinism/geometry independence/Bias
+  component sums/metadata/secondary-profile no-draw:
+  `tests/test_nav_simulator.py`.
 * Conventional data-only fully-aided/outage run, NEES/NIS consistency, covariance
   PD, constant-bias convergence, gating symmetry, true lever-arm run, GM PSD
   mapping, shells and no-policy/no-grad path: `tests/test_nav_filters.py`.
@@ -193,22 +242,25 @@ identical rejection.
   `tests/test_nav_alignment.py`.
 * GNSS mapping, outage masks, stride scheduling, training-outage sampler, slicing,
   NPZ round-trip/checksum, config validation: `tests/test_nav_data.py`.
-* IMU white/GM/step generation, Allan ARW/BI recovery, step visibility:
+* IMU white/GM/step generation, Allan ARW/BI recovery, step visibility, D029
+  uniform distribution/spread/stream independence over 6000 seeds:
   `tests/test_nav_imu.py`; figures/summary: `artifacts/verification/nav_allan_*`.
 * Smoke CLI: `scripts/nav_smoke.py` (writes `nav_smoke_dataset.npz`, summary and
   checksum under `artifacts/verification/` when given `--out`).
 * Baseline tuning/validation: this file, `configs/nav_conventional*.yaml`,
-  `scripts/nav_validate_baseline.py`, `artifacts/logs/nav_baseline_tuning_grid.json`,
-  `artifacts/logs/nav_baseline_validation.json`, and
-  `artifacts/logs/nav_nees_nis_evidence.json`.
-* Exact test run at Gate N: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q`
-  from the repository root → **67 passed** (55.03 s on 2026-12-20; `tests/conftest.py`
-  puts `src` on the path, so `PYTHONPATH=src` is optional).  `scripts/nav_smoke.py`
-  was also run and its artifacts are in `artifacts/verification/`.
+  `scripts/nav_validate_baseline.py`, `artifacts/logs/nav_baseline_tuning_grid.json`
+  (pre-D029 initial tuning grid), `artifacts/logs/nav_baseline_validation.json`
+  (D029 re-validation on tuning + validation seeds), and
+  `artifacts/logs/nav_nees_nis_evidence.json` (D029).
+* Exact test run at Gate N / D029 addendum: `MPLCONFIGDIR=.cache/mpl python3 -m pytest
+  tests -q` from the repository root → **71 passed** (53.37 s on 2026-12-20;
+  `tests/conftest.py` puts `src` on the path, so `PYTHONPATH=src` is optional).
+  `scripts/nav_smoke.py` and `scripts/nav_allan.py` were also re-run under D029
+  and their artifacts are in `artifacts/verification/`.
 
 ## 4. Known limitations, assumptions and what was NOT verified
 
-Not verified at Gate N (by design/scope):
+Not verified at Gate N / D029 addendum (by design/scope):
 
 * No CNN-LSTM implementation, training, ablation (31-D vs 30-D), or learned outage
   performance.  The learned shell was exercised with dummy policies and gradient
@@ -224,8 +276,9 @@ Not verified at Gate N (by design/scope):
   the reference.  The torch core is dtype/device-agnostic and timestamps stay on
   CPU to avoid MPS float64 use.
 * No claim that the tuned baseline is globally optimal.  Tuning used two seeds per
-  grid point; outage error is seed-sensitive because on/off step biases are
-  random.  Validation uses three disjoint seeds and reports the aggregate.
+  grid point; outage error is seed-sensitive because on/off step biases and the
+  D029 constant draws are random.  Validation uses five disjoint seeds and reports
+  the aggregate; the D029 re-validation required no baseline change.
 * The 300 s mixed template is fixed (speed/heading/turn/sign jitter by geometry
   seed); windows can start at 0–300 s but `start_time_s + duration_s` must be
   ≤ 300 s.  Longer training sets should use more geometry seeds and/or slicing.
@@ -248,7 +301,11 @@ Not verified at Gate N (by design/scope):
   step amplitudes/durations themselves were chosen a priori (see
   `docs/nav_imu_profiles.md`) and were not selected by verification results; a
   sensitivity varying step amplitude/duration is recommended for the verification
-  report.  Results should be read with that sensitivity in mind.
+  report.  Results should be read with that sensitivity in mind.  The D029 uniform
+  bounds (±0.02 m/s² accel, ±0.0002 rad/s gyro) are likewise an a-priori stress
+  assumption, not a sensor datasheet value; a D029 amplitude sensitivity
+  (e.g., 0.5×/2×) is recommended.  The BNO055 secondary profile does not enable
+  D029; cross-profile comparisons must state that.
 
 ## 5. Corrections and contract issues recorded
 
@@ -266,6 +323,13 @@ Not verified at Gate N (by design/scope):
 * Lever-arm helper parameter renamed `omega_eb_b` and docstring corrected; all
   callers pass the Earth-relative rate.  Simulator truth antenna velocity, filter
   correction and H use it consistently.
+* D029 addendum: the primary ADIS16465-class simulation now includes a per-trial
+  constant turn-on bias draw (independent uniform per body axis, ±0.02 m/s² accel
+  and ±0.0002 rad/s gyro; dedicated trial-seed streams).  It is a stress
+  assumption, not a datasheet value; the frozen baseline required no retune; the
+  distribution, seed determinism, geometry independence, component sums and shared
+  filter realization are tested (including `test_d029_constant_turn_on_realization_is_shared_by_both_filters`).
+  BNO055 secondary behavior is unchanged.
 * The early `np.einsum` matrix-matrix call in F was corrected to true `skew(v) @ J`
   multiplication; F finite-difference tests pass after the fix.  (The affected terms
   are small relative to gravity/Coriolis at terrestrial speeds; the FD test tolerance

@@ -2,7 +2,14 @@
 
 Model (body axes, independent axes, all SI):
 
-  measurement[k] = truth[k] + turn_on_bias + GM_bias[k] + step_bias[k] + white[k]
+  measurement[k] = truth[k] + [fixed turn-on bias + D029 random constant turn-on draw]
+                   + GM_bias[k] + step_bias[k] + white[k]
+
+The D029 random constant turn-on draw is an optional profile feature
+(``AxisNoiseSpec.random_turn_on_bias_max``): independent per axis, uniform on
+[-max, +max], per trial seed, drawn from a dedicated stream independent of the
+GM/white/step draws.  It is added to any fixed ``turn_on_bias`` and is constant
+for the whole generated sequence.
 
 * white noise: one-sided noise density N; per-sample std = N / sqrt(dt).
   For the gyro N is the rate-noise density [rad/s/sqrt(Hz)], equivalently the
@@ -14,7 +21,8 @@ Model (body axes, independent axes, all SI):
   ``b[k] = phi b[k-1] + sigma sqrt(1-phi^2) w[k]``, ``phi = exp(-dt/tau)``,
   initialised from N(0, sigma^2).
 * step bias: on/off process with configurable amplitude/timing (see StepBiasSpec).
-* turn-on bias: constant per-axis vector.
+* turn-on bias: a constant per-axis vector = fixed ``turn_on_bias`` + optional
+  per-trial random constant draw (profile feature, default off).
 
 The Allan-deviation interpretation of ``bias_instability`` and the mapping to
 the datasheet ``in-run bias stability`` is documented in docs/nav_imu_profiles.md.
@@ -136,6 +144,19 @@ def white_noise_series(
     return rng.normal(0.0, std, size=(n, 3))
 
 
+def draw_random_turn_on_bias(spec: AxisNoiseSpec, rng: np.random.Generator) -> np.ndarray:
+    """Draw the D029 per-trial constant turn-on bias (3,) from *rng*.
+
+    If ``spec.random_turn_on_bias_max <= 0`` this returns zeros without consuming
+    the RNG (so profiles that do not enable the feature keep their draw order).
+    Otherwise each body axis is independent and uniform on [-A, +A].
+    """
+    a = float(getattr(spec, "random_turn_on_bias_max", 0.0))
+    if a <= 0.0:
+        return np.zeros(3)
+    return rng.uniform(-a, a, size=3)
+
+
 def generate_axis_error_components(
     spec: AxisNoiseSpec,
     n: int,
@@ -145,18 +166,27 @@ def generate_axis_error_components(
     rng_step: np.random.Generator,
     include_step: bool = True,
     include_turn_on: bool = True,
+    turn_on_bias: Optional[np.ndarray] = None,
 ) -> Dict[str, np.ndarray]:
-    """Generate all stochastic error components for one 3-axis sensor."""
+    """Generate all stochastic error components for one 3-axis sensor.
+
+    ``turn_on_bias`` overrides the constant-per-run vector normally taken from
+    ``spec.turn_on_bias`` (the simulator passes fixed bias + the D029 random
+    constant draw).  The function itself does not draw the random feature.
+    """
     white = white_noise_series(spec, n, dt, rng_white)
     gm = gauss_markov_series(spec, n, dt, rng_gm)
     step = (
         step_bias_series(spec.step_bias, n, dt, rng_step) if include_step else np.zeros((n, 3))
     )
-    const = (
-        np.tile(np.asarray(spec.turn_on_bias, dtype=float), (n, 1))
-        if include_turn_on
-        else np.zeros((n, 3))
+    const_vec = (
+        np.asarray(spec.turn_on_bias, dtype=float)
+        if turn_on_bias is None
+        else np.asarray(turn_on_bias, dtype=float)
     )
+    if const_vec.shape != (3,):
+        raise ValueError("turn_on_bias override must have shape (3,)")
+    const = np.tile(const_vec, (n, 1)) if include_turn_on else np.zeros((n, 3))
     return {
         "white": white,
         "gm": gm,
@@ -175,25 +205,45 @@ def generate_static_error_series(
     include_step: bool = True,
     include_turn_on: bool = False,
 ) -> Dict[str, Dict[str, np.ndarray]]:
-    """Generate accel/gyro error components for a static long run (Allan analysis)."""
+    """Generate accel/gyro error components for a static series (Allan evidence).
+
+    The first six spawned streams are the white/GM/step streams used since Gate
+    N; two additional streams draw the D029 random constant turn-on bias when
+    ``include_turn_on`` is true and the profile enables the feature.  With
+    ``include_turn_on=False`` (used for ARW/BI Allan estimates) both fixed and
+    random constant turn-on bias are excluded and the old stream mapping is
+    unchanged.
+    """
     ss = np.random.SeedSequence([int(seed), 77])
-    children = ss.spawn(6)
+    children = ss.spawn(8)
     rngs = [np.random.default_rng(c) for c in children]
+    accel_draw = draw_random_turn_on_bias(profile.accel, rngs[6])
+    gyro_draw = draw_random_turn_on_bias(profile.gyro, rngs[7])
+    accel_total = np.asarray(profile.accel.turn_on_bias, dtype=float) + accel_draw
+    gyro_total = np.asarray(profile.gyro.turn_on_bias, dtype=float) + gyro_draw
     accel = generate_axis_error_components(
         profile.accel, n, dt, rngs[0], rngs[1], rngs[2],
         include_step=include_step, include_turn_on=include_turn_on,
+        turn_on_bias=accel_total,
     )
     gyro = generate_axis_error_components(
         profile.gyro, n, dt, rngs[3], rngs[4], rngs[5],
         include_step=include_step, include_turn_on=include_turn_on,
+        turn_on_bias=gyro_total,
     )
-    return {"accel": accel, "gyro": gyro}
+    return {
+        "accel": accel,
+        "gyro": gyro,
+        "turn_on_draw": {"accel": accel_draw, "gyro": gyro_draw,
+                          "accel_total": accel_total, "gyro_total": gyro_total},
+    }
 
 
 __all__ = [
     "white_noise_series",
     "gauss_markov_series",
     "step_bias_series",
+    "draw_random_turn_on_bias",
     "generate_axis_error_components",
     "generate_static_error_series",
 ]

@@ -4,15 +4,20 @@ Seed streams (documented in docs/nav_api.md):
 
 * geometry: ``SeedSequence([geometry_seed, 1])`` -> analytic trajectory shape
   and timing;
-* IMU/GNSS noise: ``SeedSequence([seed, 2]).spawn(9)`` in the order
+* IMU/GNSS noise: ``SeedSequence([seed, 2]).spawn(11)`` in the order
   [accel-white, accel-GM, accel-step, gyro-white, gyro-GM, gyro-step,
-   GNSS-white, GNSS-correlated, GNSS-outlier].
+   GNSS-white, GNSS-correlated, GNSS-outlier, accel-turn-on, gyro-turn-on].
+  The first nine streams are unchanged from Gate N (spawn order is stable);
+  the last two are the D029 per-trial constant turn-on bias streams.
+  Naming: ``accel_white`` etc. in metadata ``noise_streams``.
 
-The same trial ``seed`` therefore gives identical IMU/GNSS noise realisations for
-every geometry (paired trials); the geometry seed only changes the trajectory.
-No hidden initial-error draw is applied: the initial navigation error is the
-result of the data-only alignment consuming the first valid GNSS and static IMU
-samples (production runs).
+The same trial ``seed`` therefore gives identical IMU/GNSS noise and H-invariant
+bias realisations (including the D029 constant turn-on draw) for every geometry
+(paired trials); the geometry seed only changes the trajectory.  The turn-on
+draws are independent of the GM/white/step/GNSS streams.  No hidden
+initial-error draw is applied: the initial navigation error is the result of the
+data-only alignment consuming the first valid GNSS and static IMU samples
+(production runs).
 """
 
 from __future__ import annotations
@@ -26,7 +31,7 @@ import torch
 from .config import SimConfig
 from .data import SimDataset
 from .frames import lever_arm_pv
-from .imu import generate_axis_error_components
+from .imu import draw_random_turn_on_bias, generate_axis_error_components
 from .state import ReferenceFrame
 from .trajectory import AnalyticTrajectory
 
@@ -40,12 +45,45 @@ NOISE_STREAM_NAMES = (
     "gnss_white",
     "gnss_correlated",
     "gnss_outlier",
+    "accel_turn_on",
+    "gyro_turn_on",
 )
+_ACCEL_TURN_ON_STREAM = NOISE_STREAM_NAMES.index("accel_turn_on")
+_GYRO_TURN_ON_STREAM = NOISE_STREAM_NAMES.index("gyro_turn_on")
 
 
 def _noise_rngs(seed: int):
     ss = np.random.SeedSequence([int(seed), 2])
     return [np.random.default_rng(child) for child in ss.spawn(len(NOISE_STREAM_NAMES))]
+
+
+def _draw_turn_on_biases(profile, rngs) -> Dict[str, Any]:
+    """D029 per-trial constant turn-on bias draw (fixed + optional uniform draw)."""
+    accel_draw = draw_random_turn_on_bias(profile.accel, rngs[_ACCEL_TURN_ON_STREAM])
+    gyro_draw = draw_random_turn_on_bias(profile.gyro, rngs[_GYRO_TURN_ON_STREAM])
+    accel_fixed = np.asarray(profile.accel.turn_on_bias, dtype=float)
+    gyro_fixed = np.asarray(profile.gyro.turn_on_bias, dtype=float)
+    return {
+        "accel_fixed": accel_fixed,
+        "gyro_fixed": gyro_fixed,
+        "accel_random_draw": accel_draw,
+        "gyro_random_draw": gyro_draw,
+        "accel_total_constant": accel_fixed + accel_draw,
+        "gyro_total_constant": gyro_fixed + gyro_draw,
+    }
+
+
+def sample_turn_on_bias(profile, seed: int) -> Dict[str, np.ndarray]:
+    """Return the deterministic D029 constant turn-on bias realization for a
+    trial seed and an ImuProfile, without simulating data.
+
+    The draw depends only on the trial ``seed`` and the profile bounds; the
+    geometry seed never enters it.  Keys: fixed, random draw and total constant
+    vectors for accel and gyro.
+    """
+    rngs = _noise_rngs(seed)
+    out = _draw_turn_on_biases(profile, rngs)
+    return {k: np.asarray(v, dtype=float) for k, v in out.items()}
 
 
 def _times(duration_s: float, rate_hz: float, label: str) -> np.ndarray:
@@ -149,11 +187,14 @@ def simulate(
         imu_ideal[1:, 3:] = w_avg.numpy()
 
     rngs = _noise_rngs(seed)
+    turn_on = _draw_turn_on_biases(cfg.imu, rngs)
     accel = generate_axis_error_components(
-        cfg.imu.accel, n_imu, dt_imu, rngs[0], rngs[1], rngs[2]
+        cfg.imu.accel, n_imu, dt_imu, rngs[0], rngs[1], rngs[2],
+        turn_on_bias=turn_on["accel_total_constant"],
     )
     gyro = generate_axis_error_components(
-        cfg.imu.gyro, n_imu, dt_imu, rngs[3], rngs[4], rngs[5]
+        cfg.imu.gyro, n_imu, dt_imu, rngs[3], rngs[4], rngs[5],
+        turn_on_bias=turn_on["gyro_total_constant"],
     )
     imu_raw = imu_ideal.copy()
     imu_raw[:, :3] += accel["total"]
@@ -209,6 +250,19 @@ def simulate(
         "gnss_sigma": sigma6.tolist(),
         "lever_arm_body": [float(x) for x in cfg.gnss.lever_arm_body],
         "imu_profile": cfg.imu.name,
+        "turn_on_bias": {
+            "d029_stress_feature": True,
+            "model": "fixed turn_on_bias + per-trial uniform random constant draw",
+            "seed_streams": ["accel_turn_on", "gyro_turn_on"],
+            "accel_bounds_uniform_abs_m_s2": float(cfg.imu.accel.random_turn_on_bias_max),
+            "gyro_bounds_uniform_abs_rad_s": float(cfg.imu.gyro.random_turn_on_bias_max),
+            "accel_fixed": [float(x) for x in turn_on["accel_fixed"]],
+            "gyro_fixed": [float(x) for x in turn_on["gyro_fixed"]],
+            "accel_random_draw": [float(x) for x in turn_on["accel_random_draw"]],
+            "gyro_random_draw": [float(x) for x in turn_on["gyro_random_draw"]],
+            "accel_total_constant": [float(x) for x in turn_on["accel_total_constant"]],
+            "gyro_total_constant": [float(x) for x in turn_on["gyro_total_constant"]],
+        },
         "run_step_bias": {
             "mode": cfg.imu.accel.step_bias.mode,
             "accel_amplitude_max": cfg.imu.accel.step_bias.amplitude_max,
@@ -271,4 +325,4 @@ def simulate(
     )
 
 
-__all__ = ["simulate", "NOISE_STREAM_NAMES"]
+__all__ = ["simulate", "NOISE_STREAM_NAMES", "sample_turn_on_bias"]

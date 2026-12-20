@@ -359,3 +359,19 @@ out-of-distribution on i2Nav; label it accordingly. For the local frame origin (
 the first valid GNSS epoch for a constant evaluation-frame alignment; reference truth must not
 enter production initialization or features. Try to obtain the official i2Nav calibration for the
 ADIS-to-antenna lever arm; if unavailable use zero lever arm and report it.
+
+## D032 — Conventional-baseline fairness under the D029 distribution
+2026-12-20. Status: Accepted (lead instruction and approval).
+The D029 constant turn-on bias addendum changed the primary simulation distribution after the
+original conventional Q/R tuning. NIS/NEES consistency alone is not accepted as proof that the
+conventional baseline is a fair/adequate outage baseline under the wider bias distribution.
+Chosen option (b): nav-engineer re-runs the baseline tuning under the final D029 generator using
+only development seeds <10,000, with a **pre-registered** candidate grid and selection metric
+before running; candidates are selected on tuning seeds (9001/9002 with 9301/9302) and confirmed
+on separate validation seeds (9004–9008 with 9304–9308). The resulting conventional config is
+frozen (with hash) before Gate C. Verification seeds 10,000–10,004 and 20,000–20,049, and any
+outage results from the 50-run verification set, may not influence the choice. Evidence includes
+per-seed outage metrics, not just NIS/NEES. The critic explicitly audits this decision's order,
+seeds, pre-registration, selection, validation, and frozen baseline. D029 amplitudes remain an
+a-priori stress assumption; the 0.5x/2x step-bias sensitivity is useful if cheap but does not
+block Gate A. D032 does not block AI training.

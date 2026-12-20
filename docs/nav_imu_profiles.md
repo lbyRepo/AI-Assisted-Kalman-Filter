@@ -53,7 +53,8 @@ Bosch BNO055 (datasheet, checked 2026-12-20):
 | item | ADIS16465 primary | BNO055 secondary | status |
 |---|---|---|---|
 | white noise (gyro/accel) | derived from headline ARW/noise density above | datasheet noise densities | datasheet |
-| initial `turn_on_bias` | zero vector | gyro (0.4,−0.2,0.3) °/s, accel (0.25,−0.18,0.12) m/s² | assumption; values inside datasheet offset repeatability |
+| fixed `turn_on_bias` | zero vector (plus D029 random draw below) | gyro (0.4,−0.2,0.3) °/s, accel (0.25,−0.18,0.12) m/s² | assumption; BNO055 values inside datasheet offset repeatability |
+| D029 per-seed constant turn-on draw | uniform ±0.02 m/s² accel, ±0.0002 rad/s gyro per axis | **not enabled** (stays 0) | **stress assumption**, not a datasheet claim; trial-seed streams independent of GM/white/step/GNSS; recorded in metadata and `bias_*_const` |
 | bias instability σ | 2 °/hr gyro, 3.6 µg accel | 36 °/hr gyro, 500 µg accel | gyro/accel ADIS datasheet; BNO055 **assumption** (Bosch does not specify BI; consumer-class literature-level value) |
 | Gauss–Markov τ_c | 100 s | 50 s | assumption; datasheet gives no correlation time |
 | on/off step bias | gyro ±0.0002 rad/s, accel ±0.02 m/s² | gyro ±0.001 rad/s, accel ±0.05 m/s² | assumption (distribution below) |
@@ -106,6 +107,26 @@ training performance; a planned sensitivity varies A by factors of 0.5/2 and on/
 durations, reported separately.  Step components are stored in the dataset
 (`bias_*_step`) and are visible in the bias panels of the Allan evidence figures.
 
+## D029 per-seed constant turn-on bias (stress feature)
+
+D029 adds a per-trial random constant bias on top of the GM and on/off step
+processes.  For the ADIS16465 primary profile, each body axis is independent and
+uniform on ±0.02 m/s² (accelerometer) and ±0.0002 rad/s (gyroscope).  These
+bounds are an explicit **stress assumption** chosen to test incomplete IMU-error
+learning; they are **not** a datasheet value and were not selected from
+verification or training performance.  The realized per-run bias is
+`fixed turn-on bias + D029 draw + GM(t) + on/off step(t) + white noise`; the total
+constant component is stored as `bias_a_const`/`bias_g_const` and the draw and
+bounds are stored in `metadata["turn_on_bias"]`.  The draw uses dedicated trial
+seed streams (`accel_turn_on`, `gyro_turn_on`, child indices 9/10 of
+`SeedSequence([seed, 2]).spawn(11)`), independent of the GM initial state, white
+noise, step-bias schedule and GNSS noise, and is independent of geometry seed.
+The same trial seed gives the same draw for both filters and for any geometry;
+`sample_turn_on_bias(profile, seed)` exposes it without simulation.  The feature
+is generic (`AxisNoiseSpec.random_turn_on_bias_max`); the BNO055 secondary profile
+does not enable it (its fixed turn-on bias behavior is unchanged).  A per-trial
+sensitivity is recommended in the verification report (e.g., 0.5×/2× bounds).
+
 ## Evidence
 
 `scripts/nav_allan.py` simulates 12 h of static error data per profile and computes
@@ -123,16 +144,23 @@ accel ARW 1.51e-3 vs 1.47e-3 (2.7% high), BI 4.67e-3 vs 4.90e-3.  The estimates
 are statistical (finite-record) estimates from the white-noise-corrected Allan
 peak; the unit test `test_allan_recovers_configured_arw_and_bias_instability`
 uses looser bounds.  The lower two panels of each figure show a 300 s bias series
-with GM + on/off steps + turn-on, where step changes are clearly visible.
+with GM + on/off steps + the constant turn-on component (fixed plus, for ADIS now,
+the D029 random draw), where step changes are clearly visible.  The ARW/BI Allan
+series intentionally excludes steps/turn-on so the white/GM estimates are
+unaffected by D029.
 
 ## Parameter-selection status
 
 * Datasheet values used: ADIS gyro in-run bias stability 2 °/h, ARW 0.15 °/√h,
   accel in-run bias stability 3.6 µg, accel noise density ~23 µg/√Hz; BNO055
   noise densities and offset specs.
+* D029 (addendum) bounds ±0.02 m/s² accel and ±0.0002 rad/s gyro per axis are an
+  explicit stress assumption, not datasheet values, and were not tuned on
+  verification outcomes.  D029 is a generic profile feature and is enabled only
+  for the ADIS primary; BNO055 secondary behavior is unchanged.
 * Assumptions chosen before any verification run: τ_c, on/off step amplitudes and
-  durations, BNO055 BI/step/turn-on values, zero ADIS turn-on bias.
+  durations, BNO055 BI/step/turn-on values, fixed ADIS turn-on bias zero.
 * Not selected/tuned on verification seeds 10 000–10 004 or 20 000–20 049; the
-  baseline conventional Q/R tuning uses only seeds <10 000 (validation seeds
-  9001–9003/9301–9303; see `docs/nav_assumptions.md`).  A step-bias sensitivity is
-  still recommended for the verification report.
+  baseline conventional Q/R tuning uses only seeds <10 000 (tuning 9001/9002,
+  validation 9004–9008; see `docs/nav_assumptions.md`).  A step-bias and D029
+  amplitude sensitivity is recommended for the verification report.

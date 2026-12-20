@@ -132,7 +132,15 @@ class AxisNoiseSpec:
                           first-order Gauss-Markov bias (m/s^2 or rad/s)
     gm_tau_s            : Gauss-Markov correlation time [s]
     step_bias           : on/off step bias spec
-    turn_on_bias        : constant turn-on bias vector in body FRD
+    turn_on_bias        : fixed constant turn-on bias vector in body FRD
+    random_turn_on_bias_max : optional D029 stress feature.  If > 0, the
+                          simulator draws a per-trial constant body-axis bias,
+                          independent per axis, uniformly on
+                          [-max, +max] (SI units: m/s^2 accel, rad/s gyro), and
+                          adds it to ``turn_on_bias``.  The draw uses dedicated
+                          trial-seed RNG streams, independent of GM/white/step/
+                          GNSS draws, and is recorded in dataset metadata and in
+                          the ``bias_*_const`` component.  Default 0 = off.
     """
 
     white_noise_density: float
@@ -140,6 +148,7 @@ class AxisNoiseSpec:
     gm_tau_s: float
     step_bias: StepBiasSpec = field(default_factory=StepBiasSpec)
     turn_on_bias: Tuple[float, float, float] = (0.0, 0.0, 0.0)
+    random_turn_on_bias_max: float = 0.0
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -156,6 +165,7 @@ class AxisNoiseSpec:
                 "events": self.step_bias.events,
             },
             "turn_on_bias": list(self.turn_on_bias),
+            "random_turn_on_bias_max": self.random_turn_on_bias_max,
         }
 
 
@@ -218,6 +228,10 @@ def _parse_axis_profile(kind: str, d: Dict[str, Any]) -> AxisNoiseSpec:
             "turn_on_bias_mg": 1e-3 * G0,
             "turn_on_bias": 1.0,
         }
+        random_turn_keys = {
+            "random_turn_on_bias_max": 1.0,
+            "random_turn_on_bias_max_m_s2": 1.0,
+        }
     elif kind == "gyro":
         noise_keys = {
             "rate_noise_density_deg_s_sqrtHz": DEG,
@@ -236,6 +250,10 @@ def _parse_axis_profile(kind: str, d: Dict[str, Any]) -> AxisNoiseSpec:
             "turn_on_bias_deg_s": DEG,
             "turn_on_bias": 1.0,
         }
+        random_turn_keys = {
+            "random_turn_on_bias_max": 1.0,
+            "random_turn_on_bias_max_rad_s": 1.0,
+        }
     else:
         raise ValueError(kind)
 
@@ -243,6 +261,7 @@ def _parse_axis_profile(kind: str, d: Dict[str, Any]) -> AxisNoiseSpec:
         list(noise_keys)
         + list(bi_keys)
         + list(turn_keys)
+        + list(random_turn_keys)
         + ["gm_tau_s", "step_bias", "note", "source", "sources"]
     )
     _check_unknown(d, allowed, f"{kind} profile")
@@ -268,12 +287,22 @@ def _parse_axis_profile(kind: str, d: Dict[str, Any]) -> AxisNoiseSpec:
         turn = [x * turn_keys[k] for x in turn]
     if "gm_tau_s" not in d:
         raise ValueError(f"{kind}: gm_tau_s is required")
+    random_max = 0.0
+    found_random = [k for k in random_turn_keys if k in d]
+    if len(found_random) > 1:
+        raise ValueError(f"{kind}: multiple random turn-on bias keys {found_random}")
+    if found_random:
+        k = found_random[0]
+        random_max = float(d[k]) * random_turn_keys[k]
+        if random_max < 0.0:
+            raise ValueError(f"{kind}: random_turn_on_bias_max must be non-negative")
     return AxisNoiseSpec(
         white_noise_density=float(noise),
         bias_instability=float(bi),
         gm_tau_s=float(d["gm_tau_s"]),
         step_bias=StepBiasSpec.from_dict(d.get("step_bias")),
         turn_on_bias=tuple(turn),  # type: ignore[arg-type]
+        random_turn_on_bias_max=float(random_max),
     )
 
 

@@ -1,6 +1,7 @@
 # Navigation package API (`dlkf.nav`)
 
-Owner: nav-engineer.  Status: Gate N frozen API, 2026-12-20.
+Owner: nav-engineer.  Status: Gate N frozen API, 2026-12-20; D029 addendum
+(per-seed constant turn-on bias for the ADIS primary simulator) 2026-12-20.
 Normative conventions and the paper contract are in `docs/contracts.md`; the
 mathematics behind every convention is in `docs/nav_conventions.md`, IMU
 profiles in `docs/nav_imu_profiles.md`, and baseline-tuning/assumptions in
@@ -152,6 +153,12 @@ the correct-GM-derivation values are in `configs/nav_conventional_gm.yaml`.
 `SimConfig.from_yaml(path)` contains `trajectory`, `gnss`, `imu` (or
 `imu_profile: <path>`), `imu_rate_hz`.  `ImuProfile.from_yaml(path)` accepts
 datasheet-style unit keys (documented in `docs/nav_imu_profiles.md`) and SI keys.
+`AxisNoiseSpec.random_turn_on_bias_max` (0 = off; SI units) is the generic D029
+optional per-trial constant turn-on bias feature; YAML keys are
+`random_turn_on_bias_max_m_s2` (accel) / `random_turn_on_bias_max_rad_s` (gyro) or
+the unsuffixed SI key.  It is enabled for the ADIS16465 primary profile
+(±0.02 m/s² accel, ±0.0002 rad/s gyro, independent uniform per body axis, chosen
+as a stress assumption) and left at 0 for the BNO055 secondary profile.
 `TrajectoryConfig`: `scenario` (`mixed`|`static`), `duration_s`, `start_time_s`,
 `origin_lat_deg/lon_deg/h_m`, `geometry_seed`, `initial_yaw_rad`,
 `truth_rate_hz`, `speed_scale_range`, `time_jitter_s`.  Mixed template supports
@@ -325,34 +332,51 @@ Truth is generated analytically (smooth 3-D speed/heading/vertical-rate profiles
 C² splines, WGS-84/ECEF kinematics with Earth rate, transport, Coriolis and normal
 gravity), then sampled at `truth_rate_hz` (100 Hz) and the IMU/GNSS epochs.
 Ideal IMU samples are Gauss-averaged body specific force and angular rate over
-each IMU interval (sample 0 is instantaneous).  Raw IMU = ideal + constant turn-on
-bias + stationary first-order Gauss-Markov bias + on/off step bias + white noise.
-GNSS PV at the antenna are truth + white + optional correlated noise + outliers;
-outage rows are NaN.  Trajectories include acceleration, braking, straight motion,
-turns, stops, a figure-eight, altitude changes and a tunnel-like moving outage
-segment.  Seeds select geometry; trial seeds select noise.
+each IMU interval (sample 0 is instantaneous).  The realized per-run IMU bias is
+the sum of (i) a fixed profile turn-on bias, (ii) the **D029 per-trial random
+constant turn-on bias draw** (ADIS primary only; independent per body axis,
+uniform on ±0.02 m/s² accel and ±0.0002 rad/s gyro; a stress assumption, not a
+datasheet claim), (iii) a stationary first-order Gauss-Markov bias, (iv) an on/off
+step bias and (v) white noise.  Raw IMU = ideal + fixed turn-on + D029 draw + GM
++ on/off step + white noise.  GNSS PV at the antenna are truth + white + optional
+correlated noise + outliers; outage rows are NaN.  Trajectories include
+acceleration, braking, straight motion, turns, stops, a figure-eight, altitude
+changes and a tunnel-like moving outage segment.  Seeds select geometry; trial
+seeds select noise and the D029 draw.
 
 Seed→stream mapping (metadata records `noise_streams`): geometry
-`SeedSequence([geometry_seed, 1])`; IMU/GNSS noise
-`SeedSequence([seed, 2]).spawn(9)` in the order `accel_white, accel_gm, accel_step,
-gyro_white, gyro_gm, gyro_step, gnss_white, gnss_correlated, gnss_outlier`.
-Same trial seed + different geometry ⇒ identical noise/bias realizations (paired
-trials); the geometry seed controls only the trajectory.  No separate initial-error
-draw exists: the initial error arises from data-only alignment consuming GNSS and
-IMU samples.  Geometry seeds and trial seeds for training/validation/verification
-are a caller policy (D016); the simulator does not enforce ranges.
+`SeedSequence([geometry_seed, 1])`; noise and D029
+`SeedSequence([seed, 2]).spawn(11)` in the order `accel_white, accel_gm,
+accel_step, gyro_white, gyro_gm, gyro_step, gnss_white, gnss_correlated,
+gnss_outlier, accel_turn_on, gyro_turn_on`.  The first nine streams are unchanged
+from Gate N; the last two are dedicated D029 streams and are independent of the
+GM initial state, white noise, step schedule and GNSS draws.  Same trial seed +
+different geometry ⇒ identical noise/bias realizations, including the D029
+constant draw (paired trials); the geometry seed controls only the trajectory.
+The same trial seed, profile and duration give the same D029 draw via
+`sample_turn_on_bias(profile, seed)`.  No separate initial-error draw exists: the
+initial error arises from data-only alignment consuming GNSS and IMU samples.
+Geometry seeds and trial seeds for training/validation/verification are a caller
+policy (D016); the simulator does not enforce ranges.
 
 `SimDataset` fields: `t_truth, t_imu, t_gnss`; truth at truth rate (geodetic, NED
 p/v, Euler, q); truth at IMU epochs; truth at GNSS epochs
 `truth_*_gnss` and `truth_omega_eb_gnss`; `imu_ideal (T,6)`, `imu_raw (T,6)`;
-bias components `bias_a_total/gm/step/const`, `bias_g_total/gm/step/const`;
-`gnss_pv` (antenna, noisy, NaN invalid), `gnss_pv_true`, `gnss_valid`,
+bias components `bias_a_total/gm/step/const`, `bias_g_total/gm/step/const`
+(`*_const` is the total constant component = fixed turn-on bias + D029 random
+draw; `*_total = gm + step + const`; the D029 draw is also recorded in
+`metadata["turn_on_bias"]` with bounds, fixed/random/total vectors and stream
+names); `gnss_pv` (antenna, noisy, NaN invalid), `gnss_pv_true`, `gnss_valid`,
 `gnss_outlier`, `gnss_noise`; `reference`, `imu_profile`, `outage_intervals`,
 `lever_arm_body`, `imu_rate_hz`, `gnss_rate_hz`, `truth_rate_hz`, `seed`,
 `geometry_seed`, `scenario`, `metadata`.  `truth_state_imu(k)` returns an oracle
 NavState (test-only use).  `save_dataset(ds, path)` writes NPZ and returns SHA-256;
 `load_dataset(path)` restores it; `file_sha256` is a helper.  `SimDataset.to_npz`
 stores metadata including reference/profile/config.
+
+`sample_turn_on_bias(profile, seed)` returns the deterministic D029 constant
+turn-on bias vectors (fixed, random draw, total) for a profile and trial seed
+without generating data; it is independent of geometry seed.
 
 `slice_subtrajectories(dataset, length_s, *, starts_s=None, n_random=None, rng=None)`
 cuts window slices, rebases times to zero, clips/rebases outages, keeps the parent

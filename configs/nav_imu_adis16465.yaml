@@ -12,14 +12,18 @@
 #   GM correlation time tau_c = 100 s for both sensors (datasheet gives no correlation time)
 #   on/off step bias: amplitude uniform in +/-0.02 m/s^2 (accel), +/-0.0002 rad/s (gyro);
 #     on duration U[20,90] s, off duration U[30,150] s, initial-on probability 0.25
-#   turn-on bias = 0 (optional per-run constant bias can be set in a derived config)
+#   D029 per-seed constant turn-on bias stress draw: independent uniform per body
+#     axis on +/-0.02 m/s^2 (accel) and +/-0.0002 rad/s (gyro); drawn from dedicated
+#     trial-seed streams, deterministic in trial seed, independent of geometry seed
+#     and of GM/white/step/GNSS draws.  This is a stress assumption, NOT a datasheet claim.
+#   fixed turn-on bias = 0 (the random draw is the entire constant turn-on component)
 # Units in keys: ug/sqrt(Hz), deg/s/sqrt(Hz), deg/hr, deg/s.
 name: adis16465_class
 notes: >-
   Industrial primary profile. Datasheet values for white noise and in-run bias
-  stability; Gauss-Markov correlation time, on/off step bias amplitude/timing
-  and zero turn-on bias are documented engineering assumptions (not tuned on
-  verification data).
+  stability; Gauss-Markov correlation time, on/off step bias amplitude/timing and
+  the D029 per-seed constant turn-on bias stress draw are documented engineering
+  assumptions (not datasheet values, not tuned on verification data).
 sources:
   - https://www.analog.com/en/products/ADIS16465.html
   - https://www.analog.com/media/en/technical-documentation/data-sheets/ADIS16465.pdf
@@ -28,6 +32,8 @@ accel:
   bias_instability_ug: 3.6
   gm_tau_s: 100.0
   turn_on_bias_m_s2: [0.0, 0.0, 0.0]
+  # D029 stress feature (not datasheet): per-trial axis-independent uniform draw
+  random_turn_on_bias_max_m_s2: 0.02
   step_bias:
     mode: random
     amplitude_max: 0.02
@@ -41,6 +47,8 @@ gyro:
   bias_instability_deg_per_hr: 2.0
   gm_tau_s: 100.0
   turn_on_bias_deg_s: [0.0, 0.0, 0.0]
+  # D029 stress feature (not datasheet): per-trial axis-independent uniform draw
+  random_turn_on_bias_max_rad_s: 0.0002
   step_bias:
     mode: random
     amplitude_max: 0.0002

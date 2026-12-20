@@ -46,6 +46,15 @@ def test_profile_config_values_and_units():
     assert bno.gyro.white_noise_density == pytest.approx(0.014 * math.pi / 180.0, rel=1e-12)
     assert bno.gyro.white_noise_density > adis.gyro.white_noise_density
     assert bno.accel.bias_instability > adis.accel.bias_instability
+    # secondary profile unchanged: fixed turn-on biases, no D029 random draw
+    assert bno.accel.random_turn_on_bias_max == 0.0
+    assert bno.gyro.random_turn_on_bias_max == 0.0
+    assert bno.accel.turn_on_bias == (0.25, -0.18, 0.12)
+    assert bno.gyro.turn_on_bias == pytest.approx((0.4 * math.pi / 180.0, -0.2 * math.pi / 180.0, 0.3 * math.pi / 180.0))
+    # profile round-trip preserves the D029 field
+    adis2 = ImuProfile.from_dict(adis.to_dict())
+    assert adis2.accel.random_turn_on_bias_max == pytest.approx(0.02)
+    assert adis2.gyro.random_turn_on_bias_max == pytest.approx(0.0002)
 
 
 def test_simulate_shapes_and_times():
@@ -157,6 +166,8 @@ def test_gnss_antenna_lever_arm_truth():
     cfg.imu.gyro.step_bias.mode = "none"
     cfg.imu.accel.turn_on_bias = (0.0, 0.0, 0.0)
     cfg.imu.gyro.turn_on_bias = (0.0, 0.0, 0.0)
+    cfg.imu.accel.random_turn_on_bias_max = 0.0
+    cfg.imu.gyro.random_turn_on_bias_max = 0.0
     ds = simulate(cfg, seed=9501, geometry_seed=9004)
     l_b = torch.tensor(lever, dtype=D)
     for j in range(ds.t_gnss.size):
@@ -224,3 +235,87 @@ def test_imu_rate_configurable_100hz():
     assert ds.t_imu[1] - ds.t_imu[0] == pytest.approx(0.01)
     assert ds.imu_raw.shape == (201, 6) and ds.imu_ideal.shape == (201, 6)
     assert ds.truth_p_ned_imu.shape == (201, 3)
+
+
+def test_d029_random_turn_on_bias_determinism_geometry_and_components():
+    """D029: trial-seed constant turn-on draw, geometry-independent, recorded."""
+    from dlkf.nav.config import ImuProfile
+    from dlkf.nav.simulator import NOISE_STREAM_NAMES, sample_turn_on_bias
+
+    profile = ImuProfile.from_yaml(CFG / "nav_imu_adis16465.yaml")
+    a = sample_turn_on_bias(profile, 9501)
+    b = sample_turn_on_bias(profile, 9501)
+    c = sample_turn_on_bias(profile, 9502)
+    for k in ("accel_random_draw", "gyro_random_draw", "accel_total_constant", "gyro_total_constant"):
+        assert np.array_equal(a[k], b[k])
+        assert not np.array_equal(a[k], c[k])
+    # within the D029 uniform bounds per axis
+    assert np.abs(a["accel_random_draw"]).max() <= 0.02 + 1e-15
+    assert np.abs(a["gyro_random_draw"]).max() <= 0.0002 + 1e-15
+    assert np.array_equal(a["accel_total_constant"], a["accel_random_draw"])  # fixed ADIS bias = 0
+    assert np.allclose(a["accel_fixed"], 0.0) and np.allclose(a["gyro_fixed"], 0.0)
+
+    cfg = mixed_cfg(duration=8.0, outages=[])
+    d1 = simulate(cfg, seed=9501, geometry_seed=9001)
+    d2 = simulate(cfg, seed=9501, geometry_seed=9002)
+    d3 = simulate(cfg, seed=9502, geometry_seed=9001)
+    # same trial seed, different geometry: identical constant bias and all
+    # GM/step/white realizations; trajectories differ
+    for name in ("bias_a_const", "bias_g_const", "bias_a_gm", "bias_g_gm",
+                 "bias_a_step", "bias_g_step", "bias_a_total", "bias_g_total"):
+        assert np.array_equal(getattr(d1, name), getattr(d2, name)), name
+    assert not np.allclose(d1.truth_p_ned_imu, d2.truth_p_ned_imu)
+    # constant component is constant in time, equals the sampled draw + metadata
+    assert np.allclose(d1.bias_a_const, d1.bias_a_const[0])
+    assert np.allclose(d1.bias_g_const, d1.bias_g_const[0])
+    assert np.allclose(d1.bias_a_const[0], a["accel_total_constant"])
+    assert np.allclose(d1.bias_g_const[0], a["gyro_total_constant"])
+    meta = d1.metadata["turn_on_bias"]
+    assert np.allclose(meta["accel_random_draw"], a["accel_random_draw"])
+    assert meta["accel_bounds_uniform_abs_m_s2"] == 0.02
+    assert meta["gyro_bounds_uniform_abs_rad_s"] == 0.0002
+    assert meta["d029_stress_feature"] is True
+    assert "accel_turn_on" in NOISE_STREAM_NAMES and "gyro_turn_on" in NOISE_STREAM_NAMES
+    assert d1.metadata["noise_streams"] == list(NOISE_STREAM_NAMES) and len(NOISE_STREAM_NAMES) == 11
+    # different trial seed changes the constant draw
+    assert not np.allclose(d1.bias_a_const, d3.bias_a_const)
+    assert not np.array_equal(d1.bias_a_gm, d3.bias_a_gm)
+
+    # component sums and raw IMU reconstruction
+    for name in ("a", "g"):
+        gm = getattr(d1, f"bias_{name}_gm")
+        step = getattr(d1, f"bias_{name}_step")
+        const = getattr(d1, f"bias_{name}_const")
+        total = getattr(d1, f"bias_{name}_total")
+        assert np.allclose(total, gm + step + const, atol=1e-15, rtol=0)
+    # raw - ideal - total bias is exactly the white-noise component
+    # (check its empirical per-sample std against the profile noise density)
+    dt = d1.dt_imu
+    white_a = d1.imu_raw[:, :3] - d1.imu_ideal[:, :3] - d1.bias_a_total
+    white_g = d1.imu_raw[:, 3:] - d1.imu_ideal[:, 3:] - d1.bias_g_total
+    assert np.median(white_a.std(axis=0)) == pytest.approx(
+        d1.imu_profile.accel.white_noise_density / np.sqrt(dt), rel=0.08
+    )
+    assert np.median(white_g.std(axis=0)) == pytest.approx(
+        d1.imu_profile.gyro.white_noise_density / np.sqrt(dt), rel=0.08
+    )
+    # two independent generations with the same trial seed are bit-identical
+    d4 = simulate(cfg, seed=9501, geometry_seed=9001)
+    assert np.array_equal(d1.imu_raw, d4.imu_raw)
+    assert np.array_equal(d1.bias_a_const, d4.bias_a_const)
+    assert d1.metadata["turn_on_bias"] == d4.metadata["turn_on_bias"]
+
+
+def test_d029_secondary_profile_has_no_random_turn_on_draw():
+    from dlkf.nav.config import ImuProfile
+
+    cfg = mixed_cfg(duration=3.0, outages=[])
+    cfg.imu = ImuProfile.from_yaml(CFG / "nav_imu_bno055.yaml")
+    ds = simulate(cfg, seed=9501, geometry_seed=9001)
+    assert ds.imu_profile.accel.random_turn_on_bias_max == 0.0
+    assert np.allclose(ds.bias_a_const, np.asarray(ds.imu_profile.accel.turn_on_bias))
+    assert np.allclose(ds.bias_g_const, np.asarray(ds.imu_profile.gyro.turn_on_bias))
+    meta = ds.metadata["turn_on_bias"]
+    assert np.allclose(meta["accel_random_draw"], 0.0)
+    assert np.allclose(meta["gyro_random_draw"], 0.0)
+    assert np.allclose(meta["accel_total_constant"], ds.imu_profile.accel.turn_on_bias)

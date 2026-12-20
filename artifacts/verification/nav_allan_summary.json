@@ -55,6 +55,21 @@
           "allan_peak_tau_factor": 1.89
         }
       },
+      "short_bias_demo": {
+        "duration_s": 300.0,
+        "seed": 12346,
+        "turn_on_draw_accel": [
+          6.687665946837118e-05,
+          -0.018368812928952215,
+          0.01383954723412202
+        ],
+        "turn_on_draw_gyro": [
+          -0.00018998711479553082,
+          -7.697466650454956e-05,
+          -7.91398477742559e-05
+        ],
+        "note": "bias panel = GM + on/off step + fixed/random constant turn-on; Allan ARW/BI series above excluded step/turn-on"
+      },
       "figure": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/verification/nav_allan_adis16465.png"
     },
     "bno055": {
@@ -107,6 +122,21 @@
           "allan_peak_factor": 0.664,
           "allan_peak_tau_factor": 1.89
         }
+      },
+      "short_bias_demo": {
+        "duration_s": 300.0,
+        "seed": 12346,
+        "turn_on_draw_accel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "turn_on_draw_gyro": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "note": "bias panel = GM + on/off step + fixed/random constant turn-on; Allan ARW/BI series above excluded step/turn-on"
       },
       "figure": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/verification/nav_allan_bno055.png"
     }

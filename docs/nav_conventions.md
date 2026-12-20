@@ -87,7 +87,11 @@ f^b = C_n^b f^n
 ```
 
 Ideal IMU samples: sample k≥1 is the 4-point Gauss average of `f^b, ω_ib^b` over
-`(t_{k−1}, t_k]`; sample 0 is instantaneous at t0.  This makes `imu[k]` the
+`(t_{k−1}, t_k]`; sample 0 is instantaneous at t0.  The realized bias is the sum
+of the fixed profile turn-on bias, the optional D029 per-trial random constant
+turn-on draw (ADIS primary; independent uniform per axis, dedicated trial-seed
+streams), the stationary GM bias, the on/off step bias and white noise.  This
+makes `imu[k]` the
 interval-average used to propagate state t_{k−1}→t_k.  Sampling/coning/sculling at
 50 Hz is the dominant ideal-replay floor: measured on 60 s mixed data, position
 error is ~2 mm, velocity ~1e-4 m/s and attitude ~1e-6 rad; over the full 300 s it
@@ -132,7 +136,8 @@ Discrete Q per step: `Q_pp=q_a dt³/3 I`, `Q_pv=q_a dt²/2 I`, `Q_vv=q_a dt I`,
 `Q_ψψ=q_g dt I`, `Q_ba=q_ba dt I`, `Q_bg=q_bg dt I`, other blocks zero.  `q_a`
 and `q_g` are the white-noise densities squared (m²/s³ and rad²/s).  The tuned
 conventional baseline inflates the bias PSDs above this GM value to absorb the
-unmodelled on/off step biases; this is explicitly labelled and backed by
+unmodelled on/off step biases and the D029 per-seed constant turn-on bias
+stress draw; this is explicitly labelled and backed by
 validation evidence in `docs/nav_assumptions.md`, with the GM-derivation values
 preserved in `configs/nav_conventional_gm.yaml`.  `Phi = I+Fdt+F²dt²/2`; covariance
 is updated in Joseph form with symmetrisation.

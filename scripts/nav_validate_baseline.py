@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Validation evidence for the frozen conventional baseline.
+"""Validation evidence for the frozen conventional baseline (D029 addendum).
 
-After the initial Q-bias tuning on geometry seeds 9001/9002 with trial seeds
-9301/9302, this script compares the selected candidate and two alternatives on
-FIVE disjoint validation sequences (geometries 9004-9008, trial seeds
-9304-9308; all <10 000).  No verification seed (>=10 000) is used anywhere.
-For each candidate and seed pair it simulates the 300 s mixed ADIS scenario with
-the 60 s outage at 120-180 s, initialises data-only, runs run_conventional, and
-records aided/outage metrics.  Results go to artifacts/logs/nav_baseline_validation.json.
+Re-run after enabling the D029 per-seed constant turn-on bias on the ADIS
+primary profile.  The frozen baseline config (accel bias PSD 1e4 x GM, gyro bias
+PSD 30 x GM, gate disabled) and the correct-GM-derivation sensitivity are
+evaluated on:
+
+* the two tuning sequences (geometries 9001/9002, trial seeds 9301/9302), and
+* five disjoint validation sequences (geometries 9004-9008, trial seeds
+  9304-9308).
+
+All seeds are <10 000; no verification seed (>=10 000) is used anywhere.  Each
+run simulates the 300 s mixed ADIS scenario with the 60 s outage at 120-180 s,
+initialises data-only with align_gnss_aided, runs run_conventional, and records
+aided/outage and NIS metrics.  Results go to
+artifacts/logs/nav_baseline_validation.json.
 """
 from __future__ import annotations
 
@@ -25,24 +32,26 @@ import torch
 from dlkf.nav import FilterConfig, ImuProfile, SimConfig, align_gnss_aided, run_conventional, simulate
 from dlkf.nav.config import gm_driving_psd
 
-PAIRS = [(9004, 9304), (9005, 9305), (9006, 9306), (9007, 9307), (9008, 9308)]
+TUNING_PAIRS = [(9001, 9301), (9002, 9302)]
+VALIDATION_PAIRS = [(9004, 9304), (9005, 9305), (9006, 9306), (9007, 9307), (9008, 9308)]
 PROFILE = ImuProfile.from_yaml(ROOT / "configs" / "nav_imu_adis16465.yaml")
 GM_A = gm_driving_psd(PROFILE.accel.bias_instability, PROFILE.accel.gm_tau_s)
 GM_G = gm_driving_psd(PROFILE.gyro.bias_instability, PROFILE.gyro.gm_tau_s)
 # (label, q_accel_bias multiplier, q_gyro_bias multiplier, relative to GM driving PSD)
+# The frozen primary baseline is unchanged by D029 (no retune was required);
+# the GM-derivation sensitivity is retained as the reference contrast.
 CANDIDATES = [
-    ("tuned_accel_1e4_gyro_30", 1.0e4, 30.0),
-    ("alternative_accel_1e4_gyro_100", 1.0e4, 100.0),
+    ("frozen_primary_tuned_accel_1e4_gyro_30", 1.0e4, 30.0),
     ("gm_derivation_sensitivity", 1.0, 1.0),
 ]
 
 
-def metrics(base_cfg: FilterConfig, qa_mult: float, qg_mult: float):
+def metrics(base_cfg: FilterConfig, qa_mult: float, qg_mult: float, pairs):
     cfg = copy.deepcopy(base_cfg)
     cfg.q_accel_bias = GM_A * qa_mult
     cfg.q_gyro_bias = GM_G * qg_mult
     rows = []
-    for geo, trial in PAIRS:
+    for geo, trial in pairs:
         sim_cfg = SimConfig.from_yaml(ROOT / "configs" / "sim_mixed.yaml")
         ds = simulate(sim_cfg, seed=trial, geometry_seed=geo)
         init = align_gnss_aided(ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid,
@@ -87,30 +96,38 @@ def main() -> None:
     base_cfg = FilterConfig.from_yaml(ROOT / "configs" / "nav_conventional.yaml")
     out = {
         "description": __doc__,
+        "d029_addendum": True,
+        "distribution": "ADIS16465 primary with D029 per-seed constant turn-on bias (accel uniform +/-0.02 m/s^2, gyro uniform +/-0.0002 rad/s) plus GM, on/off step and white noise",
         "gm_driving_psd": {"accel": GM_A, "gyro": GM_G},
-        "validation_seeds": {"geometry": [p[0] for p in PAIRS], "trials": [p[1] for p in PAIRS]},
-        "initial_tuning_seeds": {"geometry": [9001, 9002], "trials": [9301, 9302]},
+        "tuning_seeds": {"geometry": [p[0] for p in TUNING_PAIRS], "trials": [p[1] for p in TUNING_PAIRS]},
+        "validation_seeds": {"geometry": [p[0] for p in VALIDATION_PAIRS], "trials": [p[1] for p in VALIDATION_PAIRS]},
         "verification_seeds_used": False,
+        "frozen_config_changed_by_d029": False,
         "configs": {},
     }
     for label, ga, gb in CANDIDATES:
-        cfg, rows = metrics(base_cfg, ga, gb)
-        agg = {}
-        for key in ("aided_pre_3d_rms_m", "aided_pre_2d_rms_m", "aided_pre_vel_rms_m_s",
-                    "outage_2d_rms_m", "outage_3d_rms_m", "post_2d_rms_m", "nis_mean_used"):
-            vals = [r[key] for r in rows]
-            agg[key + "_mean"] = float(np.mean(vals))
-            agg[key + "_std_across_seeds"] = float(np.std(vals, ddof=1))
+        cfg, rows_tuning = metrics(base_cfg, ga, gb, TUNING_PAIRS)
+        _, rows_val = metrics(base_cfg, ga, gb, VALIDATION_PAIRS)
+        aggs = {}
+        for subset, rows in (("tuning", rows_tuning), ("validation", rows_val)):
+            agg = {}
+            for key in ("aided_pre_3d_rms_m", "aided_pre_2d_rms_m", "aided_pre_vel_rms_m_s",
+                        "outage_2d_rms_m", "outage_3d_rms_m", "post_2d_rms_m", "nis_mean_used"):
+                vals = [r[key] for r in rows]
+                agg[key + "_mean"] = float(np.mean(vals))
+                agg[key + "_std_across_seeds"] = float(np.std(vals, ddof=1))
+            aggs[subset] = agg
         out["configs"][label] = {
             "q_accel_bias_multiplier_x_gm": ga,
             "q_gyro_bias_multiplier_x_gm": gb,
             "q_accel_bias": cfg.q_accel_bias,
             "q_gyro_bias": cfg.q_gyro_bias,
             "gate_enabled": cfg.gate_enabled,
-            "rows": rows,
-            "aggregate": agg,
+            "tuning": {"rows": rows_tuning, "aggregate": aggs["tuning"]},
+            "validation": {"rows": rows_val, "aggregate": aggs["validation"]},
         }
-        print(label, json.dumps({k: round(v, 4) for k, v in agg.items()}, indent=2), flush=True)
+        print(label, "TUNING", json.dumps({k: round(v, 4) for k, v in aggs["tuning"].items()}, indent=2), flush=True)
+        print(label, "VALIDATION", json.dumps({k: round(v, 4) for k, v in aggs["validation"].items()}, indent=2), flush=True)
     path = ROOT / "artifacts" / "logs" / "nav_baseline_validation.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:

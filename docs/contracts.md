@@ -166,8 +166,13 @@ Discrepancies / adaptations (each recorded in `docs/decisions.md`):
 - Bias feedback every GNSS update; error states reset to zero. During outages only propagation
   runs. Conventional filter has no DNN call.
 - It must be a fair baseline: same measurements, same initialization, same outage, same Earth
-  model, independently tuned Q/R on training/validation data only. Q/R must not be tuned on the
-  test seeds/trajectories. The paper's Q/R and the tuned Q/R are both reported if practical.
+  model, independently tuned Q/R on training/validation data only. Tuning must be performed under
+  the final simulator distribution (including D029) with a pre-registered candidate grid and
+  selection metric, selected on tuning seeds and confirmed on separate validation seeds; the
+  final frozen config/hash and tuning evidence are recorded before Gate C (D032). Q/R must not
+  be tuned on verification/test seeds or influenced by the 50-run outage results. NIS/NEES alone
+  is not proof of outage fairness; per-seed outage metrics are also reported. The paper's Q/R and
+  the tuned Q/R are both reported if practical.
 
 ### 4.3 Learned filter (DLKF)
 

@@ -61,12 +61,13 @@ from .schedule import (
     sample_training_outages,
     slice_subtrajectories,
 )
-from .simulator import simulate, NOISE_STREAM_NAMES
+from .simulator import simulate, NOISE_STREAM_NAMES, sample_turn_on_bias
 from .trajectory import AnalyticTrajectory
 from .imu import (
     white_noise_series,
     gauss_markov_series,
     step_bias_series,
+    draw_random_turn_on_bias,
     generate_axis_error_components,
     generate_static_error_series,
 )
@@ -106,6 +107,7 @@ __all__ = [
     "sample_training_outages",
     "slice_subtrajectories",
     "simulate",
+    "sample_turn_on_bias",
     "SimDataset",
     "save_dataset",
     "load_dataset",

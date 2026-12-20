@@ -6,13 +6,15 @@ Update this file at each gate and before handovers; do not remove history — ap
 
 ## Current phase
 
-**Phase 2 — Gate N core certified; D029 Gate N addendum in progress; AI code started; verification
-data-only work started.** The lead created `ai-engineer` and `verification-engineer` after the
-orchestrator certified Gate N. `critic` is not yet created. Gate A production work (AI model/
-training code) may proceed, but AI must **not launch its main training run** until the
-orchestrator certifies the Gate N addendum (D029: per-seed constant turn-on bias stress draw).
+**Phase 3 — Gate N core and D029 addendum certified; AI main training unblocked; verification data-only
+work continues; baseline fairness regrid (D032) in progress.** The lead created `ai-engineer` and `verification-engineer` after the
+orchestrator certified Gate N. `critic` is not yet created. Gate A production work is under way;
+AI main training is unblocked after the orchestrator certified the Gate N addendum (D029).
 Verification is restricted to data-only work until Gate C (critic acceptance); final DNN outage
 claims wait for critic acceptance. Gate A remains the next production gate; Gates C, V, M follow.
+nav-engineer is running the D032 conventional-baseline fairness regrid under D029 on development
+seeds <10,000 (pre-registered grid/metric, select on tuning, confirm on disjoint validation,
+freeze before Gate C).
 
 **Gate N certification record (2026-12-20).** Orchestrator reviewed the nav-engineer report and
 independently ran `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` → **67 passed in 54.95 s**.
@@ -35,16 +37,28 @@ output (D026).
   grey/red/blue contract from SensorFusionDemo Lesson 4 (docs/references.md); 50 paired unique
   seeds, identical realization for both filters, per-seed redraw; recorded in the verification
   protocol/report; AGENTS.md is the durable role map.
-- D029: per-seed constant turn-on bias stress draw approved (uniform ±0.02 m/s² accel,
-  ±0.0002 rad/s gyro, in addition to GM + on/off; not a datasheet claim). nav-engineer is
-  implementing, adding distribution/seed-determinism tests, updating docs, and re-running the
-  conventional baseline validation on seeds <10,000. Gate N addendum must be certified by the
-  orchestrator before AI's main training run; AI trains/validates on the same final distribution;
-  verification records the final generator distribution. Verification seeds 10,000–10,004 /
+- D029: per-seed constant turn-on bias stress draw (uniform ±0.02 m/s² accel, ±0.0002 rad/s
+  gyro, in addition to GM + on/off; not a datasheet claim). **Gate N addendum certified
+  2026-12-20**: orchestrator independently ran 71 passed in 54.21 s; ADIS profile values confirmed;
+  nonzero constant bias in the dataset; distribution/determinism/geometry-independence/stream-
+  independence/shared-realization tests; D029 validation on 5 dev seeds (<10,000), verification
+  seeds untouched; frozen baseline unchanged. AI main training is unblocked on this final
+  distribution. Verification records the distribution. Verification seeds 10,000–10,004 /
   20,000–20,049 remain untouched.
 - D028: AGENTS.md no-covariance sentence corrected; residual verification-brief covariance wording
   removed; AGENTS.md and docs/references.md linked from README/briefs and included in the
   coordination commit.
+- D030: official i2Nav portal login-blocked; approved six-sequence mirror subset (~2.6 h, OEM7
+  positions only, ADIS16465) with academic-only/mirror/license/checksum conditions; raw data
+  gitignored, not redistributed. Every reference updated to six sequences/~2.6 h.
+- D031: i2Nav pilot uses causal backward-difference velocity and a constant 6x6 R; must include
+  the within-epoch p–v cross-covariance (or justify omission with error-bound evidence), report
+  diagonal-R/position-only sensitivities, reference-free, identical for both filters; zero lever
+  arm if official calibration unavailable.
+- D032: conventional-baseline fairness under D029 — lead-approved option (b): pre-registered
+  candidate grid/metric, tuning seeds 9001/9002/9301/9302, disjoint validation 9004–9008/9304–9308,
+  final config/hash frozen before Gate C, no verification seeds or 50-run outcomes; critic
+  explicit audit. In progress.
 
 Lead decisions received 2026-12-20 (recorded in D005/D006/D007/D024 and contracts):
 - ai-engineer is created only after the orchestrator certifies Gate N.
@@ -66,8 +80,8 @@ Lead decisions received 2026-12-20 (recorded in D005/D006/D007/D024 and contract
 | Role | Agent name | Status | Current assignment |
 |---|---|---|---|
 | Orchestrator | orchestrator | running | contracts, decisions, state, gate reviews, final synthesis |
-| Navigation | nav-engineer | running | Gate N addendum D029: per-seed constant bias, tests, baseline validation |
-| AI | ai-engineer | running | Gate A code/smoke; main training blocked on Gate N addendum certification |
+| Navigation | nav-engineer | running | D032 baseline fairness regrid/revalidation under D029; docs/evidence |
+| AI | ai-engineer | running | Gate A model/training; main training unblocked on final D029 distribution |
 | Critic | critic | not created | Gate C after Gate A (lead creates) |
 | Verification | verification-engineer | running | data-only pre-work; Gate V after Gate C |
 
@@ -77,19 +91,19 @@ Sibling-to-sibling messaging works (orchestrator ↔ nav-engineer verified).
 
 | Gate | Requirement | Status | Evidence |
 |---|---|---|---|
-| Contracts v1 | frames/interfaces/scope frozen | **done (updated through D029)** | `docs/contracts.md`, `docs/decisions.md` |
-| Gate N | nav core + simulator + tests + API | **certified**; addendum (D029) in progress | 67 tests passed; orchestrator review 2026-12-20 |
-| Gate N addendum | per-seed constant bias distribution/tests/baseline revalidation | in progress | pending nav-engineer report; required before AI main run |
-| Gate A | DNN + training + integration | in progress (code); main training blocked | — |
-| Gate C | independent audit, no critical findings | not started | — |
+| Contracts v1 | frames/interfaces/scope frozen | **done (updated through D032)** | `docs/contracts.md`, `docs/decisions.md` |
+| Gate N | nav core + simulator + tests + API | **certified**; addendum (D029) certified | 67 tests passed; orchestrator review 2026-12-20 |
+| Gate N addendum | per-seed constant bias distribution/tests/baseline revalidation | **certified** 2026-12-20 | 71 tests passed; constant-bias dataset/tests/validation evidence; AI main training unblocked |
+| Gate A | DNN + training + integration | in progress; main training unblocked | — |
+| Gate C | independent audit, no critical findings; includes D032 baseline fairness audit | not started (critic not yet created) | — |
 | Gate V | open data, fully-aided, 50-trial 60 s outage, real pilot | data-only work in progress; final after Gate C | — |
 | Gate M | mechanism/explanation, data sufficiency, final report | not started | — |
 
 ## Repository scaffold (created 2026-12-20)
 
 ```
-docs/contracts.md          frozen contract (updated through D029)
-docs/decisions.md          decision log D001–D029
+docs/contracts.md          frozen contract (updated through D032)
+docs/decisions.md          decision log D001–D032
 docs/state.md              this file
 AGENTS.md                  lead-owned durable five-role map (aligned per D028)
 docs/references.md         external references incl. SensorFusionDemo Lesson 4 MC plotting contract
@@ -139,18 +153,19 @@ artifacts/verification/    verification predictions/metrics/figures
 
 ## Open coordination items
 
-1. nav-engineer: implement D029 per-seed constant bias draw, distribution/seed tests, docs, and
-   re-run baseline validation on seeds <10,000; report so orchestrator can certify the Gate N
-   addendum before AI's main training run.
-2. ai-engineer: build model/training code and smoke tests; wait for addendum certification
-   before final data generation/main training; document loss weighting, CNN kernel/pooling,
-   dropout placement, gain-head init/clipping, normalization buffers, 31- vs 30-D ablation.
+1. nav-engineer: D032 baseline-fairness regrid under D029 on development seeds <10,000,
+   pre-registered grid/metric, select on tuning, confirm on disjoint validation, freeze config
+  /hash before Gate C; evidence in artifacts/logs and docs/nav_assumptions.md.
+2. ai-engineer: Gate A model/training; main training unblocked on the certified D029
+   distribution. Deliver a verification-usable checkpoint; document loss weighting, CNN
+   kernel/pooling, dropout placement, gain-head init/clipping, normalization buffers, achieved
+   scale, and 31- vs 30-D ablation.
 3. verification-engineer: data-only work (i2Nav mirror subset download/manifests, timestamp/unit/
    frame audits, causal reference-free GNSS-velocity construction with within-epoch R
    cross-covariance, protocol draft). Do not run final DNN outage comparisons before Gate C.
    Record final generator distribution (D029) and grey/red/blue plot contract in protocol.
-4. critic (not yet created by lead): after Gate A, audit D005/D006/D007/D024/D026/D027/D029 and
-   the AI/verification evidence; critical findings block Gate V.
+4. critic (not yet created by lead): after Gate A, audit D005/D006/D007/D024/D026/D027/D029/D032
+   and the AI/verification evidence; critical findings block Gate V.
 5. AGENTS.md is the durable role map; role/ownership changes require lead approval, a decision
    entry, and updates to AGENTS.md/state. Orchestrator corrects metadata only.
 

@@ -13,6 +13,9 @@
 #     on U[20,90] s, off U[30,150] s, initial-on probability 0.30
 #   turn-on bias: gyro [0.4,-0.2,0.3] deg/s, accel [0.25,-0.18,0.12] m/s^2
 #     (representative values inside the datasheet offset specs)
+#   D029 random constant turn-on draw is intentionally NOT enabled for this
+#     secondary profile (random_turn_on_bias_max defaults to 0); its behavior is
+#     unchanged.  The feature is generic and can be enabled in a derived config.
 name: bno055_class
 notes: >-
   Consumer secondary profile. Noise densities from the Bosch BNO055 datasheet;

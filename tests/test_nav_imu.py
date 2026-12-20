@@ -107,3 +107,51 @@ def test_allan_recovers_configured_arw_and_bias_instability():
     # sanity: gyro and accel numbers differ by orders of magnitude
     assert results["gyro"][0] < results["accel"][0]
     assert results["gyro"][1] < results["accel"][1]
+
+
+def test_d029_random_turn_on_bias_distribution_and_stream_independence():
+    from dlkf.nav.simulator import _noise_rngs, sample_turn_on_bias
+
+    profile = PROFILE
+    bounds = {"accel": profile.accel.random_turn_on_bias_max,
+              "gyro": profile.gyro.random_turn_on_bias_max}
+    assert bounds["accel"] == pytest.approx(0.02)
+    assert bounds["gyro"] == pytest.approx(0.0002)
+    n_seeds = 6000
+    seeds = np.arange(n_seeds)
+    draws = {s: np.array([sample_turn_on_bias(profile, int(seed))[f"{s}_random_draw"] for seed in seeds])
+             for s in ("accel", "gyro")}
+    for sensor, a in bounds.items():
+        x = draws[sensor]
+        # every draw is inside the uniform bounds, and the bounds are exercised
+        assert np.abs(x).max() <= a + 1e-15
+        assert x.max() > 0.98 * a and x.min() < -0.98 * a
+        # empirical mean/spread compatible with uniform(-a, a)
+        assert abs(x.mean()) < 4.0 * a / np.sqrt(3.0 * n_seeds)
+        assert x.std() == pytest.approx(a / np.sqrt(3.0), rel=0.04)
+        # both signs present on every axis
+        for ax in range(3):
+            assert (x[:, ax] > 0).any() and (x[:, ax] < 0).any()
+    # seed determinism / distinctness
+    assert np.array_equal(sample_turn_on_bias(profile, 9501)["accel_random_draw"],
+                          sample_turn_on_bias(profile, 9501)["accel_random_draw"])
+    assert not np.array_equal(sample_turn_on_bias(profile, 9501)["accel_random_draw"],
+                              sample_turn_on_bias(profile, 9502)["accel_random_draw"])
+    # structural independence from the GM and white-noise streams: use the
+    # documented stream order and check near-zero correlation across seeds
+    gm0 = []
+    white0 = []
+    step0 = []
+    turn = []
+    for seed in seeds[:4000]:
+        rngs = _noise_rngs(int(seed))
+        gm0.append(rngs[1].normal(0.0, profile.accel.bias_instability, 3))
+        white0.append(rngs[0].normal(0.0, 1.0, 3))
+        step0.append(rngs[2].random(3))
+        turn.append(sample_turn_on_bias(profile, int(seed))["accel_random_draw"])
+    gm0, white0, step0 = np.asarray(gm0), np.asarray(white0), np.asarray(step0)
+    turn = np.asarray(turn)
+    for other, name in ((gm0, "GM initial"), (white0, "white"), (step0, "on/off schedule")):
+        for ax in range(3):
+            corr = np.corrcoef(turn[:, ax], other[:, ax])[0, 1]
+            assert abs(corr) < 0.08, (name, ax, corr)

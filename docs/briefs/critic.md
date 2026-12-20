@@ -101,8 +101,18 @@ critical findings.
 - D027: verify 50-run Monte Carlo ownership/design (unique frozen seeds, identical realization
   for both filters, redrawn bias/noise/on-off schedule, training exclusion), the required
   grey/red/blue plots, and the reference citation. Check whether the per-seed "constant bias"
-  requirement is actually satisfied by the simulator/profile used (the ADIS profile's constant
-  turn-on bias was zero at Gate N; any addendum must be in the protocol/training distribution).
+  requirement is actually satisfied by the simulator/profile used (D029).
+- D029: verify the per-seed constant turn-on bias stress draw (uniform ±0.02 m/s² accel,
+  ±0.0002 rad/s gyro, in addition to GM/on-off/white), its distribution/determinism tests, stream
+  independence, shared realization for both filters, metadata/dataset recording, and that the
+  Gate N addendum was certified before AI's main training run. Verify AI training/validation and
+  verification's 50-trial protocol use the same final generator distribution.
+- D032: explicitly audit conventional-baseline fairness under D029: pre-registered candidate grid
+  and selection metric; only development seeds <10,000; selection on tuning seeds and
+  confirmation on separate validation seeds; no verification seeds and no influence from the
+  50-run outage results; final config hash/evidence frozen before Gate C; per-seed outage metrics
+  (not NIS/NEES alone) support fairness. A learned win must not depend on an avoidably
+  mis-tuned conventional baseline.
 - Learned filter must pass fully-aided checks before outage interpretation; verify the gate was
   enforced.
 - Paper-scale vs achieved-scale claims.

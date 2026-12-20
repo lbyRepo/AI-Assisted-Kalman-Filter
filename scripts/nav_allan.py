@@ -112,6 +112,13 @@ def main() -> None:
             profile, int(round(300.0 / dt)), dt, seed=args.seed + 1,
             include_step=True, include_turn_on=True,
         )
+        prof_summary["short_bias_demo"] = {
+            "duration_s": 300.0,
+            "seed": args.seed + 1,
+            "turn_on_draw_accel": [float(x) for x in short["turn_on_draw"]["accel"]],
+            "turn_on_draw_gyro": [float(x) for x in short["turn_on_draw"]["gyro"]],
+            "note": "bias panel = GM + on/off step + fixed/random constant turn-on; Allan ARW/BI series above excluded step/turn-on",
+        }
         for col, which in enumerate(["gyro", "accel"]):
             ax = axes[1, col]
             t = np.arange(short[which]["bias_total"].shape[0]) * dt

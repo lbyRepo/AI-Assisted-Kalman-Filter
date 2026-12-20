@@ -1,5 +1,5 @@
 {
-  "note": "Tuning grid (not verification). The 0.999 gate rejected zero updates in these runs (gate counts 0 per seed); results equal the gate-disabled protocol now frozen. Bias PSD multipliers are relative to the GM driving-noise PSD q=2*sigma^2/tau: accel 2.492736359e-11 m^2/s^5, gyro 1.880354443e-12 rad^2/s^3. Seeds: geometry 9001/9002, trials 9301/9302 (both <10000). Scenario: 300 s mixed ADIS, outage [120,180) s, data-only init, gate disabled, R = simulated GNSS noise. NIS is mean over used updates throughout the scenario (includes post-outage reacquisition).",
+  "note": "Tuning grid (not verification). The 0.999 gate rejected zero updates in these runs (gate counts 0 per seed); results equal the gate-disabled protocol now frozen. Bias PSD multipliers are relative to the GM driving-noise PSD q=2*sigma^2/tau: accel 2.492736359e-11 m^2/s^5, gyro 1.880354443e-12 rad^2/s^3. Seeds: geometry 9001/9002, trials 9301/9302 (both <10000). Scenario: 300 s mixed ADIS, outage [120,180) s, data-only init, gate disabled, R = simulated GNSS noise. NIS is mean over used updates throughout the scenario (includes post-outage reacquisition). This grid was generated BEFORE the D029 per-seed constant turn-on bias addendum; the D029 re-validation of the frozen config and GM sensitivity (tuning + validation seeds) is in artifacts/logs/nav_baseline_validation.json and required no retune.",
   "gm_psd": {
     "accel": 2.4927363590471992e-11,
     "gyro": 1.8803544431278306e-12
@@ -218,5 +218,6 @@
       ],
       "source_log": ".cache/tune_probe3.log"
     }
-  ]
+  ],
+  "pre_d029_initial_tuning_grid": true
 }
