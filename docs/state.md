@@ -624,3 +624,20 @@ verified. Green: 114 nav+AI tests, 50 verification tests, 39/39 nav/Jacobian/rep
 D005/D007/outage/fairness, 70/70 AI/D040/checkpoints/seeds/relabel, 38/38 sim/D029/Allan,
 38/38 D024/D030/D031/D036 data+smoke, 41/42 protocol/guards/no-drift/plots (1 = m-1 being fixed).
 Full critic report follows closure/minor re-audit. No final runs observed.
+
+
+## M-2 hardening and protocol-activation checklist (critic, routed 2026-12-21)
+
+M-2 scope expanded (verification, non-frozen): validate all `--dev-pair/--dev-pairs` geometry/trial
+seeds <10,000 (reject verification seeds); close the no-dev `--policy zero --trial-indices 0-49`
+exemption (refuse zero-policy without dev pairs or treat any no-dev run as final-like/gate-
+relevant); tests; critic re-runs guard probes.
+Activation: current verification tests assert pre-acceptance state (v0.5 live; D039/v0.6 flags
+false; no approval records). When v0.6/D039 are approved and activated, tests must be updated in a
+state-aware/history-preserving way; keep frozen target byte-identical 1c4f8064… and rely on
+approval records/run metadata as authoritative (or documented status edits + hash updates in
+records/tests). Verification to prepare an activation procedure/script; no activation until lead
+approves v0.6/D039. Proposed sequence: owner fixes → critic re-audit/Gate C report + v0.6/D039
+recommendation → lead approvals → verification activation → critic activation re-audit → Gate C
+acceptance → Gate V. Lead confirmation requested. S3 omission explicit in
+protocol_constants (status omitted_per_D044); docs/final plan pending. No final runs.
