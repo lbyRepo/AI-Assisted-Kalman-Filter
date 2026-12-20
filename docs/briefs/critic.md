@@ -138,14 +138,16 @@ critical findings.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.
-- D038: audit the NEES amendment. Verify the original dev-seed NEES failure and thresholds are
-  preserved (no retune of D032/D031); protocol v0.6 was a pre-registered amendment before any
-  final 50-seed/DNN run; Gate V admissibility uses tracking/no-drift/no-divergence for both
-  filters, with NIS/NEES retained as mandatory conventional-MBKF diagnostics across seeds and
-  window lengths rather than pass/fail for the outage comparison; the learned filter has no
-  covariance. Verify nav-engineer's confirmation on whether any implementation defect contributes,
-  and that the rationale (known MBKF model deficiency vs DLKF claim) is scientifically sound and
-  does not unfairly advantage the learned filter.
+- D038: audit the full D032→D038 baseline-consistency process. The dev-seed D032 NEES failure and
+  original thresholds must be preserved. Verify the pre-registered D038 grid, selection/tie-break,
+  tuning/validation dev seeds, 300 s fully-aided NIS+NEES bands and outage-fairness tolerance were
+  fixed before running; no verification seeds/real-pilot/DNN data used; 15-state architecture
+  unchanged (Q/R/P0/approved covariance only); D032 kept as history and superseded only if D038
+  both validates consistency and remains a fair outage baseline; stop to option (2) if not. If
+  D038 succeeds, verify the stronger pre-registered NIS/NEES gate is retained and the held
+  diagnostic-only v0.6 amendment was not finalized as a substitute; if it fails, audit the
+  fallback decision and limitation. Verify nav-engineer's confirmation on implementation-defect
+  contribution and the scientific rationale (known MBKF model deficiency vs DLKF claim).
 - D037: verify no gate-qualified real-pilot outage analysis is claimed under the current
   protocol; the real fully-aided result is reported as tracking-pass + consistency-fail. For the
   authorized exploratory (B) path, verify it occurs only after Gate C + critic approval, uses the

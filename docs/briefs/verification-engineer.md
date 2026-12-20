@@ -126,6 +126,18 @@ the Gate N addendum. Data-only work continues meanwhile.
    (both filters), not gate-qualified; Gate V primary simulation may proceed once Gate A/C are
    complete. No final DNN outage comparisons before Gate C.
 
+
+   D038 (lead final, NEES): the narrow pre-registered D038 conventional-baseline consistency
+   regrid on dev seeds <10,000 is authorized; the v0.6 NEES-as-diagnostic-only amendment is HELD
+   and must not be finalized while D038 is pending. Preserve the D032 NEES evidence/failure and
+   protocol history. If D038 yields a baseline that satisfies the stronger pre-registered
+   fully-aided NIS/NEES bands and remains a fair outage baseline, freeze it before Gate C and
+   retain/restore the stronger gate; if D038 fails, the lead/critic will revisit the
+   diagnostic-gate amendment. Do not change seeds/windows/thresholds, do not use verification
+   seeds/real-pilot/DNN results, and do not run final DNN/outage analyses meanwhile. Gate V waits
+   for the frozen D038 baseline and Gate C. Keep protocol v0.5 as current; the combined v0.6
+   (including D037 A/B) remains draft until D038 resolves and critic review.
+
 ## Metrics/protocol pre-registration
 
 Before final runs, write `verification/protocol.md` with: exact metrics formulas, outage window,

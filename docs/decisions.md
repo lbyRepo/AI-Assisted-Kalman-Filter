@@ -499,12 +499,32 @@ earlier smoke numbers, the cause investigation, and the partial/exploratory labe
   v0.6, preserving the prior failed consistency numbers in protocol history). Critic audits this
   decision and the exploratory pre-registration before the exploratory run.
 
-## D038 — Gate V admissibility amendment for NEES diagnostics (lead decision)
-2026-12-20. Status: Accepted (lead).
+## D038 — NEES handling: D038 baseline consistency regrid authorized; diagnostic-only amendment held (lead)
+2026-12-20. Status: Accepted (lead final decision; supersedes the initial diagnostic-only direction retained below).
 A dev-seed-only diagnostic (no DNN, no verification seeds, no tuning) showed the frozen D032
 conventional baseline passes NIS but fails NEES over 300 s fully-aided windows (15-D means 41.4,
 62.2, 31.4 vs expected 15; 9-D PVA means 17.2, 28.6, 14.0; NIS 6.34, 7.26, 6.51); the extraction
-reproduces nav-engineer's 120 s evidence. The lead decided:
+reproduces nav-engineer's 120 s evidence.
+
+**FINAL lead decision (later 2026-12-20) — option (1): authorize the narrow pre-registered D038
+baseline consistency regrid on development seeds <10,000 (not the diagnostic-only amendment).**
+Conditions: keep the 15-state architecture; Q/R/P0 (and any already-approved covariance) tuning
+only; preserve D032 and its evidence as history and label it superseded only if D038 produces a
+candidate that both validates the pre-registered consistency checks and remains a fair outage
+baseline; before running, pre-register the grid, eligibility/selection metric, tie-breaks,
+separate tuning seeds (9001/9002 with 9301/9302) and validation seeds (9004–9008 with 9304–9308),
+the 300 s fully-aided window/scoring (60–300 s), the NIS+NEES bands (NIS 4.5–7.5 with χ²₆ tail
+≤0.5%; 15-D NEES 11.25–18.75 with χ²₁₅ tail ≤0.5%; 9-D PVA NEES 6.75–11.25) and outage-fairness
+metrics plus a fairness tolerance so consistency cannot come at material outage cost. No
+verification seeds (10,000–10004 / 20,000–20049), real-pilot data or DNN results may influence
+it. If D038 cannot satisfy consistency without materially degrading outage fairness, stop and
+return to option (2) with a documented limitation rather than forcing a result. If D038 succeeds,
+freeze the final baseline before Gate C; retain/restore the stronger pre-registered fully-aided
+NIS/NEES gate; the diagnostic-only v0.6 amendment is NOT finalized. Preserve the full
+D032→D038 history, hashes and candidate evidence for critic audit. Gate A is unaffected; Gate V
+waits for the frozen baseline and Gate C.
+
+**Initial lead direction (HELD, not to be finalized while D038 is pending):**
 - Preserve the original pre-registered NIS/NEES results and the failure. Do NOT retune D032
   R/Q/P0, do not alter D031, and do not hide the dev-seed evidence.
 - Prepare protocol v0.6 as a pre-registered amendment **before** any final 50-seed or DNN

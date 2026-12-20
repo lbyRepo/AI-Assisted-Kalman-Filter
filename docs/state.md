@@ -319,18 +319,19 @@ comparison; the conventional consistency failure does not waive that. Protocol a
 recorded before running (v0.6). Simulation 50-pair remains primary.
 
 
-## D038 NEES amendment (lead, 2026-12-20)
+## D038 NEES handling (lead, 2026-12-20; final: regrid authorized)
 
 The frozen D032 conventional baseline passes NIS but fails 300 s fully-aided NEES on dev seeds
 (15-D means 41.4/62.2/31.4; 9-D PVA 17.2/28.6/14.0; NIS 6.34/7.26/6.51); extraction matches
-nav-engineer's 120 s evidence. Lead decision: preserve the failure and original thresholds; no
-D032/D031 retune; protocol v0.6 pre-registered amendment before final runs defines Gate V
-admissibility by tracking/no-divergence/no-drift for both filters, with NIS/NEES as mandatory
-conventional-MBKF diagnostics reported across seeds/window lengths (not retroactive pass/fail for
-the outage comparison). Rationale: the 15-state MBKF has the known model deficiency the DLKF
-claims to address; do not require a perfectly consistent MBKF to test the learned filter. Original
-NEES check/failure stays in the record/final report. Nav-engineer confirms whether any
-implementation defect contributes (no refit). Critic audits v0.6 and the mechanism explanation.
-Primary 50-run endpoint unchanged; simulation primary; real pilot remains limited/exploratory per
-D037. D032 baseline SHA 62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb remains
-frozen.
+nav-engineer's 120 s evidence. Initial lead direction was to hold a diagnostic-only v0.6
+amendment; the **final lead decision is option (1): authorize the narrow pre-registered D038
+baseline consistency regrid on dev seeds <10,000**. Conditions: 15-state architecture unchanged;
+Q/R/P0/(approved covariance) tuning only; pre-register grid, selection/tie-break, tuning seeds
+9001/9002+9301/9302, validation seeds 9004–9008+9304–9308, 300 s fully-aided 60–300 s scoring,
+NIS+NEES bands (NIS 4.5–7.5, 15-D NEES 11.25–18.75, 9-D 6.75–11.25, tail criteria) and
+outage-fairness metrics/tolerance; no verification seeds (10,000–10004/20,000–20049), real-pilot
+or DNN data; preserve D032 as history and supersede only if D038 validates both consistency and
+outage fairness; stop and return option (2) if it cannot; freeze before Gate C. The diagnostic-only
+v0.6 NEES amendment is HELD/not finalized while D038 is pending; if D038 succeeds, retain/restore
+the stronger pre-registered NIS/NEES gate. Critic audits the full D032→D038 process. Gate A is
+unaffected; Gate V waits for the frozen baseline and Gate C.
