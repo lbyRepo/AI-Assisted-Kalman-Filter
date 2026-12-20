@@ -141,9 +141,14 @@ critical findings.
 - D039: audit the learned-filter no-drift criterion and the lead-approved-in-principle pre-data
   v0.6 equivalence-test amendment (95% CI of mean OLS slope entirely within ±0.002 m/s per axis,
   retaining the magnitude limit; always report the original CI-contains-0 result and magnitude;
-  6-seed analog remains diagnostic). Verify it is a pre-data draft, reviewed by critic and lead
-  before the formal 50-run, recorded in v0.6, and cannot be applied after final results; if not
-  approved, the current criterion applies.
+  6-seed analog remains diagnostic). The lead reviewed and accepted in principle the v0.6 §4.12
+  draft (SHA-256 ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46): N/E axes,
+  per-run OLS [60,300) s, equal-weight 50-trial mean, trial-level and trajectory-clustered
+  bootstrap CIs, |mean slope| ≤0.002 m/s and both 95% CIs entirely within ±0.002 m/s, D
+  descriptive only, original result/magnitude always reported. Verify it is pre-data, has an
+  explicit approval flag after critic+lead review with draft hash/approval in run metadata, is
+  inactive now, and cannot be applied after final results; if not approved, the current criterion
+  applies. Audit the approval-flag gating and both original and equivalence results.
 - D039: audit the learned-filter no-drift criterion. The 6-seed 300 s fully-aided analog
   (validation seeds) showed a tiny E-axis slope (mean +3.96e-4 m/s, 95% run-bootstrap CI
   [6.95e-5, 7.70e-4], excluding zero) despite being far below the 2e-3 m/s effect-size bound and

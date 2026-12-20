@@ -380,3 +380,15 @@ magnitude must always be reported. The 6-seed analog remains diagnostic. Verific
 the draft; it must be reviewed by the critic and lead before the formal 50-run, recorded in v0.6,
 and must not change any outcome if approved late. No criterion change is in force yet. Gate C
 critic audit (task-4) includes this question.
+
+
+## D039 draft review (lead, 2026-12-21)
+
+Lead reviewed verification's v0.6 D039 §4.12 draft (protocol_drafts hash
+ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46): equivalence test for N/E
+mean OLS slopes over [60,300) s, equal-weight 50-trial mean, trial-level + trajectory-clustered
+bootstrap CIs, |mean| ≤0.002 m/s and both CIs inside ±0.002 m/s; D descriptive only; original
+"CI contains 0" result/magnitude always reported; 6-seed analog diagnostic. Approved in principle
+with no changes beyond explicit approval flag after critic+lead review, draft hash/approval in
+run metadata, and preserving v0.5; inactive until critic review/pre-50-run approval. Added to
+Gate C task-4 and critic brief. Current gates unchanged.

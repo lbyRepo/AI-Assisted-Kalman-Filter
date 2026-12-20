@@ -566,3 +566,15 @@ magnitude. The 6-seed analog remains diagnostic. The amendment must be prepared 
 draft, reviewed by the critic and lead before the formal 50-run, recorded in protocol v0.6, and
 must not change any outcome if approved late. The critic's Gate C audit scope includes this
 question (task-4).
+
+**D039 draft review (lead, 2026-12-21):** the lead reviewed verification's draft
+`verification/protocol_drafts/protocol_v0.6_draft.md` (SHA-256
+ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46) §4.12 and accepts the
+equivalence-test approach in principle: axes N/E separately for both filters, per-run OLS over
+[60,300) s, equal-weight mean of 50 trials, trial-level and trajectory-clustered bootstrap CIs,
+|mean slope| <= 0.002 m/s AND both 95% CIs entirely within ±0.002 m/s; D-axis descriptive only;
+the original "CI contains 0" result and magnitude always reported; 6-seed analog diagnostic;
+explicit approval flag after critic+lead review; draft hash/approval in run metadata; the v0.5
+criterion remains in force until approved; late approval cannot change outcomes. No other
+threshold/endpoint/seed/window/baseline change. The draft is inactive now and does not alter
+current gates.
