@@ -594,3 +594,20 @@ non-selection dev seed 9601 met both the 15-D NEES mean lower bound and the ≤0
 may fail; if so, stop with D032 preserved and report the fallback. Component ablation evidence
 (step-only 41.105/no-step 7.151) and no-implementation-defect finding are accepted as D038
 evidence.
+
+**D038 failure (tuning stage, 2026-12-21T00:19:50Z).** Pre-registered tuning on dev seeds
+9001/9301 and 9002/9302 completed; no candidate met both NEES15 mean 11.25–18.75 and tail
+≤0.005, so per pre-registration tuning stopped before validation and the fallback option (2)
+applies. Configs unchanged; D032 remains frozen (not superseded). Evidence:
+artifacts/logs/nav_d038_tuning.json. Numbers (pooled 60–300 s): d032_incumbent NEES15 41.574,
+tail 0.3920, NIS 6.417; q_bias_a15_g3 mean 11.259, tail 0.0079; q_bias_a10_g3 12.592/0.0171;
+q_bias_a10_g3_pva2 12.368/0.0165; q_bias_a6_g3 14.896/0.0389; q_bias_x10_both 10.587/0.0133;
+q_bias_x30_both 7.719/0.0000; q_bias_x3_both 19.593/0.0961; p0_x4 42.969/0.4047; r_cov2
+NEES15 37.143, NIS 3.395 (NIS out); q_bias_a10_g3_r2 NIS 3.017. NIS tail passed all; 15-D NEES,
+especially the tail, is the blocker. More conservative Q also degrades outage (q_bias_x10_both
+tuning outage mean 21.53 m vs incumbent 14.69 m), so consistency+fairness is unlikely. Component
+ablation (seed 9601, 300 s): full 41.397, step-only 41.105, no-step 7.151, model-matched white
+16.543/9-D 7.192/NIS 5.701; no implementation/extraction defect. No validation run, no
+verification seeds/real-pilot/DNN data used. The fallback (diagnostic-gate v0.6 amendment with
+D032 frozen and NEES failure preserved) is pending lead confirmation; no config/criterion change
+has been made.

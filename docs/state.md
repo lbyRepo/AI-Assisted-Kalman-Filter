@@ -408,3 +408,17 @@ running tuning/validation; nav_conventional.yaml remains unchanged until a winni
 validated. Gate A still awaits 30-D ablation (task-7); critic not yet created. The semantic
 ablation (step-only 41.105 / no-step 7.151; no implementation defect found) is accepted as D038
 evidence. D032 remains preserved.
+
+
+## D038 result: failed tuning; fallback pending (2026-12-21 00:20)
+
+Pre-registered D038 tuning completed on dev seeds 9001/9301, 9002/9302: no candidate satisfied
+the NIS+NEES bands (NEES15 mean 11.25–18.75 and tail ≤0.005), so tuning stopped before
+validation per pre-registration. D032 remains frozen and configs unchanged. Representative
+pooled values: incumbent NEES15 41.574/tail 0.392/NIS 6.417; a15g3 11.259/0.0079; a10g3
+12.592/0.0171; a10g3_pva2 12.368/0.0165; a6g3 14.896/0.0389; ×10 10.587/0.0133; ×30
+7.719/0.0000; ×3 19.593/0.0961; p0×4 42.969/0.4047; R×2 NIS 3.395 (out); a10g3_r2 NIS 3.017.
+Conservative Q also degrades outage (×10 mean 21.53 m vs incumbent 14.69 m). No implementation
+defect (step-only 41.105/no-step 7.151). Evidence artifacts/logs/nav_d038_tuning.json. Option (2)
+fallback (D032 frozen, NEES failure preserved, diagnostic-gate v0.6 amendment for critic/lead
+review) is pending lead confirmation. No final DNN runs; 30-D ablation still running.

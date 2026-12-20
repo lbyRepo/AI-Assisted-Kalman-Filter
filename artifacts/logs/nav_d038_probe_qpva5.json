@@ -1,0 +1,166 @@
+{
+  "description": "Independent conventional-MBKF fully-aided NEES/NIS diagnostic and simulator-error ablation (dev seeds only; no verification seeds; no tuning)",
+  "created_utc": "2026-12-20T16:08:01Z",
+  "command": "/opt/anaconda3/bin/python3 scripts/nav_nees_diagnose.py --seeds 9601:9601 --durations 300 --ablations full --q-bias-mult 1 --q-pva-mult 5 --p0-mult 1 --p0-bias-mult 1 --r-cov-mult 1 --allow-nonfrozen --out artifacts/logs/nav_d038_probe_qpva5.json",
+  "config": "configs/nav_conventional.yaml",
+  "config_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+  "filter_overrides": {
+    "q_bias_mult": 1.0,
+    "q_pva_mult": 5.0,
+    "p0_mult": 1.0,
+    "p0_bias_mult": 1.0,
+    "r_cov_mult": 1.0,
+    "in_memory_only": true
+  },
+  "sim_config": "configs/sim_mixed.yaml",
+  "sim_config_sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+  "seed_pairs": [
+    {
+      "geometry_seed": 9601,
+      "trial_seed": 9601
+    }
+  ],
+  "results": [
+    {
+      "geometry_seed": 9601,
+      "trial_seed": 9601,
+      "duration_s": 300.0,
+      "ablation": "full",
+      "start_imu_index": 0,
+      "n_imu": 15001,
+      "n_p_hist": 15001,
+      "P_min_eigenvalue": 7.905557781042007e-10,
+      "nees15": {
+        "n": 12001,
+        "mean": 34.83598490035455,
+        "median": 20.20488939512532,
+        "p95": 98.17863510326914,
+        "fraction_above_0p999": 0.28355970335805347
+      },
+      "nees9_pva_marginal": {
+        "n": 12001,
+        "mean": 14.86556579233914,
+        "median": 10.541031961787018,
+        "p95": 47.45273591359953,
+        "fraction_above_0p999": 0.098575118740105
+      },
+      "group_nees": {
+        "position": {
+          "n": 12001,
+          "mean": 2.472272093828195,
+          "median": 1.798537942305237,
+          "p95": 7.201219206569702,
+          "fraction_above_0p999": 0.0
+        },
+        "velocity": {
+          "n": 12001,
+          "mean": 5.862439414610238,
+          "median": 2.579089604909486,
+          "p95": 28.293302972349892,
+          "fraction_above_0p999": 0.0
+        },
+        "attitude": {
+          "n": 12001,
+          "mean": 3.9115412309798137,
+          "median": 3.0809981673969244,
+          "p95": 10.164932162514534,
+          "fraction_above_0p999": 0.0
+        },
+        "accel_bias": {
+          "n": 12001,
+          "mean": 14.153053122511732,
+          "median": 5.74756083774916,
+          "p95": 47.49815650485604,
+          "fraction_above_0p999": 0.0
+        },
+        "gyro_bias": {
+          "n": 12001,
+          "mean": 5.632656082211305,
+          "median": 3.2736276157732798,
+          "p95": 17.3885836187494,
+          "fraction_above_0p999": 0.0
+        },
+        "pva": {
+          "n": 12001,
+          "mean": 14.86556579233914,
+          "median": 10.541031961787018,
+          "p95": 47.45273591359953,
+          "fraction_above_0p999": 0.0
+        },
+        "bias": {
+          "n": 12001,
+          "mean": 20.312711434780102,
+          "median": 11.28303344982823,
+          "p95": 49.798771256854224,
+          "fraction_above_0p999": 0.0
+        },
+        "full": {
+          "n": 12001,
+          "mean": 34.83598490035455,
+          "median": 20.20488939512532,
+          "p95": 98.17863510326914,
+          "fraction_above_0p999": 0.0
+        }
+      },
+      "group_error_rms": {
+        "position": 0.14172183030379962,
+        "velocity": 0.029460269868884104,
+        "attitude": 0.0015455104770911688,
+        "accel_bias": 0.0062360452117051456,
+        "gyro_bias": 7.202389431131046e-05
+      },
+      "group_predicted_std_mean": {
+        "position": 0.15657479061313762,
+        "velocity": 0.023515027745324334,
+        "attitude": 0.0015964224724467231,
+        "accel_bias": 0.0037015597438260057,
+        "gyro_bias": 5.369876718385789e-05
+      },
+      "axis_error_rms": [
+        0.13967173398434474,
+        0.15940638579992586,
+        0.12608737112712826,
+        0.028292455831681208,
+        0.026102729990266603,
+        0.0339856237847045,
+        0.0006220930668648133,
+        0.0009424039779754504,
+        0.003072034386433243,
+        0.006667196825024148,
+        0.006623399216817426,
+        0.005417539593273861,
+        6.471188255757373e-05,
+        5.344300653280153e-05,
+        9.791679384355612e-05
+      ],
+      "axis_predicted_std_mean": [
+        0.15764312045390302,
+        0.15759750873785733,
+        0.1544837426476525,
+        0.02667302367670714,
+        0.026248195566221478,
+        0.017623863993044383,
+        0.0006330190162896923,
+        0.0006509528746310082,
+        0.0035052955264194686,
+        0.004695016542638719,
+        0.004537613950587173,
+        0.0018720487382521266,
+        4.2439999165426853e-05,
+        4.1038605620496565e-05,
+        7.761769676565023e-05
+      ],
+      "nis": {
+        "n": 241,
+        "mean": 6.260829205551206,
+        "median": 5.690987906329004,
+        "fraction_above_0p999": 0.0
+      }
+    }
+  ],
+  "checks": {
+    "all_n_p_hist_matches_n_imu": true,
+    "all_P_positive_definite": true,
+    "all_core_metrics_finite": true
+  }
+}
