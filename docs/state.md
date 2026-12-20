@@ -335,3 +335,20 @@ outage fairness; stop and return option (2) if it cannot; freeze before Gate C. 
 v0.6 NEES amendment is HELD/not finalized while D038 is pending; if D038 succeeds, retain/restore
 the stronger pre-registered NIS/NEES gate. Critic audits the full D032→D038 process. Gate A is
 unaffected; Gate V waits for the frozen baseline and Gate C.
+
+
+## AI pilot completion and Gate A evidence (2026-12-20)
+
+AI pilot completed: 100×60 s training windows (1.67 h simulated), 80 epochs, 160 global steps,
+batch 50, CPU float64, ~1171 s wall; final/best epoch 79; validation total unweighted loss
+2.3709 at initial K_init-only epoch 0 -> 0.8283 at epoch 79. Final validation (120 s windows, seeds
+9601-9606/9701-9706, 30 s outage [60,90)): aided 2D 0.673 m, aided 3D 0.809 m, velocity
+0.0985 m/s, geodesic attitude 0.00954 rad; outage 2D 9.114 m, 3D 9.527 m, attitude 0.00909 rad.
+Best checkpoint artifacts/checkpoints/ai/pilot_31d/best.pt SHA-256
+1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757. Orchestrator independently
+ran `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` -> 114 passed in 66.20 s. docs/ai_api.md
+exists (pilot-results placeholder to be finalized by AI). 30-D ablation not run; bounded plan
+(~20 min pilot config) to go to lead after Gate A; no launch authorized. No verification seeds
+used in AI training/validation; D035 distribution mismatch documented in AI docs and verification
+protocol v0.5. D038 baseline consistency regrid is pending and the final baseline will freeze
+before Gate C; AI training is independent of baseline Q.
