@@ -853,3 +853,17 @@ equivalence both pass for both filters. Conventional NIS 6.55 in band; NEES 43.6
 fails (mandatory diagnostic; under v0.6 gate requirement=false; D032 NEES failure preserved/
 prominent). Outage 50-pair launched with --confirm-aided-gate, same flags/checkpoint/outdir; no
 tuning; no 31-D. Awaiting outage completion/plots/diagnostics and real pilot/S1/S2.
+
+
+## Critic Gate V in-progress audit (2026-12-21)
+
+Critic independently verified the 50-pair fully-aided PASS: aggregates/half-split/per-run/pair
+dataset+init hashes/PD/no-covariance match; independent no-drift recompute matches CIs and both
+original v0.5 and D039 equivalence pass flags; outage run_info compliant with
+--confirm-aided-gate, gate summary SHA match, same pairs/30-D/v0.6/D039. Outage in progress. Minor
+m-13 (non-blocking; verification, no rerun/result edits): stale pre-activation wording in
+run_real_pilot.py analysis_status (update before real-pilot primary), consistency_windows.py note,
+mc_metrics.py no_drift_diagnostics note embedded in already-written fully-aided JSON (do not edit
+post-run; update code note for future and document D039 supersession via active records + original
+v0.5 result), and final_run_plan/data_preparation_status headers (update at Gate V finalization).
+Critic will report all Gate V findings together after outage/consistency/plots/real-pilot audit.
