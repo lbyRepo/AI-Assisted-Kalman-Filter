@@ -842,3 +842,14 @@ artifacts/verification/mc. Step 1: 50-pair fully-aided simulation in 10-pair bat
 diagnostic gate + active D039 equivalence; outage only if fully-aided admissibility gates pass.
 No tuning; no 31-D 50-pair; S1/S2 after real primary; S3 omitted D044; D037-B only under
 conditions after primary. Awaiting gate summary.
+
+
+## Gate V fully-aided milestone (2026-12-21)
+
+50-pair fully-aided COMPLETE; both filters PASS v0.6 admissibility. Conventional: 2D 0.223 m,
+3D 0.281 m, vel 0.054 m/s, att 0.00456 rad, PD min eig 4.21e-10. Learned (frozen 30-D): 2D
+0.638 m, 3D 0.782 m, vel 0.0905 m/s, att 0.0280 rad. No-drift: original v0.5 and D039
+equivalence both pass for both filters. Conventional NIS 6.55 in band; NEES 43.67/tail 0.412
+fails (mandatory diagnostic; under v0.6 gate requirement=false; D032 NEES failure preserved/
+prominent). Outage 50-pair launched with --confirm-aided-gate, same flags/checkpoint/outdir; no
+tuning; no 31-D. Awaiting outage completion/plots/diagnostics and real pilot/S1/S2.
