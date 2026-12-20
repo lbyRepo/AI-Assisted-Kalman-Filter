@@ -895,3 +895,19 @@ NEES failure, high bias Q, no learned bias states), rule out implementation/leak
 fully-aided 0.638 vs 0.223 m. Requirements relayed to nav-engineer, verification, critic.
 Verification finishing real pilot/S1/S2/report + task-5; critic audits; lead assigns task-6.
 No 31-D 50-pair; D037-B conditional.
+
+
+## Gate V real-pilot primary result (2026-12-21 ~01:2x; honest limited/negative)
+
+Six sequences, frozen 30-D, no tuning. Qualified five (building02/playground00/street00/street01/
+street02; building00 descriptive stress only): LEARNED fully-aided gate FAILS all five due to
+attitude_rms > 0.04 rad (0.0763, 0.0977, 0.0620, 0.1549, 0.0541); learned 2D passes
+(0.166/0.070/0.111/0.189/0.139 m). Conventional gate FAILS playground00 only (att 0.8289 rad);
+other four pass. Conventional consistency FAILS: NIS 61.60 (band 4.5–7.5), NEES 4394.77 (band
+6.75–11.25), NEES tail 0.877; per-sequence reported; correlated OEM7 reference caveat prominent; no
+baseline covariance-validation claim. building00 stress fails most checks (conv 2D 2.042 m, learned
+3.651 m). NO gate-qualified real-pilot outage; D037-B conditions NOT met -> not run; no real-pilot
+outage results. Artifacts real_fully_aided_summary SHA 602b1581…, metrics 7c15add2…, run_info
+bb7bbda9…; analysis_status Gate C accepted D049. S1/S2 conventional-only running; final Gate V
+report pending. Implication: simulation primary is the only gate-qualified learned-outage evidence
+and is negative; real pilot does not validate the learned filter.
