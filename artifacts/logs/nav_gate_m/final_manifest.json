@@ -3,7 +3,7 @@
   "authorization": "D051/D052/D054; lead task-6 assignment and execution authorization; critic pre-execution approval of addendum v2 e82f17c4... and hook/tests; critic final pre-execution approval.",
   "code_scope_commit": "fae7ccc",
   "code_scope_commit_note": "Hook, tests, addendum v2, protocol hash record, policy/metrics/run/selftest scripts committed at fae7ccc before first official Gate M run. Analysis script/report/evidence were produced afterwards; no hook/addendum/definition edits after first run.",
-  "created_utc": "2026-12-20T17:51:44Z",
+  "created_utc": "2026-12-20T17:52:16Z",
   "diagnostic_not_gate_v": true,
   "evidence_commit": "235cec7",
   "evidence_commit_note": "Commit containing raw diagnostic matrix, reproduction gate, analyzer, mechanism evidence, verdicts, final report and pre-refresh final manifest.",
@@ -55,6 +55,10 @@
     "artifacts/logs/nav_gate_m/inits__300_outage.npz": {
       "bytes": 2589,
       "sha256": "e81384512af0142c0363829b960fe69a9d579fba9b08c00c8d6202bbe7d4b083"
+    },
+    "artifacts/logs/nav_gate_m/m15_erratum.json": {
+      "bytes": 3965,
+      "sha256": "fff287280ad5287208292f10967b59aa7c8ea1dfa869e6706953bc455313ab58"
     },
     "artifacts/logs/nav_gate_m/matrix_stdout.log": {
       "bytes": 1695,
@@ -285,8 +289,8 @@
       "sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948"
     },
     "docs/nav_gate_m_mechanism.md": {
-      "bytes": 32099,
-      "sha256": "7e05889148e58d54902b273b76c2e276942636750947448a0c05355d447d1641"
+      "bytes": 32875,
+      "sha256": "f8741b11e14956a29daa5688dadc8537110a27021ac1aeb673adb5106985fa40"
     },
     "docs/nav_gate_m_plan.md": {
       "bytes": 14991,
@@ -337,27 +341,35 @@
     "note": "Gate V primary and real-pilot evidence were not rerun or modified.",
     "paired_mean_difference_m": 16.18931956759607
   },
-  "git_head_at_manifest_creation": "87ad704",
+  "git_head_at_manifest_creation": "af21545",
   "git_status_short": [
     "?? docs/critic_report_gate_m.md"
   ],
   "git_status_short_excluding_this_manifest": [],
   "hashes_of_key_files": {
+    "artifacts/logs/nav_gate_m/m15_erratum.json": "fff287280ad5287208292f10967b59aa7c8ea1dfa869e6706953bc455313ab58",
     "artifacts/logs/nav_gate_m/mechanism_evidence.json": "53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449",
     "artifacts/logs/nav_gate_m/mechanism_verdicts.json": "3fb603e5a1fbd2ae577f2d02218f6620f4411a1b064058b3b4218abc725553d6",
     "artifacts/logs/nav_gate_m/pre_execution_manifest.json": "b90f2f755d9a8794c323058cdc1f1cc9409c31ba24a3dfe3b67b819a0259b3fd",
     "artifacts/logs/nav_gate_m/reproduction_gate.json": "79e8cee9b1b2780e276fcb35b80ffc44dda2aff754a04511ebbee3ca59cabae7",
     "artifacts/logs/nav_gate_m/reproduction_gate_normalized.json": "ac33d8e2658ee11e42fe64c326ea3d06da9cc6fad7828b1ed04372fe928ef482",
     "artifacts/logs/nav_gate_m/run_manifest.json": "3d4c7d3dfa5487ea0fe56a037d335f0dd9f847df08a82cab7c735d0adfe017e2",
-    "docs/nav_gate_m_mechanism.md": "7e05889148e58d54902b273b76c2e276942636750947448a0c05355d447d1641",
+    "docs/nav_gate_m_mechanism.md": "f8741b11e14956a29daa5688dadc8537110a27021ac1aeb673adb5106985fa40",
     "docs/nav_gate_m_plan.md": "fb1c3150ed4ef3f383ae201d1b54ad1af31fe7f3d065cdc8bbe320a0c0b10c5f",
     "docs/nav_gate_m_task6_protocol_addendum.md": "e82f17c449cf291ee121f61031504a8048b14b48922825796ba2eb863f2752d0",
+    "scripts/nav_gate_m_analyze.py": "4cbfa8f42984d9dc47551220a4f9f215b390e863174c0844b71239c607bc8e2c",
+    "scripts/nav_gate_m_metrics.py": "b9f46ab62aad0075263501a697426ab040533881d2c71b97b8ad669b4412fe2e",
+    "scripts/nav_gate_m_policies.py": "3eb094688657d455ba138bd69329f5776545f9d3ceb11d2c03588b3094da19cb",
+    "scripts/nav_gate_m_run.py": "f8ac10ce0135226be7ee65984aa86c72263681b3c3d8e15870f355b512a735a9",
+    "scripts/nav_gate_m_selftest.py": "6f192091e714cd786b3db009160bef5a781317340a1f28876fe6f63b6e7c7021",
     "src/dlkf/nav/runners.py": "39adf1c11bcda3920dc2fe2f2d463e6dee9662895f79e03295e0b0d2772cdf2d",
     "tests/test_nav_learned.py": "78fa140178ecaa1d3cff5dabaaed886f92f075173319582183bb1e6ca1baf79b"
   },
   "label": "DIAGNOSTIC \u2014 NOT GATE V",
   "m15_corrections_commit": "87ad704",
-  "m15_corrections_note": "m-15 metadata-only corrections: run_manifest matrix_stdout 0-byte entry refreshed with maintenance note; H5/freeze_gain wording changed to no material improvement; reporting convention footnote added; zero_held boundary convention note added. No reruns or result changes.",
+  "m15_corrections_note": "m-15 metadata-only corrections: run_manifest matrix_stdout 0-byte entry corrected, original discrepancy preserved in m15_erratum.json; H5/freeze_gain wording changed to no material improvement; mean-vs-aggregate footnote added; zero_held t=120 boundary convention note added; analyzer SHA added to report; final_manifest refreshed. No reruns or result/raw/hook/code changes.",
+  "m15_errata_commit": "af21545",
+  "m15_manifest_refresh_commit": "669e646",
   "no_retraining_tuning_architecture_31d_50pair_rerun_verification_seeds": true,
   "outputs_root": "artifacts/logs/nav_gate_m/",
   "protocol_summary": {
