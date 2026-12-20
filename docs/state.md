@@ -832,3 +832,13 @@ only conditionally after primary, no tuning/31-D 50-pair/post-hoc changes, origi
 result reported, NIS/NEES diagnostics/baseline failure prominent, no learned covariance claim.
 Critic standing by to review Gate V results and Gate M mechanism; no further lead approval needed
 for Gate V execution. Awaiting verification start/completion report.
+
+
+## Gate V started (2026-12-21 ~01:12)
+
+Verification claimed task-5 in_progress; preconditions verified: live v0.6 byte-identical target
+1c4f8064…; flags true; D032 62ef439f…; frozen 30-D 611d1e98…; approval/activation records; fresh
+artifacts/verification/mc. Step 1: 50-pair fully-aided simulation in 10-pair batches under v0.6
+diagnostic gate + active D039 equivalence; outage only if fully-aided admissibility gates pass.
+No tuning; no 31-D 50-pair; S1/S2 after real primary; S3 omitted D044; D037-B only under
+conditions after primary. Awaiting gate summary.
