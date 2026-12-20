@@ -149,7 +149,7 @@ artifacts/verification/    verification predictions/metrics/figures
   `H_v,δb_g=+R_hat[l_b]×` after nav-engineer's derivation (docs updated 2026-12-20).
 - Production init is data-only `align_gnss_aided`; reference only for loss/scoring and labelled
   test-only oracles (D005).
-- 31-D LSTM primary = CNN scalar + 30-D causal features; 30-D ablation bypasses CNN (D006).
+- **D040 supersedes D006**: 30-D LSTM input (paper-consistent 1×30) is primary; 31-D CNN-scalar extension is reported ablation/sensitivity only (no separate 50-pair). Earlier historical entries mentioning "31-D primary" are superseded.
 - Features are one-update-lagged/causal; `xpost` is pre-reset (D007).
 - Raw windows/features to policy; AI owns normalization buffers (D009).
 - 50 Hz primary, 1 s windows, direct GNSS PV (no RF), industrial ADIS16465 primary profile (D011–
@@ -495,3 +495,13 @@ inactive; protocol v0.6 draft for critic review (V06_critic_review_738b7f97.md, 
 live v0.5 (SHA 66a56262...). Outstanding housekeeping: ai-engineer D040 relabeling of ai_api/gate
 report/pilot comparison is still in progress (notified; critic to verify complete before final
 Gate C report). Nav-engineer idle/available for fixes; verification-engineer holding final runs.
+
+
+## Gate C critic plan and doc-relabel findings (2026-12-21 ~00:40)
+
+Critic oriented and claimed task-4; ETA for full audit ~90–120 min, findings sent as found.
+Findings so far:
+- D040 relabeling incomplete: docs/ai_api.md (still "31-D remains approved primary", "31-D input is approved D006 extension", "31-D primary", "pilot 31-D (primary)" at L33/L128/L154/L420/L600/L611/L708), artifacts/logs/ai/gate_a_report.md L11, docs/nav_api.md L326, docs/nav_assumptions.md L19, verification/reports/data_preparation_status.md L196, docs/state.md L152 (fixed here). AI-engineer, nav-engineer and verification-engineer notified to relabel; orchestrator fixed state/AGENTS/contracts/README/briefs.
+- Protocol v0.6 draft drift: current draft SHA ec2d812a... (D040 relabel + frozen-primary wording) vs archived critic-review 738b7f97...; verification asked to freeze an acceptance-target draft after all edits and report its hash; D040 supersedes the earlier target. No v0.6 acceptance until critic + lead review.
+- Critic probes planned: independent frames/Earth/gravity/lever-arm/Jacobian finite-difference checks; PSD/Q units; truth replay; D005 reference instrumentation/mutation; D007 causality; outage no-call/hidden-freeze; D024 velocity causality/R cross-cov; D029 draws/stream independence/training seed audit; checkpoint loads/parity; D032/D038 pre-reg integrity/hashes; D039 math/approval guards; grey/red/blue/no-covariance plots; 50-pair design/admissibility. No production/test/data edits; only docs/critic_report*.md + artifacts/critic/**.
+Gate C remains active; no final 50-pair or real-pilot outage runs until critic reports and critical findings are closed. Gate A certified; task-3 complete; D038 closed; D032 final; D039 inactive; D040 30-D primary.
