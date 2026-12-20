@@ -912,3 +912,26 @@ tracking (attitude), conventional 4/5 (playground00 R limitation; S2 passes all 
 consistency fails; no gate-qualified real outage; D037-B not run. S1/S2 conventional-only; S3
 omitted D044. Verification suite 69 collected (68 passed + 1 state-aware skip); 114 nav+AI tests.
 Critic consolidated Gate V audit and task-6/Gate M remain.
+
+## D053 — Final Gate V acceptance
+2026-12-21. Status: Accepted (task-5 complete; no final reruns).
+Gate V is accepted based on verification report `verification/reports/verification_report.md`
+SHA-256 `727975f1dea0ef3957bf170fdefe7a63100cd6d62884a95206e408b13891f33a`
+(gate_v_summary SHA-256 `355a67a435b63adf6c1dfcc30a48daf10ec5ca5d5fb42483b7a5676a729b5c44`)
+and the critic's consolidated Gate V audit `docs/critic_report_gate_v.md` SHA-256
+`c9f5607c29804bce9b7134b217311878048ec56d3664a02dbbcffe499989ea9e` (93/93 independent checks;
+m-14 closed; no Critical/Major findings; Gate V recommendation ACCEPT). The gate-qualified
+simulation primary is preserved exactly: conventional mean 2D outage RMS 19.955 m vs learned
+36.145 m; paired mean difference learned−conventional +16.189 m (trial 95% CI [10.564, 21.873];
+trajectory-cluster [9.637, 22.972]); 13/50 wins; all five clusters favor conventional; both
+filters passed the 50-pair fully-aided gate under active v0.6+D039 with the original v0.5 no-drift
+result reported. Conventional NEES failure is prominent (full 43.67, outage window 65.16; NIS
+tail fails outage/post), with no baseline covariance-consistency claim. Real pilot: learned
+qualified tracking 0/5 (attitude), conventional 4/5 (playground00 R sensitivity; S2 passes all
+five but consistency fails), conventional consistency fails (NIS 61.60, 9-D NEES 4394.77);
+building00 stress descriptive; no gate-qualified real outage; D037-B not run; S1/S2
+conventional-only; S3 omitted D044; no learned covariance claim. No 31-D 50-pair run, no tuning,
+no post-hoc changes, no primary reruns; 69 collected (68 passed + 1 state-aware skip); 114
+nav+AI tests. The negative framing is D050 (pilot-scale 30-D under OOD 60 s outage/300 s horizon,
+not a refutation of the paper's paper-scale claim). Gate M task-6 is next; final claims/limits
+require critic review before release.

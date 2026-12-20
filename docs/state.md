@@ -1024,3 +1024,16 @@ or reruns. All critic m-14 items addressed (18 PNGs; S2 0.0159; NIS mean/tail sp
 v0.5 outage NIS-tail failure; NEES wording; qualified-five real consistency scope; historical
 labels). Sent to critic for m-14 closure/consolidated Gate V audit. Task-5 complete; no further
 verification runs. Gate M awaits critic pre-review of task-6 addendum.
+
+
+## GATE V ACCEPTED (2026-12-21, D053)
+
+Critic m-14 CLOSED; consolidated Gate V audit docs/critic_report_gate_v.md SHA c9f5607c… (93/93
+checks) recommends ACCEPT; no Critical/Major. Verification report SHA 727975f1…, gate_v_summary
+SHA 355a67a4…; no result data changed for m-14. Gate V ACCEPTED: primary negative preserved
+(conv 19.955 vs learned 36.145 m; +16.189 m, trial CI [10.564,21.873], cluster [9.637,22.972];
+13/50 wins); both fully-aided gates passed v0.6+D039; conventional NEES failure prominent;
+real-pilot learned 0/5 attitude, conv 4/5 R sensitivity, consistency fail; D037-B not run; S3
+omitted; no learned covariance claim; no tuning/post-hoc/31-D 50-pair/primary reruns. Tests 69
+collected (68 pass + 1 skip); 114 nav+AI. Gate M task-6 next; critic pre-review of task-6
+addendum/hook underway; final report synthesis after Gate M + critic review.

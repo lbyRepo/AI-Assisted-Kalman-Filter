@@ -1,0 +1,95 @@
+PASS D049_after_gate_c_acceptance :: fully=2026-12-21T01:10:48+08:00 outage=2026-12-21T01:13:43+08:00
+PASS fully_aided_run_protocol :: /opt/anaconda3/bin/python3 verification/scripts/run_sim_verification.py --mode fully_aided --policy checkpoint --checkpo
+PASS fully_aided_run_50_frozen_pairs :: n=50 seeds=[20000, 20001]..[20048, 20049]
+PASS fully_aided_run_no_31d_path
+PASS outage_run_protocol :: /opt/anaconda3/bin/python3 verification/scripts/run_sim_verification.py --mode outage --policy checkpoint --checkpoint a
+PASS outage_run_50_frozen_pairs :: n=50 seeds=[20000, 20001]..[20048, 20049]
+PASS outage_run_no_31d_path
+PASS outage_run_two_step :: gate_sha=7fd58c1492d3
+PASS outage_after_fully_aided_summary
+PASS both_summaries_flags
+PASS no_other_final_like_mc_artifacts
+PASS fully_aided_summary_gate
+PASS fully_aided_original_and_equivalence_reported
+PASS covariance_PD_check
+PASS no_learned_covariance_claim
+PASS conventional_consistency_reported_original
+PASS interface_policy_calls_inside_outage_zero
+PASS fully_aided_csv_counts
+PASS fully_aided_pair_integrity :: []
+PASS fully_aided_aggregates_recomputed_conventional :: 2D=0.223125 3D=0.281282 vel=0.054396 att=0.004558
+PASS fully_aided_no_drift_recomputed_conventional :: orig=True equiv=True E=8.7349e-05
+PASS fully_aided_figdata_matches_csv_conventional :: max_rel=0.0058
+PASS conventional_figdata_has_claimed_sigma
+PASS fully_aided_aggregates_recomputed_learned :: 2D=0.638379 3D=0.782051 vel=0.090498 att=0.028005
+PASS fully_aided_no_drift_recomputed_learned :: orig=True equiv=True E=3.9519e-05
+PASS fully_aided_figdata_matches_csv_learned :: max_rel=0.0007
+PASS learned_figdata_no_claimed_sigma
+PASS no_failed_fully_aided_runs
+PASS outage_summary_counts
+PASS outage_pair_fairness_and_interface :: []
+PASS outage_no_failed_runs
+PASS mc_paired_win_and_diff_definitions
+PASS outage_paired_bootstrap_recomputed :: mean=16.1893 CI=[10.5643,21.8730] clusterCI=[9.6373,22.9720] win=0.26
+PASS outage_filter_means_conventional :: mean=19.9554 median=19.2842
+PASS outage_filter_means_learned :: mean=36.1447 median=35.8199
+PASS outage_secondary_paired_recomputed
+PASS outage_figdata_count
+PASS outage_figdata_recompute_matches_csv :: max_rel_rms=0.0030 max_reacq_err=0
+PASS outage_interface_checks_zero
+PASS outage_conventional_consistency_reported
+PASS no_learned_consistency_claim
+PASS outage_result_direction_negative_for_learned :: learned mean 36.145 vs conv 19.955
+PASS consistency_fully_aided_structure
+PASS consistency_fully_aided_recomputed :: bad=[]
+PASS consistency_fully_aided_original_failure_prominent
+PASS consistency_fully_aided_nis_interpretation
+PASS consistency_outage_structure
+PASS consistency_outage_recomputed :: bad=[]
+PASS consistency_outage_original_failure_prominent
+PASS consistency_outage_nis_interpretation
+PASS plots_all_present :: missing=[] small=[]
+PASS no_learned_nis_nees_plots :: ['mc_conventional_nis_hist.png', 'mc_learned_position.png', 'mc_reacquisition.png', 'mc_paired_differences.png', 'mc_learned_attitude.png', 'mc_learned_position_fully_aided.png', 'mc_learned_velocity.png', 'mc_conventional_nees_time.png', 'mc_conventional_position_fully_aided.png', 'mc_conventional_nees_hist.png', 'mc_primary_endpoint_boxplot.png', 'mc_conventional_attitude.png', 'mc_conventional_position.png', 'mc_learned_velocity_fully_aided.png', 'mc_conventional_velocity_fully_aided.png', 'mc_conventional_velocity.png', 'mc_learned_attitude_fully_aided.png', 'mc_conventional_attitude_fully_aided.png']
+PASS plot_contract_no_learned_claimed_sigma
+PASS plot_caption_dynamic_reacquisition
+PASS real_primary_metadata
+PASS real_primary_sequences
+PASS real_primary_gates_recomputed :: []
+PASS real_primary_gate_results :: conv=[True, False, True, True, True] learned=[False, False, False, False, False]
+PASS learned_real_fails_attitude_only :: {'building02': ['attitude_rms_rad'], 'playground00': ['attitude_rms_rad'], 'street00': ['attitude_rms_rad'], 'street01': ['attitude_rms_rad'], 'street02': ['attitude_rms_rad']}
+PASS conventional_real_playground_fails_attitude_only
+PASS real_stress_descriptive_only
+PASS real_consistency_recomputed_and_fails :: nis=61.597 nees=4394.77
+PASS real_consistency_bands_and_limitations
+PASS d037b_not_run_conditions_unmet
+PASS real_windows_300s_burnin_scored
+PASS real_stream_R_lever_metadata
+PASS real_zero_shot_frozen_checkpoint
+PASS sensitivity_s1_run_info_compliance :: policy=conventional_sensitivity_only learned=False
+PASS sensitivity_s1_summary_labels_and_structure
+PASS sensitivity_s1_R_structure
+PASS sensitivity_s1_no_primary_or_learned_outputs
+PASS sensitivity_s1_gates_recomputed :: []
+PASS sensitivity_s1_results
+PASS sensitivity_s2_run_info_compliance :: policy=conventional_sensitivity_only learned=False
+PASS sensitivity_s2_summary_labels_and_structure
+PASS sensitivity_s2_R_structure
+PASS sensitivity_s2_no_primary_or_learned_outputs
+PASS sensitivity_s2_gates_recomputed :: []
+PASS sensitivity_s2_results
+PASS sensitivity_no_learned_or_s3_artifacts
+PASS sensitivity_dirs_do_not_overwrite_primary_hashes
+PASS m13_code_notes_active
+PASS m13_legacy_note_documented_for_supersession
+PASS m13_new_real_metadata_active
+PASS gate_v_verification_tests :: passed=68 skipped=1 :: 68 passed, 1 skipped in 16.42s
+PASS m14_report_hash_current :: 727975f1dea0
+PASS m14_plots_count_18
+PASS m14_s2_attitude_0159
+PASS m14_nis_mean_tail_split
+PASS m14_nees_factor_wording
+PASS m14_real_consistency_scope
+PASS m14_no_result_files_changed
+PASS m14_commit_report_only :: ['verification/reports/data_preparation_status.md', 'verification/reports/verification_report.md']
+
+SUMMARY: 93 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_gate_v_audit_summary.json
