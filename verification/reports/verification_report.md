@@ -17,7 +17,7 @@ extract is `artifacts/verification/gate_v_summary.json` (SHA-256
 | Simulation 50-pair outage primary (2D RMS, 60 s outage) | conventional mean **19.955 m** (median 19.284); learned **36.145 m** (median 35.820) |
 | Paired primary difference (learned − conventional) | mean **+16.189 m**, trial bootstrap 95% CI **[10.564, 21.873] m**, trajectory-cluster 95% CI **[9.637, 22.972] m**; win rate **0.26 (13/50)** |
 | Learned vs conventional in outage | **learned is worse** in all five trajectory clusters; negative primary result preserved exactly (D050) |
-| Conventional NIS/NEES (diagnostic under v0.6) | NIS mean 6.55 in band (4.5–7.5); **NEES mean 43.67 fails** 11.25–18.75, tail >0.999 = 0.412; original v0.5 stronger-gate failure retained and prominent |
+| Conventional NIS/NEES (diagnostic under v0.6) | NIS mean 6.55 in band (4.5–7.5) but **NIS tail fails in outage full/post** (0.0057 / 0.0062 > 0.005); **NEES mean 43.67 fails** 11.25–18.75, tail >0.999 = 0.412; original v0.5 stronger-gate failure retained and prominent |
 | Real-pilot primary (i2Nav, secondary/limited) | **qualified-five gates FAIL** (learned attitude RMS >0.04 rad on all five; conventional fails playground00 attitude); **conventional consistency FAILS** (NIS 61.60; NEES 4394.77, tail 0.877) |
 | Real-pilot outage / D037-B | **NOT RUN**: no gate-qualified real-pilot outage; D037-B conditions not met (learned real tracking-only gate failed) |
 | S1/S2 real-pilot sensitivities | conventional-only, separate outdirs: **S1** gate FAIL (playground00 attitude 0.790 rad), consistency FAIL; **S2** qualified gate PASS, consistency FAIL; S3 omitted per lead-approved D044 |
@@ -253,26 +253,42 @@ Sources: `artifacts/verification/mc/fully_aided_sim_summary.json` (`conventional
 `consistency_windows_outage.json` (SHA `b21b8a35…`); per-window values in the JSON.
 Pre-registered bands: NIS mean 4.5–7.5; NEES mean 11.25–18.75 (15-D simulation).
 
-| Simulation window | NIS n | NIS mean | NIS tail >0.999 | NIS pass | NEES mean | NEES tail >0.999 | NEES within 0.95 | NEES pass |
-|---|---|---|---|---|---|---|---|---|
-| Fully-aided full 60–300 s | 12,000 | 6.551 | 0.0033 | True | **43.675** | **0.412** | 0.415 | **False** |
-| Fully-aided 60–120 | 3,000 | 6.751 | 0.0047 | True | 49.974 | 0.429 | 0.409 | False |
-| Fully-aided 120–180 (no outage in aided run) | 3,000 | 6.695 | 0.0040 | True | 49.795 | 0.496 | 0.338 | False |
-| Fully-aided 180–300 | 6,000 | 6.379 | 0.0023 | True | 37.465 | 0.362 | 0.456 | False |
-| Outage full 60–300 s | 9,000 | 6.612 | 0.0057 | True | **47.427** | **0.462** | 0.371 | **False** |
-| Outage window 120–180 s | 0 | — | — | — | **65.159** | **0.698** | 0.155 | **False** |
-| Outage post 180–300 s | 6,000 | 6.542 | 0.0062 | True | 37.288 | 0.361 | 0.459 | False |
+| Simulation window | NIS n | NIS mean | NIS mean pass (4.5–7.5) | NIS tail >0.999 | NIS tail pass (≤0.005) | NEES mean | NEES tail >0.999 | NEES within 0.95 | NEES pass (mean 11.25–18.75 & tail ≤0.005) |
+|---|---|---|---|---|---|---|---|---|---|
+| Fully-aided full 60–300 s | 12,000 | 6.551 | True | 0.0033 | **True** | **43.675** | **0.412** | 0.415 | **False** |
+| Fully-aided 60–120 | 3,000 | 6.751 | True | 0.0047 | True | 49.974 | 0.429 | 0.409 | False |
+| Fully-aided 120–180 (no outage in aided run) | 3,000 | 6.695 | True | 0.0040 | True | 49.795 | 0.496 | 0.338 | False |
+| Fully-aided 180–300 | 6,000 | 6.379 | True | 0.0023 | True | 37.465 | 0.362 | 0.456 | False |
+| Outage full 60–300 s | 9,000 | 6.612 | True | 0.0057 | **False** | **47.427** | **0.462** | 0.371 | **False** |
+| Outage window 120–180 s | 0 | — | — | — | — | **65.159** | **0.698** | 0.155 | **False** |
+| Outage post 180–300 s | 6,000 | 6.542 | True | 0.0062 | **False** | 37.288 | 0.361 | 0.459 | False |
 
-- NIS is within the mean band in all GNSS-available windows (6.38–6.75), but NEES is ~2.3–2.6×
-  above the band mean and 36–70% of epochs exceed the 99.9% chi-square bound; the pre-registered
-  v0.5 consistency gate therefore **fails**. This is consistent with D038: the D032 final
-  baseline fails NEES; D038 tuning was closed; no retuning or baseline substitution was done.
-- **Real pilot conventional consistency also fails:** NIS mean **61.60** (band 4.5–7.5; tail
-  0.213), NEES mean **4394.77** (band 6.75–11.25; tail 0.877; within 0.95 0.068); per-sequence
-  NIS means 2.95–379.81 and NEES means 112.8–21420.6 (drive by playground00/building00). These
-  are real-data diagnostics with correlated OEM7 reference, causal positions-only derived
-  velocity, and a static R that does not represent cross-time correlation; no covariance
-  validation/baseline-consistency claim is made.
+*NIS tail threshold is 0.005 (pre-registered). Outage-full NIS tail is computed on n=9000 in
+`consistency_windows_outage.json`; the full-run `conventional_consistency` block reports n=9050
+and tail 0.00564 — both exceed 0.005 and fail the tail test. NIS mean passes in all
+GNSS-available windows; NIS tail passes the fully-aided full window (0.0033) but **fails the
+outage full window (0.0057) and post-outage window (0.0062)**. The original v0.5 stronger-gate
+failure therefore includes this NIS-tail failure in the outage run, in addition to the NEES
+failure.*
+
+- NIS mean is within the 4.5–7.5 band in all GNSS-available windows (6.38–6.75), and the NIS tail
+  passes the fully-aided full window (0.0033); however, NIS tail **fails** in the outage full
+  window (0.0057) and post-outage window (0.0062), and NEES means are **~2.0–3.5× above the upper
+  band mean** (full windows 43.675 = 2.33× and 47.427 = 2.53×; outage window 65.159 = 3.48×;
+  post 37.288 = 1.99×), with 36–70% of epochs exceeding the 99.9% chi-square bound. The
+  pre-registered v0.5 stronger-gate consistency gate therefore **fails** on both NIS-tail (outage
+  run) and NEES. This is consistent with D038: the D032 final baseline fails NEES; D038 tuning was
+  closed; no retuning or baseline substitution was done.
+- **Real pilot conventional consistency also fails:** the aggregate **NIS mean 61.60** (band
+  4.5–7.5; tail 0.213) and **NEES mean 4394.77** (band 6.75–11.25; tail 0.877; within 0.95 0.068)
+  are computed over the **qualified five only** (`nis_n=1200`, `nees_n=60010`; `building00`
+  descriptive stress is **excluded** from these aggregates). Across all six sequences
+  (including descriptive `building00`), per-sequence NIS means range 2.95–379.81 and NEES means
+  112.8–21420.6: `building00` stress has NIS 379.81 / NEES 2219.37 (not in aggregate);
+  `playground00` drives the NEES maximum 21420.6 (NIS 286.97); `street00` is the minimum
+  (NIS 2.94 / NEES 112.8). These are real-data diagnostics with correlated OEM7 reference, causal
+  positions-only derived velocity, and a static R that does not represent cross-time correlation;
+  no covariance validation/baseline-consistency claim is made.
 
 ## 7. Real-pilot primary (i2Nav-Robot; secondary/limited)
 
@@ -311,7 +327,7 @@ figdata under `artifacts/verification/real_pilot/figdata/fully_aided/`. Analysis
   correlation). The primary playground00 conventional gate failure (attitude 0.8289 rad) is tied
   to this pre-registered R specification: S1 diagonal R does not fix it (0.790 rad), while S2
   inflating the velocity block R_vv×10^6 fixes it (qualified gate PASS; playground00 2D 0.028 m,
-  attitude 0.0162 rad). This is a **limitation of the pre-registered primary R**, not a retune;
+  attitude 0.0159 rad). This is a **limitation of the pre-registered primary R**, not a retune;
   the primary result remains the pre-registered R and is reported unchanged. S2 is a
   conventional-only secondary sensitivity; learned is not run in S1/S2 and learned remains 0/5
   qualified attitude-gate pass in the primary.
@@ -334,7 +350,7 @@ outdirs/names; not primary, not D037-B gate evidence. S3 omitted per lead-approv
 | S1 `s1_diag_r` | diagonal R (`R_pv=0`; same variances) | **FAIL** (playground00 attitude 0.790 rad; other four pass) | **FAIL** (NIS mean 36.42; NEES 2640.76, tail 0.773) | 2D: building00 1.924, building02 0.125, playground00 0.095, street00 0.106, street01 0.144, street02 0.120 m |
 | S2 `s2_pos_only` | full R with R_vv × 10^6 (R_pp/R_pv retained) | **PASS** all five qualified (building00 stress still fails) | **FAIL** (NIS mean 0.487; NEES 188.64, tail 0.766) | 2D: building00 1.909, building02 0.127, playground00 **0.028**, street00 0.108, street01 0.146, street02 0.124 m |
 
-- S2 improves playground00 position/attitude dramatically (2D 0.028 m, attitude 0.0162 rad) and
+- S2 improves playground00 position/attitude dramatically (2D 0.028 m, attitude 0.0159 rad) and
   makes the qualified conventional gate pass, but **consistency still fails** (NIS too low 0.487;
   NEES 188.64) and learned is not run; it is a sensitivity, not a primary or learned result. It
   identifies the primary playground00 conventional attitude failure as a limitation of the
@@ -352,7 +368,7 @@ outdirs/names; not primary, not D037-B gate evidence. S3 omitted per lead-approv
 
 ## 9. Plots and grey/red/blue contract
 
-Plots in `artifacts/verification/mc/plots/` (25 PNGs; hashes in `artifacts/verification/gate_v_summary.json`).
+Plots in `artifacts/verification/mc/plots/` (**18 PNGs**; hashes in `artifacts/verification/gate_v_summary.json`).
 The plotting language follows SensorFusionDemo Lesson 4 (MIT; cited in every component plot):
 light grey = individual 50 runs; blue = empirical 1σ across runs; red = filter-claimed 1σ
 `sqrt(diag(P))` **only for conventional MBKF**; the learned DLKF gets grey + blue only and an

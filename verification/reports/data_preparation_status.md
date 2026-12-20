@@ -243,13 +243,13 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
     learned IMU correction/gain adaptation helps on out-of-distribution trials; it cannot support
     the paper's claims or paper-scale conclusions. Simulation remains the primary claim but is
     pilot-scale; the critic audits training sufficiency.
-- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes. Frozen primary 30-D cross-check (dev pairs 9001:9301, 9002:9302; B=2 vs B=1): fully-aided max numeric diff 1.19e-15 / figdata 7.11e-15; outage max numeric 2.58e-14 / figdata 1.07e-14; comparison `artifacts/verification/batch_crosscheck/primary30d_b2_vs_b1.json` (pass=true). Historical 31-D in-progress check retained. Final 50-pair runs still wait for Gate C acceptance and protocol/approval activation.
+- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes. Frozen primary 30-D cross-check (dev pairs 9001:9301, 9002:9302; B=2 vs B=1): fully-aided max numeric diff 1.19e-15 / figdata 7.11e-15; outage max numeric 2.58e-14 / figdata 1.07e-14; comparison `artifacts/verification/batch_crosscheck/primary30d_b2_vs_b1.json` (pass=true). Historical 31-D in-progress check retained. Final 50-pair runs still wait for Gate C acceptance and protocol/approval activation. *(Historical; superseded by D049 and Gate V completion.)*
 - **Protocol v0.5** (live `verification/protocol.md`, SHA-256 `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`) was accepted by the orchestrator; v0.4 snapshot/hash preserved. No seed/window/threshold changed.
 - **Gate status:** **Gate A certified 2026-12-21** (30-D primary per D040); **Gate C active**
   (critic audit in progress). **D038 failed and is closed; D032 is final.**
   No final DNN comparisons until Gate A certification, Gate C acceptance, v0.6 acceptance and
   the frozen primary 30-D checkpoint. v0.6 is authorized for critic review, not accepted; live
-  protocol was v0.5 before clean activation; v0.6 is now active (live byte-identical target 1c4f8064…), D039 active, final Gate C acceptance pending critic activation re-audit.
+  protocol was v0.5 before clean activation; v0.6 is now active (live byte-identical target 1c4f8064…), D039 active; final Gate C acceptance was pending at the time of that note *(historical; superseded by D049)*.
 
 
 ## 10. D038 failure, D032 final, and v0.6 critic-review state
