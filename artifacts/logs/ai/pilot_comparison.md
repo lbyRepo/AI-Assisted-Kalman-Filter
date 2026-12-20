@@ -106,5 +106,5 @@ limited to one training run per architecture, six validation seeds that were use
 model selection for both runs (not an independent test), 60 s t=0 training windows, and
 pilot-scale training (D035); it does not rule out a small advantage under paper-scale
 training.  The 6-seed 300 s fully-aided analog E-slope CI warning applies to both models.
-No 30-D/31-D 50-pair runs have been performed; Gate C is pending.  No further training is
+No 30-D/31-D 50-pair runs have been performed; Gate C (critic audit) is active.  No further training is
 launched here.

@@ -8,12 +8,35 @@
   },
   "caveats": [
     "Pilot-scale only: 100 x 60 s training windows, 80 epochs, batch 50, CPU float64.",
-    "Both models used the same training/validation seeds and protocol; the 31-D primary is the approved D006 extension, the 30-D ablation bypasses the CNN.",
+    "D040 (lead decision; supersedes D006): the paper-consistent 30-D model is the primary verification candidate; the 31-D CNN-scalar extension is retained as a reported ablation/sensitivity only, with no separate 50-pair run. Both runs used the same training/validation seeds and protocol.",
     "The six validation seeds were used for model selection for both runs; the paired comparison is exploratory, not an independent test. Verification seeds are untouched.",
     "Training/validation windows start at t=0 and last 60 s (D035 deviations); verification uses 300 s trajectories, 60 s outages and later manoeuvres, so this comparison does not establish paper-scale or out-of-distribution performance.",
-    "One training run per architecture: architecture differences are confounded with optimisation randomness and cannot be separated with statistical confidence."
+    "One training run per architecture: architecture differences are confounded with optimisation randomness and cannot be separated with statistical confidence.",
+    "The 6-seed 300 s fully-aided analog E-slope CI warning applies to both the 30-D primary and the 31-D ablation/sensitivity models; the formal 50-pair fully-aided gate remains pending (Gate C/verification).",
+    "No 30-D/31-D 50-pair runs have been performed by AI; Gate C (critic audit) is active."
   ],
-  "description": "Pilot-scale 31-D primary vs 30-D ablation comparison (A/B on identical validation seeds).",
+  "d040_decision": {
+    "ablation_sensitivity": {
+      "checkpoint": "artifacts/checkpoints/ai/pilot_31d/best.pt",
+      "role": "reported ablation/sensitivity (CNN scalar; D006 superseded)",
+      "run": "pilot_31d",
+      "sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757"
+    },
+    "decision": "D040 (lead decision; supersedes D006): the paper-consistent 30-D model is the primary verification candidate; the 31-D CNN-scalar extension is retained as a reported ablation/sensitivity only, with no separate 50-pair run.",
+    "e_slope_ci_diagnostic": "The 6-seed 300 s fully-aided validation-seed analog E-axis slope-CI condition fails for both the 30-D primary and 31-D ablation best models; formal 50-pair gate pending (Gate C/verification).",
+    "fifty_pair_runs": "None for 30-D or 31-D by AI; no separate 31-D 50-pair run; Gate C (critic audit) active.",
+    "model_selection": "dev/validation seeds only (validation 9601-9606/9701-9706); no verification seeds used",
+    "note": "D040 role metadata was added to this comparison JSON after the documented runs; metric values and hashes of checkpoints were not changed.",
+    "paired_key_note": "The JSON key 'paired_best_31_vs_30' is retained from the pre-D040 naming; it reports paired 31-D minus 30-D differences.",
+    "preserved": "Both pilot checkpoints, results and hashes are preserved; role labels only.",
+    "primary_verification_candidate": {
+      "checkpoint": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+      "role": "frozen verification candidate (paper-consistent 30-D)",
+      "run": "pilot_30d",
+      "sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779"
+    }
+  },
+  "description": "Pilot-scale comparison of the 30-D paper-consistent primary (D040; frozen verification candidate) vs the 31-D CNN-scalar ablation/sensitivity (A/B on identical validation seeds; D006 superseded by D040).",
   "initial_policy_parity": {
     "max_abs_diff_aggregate_120s_loss": 0.0,
     "max_abs_diff_per_seed_loss": 0.0,
@@ -883,6 +906,7 @@
         },
         "interpretation": "The initial policy has zero head weights and gain bias K_init (zero correction). The trained best policy has non-zero head weights (input-dependent gain/correction) and a changed gain bias/correction biases; the initial-vs-best validation comparisons quantify whether this extra learning improves the filtered trajectory."
       },
+      "role": "primary verification candidate (paper-consistent 30-D; D040)",
       "training": {
         "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
         "batch_size": 50,
@@ -1151,7 +1175,8 @@
           },
           "policy_call_count": 91
         }
-      }
+      },
+      "verification_candidate": true
     },
     "pilot_31d": {
       "architecture": {
@@ -1654,6 +1679,7 @@
         },
         "interpretation": "The initial policy has zero head weights and gain bias K_init (zero correction). The trained best policy has non-zero head weights (input-dependent gain/correction) and a changed gain bias/correction biases; the initial-vs-best validation comparisons quantify whether this extra learning improves the filtered trajectory."
       },
+      "role": "reported ablation/sensitivity (CNN-scalar extension; D006 superseded by D040)",
       "training": {
         "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
         "batch_size": 50,
@@ -1922,7 +1948,8 @@
           },
           "policy_call_count": 91
         }
-      }
+      },
+      "verification_candidate": false
     }
   },
   "validation_seeds": {

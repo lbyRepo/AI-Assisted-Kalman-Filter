@@ -564,10 +564,12 @@ validation seeds:
 | mean slope N / E [m/s] | -1.69e-4 / +5.44e-4 | **-8.81e-5 / +3.96e-4** | abs ≤ 0.002 |
 | 95 % bootstrap CI of mean slope contains 0? | N yes, **E no** | N yes, **E no** | required |
 
-  The pilot best passes all of these indicative fully-aided criteria except the E-axis
+  The 31-D best passes all of these indicative fully-aided criteria except the E-axis
   slope CI condition: its mean E slope is +3.96e-4 m/s (well below the 0.002 m/s
   magnitude limit) but the 6-run bootstrap CI is [6.95e-5, 7.70e-4] and excludes zero.
   The initial model additionally fails the attitude threshold (0.0340 > 0.03 rad).  The
+  30-D primary best has the same E-slope CI failure (see §9.2A); the warning applies to
+  both models.  The
   actual 50-pair fully-aided gate is the verification engineer's to run; this 6-seed
   analog is a warning that the no-secular-drift CI condition is marginal and must be
   checked on the verification seeds before outage results are interpreted.
@@ -638,7 +640,7 @@ and all results are preserved.  This is limited to one run per architecture, six
 validation seeds used for selection for both runs (not an independent test), 60 s t=0
 windows, and pilot scale (D035); it does not rule out a small paper-scale advantage.
 The 6-seed 300 s fully-aided analog E-slope CI warning applies to **both** models.  No
-30-D or 31-D 50-pair run has been performed by AI; Gate C is pending.  Machine-readable
+30-D or 31-D 50-pair run has been performed by AI; Gate C (critic audit) is active.  Machine-readable
 details: `artifacts/logs/ai/pilot_comparison.json`; concise summary:
 `artifacts/logs/ai/pilot_comparison.md`; per-seed 120 s metrics:
 `artifacts/logs/ai/pilot_{30d,31d}/validation_per_seed_120s.json`.
@@ -804,7 +806,7 @@ attitude/no-drift constraints in selection; no further training is proposed here
   50-pair run.  Both task-7 pilot runs are complete (same 100×60 s, 80 epochs, batch 50,
   CPU float64); the controlled comparison showed no meaningful 31-D advantage.  The
   6-seed 300 s fully-aided analog E-slope CI warning applies to both models.  No
-  30-D/31-D 50-pair runs have been performed by AI; Gate C is pending.  No further
+  30-D/31-D 50-pair runs have been performed by AI; Gate C (critic audit) is active.  No further
   training is proposed here.
 * **Full-scale 30-D primary / 31-D ablation configs** (`configs/ai_train_30d.yaml`,
   `configs/ai_train_31d.yaml`) are prepared but unexecuted; the lead's compute decision

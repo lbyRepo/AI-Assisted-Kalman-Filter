@@ -44,7 +44,12 @@ MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
   --config configs/ai_smoke.yaml --run-id smoke_31d --overwrite
 
-# pilot (100 x 60 s windows, 80 epochs; CPU float64; ~19.5 min)
+# 30-D paper-consistent PRIMARY pilot (D040; 100 x 60 s windows, 80 epochs; CPU float64; ~22.6 min)
+PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
+  --config configs/ai_pilot_30d.yaml --run-id pilot_30d --overwrite \
+  2>&1 | tee artifacts/logs/ai/pilot_30d_stdout.log
+
+# 31-D CNN-scalar ablation/sensitivity pilot (D040; 100 x 60 s windows, 80 epochs; CPU float64; ~19.5 min)
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
   --config configs/ai_pilot_31d.yaml --run-id pilot_31d --overwrite \
   2>&1 | tee artifacts/logs/ai/pilot_31d_stdout.log
@@ -69,7 +74,7 @@ PYTHONPATH=src python3 artifacts/logs/ai/pilot_31d/checkpoint_learning_diagnosti
 * Final command: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` →
   **114 passed** (71 nav + 43 AI; 66.64 s, final rerun after doc/config-comment
   cleanup 75.97 s). Orchestrator independently reran it: 114 passed in 66.20 s.
-* AI coverage: 31-D/30-D forward shapes and CNN bypass, hidden carry/freeze across
+* AI coverage: 30-D primary/31-D ablation forward shapes and CNN bypass, hidden carry/freeze across
   outages with the real policy, no policy call during outage (B=1 and mixed B=2),
   train/eval parity + dropout semantics, gradients to gain/correction heads at step 0
   and all CNN/LSTM/FC parameters after one update, finite-difference gradient check
@@ -278,7 +283,7 @@ therefore use **CPU float64 only**; config validation rejects other dtypes/devic
   50-pair run.  Both task-7 pilot runs are complete (same 100×60 s, 80 epochs, batch 50,
   CPU float64); the controlled comparison showed no meaningful 31-D advantage.  The
   6-seed 300 s fully-aided analog E-slope CI warning applies to both models.  No
-  30-D/31-D 50-pair runs have been performed by AI; Gate C is pending.  No further
+  30-D/31-D 50-pair runs have been performed by AI; Gate C (critic audit) is active.  No further
   training is proposed.
 * **Unexecuted full-scale configs** `configs/ai_train_30d.yaml` (paper-consistent
   primary candidate) and `configs/ai_train_31d.yaml` (31-D ablation/sensitivity
@@ -346,7 +351,7 @@ run.
   per architecture, the 6 validation seeds were used for selection for both runs (not
   independent), 60 s t=0 windows, pilot scale (D035); small paper-scale effects cannot be
   ruled out.  **The 6-seed 300 s fully-aided analog E-slope CI warning applies to both
-  models.**  No 30-D/31-D 50-pair runs have been performed; Gate C is pending.
+  models.**  No 30-D/31-D 50-pair runs have been performed; Gate C (critic audit) is active.
   Machine-readable evidence: `artifacts/logs/ai/pilot_comparison.json`; concise summary:
   `artifacts/logs/ai/pilot_comparison.md`; per-seed metrics:
   `artifacts/logs/ai/pilot_{30d,31d}/validation_per_seed_120s.json`; hashes:
