@@ -482,3 +482,16 @@ unseen, outage augmentation from epoch 40, no learned covariance/NIS/NEES claim,
 CI diagnostic, D032 final baseline/D038 failed, D039 inactive. Gate V waits for Gate C/critic
 review; no final 50-pair/real-pilot outage runs before Gate C. Requested critic creation from the
 lead; task-3 to be completed.
+
+
+## Gate C active (2026-12-21)
+
+Gate A certified and task-3 completed. `critic` exists and has claimed task-4 (Gate C,
+in_progress); the lead assigned it. Orchestrator sent the full brief/path list to critic. Gate C
+is the active gate; no final 50-pair or real-pilot outage runs until critic reports and critical
+findings are closed. Current frozen facts: D040 30-D primary (SHA 611d1e98...) + 31-D ablation
+(SHA 1042e59d...); D038 closed/failed and D032 final baseline (SHA 62ef439f...); D039 equivalence
+inactive; protocol v0.6 draft for critic review (V06_critic_review_738b7f97.md, SHA 738b7f97...),
+live v0.5 (SHA 66a56262...). Outstanding housekeeping: ai-engineer D040 relabeling of ai_api/gate
+report/pilot comparison is still in progress (notified; critic to verify complete before final
+Gate C report). Nav-engineer idle/available for fixes; verification-engineer holding final runs.
