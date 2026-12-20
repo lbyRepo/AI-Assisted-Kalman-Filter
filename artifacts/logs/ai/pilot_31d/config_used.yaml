@@ -1,0 +1,107 @@
+data:
+  length_s: 60.0
+  normalization:
+    apply_outages: true
+    min_std: 0.01
+    rng_seed: 6161
+  training:
+    geometry_seed_start: 2000
+    num_samples: 100
+    slice_rng_seed: 5151
+    start0_fraction: 1.0
+    start_mode: zero
+    trial_seed_start: 4000
+  validation:
+    geometry_seeds:
+    - 9601
+    - 9602
+    - 9603
+    - 9604
+    - 9605
+    - 9606
+    length_s: 120.0
+    outage_intervals_s:
+    - - 60.0
+      - 90.0
+    stride_s: 1.0
+    trial_seeds:
+    - 9701
+    - 9702
+    - 9703
+    - 9704
+    - 9705
+    - 9706
+filter_config: configs/nav_learned.yaml
+filter_overrides:
+  gate_enabled: false
+  track_covariance: false
+model:
+  cnn_channels:
+  - 32
+  - 1
+  cnn_in_channels: 15
+  cnn_kernel_sizes:
+  - 3
+  - 3
+  cnn_pool: global_avg
+  dropout: 0.5
+  fc_sizes:
+  - 512
+  - 256
+  feature_dim: 30
+  input_mode: '31'
+  leaky_relu_slope: 0.01
+  lstm_dropout: 0.0
+  lstm_hidden: 256
+  lstm_layers: 4
+  norm_eps: 1.0e-06
+  normalize_cnn: true
+  normalize_features: true
+  window_samples: 50
+name: ai_pilot_31d
+run_id: pilot_31d
+sim_config: configs/ai_sim_train.yaml
+training:
+  batch_size: 50
+  checkpoint_dir: artifacts/checkpoints/ai/{run_id}
+  device: cpu
+  dtype: float64
+  epochs: 80
+  evaluation:
+    evaluate_initial: true
+    val_every_epochs: 5
+  gradient_clip_norm: 1.0
+  log_dir: artifacts/logs/ai/{run_id}
+  loss:
+    adaptive: true
+    ema_decay: 0.99
+    smooth_l1_beta: 1.0
+    weight_clip:
+    - 0.05
+    - 50.0
+  optimizer:
+    lr: 0.001
+    name: adam
+    weight_decay: 1.0e-05
+  outages:
+    duration_range_s:
+    - 10.0
+    - 30.0
+    enabled_from_epoch: 40
+    end_margin_s: 5.0
+    start_margin_s: 10.0
+  save_last_every_epochs: 1
+  scheduler:
+    eta_min: 0.0
+    name: cosine_annealing
+  scheduler_epochs: 80
+  seed: 4242
+  selection_metric: validation_total_unweighted_loss
+  torch_num_threads: 4
+  update_stride_s_range:
+  - 2
+  - 5
+  warmup:
+    ramp_end_epoch: 40
+    short_epochs: 20
+    short_length_s: 20.0

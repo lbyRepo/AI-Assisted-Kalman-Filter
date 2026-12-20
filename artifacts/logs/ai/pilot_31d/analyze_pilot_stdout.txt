@@ -1,0 +1,5 @@
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/ai/pilot_31d/burnin_validation.json
+initial 300s aided [60,300): 2D 0.6919 3D 0.8378 V 0.1682 att 0.034 all_checks False
+initial 300s outage [120,180): 2D 186.21 3D 186.702 att 0.0307
+best 300s aided [60,300): 2D 0.6382 3D 0.7748 V 0.0891 att 0.0173 all_checks False
+best 300s outage [120,180): 2D 39.843 3D 42.368 att 0.0167

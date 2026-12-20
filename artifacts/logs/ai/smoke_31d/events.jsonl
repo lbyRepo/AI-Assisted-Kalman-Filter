@@ -1,0 +1,4 @@
+{"config_hash": "a0ff16bca16fef3bdc28a78f91b545585b5687fa417873b3afba50733b6e4dc0", "event": "start_or_resume", "global_step": 0, "plan_epochs": 3, "resumed": false, "run_id": "smoke_31d", "start_epoch": 0}
+{"epoch": 0, "event": "new_best", "metric": 0.14380671508119736}
+{"epoch": 1, "event": "new_best", "metric": 0.14186425804537425}
+{"epoch": 2, "event": "new_best", "metric": 0.14088700738093987}

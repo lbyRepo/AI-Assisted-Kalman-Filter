@@ -1,0 +1,111 @@
+{
+  "alignment_history_s": 1.0,
+  "data_generation_seconds": 0.23650503158569336,
+  "filter_config": "configs/nav_learned.yaml",
+  "filter_overrides": {
+    "gate_enabled": false,
+    "track_covariance": false
+  },
+  "imu_profile": "adis16465_class",
+  "imu_profile_dict": {
+    "accel": {
+      "bias_instability": 3.5303939999999995e-05,
+      "gm_tau_s": 100.0,
+      "random_turn_on_bias_max": 0.02,
+      "step_bias": {
+        "amplitude_distribution": "uniform",
+        "amplitude_max": 0.02,
+        "events": [],
+        "initial_on_probability": 0.25,
+        "mode": "random",
+        "off_duration_s": [
+          30.0,
+          150.0
+        ],
+        "on_duration_s": [
+          20.0,
+          90.0
+        ]
+      },
+      "turn_on_bias": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "white_noise_density": 0.00022555294999999996
+    },
+    "gyro": {
+      "bias_instability": 9.69627362219072e-06,
+      "gm_tau_s": 100.0,
+      "random_turn_on_bias_max": 0.0002,
+      "step_bias": {
+        "amplitude_distribution": "uniform",
+        "amplitude_max": 0.0002,
+        "events": [],
+        "initial_on_probability": 0.25,
+        "mode": "random",
+        "off_duration_s": [
+          30.0,
+          150.0
+        ],
+        "on_duration_s": [
+          20.0,
+          90.0
+        ]
+      },
+      "turn_on_bias": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "white_noise_density": 4.363323129985824e-05
+    },
+    "name": "adis16465_class",
+    "notes": "Industrial primary profile. Datasheet values for white noise and in-run bias stability; Gauss-Markov correlation time, on/off step bias amplitude/timing and the D029 per-seed constant turn-on bias stress draw are documented engineering assumptions (not datasheet values, not tuned on verification data).",
+    "sources": [
+      "https://www.analog.com/en/products/ADIS16465.html",
+      "https://www.analog.com/media/en/technical-documentation/data-sheets/ADIS16465.pdf"
+    ]
+  },
+  "sim_config": "configs/ai_sim_train.yaml",
+  "sim_config_sha256": "26e276abda09999e5836e607d116d20e27e4ba61728493c344c738c245cf8229",
+  "simulator_seed_semantics": "dlkf.nav.simulate; geometry and trial seeds logged; D029 constant bias draw by simulator",
+  "train_pool_size": 4,
+  "training": {
+    "geometry_seeds": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "start_times_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "trial_seeds": [
+      201,
+      202,
+      203,
+      204
+    ]
+  },
+  "training_length_s": 8.0,
+  "val_pool_size": 2,
+  "validation": {
+    "geometry_seeds": [
+      9801,
+      9802
+    ],
+    "start_times_s": [
+      0.0,
+      0.0
+    ],
+    "trial_seeds": [
+      9811,
+      9812
+    ]
+  },
+  "validation_length_s": 8.0
+}

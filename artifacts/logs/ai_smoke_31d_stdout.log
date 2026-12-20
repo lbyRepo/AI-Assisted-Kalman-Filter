@@ -1,0 +1,141 @@
+<frozen runpy>:128: RuntimeWarning: 'dlkf.nn.train' found in sys.modules after import of package 'dlkf.nn', but prior to execution of 'dlkf.nn.train'; this may result in unpredictable behaviour
+[train] run_id=smoke_31d plan_epochs=3 scheduler_epochs=3
+[data] building training pool: 4 windows x 8.0 s
+[data] train 1/4 seeds=(101,201) start=0.0
+[data] train 2/4 seeds=(102,202) start=0.0
+[data] train 3/4 seeds=(103,203) start=0.0
+[data] train 4/4 seeds=(104,204) start=0.0
+[data] building validation pool: 2 windows x 8.0 s
+[norm] computing training-only normalisation buffers
+[norm] batch 1/2 active=11
+[norm] batch 2/2 active=13
+[val] epoch 0: NEW BEST validation_total_unweighted_loss=0.143807
+[init] saved /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/smoke_31d/initial.pt
+[epoch 0] len=8.0s loss=0.01548 P=0.15219 V=0.01158 H=0.00024 lr=7.500e-04 steps=2 wall=2.2s
+[val] epoch 0: validation_total_unweighted_loss=0.144382
+[epoch 1] len=8.0s loss=0.00526 P=0.11041 V=0.00347 H=0.00009 lr=2.500e-04 steps=2 wall=2.4s
+[val] epoch 1: NEW BEST validation_total_unweighted_loss=0.141864
+[epoch 2] len=8.0s loss=0.00670 P=0.12197 V=0.00486 H=0.00003 lr=0.000e+00 steps=2 wall=2.3s
+[val] epoch 2: NEW BEST validation_total_unweighted_loss=0.140887
+[done] status=complete epochs=3/3 steps=6 best_epoch=2 best_metric=0.14088700738093987
+[done] best=/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/smoke_31d/best.pt last=/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/smoke_31d/last.pt logs=/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/ai/smoke_31d
+{
+  "batch_size": 2,
+  "best_epoch": 2,
+  "best_metric": 0.14088700738093987,
+  "best_validation": {
+    "active_updates": 14,
+    "epoch": 2,
+    "event": "validation",
+    "loss_components": {
+      "attitude": 2.3034161434620832e-05,
+      "position": 0.1389614157760399,
+      "total_unweighted": 0.14088700738093987,
+      "velocity": 0.0019025574434653543
+    },
+    "metric_name": "validation_total_unweighted_loss",
+    "metric_value": 0.14088700738093987,
+    "metrics": {
+      "aided": {
+        "att_geodesic_rms_rad": 0.007040735731061672,
+        "pos2d_final_m": 0.8591053583556274,
+        "pos2d_rms_m": 0.7809743728989845,
+        "pos3d_rms_m": 0.9213220631316354,
+        "vel3d_rms_m_s": 0.09396810570760056
+      },
+      "all": {
+        "att_geodesic_rms_rad": 0.006787364942983519,
+        "pos2d_final_m": 0.8591053583556274,
+        "pos2d_rms_m": 0.7443422407123976,
+        "pos3d_rms_m": 0.9135629252491393,
+        "vel3d_rms_m_s": 0.10684261631386666
+      },
+      "outage": {
+        "att_geodesic_rms_rad": 0.005960065117544186,
+        "pos2d_final_m": 0.6391326643657231,
+        "pos2d_rms_m": 0.6211761552586864,
+        "pos3d_rms_m": 0.8897996798512715,
+        "vel3d_rms_m_s": 0.13855402329073413
+      }
+    },
+    "num_samples": 2,
+    "outage_intervals_s": [
+      [
+        3.0,
+        5.0
+      ]
+    ],
+    "policy_call_count": 7,
+    "stride_s": 1.0,
+    "validation_geometry_seeds": [
+      9801,
+      9802
+    ],
+    "validation_trial_seeds": [
+      9811,
+      9812
+    ]
+  },
+  "checkpoint_best": "artifacts/checkpoints/ai/smoke_31d/best.pt",
+  "checkpoint_last": "artifacts/checkpoints/ai/smoke_31d/last.pt",
+  "config_hash": "a0ff16bca16fef3bdc28a78f91b545585b5687fa417873b3afba50733b6e4dc0",
+  "data_generation_seconds": 0.23650503158569336,
+  "dataset_simulated_hours": 0.008888888888888889,
+  "dataset_trajectories": 4,
+  "device": "cpu",
+  "dtype": "float64",
+  "environment": {
+    "ai_code_files": [
+      "src/dlkf/nn/__init__.py",
+      "src/dlkf/nn/checkpoints.py",
+      "src/dlkf/nn/config.py",
+      "src/dlkf/nn/data.py",
+      "src/dlkf/nn/evaluate.py",
+      "src/dlkf/nn/losses.py",
+      "src/dlkf/nn/model.py",
+      "src/dlkf/nn/train.py"
+    ],
+    "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
+    "argv": [
+      "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/src/dlkf/nn/train.py",
+      "--config",
+      "configs/ai_smoke.yaml",
+      "--run-id",
+      "smoke_31d",
+      "--overwrite"
+    ],
+    "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+    "device_requested": "cpu",
+    "dtype_requested": "float64",
+    "git_commit": "f5acd39b4b1b19b2789eef4a28a0a35e74b5439c",
+    "git_dirty": true,
+    "machine": "arm64",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "torch_num_threads": 2
+  },
+  "epochs_completed": 3,
+  "finalized": true,
+  "global_steps": 6,
+  "last_val_epoch": 2,
+  "log_dir": "artifacts/logs/ai/smoke_31d",
+  "normalization_pass_seconds": 0.6017208099365234,
+  "notes": [
+    "Reduced pilot/main runs are not the paper-scale result unless paper_scale is true.",
+    "Training used CPU float64; float32/MPS were checked and diverge from the float64 navigation reference.",
+    "Reference PVA appears only in the loss/validation metrics; policy inputs are raw nav windows/features.",
+    "Validation seeds 9000-9999 only; verification seeds 10000-10004/20000-20049 never used."
+  ],
+  "paper_reference_scale": "8 h simulated training data, 500 epochs, batch 50, RTX 2080 Ti (~2.5 h)",
+  "paper_scale": false,
+  "planned_epochs": 3,
+  "run_id": "smoke_31d",
+  "samples_seen_approx": 12,
+  "scheduler_epochs": 3,
+  "selection_metric": "validation_total_unweighted_loss",
+  "status": "complete",
+  "torch_num_threads": 2,
+  "trajectory_length_s": 8.0,
+  "wall_seconds_total": 8.484211206436157
+}

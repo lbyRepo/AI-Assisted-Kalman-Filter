@@ -1,0 +1,157 @@
+{
+  "K_init": [
+    [
+      0.972972972972973,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.972972972972973,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.972972972972973,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.9900990099009901,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9900990099009901,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9900990099009901
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "best": {
+    "accel_head_bias": [
+      -0.0017486149337292004,
+      -0.0001664592315258481,
+      0.0019182420241854142
+    ],
+    "accel_head_weight_fro": 0.1631723581084978,
+    "best_epoch": 79,
+    "best_metric": 0.8283217631476677,
+    "checkpoint": "artifacts/checkpoints/ai/pilot_31d/best.pt",
+    "cnn_conv0_weight_fro": 1.2795790032657528,
+    "fc1_weight_fro": 5.970961531225239,
+    "gain_bias_att_absmax": 0.014478554276834588,
+    "gain_bias_delta_from_K_init_fro": 0.1588789889345211,
+    "gain_bias_delta_from_K_init_max_abs": 0.0722316011568882,
+    "gain_bias_p_diag": [
+      0.9020584223161798,
+      0.9037102048819933,
+      0.9007413718160848
+    ],
+    "gain_bias_v_diag": [
+      0.9512108416359233,
+      0.9572282247862665,
+      0.9393167260113869
+    ],
+    "gain_head_weight_fro": 0.6504942226095606,
+    "gyro_head_bias": [
+      9.181376421420511e-05,
+      4.09185448491826e-05,
+      8.197399628629046e-05
+    ],
+    "gyro_head_weight_fro": 0.07822115365777012,
+    "lstm_ih0_weight_fro": 0.3639402863572418,
+    "training": {
+      "device": "cpu",
+      "dtype": "float64",
+      "epoch": 79,
+      "global_step": 160
+    }
+  },
+  "initial": {
+    "accel_head_bias": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "accel_head_weight_fro": 0.0,
+    "best_epoch": 0,
+    "best_metric": 2.3708845035415576,
+    "checkpoint": "artifacts/checkpoints/ai/pilot_31d/initial.pt",
+    "cnn_conv0_weight_fro": 3.246195945983298,
+    "fc1_weight_fro": 13.087143725091977,
+    "gain_bias_att_absmax": 0.0,
+    "gain_bias_delta_from_K_init_fro": 0.0,
+    "gain_bias_delta_from_K_init_max_abs": 0.0,
+    "gain_bias_p_diag": [
+      0.972972972972973,
+      0.972972972972973,
+      0.972972972972973
+    ],
+    "gain_bias_v_diag": [
+      0.9900990099009901,
+      0.9900990099009901,
+      0.9900990099009901
+    ],
+    "gain_head_weight_fro": 0.0,
+    "gyro_head_bias": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gyro_head_weight_fro": 0.0,
+    "lstm_ih0_weight_fro": 6.418014151143255,
+    "training": {
+      "device": "cpu",
+      "dtype": "float64",
+      "epoch": 0,
+      "global_step": 0
+    }
+  },
+  "interpretation": "The initial policy has zero head weights and gain bias K_init (zero correction). The trained best policy has non-zero head weights (input-dependent gain/correction) and a changed gain bias/correction biases; the initial-vs-best validation comparisons quantify whether this extra learning improves the filtered trajectory."
+}

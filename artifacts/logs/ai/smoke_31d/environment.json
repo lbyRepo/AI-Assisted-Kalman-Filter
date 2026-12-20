@@ -1,0 +1,31 @@
+{
+  "ai_code_files": [
+    "src/dlkf/nn/__init__.py",
+    "src/dlkf/nn/checkpoints.py",
+    "src/dlkf/nn/config.py",
+    "src/dlkf/nn/data.py",
+    "src/dlkf/nn/evaluate.py",
+    "src/dlkf/nn/losses.py",
+    "src/dlkf/nn/model.py",
+    "src/dlkf/nn/train.py"
+  ],
+  "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
+  "argv": [
+    "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/src/dlkf/nn/train.py",
+    "--config",
+    "configs/ai_smoke.yaml",
+    "--run-id",
+    "smoke_31d",
+    "--overwrite"
+  ],
+  "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+  "device_requested": "cpu",
+  "dtype_requested": "float64",
+  "git_commit": "f5acd39b4b1b19b2789eef4a28a0a35e74b5439c",
+  "git_dirty": true,
+  "machine": "arm64",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.13.9",
+  "torch": "2.10.0",
+  "torch_num_threads": 2
+}

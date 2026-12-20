@@ -1,0 +1,99 @@
+{
+  "active_updates": 546,
+  "batches": [
+    {
+      "active_updates": 546,
+      "loss_components": {
+        "attitude": 0.0001362571670389055,
+        "position": 2.219736987838821,
+        "total_unweighted": 2.370884502218155,
+        "velocity": 0.151011257212295
+      },
+      "loss_total_unweighted": 2.370884502218155,
+      "metrics": {
+        "aided": {
+          "att_geodesic_rms_rad": 0.015997818517407572,
+          "pos2d_final_m": 0.7089034647839257,
+          "pos2d_rms_m": 0.7039323449246444,
+          "pos3d_rms_m": 0.8513831676667962,
+          "vel3d_rms_m_s": 0.1191932848178363
+        },
+        "all": {
+          "att_geodesic_rms_rad": 0.016508008180207902,
+          "pos2d_final_m": 0.7089034647839257,
+          "pos2d_rms_m": 14.648185226223577,
+          "pos3d_rms_m": 14.733060929954767,
+          "vel3d_rms_m_s": 1.281023977312892
+        },
+        "outage": {
+          "att_geodesic_rms_rad": 0.017952097383166485,
+          "pos2d_final_m": 60.448834073925106,
+          "pos2d_rms_m": 29.27342609469282,
+          "pos3d_rms_m": 29.43164968288149,
+          "vel3d_rms_m_s": 2.553928962982207
+        }
+      },
+      "num_samples": 6,
+      "policy_call_count": 91
+    }
+  ],
+  "checkpoint": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/pilot_31d/initial.pt",
+  "geometry_seeds": [
+    9601,
+    9602,
+    9603,
+    9604,
+    9605,
+    9606
+  ],
+  "length_s": 120.0,
+  "loss_components": {
+    "attitude": 0.0001362571670389055,
+    "position": 2.219736987838821,
+    "total_unweighted": 2.370884502218155,
+    "velocity": 0.151011257212295
+  },
+  "loss_total_unweighted": 2.370884502218155,
+  "metrics": {
+    "aided": {
+      "att_geodesic_rms_rad": 0.015997818517407572,
+      "pos2d_final_m": 0.7089034647839257,
+      "pos2d_rms_m": 0.7039323449246444,
+      "pos3d_rms_m": 0.8513831676667962,
+      "vel3d_rms_m_s": 0.1191932848178363
+    },
+    "all": {
+      "att_geodesic_rms_rad": 0.016508008180207902,
+      "pos2d_final_m": 0.7089034647839257,
+      "pos2d_rms_m": 14.648185226223577,
+      "pos3d_rms_m": 14.733060929954767,
+      "vel3d_rms_m_s": 1.281023977312892
+    },
+    "outage": {
+      "att_geodesic_rms_rad": 0.017952097383166485,
+      "pos2d_final_m": 60.448834073925106,
+      "pos2d_rms_m": 29.27342609469282,
+      "pos3d_rms_m": 29.43164968288149,
+      "vel3d_rms_m_s": 2.553928962982207
+    }
+  },
+  "mode": "validation_pool",
+  "num_samples": 6,
+  "outage_intervals_s": [
+    [
+      60.0,
+      90.0
+    ]
+  ],
+  "policy_call_count": 91,
+  "stride_s": 1.0,
+  "trial_seeds": [
+    9701,
+    9702,
+    9703,
+    9704,
+    9705,
+    9706
+  ],
+  "validation_seed_check": "validate_seed_policy applied by pool builder"
+}

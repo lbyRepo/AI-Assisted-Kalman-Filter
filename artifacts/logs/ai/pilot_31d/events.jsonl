@@ -1,0 +1,10 @@
+{"config_hash": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f", "event": "start_or_resume", "global_step": 0, "plan_epochs": 80, "resumed": false, "run_id": "pilot_31d", "start_epoch": 0}
+{"epoch": 0, "event": "new_best", "metric": 2.3708845035415576}
+{"epoch": 4, "event": "new_best", "metric": 1.5255957904511661}
+{"epoch": 9, "event": "new_best", "metric": 1.2110534418033156}
+{"epoch": 14, "event": "new_best", "metric": 0.980812072880692}
+{"epoch": 34, "event": "new_best", "metric": 0.9553768582353611}
+{"epoch": 39, "event": "new_best", "metric": 0.9122744530791571}
+{"epoch": 49, "event": "new_best", "metric": 0.8512625258370771}
+{"epoch": 59, "event": "new_best", "metric": 0.8320064430828984}
+{"epoch": 79, "event": "new_best", "metric": 0.8283217631476677}

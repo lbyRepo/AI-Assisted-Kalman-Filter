@@ -1,0 +1,235 @@
+<frozen runpy>:128: RuntimeWarning: 'dlkf.nn.train' found in sys.modules after import of package 'dlkf.nn', but prior to execution of 'dlkf.nn.train'; this may result in unpredictable behaviour
+[train] run_id=pilot_31d plan_epochs=80 scheduler_epochs=80
+[data] building training pool: 100 windows x 60.0 s
+[data] building validation pool: 6 windows x 120.0 s
+[norm] computing training-only normalisation buffers
+[norm] batch 1/2 active=694
+[norm] batch 2/2 active=681
+[val] epoch 0: NEW BEST validation_total_unweighted_loss=2.370885
+[init] saved /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/pilot_31d/initial.pt
+[epoch 0] len=20.0s loss=0.10239 P=0.27814 V=0.09085 H=0.00124 lr=9.996e-04 steps=2 wall=6.0s
+[epoch 1] len=20.0s loss=0.01535 P=0.17233 V=0.01909 H=0.00022 lr=9.985e-04 steps=2 wall=6.7s
+[epoch 2] len=20.0s loss=0.00702 P=0.15124 V=0.00715 H=0.00011 lr=9.965e-04 steps=2 wall=6.9s
+[epoch 3] len=20.0s loss=0.00453 P=0.13960 V=0.00362 H=0.00004 lr=9.938e-04 steps=2 wall=8.3s
+[epoch 4] len=20.0s loss=0.00386 P=0.13417 V=0.00268 H=0.00003 lr=9.904e-04 steps=2 wall=7.4s
+[val] epoch 4: NEW BEST validation_total_unweighted_loss=1.525596
+[epoch 5] len=20.0s loss=0.00361 P=0.13299 V=0.00228 H=0.00003 lr=9.862e-04 steps=2 wall=6.6s
+[epoch 6] len=20.0s loss=0.00331 P=0.12452 V=0.00205 H=0.00002 lr=9.812e-04 steps=2 wall=6.4s
+[epoch 7] len=20.0s loss=0.00325 P=0.12727 V=0.00188 H=0.00002 lr=9.755e-04 steps=2 wall=6.4s
+[epoch 8] len=20.0s loss=0.00318 P=0.12625 V=0.00178 H=0.00002 lr=9.691e-04 steps=2 wall=6.4s
+[epoch 9] len=20.0s loss=0.00319 P=0.12564 V=0.00184 H=0.00001 lr=9.619e-04 steps=2 wall=6.0s
+[val] epoch 9: NEW BEST validation_total_unweighted_loss=1.211053
+[epoch 10] len=20.0s loss=0.00326 P=0.12510 V=0.00193 H=0.00002 lr=9.541e-04 steps=2 wall=6.0s
+[epoch 11] len=20.0s loss=0.00316 P=0.12132 V=0.00188 H=0.00001 lr=9.455e-04 steps=2 wall=6.3s
+[epoch 12] len=20.0s loss=0.00316 P=0.12146 V=0.00189 H=0.00001 lr=9.362e-04 steps=2 wall=6.1s
+[epoch 13] len=20.0s loss=0.00309 P=0.11766 V=0.00186 H=0.00001 lr=9.263e-04 steps=2 wall=6.1s
+[epoch 14] len=20.0s loss=0.00315 P=0.12125 V=0.00188 H=0.00001 lr=9.157e-04 steps=2 wall=6.2s
+[val] epoch 14: NEW BEST validation_total_unweighted_loss=0.980812
+[epoch 15] len=20.0s loss=0.00318 P=0.12516 V=0.00182 H=0.00001 lr=9.045e-04 steps=2 wall=5.4s
+[epoch 16] len=20.0s loss=0.00313 P=0.12258 V=0.00180 H=0.00001 lr=8.927e-04 steps=2 wall=5.6s
+[epoch 17] len=20.0s loss=0.00303 P=0.11834 V=0.00174 H=0.00000 lr=8.802e-04 steps=2 wall=5.5s
+[epoch 18] len=20.0s loss=0.00296 P=0.11899 V=0.00162 H=0.00001 lr=8.672e-04 steps=2 wall=6.0s
+[epoch 19] len=20.0s loss=0.00310 P=0.12136 V=0.00177 H=0.00001 lr=8.536e-04 steps=2 wall=5.7s
+[val] epoch 19: validation_total_unweighted_loss=0.985620
+[epoch 20] len=22.0s loss=0.00317 P=0.12279 V=0.00184 H=0.00001 lr=8.394e-04 steps=2 wall=6.4s
+[epoch 21] len=24.0s loss=0.00312 P=0.12068 V=0.00181 H=0.00001 lr=8.247e-04 steps=2 wall=7.1s
+[epoch 22] len=26.0s loss=0.00310 P=0.11864 V=0.00182 H=0.00001 lr=8.095e-04 steps=2 wall=8.0s
+[epoch 23] len=28.0s loss=0.00316 P=0.11912 V=0.00190 H=0.00001 lr=7.939e-04 steps=2 wall=8.3s
+[epoch 24] len=30.0s loss=0.00326 P=0.12250 V=0.00196 H=0.00001 lr=7.778e-04 steps=2 wall=8.9s
+[val] epoch 24: validation_total_unweighted_loss=1.062444
+[epoch 25] len=32.0s loss=0.00308 P=0.11647 V=0.00183 H=0.00001 lr=7.612e-04 steps=2 wall=9.6s
+[epoch 26] len=34.0s loss=0.00308 P=0.11578 V=0.00184 H=0.00001 lr=7.443e-04 steps=2 wall=9.7s
+[epoch 27] len=36.0s loss=0.00317 P=0.12029 V=0.00185 H=0.00001 lr=7.270e-04 steps=2 wall=10.6s
+[epoch 28] len=38.0s loss=0.00313 P=0.11710 V=0.00186 H=0.00001 lr=7.093e-04 steps=2 wall=11.1s
+[epoch 29] len=40.0s loss=0.00316 P=0.11645 V=0.00191 H=0.00001 lr=6.913e-04 steps=2 wall=12.1s
+[val] epoch 29: validation_total_unweighted_loss=0.989991
+[epoch 30] len=42.0s loss=0.00312 P=0.11509 V=0.00188 H=0.00001 lr=6.731e-04 steps=2 wall=12.8s
+[epoch 31] len=44.0s loss=0.00319 P=0.11577 V=0.00196 H=0.00001 lr=6.545e-04 steps=2 wall=13.7s
+[epoch 32] len=46.0s loss=0.00312 P=0.11199 V=0.00194 H=0.00001 lr=6.357e-04 steps=2 wall=13.8s
+[epoch 33] len=48.0s loss=0.00307 P=0.11268 V=0.00186 H=0.00001 lr=6.167e-04 steps=2 wall=14.6s
+[epoch 34] len=50.0s loss=0.00305 P=0.11189 V=0.00184 H=0.00001 lr=5.975e-04 steps=2 wall=15.1s
+[val] epoch 34: NEW BEST validation_total_unweighted_loss=0.955377
+[epoch 35] len=52.0s loss=0.00307 P=0.11350 V=0.00183 H=0.00001 lr=5.782e-04 steps=2 wall=15.8s
+[epoch 36] len=54.0s loss=0.00311 P=0.11335 V=0.00189 H=0.00001 lr=5.588e-04 steps=2 wall=16.0s
+[epoch 37] len=56.0s loss=0.00303 P=0.11022 V=0.00184 H=0.00001 lr=5.392e-04 steps=2 wall=17.2s
+[epoch 38] len=58.0s loss=0.00312 P=0.11328 V=0.00188 H=0.00002 lr=5.196e-04 steps=2 wall=17.6s
+[epoch 39] len=60.0s loss=0.00308 P=0.11062 V=0.00188 H=0.00001 lr=5.000e-04 steps=2 wall=18.3s
+[val] epoch 39: NEW BEST validation_total_unweighted_loss=0.912274
+[epoch 40] len=60.0s loss=0.02763 P=0.71595 V=0.02345 H=0.00003 lr=4.804e-04 steps=2 wall=18.2s
+[epoch 41] len=60.0s loss=0.02787 P=0.74904 V=0.02362 H=0.00004 lr=4.608e-04 steps=2 wall=17.9s
+[epoch 42] len=60.0s loss=0.02724 P=0.71066 V=0.02406 H=0.00005 lr=4.412e-04 steps=2 wall=18.1s
+[epoch 43] len=60.0s loss=0.02885 P=0.73946 V=0.02631 H=0.00005 lr=4.218e-04 steps=2 wall=18.0s
+[epoch 44] len=60.0s loss=0.02482 P=0.65847 V=0.02251 H=0.00005 lr=4.025e-04 steps=2 wall=18.1s
+[val] epoch 44: validation_total_unweighted_loss=0.957497
+[epoch 45] len=60.0s loss=0.02407 P=0.64175 V=0.02199 H=0.00006 lr=3.833e-04 steps=2 wall=18.6s
+[epoch 46] len=60.0s loss=0.02928 P=0.78433 V=0.02706 H=0.00006 lr=3.643e-04 steps=2 wall=19.1s
+[epoch 47] len=60.0s loss=0.02320 P=0.64881 V=0.02097 H=0.00004 lr=3.455e-04 steps=2 wall=18.0s
+[epoch 48] len=60.0s loss=0.02279 P=0.63098 V=0.02090 H=0.00004 lr=3.269e-04 steps=2 wall=18.0s
+[epoch 49] len=60.0s loss=0.02438 P=0.69014 V=0.02206 H=0.00004 lr=3.087e-04 steps=2 wall=17.8s
+[val] epoch 49: NEW BEST validation_total_unweighted_loss=0.851263
+[epoch 50] len=60.0s loss=0.02288 P=0.64411 V=0.02095 H=0.00004 lr=2.907e-04 steps=2 wall=18.0s
+[epoch 51] len=60.0s loss=0.02453 P=0.70042 V=0.02227 H=0.00004 lr=2.730e-04 steps=2 wall=17.7s
+[epoch 52] len=60.0s loss=0.02242 P=0.62481 V=0.02086 H=0.00004 lr=2.557e-04 steps=2 wall=17.8s
+[epoch 53] len=60.0s loss=0.02104 P=0.60488 V=0.01915 H=0.00003 lr=2.388e-04 steps=2 wall=17.8s
+[epoch 54] len=60.0s loss=0.02730 P=0.74068 V=0.02621 H=0.00004 lr=2.222e-04 steps=2 wall=17.8s
+[val] epoch 54: validation_total_unweighted_loss=0.885165
+[epoch 55] len=60.0s loss=0.02427 P=0.68675 V=0.02256 H=0.00005 lr=2.061e-04 steps=2 wall=18.2s
+[epoch 56] len=60.0s loss=0.02211 P=0.65343 V=0.01970 H=0.00007 lr=1.905e-04 steps=2 wall=18.4s
+[epoch 57] len=60.0s loss=0.02483 P=0.68883 V=0.02359 H=0.00006 lr=1.753e-04 steps=2 wall=17.9s
+[epoch 58] len=60.0s loss=0.02794 P=0.79562 V=0.02609 H=0.00004 lr=1.606e-04 steps=2 wall=17.7s
+[epoch 59] len=60.0s loss=0.02284 P=0.67416 V=0.02070 H=0.00003 lr=1.464e-04 steps=2 wall=18.2s
+[val] epoch 59: NEW BEST validation_total_unweighted_loss=0.832006
+[epoch 60] len=60.0s loss=0.02411 P=0.69727 V=0.02230 H=0.00003 lr=1.328e-04 steps=2 wall=17.6s
+[epoch 61] len=60.0s loss=0.01888 P=0.54996 V=0.01736 H=0.00003 lr=1.198e-04 steps=2 wall=17.8s
+[epoch 62] len=60.0s loss=0.01973 P=0.58965 V=0.01774 H=0.00003 lr=1.073e-04 steps=2 wall=17.9s
+[epoch 63] len=60.0s loss=0.02256 P=0.66200 V=0.02065 H=0.00003 lr=9.549e-05 steps=2 wall=18.0s
+[epoch 64] len=60.0s loss=0.02044 P=0.60762 V=0.01844 H=0.00004 lr=8.427e-05 steps=2 wall=18.4s
+[val] epoch 64: validation_total_unweighted_loss=0.861465
+[epoch 65] len=60.0s loss=0.02036 P=0.61353 V=0.01814 H=0.00003 lr=7.368e-05 steps=2 wall=17.7s
+[epoch 66] len=60.0s loss=0.01842 P=0.56194 V=0.01620 H=0.00003 lr=6.375e-05 steps=2 wall=17.9s
+[epoch 67] len=60.0s loss=0.02026 P=0.61621 V=0.01789 H=0.00003 lr=5.450e-05 steps=2 wall=18.4s
+[epoch 68] len=60.0s loss=0.01997 P=0.60496 V=0.01768 H=0.00002 lr=4.593e-05 steps=2 wall=17.7s
+[epoch 69] len=60.0s loss=0.02277 P=0.66476 V=0.02093 H=0.00003 lr=3.806e-05 steps=2 wall=17.9s
+[val] epoch 69: validation_total_unweighted_loss=0.854819
+[epoch 70] len=60.0s loss=0.01959 P=0.59247 V=0.01738 H=0.00003 lr=3.090e-05 steps=2 wall=17.6s
+[epoch 71] len=60.0s loss=0.01933 P=0.59213 V=0.01692 H=0.00003 lr=2.447e-05 steps=2 wall=17.4s
+[epoch 72] len=60.0s loss=0.02086 P=0.63672 V=0.01831 H=0.00003 lr=1.877e-05 steps=2 wall=18.9s
+[epoch 73] len=60.0s loss=0.01983 P=0.62438 V=0.01683 H=0.00003 lr=1.382e-05 steps=2 wall=19.4s
+[epoch 74] len=60.0s loss=0.01783 P=0.56026 V=0.01513 H=0.00003 lr=9.607e-06 steps=2 wall=18.4s
+[val] epoch 74: validation_total_unweighted_loss=0.847973
+[epoch 75] len=60.0s loss=0.02171 P=0.67015 V=0.01876 H=0.00003 lr=6.156e-06 steps=2 wall=18.1s
+[epoch 76] len=60.0s loss=0.02135 P=0.63970 V=0.01902 H=0.00003 lr=3.466e-06 steps=2 wall=17.4s
+[epoch 77] len=60.0s loss=0.02209 P=0.65528 V=0.01988 H=0.00002 lr=1.541e-06 steps=2 wall=17.2s
+[epoch 78] len=60.0s loss=0.02130 P=0.64188 V=0.01887 H=0.00003 lr=3.855e-07 steps=2 wall=17.2s
+[epoch 79] len=60.0s loss=0.02068 P=0.63896 V=0.01784 H=0.00002 lr=0.000e+00 steps=2 wall=17.7s
+[val] epoch 79: NEW BEST validation_total_unweighted_loss=0.828322
+[done] status=complete epochs=80/80 steps=160 best_epoch=79 best_metric=0.8283217631476677
+[done] best=/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/pilot_31d/best.pt last=/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/pilot_31d/last.pt logs=/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/ai/pilot_31d
+{
+  "batch_size": 50,
+  "best_epoch": 79,
+  "best_metric": 0.8283217631476677,
+  "best_validation": {
+    "active_updates": 546,
+    "epoch": 79,
+    "event": "validation",
+    "loss_components": {
+      "attitude": 4.4427431365698254e-05,
+      "position": 0.7915496593900532,
+      "total_unweighted": 0.8283217631476677,
+      "velocity": 0.03672767632624881
+    },
+    "metric_name": "validation_total_unweighted_loss",
+    "metric_value": 0.8283217631476677,
+    "metrics": {
+      "aided": {
+        "att_geodesic_rms_rad": 0.009536984711450461,
+        "pos2d_final_m": 0.6381050846092967,
+        "pos2d_rms_m": 0.6730094655904417,
+        "pos3d_rms_m": 0.8085723706564267,
+        "vel3d_rms_m_s": 0.09851594931932307
+      },
+      "all": {
+        "att_geodesic_rms_rad": 0.009426285733596055,
+        "pos2d_final_m": 0.6381050846092967,
+        "pos2d_rms_m": 4.593554007704961,
+        "pos3d_rms_m": 4.814269793831803,
+        "vel3d_rms_m_s": 0.49069739201180984
+      },
+      "outage": {
+        "att_geodesic_rms_rad": 0.009086023293489278,
+        "pos2d_final_m": 21.189890385270466,
+        "pos2d_rms_m": 9.113610352778613,
+        "pos3d_rms_m": 9.526931424039494,
+        "vel3d_rms_m_s": 0.9665265633477143
+      }
+    },
+    "num_samples": 6,
+    "outage_intervals_s": [
+      [
+        60.0,
+        90.0
+      ]
+    ],
+    "policy_call_count": 91,
+    "stride_s": 1.0,
+    "validation_geometry_seeds": [
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606
+    ],
+    "validation_trial_seeds": [
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706
+    ]
+  },
+  "checkpoint_best": "artifacts/checkpoints/ai/pilot_31d/best.pt",
+  "checkpoint_last": "artifacts/checkpoints/ai/pilot_31d/last.pt",
+  "config_hash": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+  "data_generation_seconds": 2.8953070640563965,
+  "dataset_simulated_hours": 1.6666666666666667,
+  "dataset_trajectories": 100,
+  "device": "cpu",
+  "dtype": "float64",
+  "environment": {
+    "ai_code_files": [
+      "src/dlkf/nn/__init__.py",
+      "src/dlkf/nn/checkpoints.py",
+      "src/dlkf/nn/config.py",
+      "src/dlkf/nn/data.py",
+      "src/dlkf/nn/evaluate.py",
+      "src/dlkf/nn/losses.py",
+      "src/dlkf/nn/model.py",
+      "src/dlkf/nn/train.py"
+    ],
+    "ai_code_sha256": "b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46",
+    "argv": [
+      "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/src/dlkf/nn/train.py",
+      "--config",
+      "configs/ai_pilot_31d.yaml",
+      "--run-id",
+      "pilot_31d",
+      "--overwrite"
+    ],
+    "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+    "device_requested": "cpu",
+    "dtype_requested": "float64",
+    "git_commit": "f5acd39b4b1b19b2789eef4a28a0a35e74b5439c",
+    "git_dirty": true,
+    "machine": "arm64",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "torch_num_threads": 4
+  },
+  "epochs_completed": 80,
+  "finalized": true,
+  "global_steps": 160,
+  "last_val_epoch": 79,
+  "log_dir": "artifacts/logs/ai/pilot_31d",
+  "normalization_pass_seconds": 4.969831943511963,
+  "notes": [
+    "Reduced pilot/main runs are not the paper-scale result unless paper_scale is true.",
+    "Training used CPU float64; float32/MPS were checked and diverge from the float64 navigation reference.",
+    "Reference PVA appears only in the loss/validation metrics; policy inputs are raw nav windows/features.",
+    "Validation seeds 9000-9999 only; verification seeds 10000-10004/20000-20049 never used."
+  ],
+  "paper_reference_scale": "8 h simulated training data, 500 epochs, batch 50, RTX 2080 Ti (~2.5 h)",
+  "paper_scale": false,
+  "planned_epochs": 80,
+  "run_id": "pilot_31d",
+  "samples_seen_approx": 8000,
+  "scheduler_epochs": 80,
+  "selection_metric": "validation_total_unweighted_loss",
+  "status": "complete",
+  "torch_num_threads": 4,
+  "trajectory_length_s": 60.0,
+  "wall_seconds_total": 1171.4381427764893
+}
