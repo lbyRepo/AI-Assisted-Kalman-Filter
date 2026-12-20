@@ -328,6 +328,36 @@ def prepare_sequence(
     # analysis window intersection with truth coverage
     scoring_start = max(t_window_start + burnin_s, float(truth_t[0]))
     scoring_end = min(t_window_end, float(truth_t[-1]))
+    # exact usable-window counts (after moving-start/GNSS/truth overlap)
+    in_pilot = (gs["t_gnss"] >= t_window_start) & (gs["t_gnss"] < t_window_end)
+    in_score_gnss = (gs["t_gnss"] >= scoring_start) & (gs["t_gnss"] < scoring_end)
+    in_score_imu = (t_imu >= scoring_start) & (t_imu < scoring_end)
+    in_score_truth = (truth_t >= scoring_start) & (truth_t < scoring_end)
+    counts = {
+        "pilot_start_abs_sow_s": float(anchor) + float(t_window_start),
+        "pilot_end_abs_sow_s": float(anchor) + float(t_window_end),
+        "pilot_window_duration_s": float(t_window_end - t_window_start),
+        "n_gnss_in_pilot_window": int(in_pilot.sum()),
+        "n_gnss_used_in_pilot_window": int((in_pilot & gs["gnss_valid"]).sum()),
+        "n_truth_in_pilot_window": int(((truth_t >= t_window_start) & (truth_t < t_window_end)).sum()),
+        "scoring_window_duration_s": float(scoring_end - scoring_start),
+        "n_imu_50hz_scored": int(in_score_imu.sum()),
+        "n_gnss_scored": int((in_score_gnss & gs["gnss_valid"]).sum()),
+        "n_truth_200hz_scored": int(in_score_truth.sum()),
+        "truth_covers_scored_window": bool(
+            truth_t[0] <= scoring_start + 1e-9 and truth_t[-1] >= scoring_end - 1e-9
+        ),
+        "n_gnss_total": int(len(gs["t_gnss"])),
+        "n_truth_total": int(len(truth_t)),
+        "n_imu50_total": int(len(t_imu)),
+        "full_common_overlap_s": float(
+            max(
+                0.0,
+                min(float(truth_t[-1]), float(gs["t_gnss"][-1]), float(t_imu[-1]))
+                - max(float(truth_t[0]), float(gs["t_gnss"][0]), float(t_imu[0])),
+            )
+        ),
+    }
     return {
         "seq": seq,
         "truth_type": TRUTH_TYPE[seq],
@@ -351,6 +381,7 @@ def prepare_sequence(
         "pilot_window_rel": (t_window_start, t_window_end),
         "scoring_window_rel": (scoring_start, scoring_end),
         "pilot_burnin_s": float(burnin_s),
+        "window_counts": counts,
         "R_metadata": Rinfo,
         "R_metadata_diagonal": Rinfo_diag,
         "lever_arm_body": LEVER_ARM_BODY.tolist(),
@@ -392,6 +423,7 @@ def save_pilot_metadata(seqs=SEQUENCES, out_path: Optional[pathlib.Path] = None)
             "pilot_start_rule": "first causal GNSS epoch with horizontal speed > 1.0 m/s (data-only alignment yaw threshold)",
             "pilot_window_rel_s": list(p["pilot_window_rel"]),
             "scoring_window_rel_s": list(p["scoring_window_rel"]),
+            "window_counts": p["window_counts"],
             "frame_alignment": {
                 "gnss_index": int(p["frame_alignment"]["gnss_index"]),
                 "gnss_time_sow": float(p["frame_alignment"]["gnss_time_sow"]),

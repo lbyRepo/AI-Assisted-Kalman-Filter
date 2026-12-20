@@ -1,0 +1,100 @@
+{
+  "artifact": "D032 conventional-baseline freeze record under the D029 distribution",
+  "decision": "D032",
+  "status": "FROZEN",
+  "frozen_utc": "2026-12-20T15:36:14Z",
+  "frozen_local": "2026-12-20T23:36:14+08:00",
+  "git_head_at_freeze": "281705de2b4ec97152b8aac42a4990673e43be1f",
+  "pre_registration": {
+    "path": "artifacts/logs/nav_baseline_regrid_prereg.json",
+    "created_utc": "2026-12-20T15:26:38Z",
+    "sha256": "21ff8a6962c4434a2089a271f5497e019fd1065ad52c473769d0ccd866ffc854",
+    "sha256_sidecar": "artifacts/logs/nav_baseline_regrid_prereg.sha256",
+    "candidate_grid_sha256": "2e72f9338e6a44351a31688dca3f501bb302ca2bc93424a1fdc2cf7daad20b29"
+  },
+  "evidence": {
+    "tuning": {
+      "path": "artifacts/logs/nav_baseline_regrid_tuning.json",
+      "sha256": "8b5b6e3dd5347b21ee56b5670196df35edb4d3ecdf38a2a94a2ca52e94e89365",
+      "created_utc": "2026-12-20T15:32:30Z"
+    },
+    "validation": {
+      "path": "artifacts/logs/nav_baseline_regrid_validation.json",
+      "sha256": "8b09e2d9a31a476ab19d82b974cd582051bc2e8e10ffd3a60b35359c0f0733cf",
+      "created_utc": "2026-12-20T15:35:22Z"
+    }
+  },
+  "final_selected_candidate": "q_incumbent_a1e4_g30",
+  "decision_summary": "Pre-registered tuning selected p0_x4 as the only eligible candidate beating the incumbent by >2% (mean outage 2D 11.882 m vs 14.693 m); it failed validation confirmation (validation mean outage 2D 24.544 m vs 23.525 m; lower on only 2/5 seeds; mean outage 3D 24.925 m vs 23.905 m), so the pre-registered rule retains the incumbent. All R alternatives were NIS-ineligible; Q alternatives were within 2% / worse; the frozen baseline is confirmed.",
+  "final_config": {
+    "path": "configs/nav_conventional.yaml",
+    "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "unchanged_since_prereg": true,
+    "parameter_values": {
+      "name": "conventional_15_tuned",
+      "q_accel": 5.087e-08,
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro": 1.9038e-09,
+      "q_gyro_bias": 5.641063329e-11,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "R": null,
+      "gate_enabled": false,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ]
+    },
+    "config_update_required": false
+  },
+  "seeds": {
+    "tuning": [
+      [
+        9001,
+        9301
+      ],
+      [
+        9002,
+        9302
+      ]
+    ],
+    "validation": [
+      [
+        9004,
+        9304
+      ],
+      [
+        9005,
+        9305
+      ],
+      [
+        9006,
+        9306
+      ],
+      [
+        9007,
+        9307
+      ],
+      [
+        9008,
+        9308
+      ]
+    ],
+    "verification_seeds_used": false,
+    "fifty_run_outage_results_used": false
+  },
+  "post_freeze_optional_sensitivity": "0.5x/2x step-bias amplitude sensitivity not run (not a Gate A blocker)."
+}

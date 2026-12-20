@@ -4,8 +4,9 @@ Owner: nav-engineer.  Scope: navigation core, simulator, features, and the
 conventional baseline.  This file records what the paper leaves under-specified,
 what was chosen, how the baseline was tuned (only on seeds < 10 000), what was
 tested, and what was **not** verified at Gate N.  The D029 addendum (per-seed
-constant turn-on bias for the ADIS primary profile) is recorded in Sections 2
-and 5; it required no change to the frozen navigation config/filter.
+constant turn-on bias for the ADIS primary profile) and the D032 pre-registered
+baseline-fairness regrid are recorded in Sections 2 and 5; neither required a
+change to the frozen navigation config/filter.
 
 ## 1. Paper under-specification and chosen conventions
 
@@ -83,13 +84,15 @@ propagation and H function.
 < 10 000).  **Disjoint validation seeds**: geometries 9004–9008 with trial seeds 9304–9308.
 No seed in 10 000–10 004 or 20 000–20 049 was used for Q/R/P0 tuning, model
 selection, or normalization.  The frozen primary config is
-`configs/nav_conventional.yaml`; the verification engineer runs it unchanged.
+`configs/nav_conventional.yaml` (SHA-256
+`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`, unchanged
+through D032); the verification engineer runs it unchanged.
 
 **Setup**: 300 s mixed ADIS16465-class simulation, outage [120,180) s, data-only
 alignment, gate disabled (same for both filters), R = simulated GNSS noise
 (0.5 m position, 0.05 m/s velocity per axis), white-noise PSDs fixed to the
-ADIS-derived values, P0 from config unchanged (not tuned; no evidence it changes
-outage behaviour after the 120 s convergence period).  GM driving-noise bias PSDs
+ADIS-derived values, P0 from config (D032 tested P0 alternatives; none confirmed
+under validation on the disjoint seeds).  GM driving-noise bias PSDs
 are `q_ba=2.492736359e-11 m²/s⁵` and `q_bg=1.880354443e-12 rad²/s³`.
 
 **Grid and selection (initial pre-D029 tuning).**  We scanned bias-PSD multipliers
@@ -166,7 +169,9 @@ alternative 1e4×/100× candidate was not re-run in the D029 validation (it was
 statistically equivalent pre-D029; the frozen config is unchanged).  Tuning-seed
 outage spread is large (two seeds, sd 15 m) and outage performance is dominated by
 random on/off step realizations; consistency and aided metrics are the stable
-criteria.
+criteria.  These D029 re-validation numbers were the pre-D032 incumbent evidence;
+the D032 pre-registered fairness regrid below is the final selection/freeze
+evidence under the same distribution.
 
 Fully-aided consistency evidence for the frozen config under the final D029
 distribution (120 s, no outage, data-only init, gate disabled, seed
@@ -203,11 +208,105 @@ gyro-bias error < 5e-5 rad/s after 120 s (the test uses tighter observed bounds)
   filters consuming the same realization (the existing identical-init/mechanisation
   test now runs under D029).  Verification seeds were not used.
 
-**Not tuned**: R (matches the simulated GNSS noise), P0 (data-only alignment
-uncertainty, identical for both filters), gate (disabled in primary), update stride
-of the conventional filter (every valid GNSS epoch).  The learned filter's
-PVA-only Q is diagnostic; the AI engineer may propose a different Q for training,
-but it must not be tuned on verification seeds.
+### D032 pre-registered baseline-fairness regrid (final freeze)
+
+**Pre-registration (written before any D032 grid run).**  File
+`artifacts/logs/nav_baseline_regrid_prereg.json`, created 2026-12-20T15:26:38Z,
+SHA-256 `21ff8a6962c4434a2089a271f5497e019fd1065ad52c473769d0ccd866ffc854`
+(sidecar `artifacts/logs/nav_baseline_regrid_prereg.sha256`; candidate-grid
+SHA-256 `2e72f9338e6a44351a31688dca3f501bb302ca2bc93424a1fdc2cf7daad20b29`;
+the file was made read-only after registration).  The runner
+`scripts/nav_baseline_regrid_d029.py` verifies the pre-registration hash and the
+frozen base-config/profile/sim hashes before running.  The grid and rules were
+created after the D029 certification and before any D032 tuning/validation run.
+
+**Pre-registered candidate grid and rules.**  Eleven candidates, all gate-off and
+otherwise identical, on the same D029 simulator and 300 s/60 s-outage protocol
+with data-only alignment.  `q_a`/`q_g` are multipliers of the incumbent bias
+random-walk PSDs (`q_accel_bias`/`q_gyro_bias`); `R×s` scales the GNSS covariance
+by s; `P0×s` scales all 15 P0 variances by s.  Grid: (1) incumbent
+`q_incumbent_a1e4_g30`; Q variants `q_a3e3_g30`, `q_a3e4_g30`, `q_a1e4_g10`,
+`q_a1e4_g100`, `q_a3e3_g100`, `q_a3e4_g100`; R variants `r_cov2`, `r_cov0p5`
+(incumbent Q/P0); P0 variants `p0_x4`, `p0_x0p25` (incumbent Q/R).  These are the
+incumbent plus enough nearby Q/R/P0 alternatives to test fairness.  Tuning seeds
+are (geometry, trial) (9001,9301), (9002,9302); validation seeds are (9004,9304)
+through (9008,9308); no verification seed or 50-run outage result is used.
+
+The primary selection metric is the mean 2D N/E outage RMS over the two tuning
+seeds.  Eligibility is mean NIS over used updates across the two tuning seeds in
+[5.0,7.0] (expected 6; an approximate-consistency guard, not the objective).
+Ranking is by ascending mean outage; an incumbent-protection/tie margin of 2%
+keeps the incumbent if its mean is within 2% of the best eligible mean.  The
+pre-registered validation set is the incumbent plus the highest-ranked eligible
+non-incumbent challenger.  Validation can confirm or veto the tuning finalist but
+cannot promote a non-finalist.  A challenger replaces the incumbent only if its
+validation mean 2D outage is lower, it is lower on at least 4 of 5 validation
+seeds, its validation mean NIS is in [5.0,7.0], and its mean 3D outage is lower.
+The full rules are in the pre-registration file.
+
+**Tuning results** (per-seed outage and aggregates; command
+`PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 scripts/nav_baseline_regrid_d029.py --phase tuning --workers 2`;
+evidence `artifacts/logs/nav_baseline_regrid_tuning.json`, created 2026-12-20T15:32:30Z):
+
+| candidate | modification | seed 9001 out2d [m] | seed 9002 out2d [m] | mean out2d [m] | mean out3d [m] | mean NIS | eligible |
+|---|---|---:|---:|---:|---:|---:|---|
+| q_incumbent_a1e4_g30 | incumbent | 3.980 | 25.406 | 14.693 | 18.399 | 6.169 | yes |
+| q_a3e3_g30 | q_a×0.3 | 3.327 | 25.642 | 14.484 | 18.630 | 6.419 | yes |
+| q_a3e4_g30 | q_a×3 | 6.160 | 25.452 | 15.806 | 18.571 | 6.000 | yes |
+| q_a1e4_g10 | q_g×0.333333 | 11.855 | 25.234 | 18.544 | 20.557 | 6.315 | yes |
+| q_a1e4_g100 | q_g×3.33333 | 4.173 | 27.244 | 15.709 | 19.403 | 6.050 | yes |
+| q_a3e3_g100 | q_a×0.3, q_g×3.33333 | 5.175 | 27.622 | 16.399 | 19.913 | 6.275 | yes |
+| q_a3e4_g100 | q_a×3, q_g×3.33333 | 3.142 | 27.582 | 15.362 | 19.110 | 5.908 | yes |
+| r_cov2 | R×2 | 8.966 | 26.553 | 17.759 | 20.348 | 3.206 | no |
+| r_cov0p5 | R×0.5 | 1.925 | 24.485 | 13.205 | 17.548 | 12.077 | no |
+| p0_x4 | P0×4 | 0.741 | 23.023 | 11.882 | 16.983 | 6.418 | yes |
+| p0_x0p25 | P0×0.25 | 4.936 | 27.150 | 16.043 | 19.438 | 6.149 | yes |
+
+R candidates were NIS-ineligible (mean NIS 3.206 for R×2 and 12.077 for R×0.5).
+Among eligible candidates, **p0_x4** had the lowest mean tuning outage (11.882 m,
+before protection) vs the incumbent's 14.693 m, so the 2% incumbent protection did
+not apply and p0_x4 was the tuning finalist and best non-incumbent challenger.
+The nearest Q alternative (`q_a3e3_g30`) was 1.4% better than the incumbent
+(14.484 m) and therefore within the pre-registered protection margin; all other Q
+alternatives were worse.  P0×0.25 was eligible but worse (16.043 m).  All 11
+candidates had per-seed fields in the tuning artifact; no NIS/NEES-only argument
+was used for the choice.
+
+**Validation confirmation** (command
+`PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 scripts/nav_baseline_regrid_d029.py --phase validation --workers 2`;
+evidence `artifacts/logs/nav_baseline_regrid_validation.json`, created 2026-12-20T15:35:22Z):
+
+| seed (geo,trial) | incumbent out2d [m] | p0_x4 out2d [m] | incumbent NIS | p0_x4 NIS |
+|---|---:|---:|---:|---:|
+| (9004,9304) | 28.285 | 28.652 | 7.160 | 7.371 |
+| (9005,9305) | 17.506 | 16.855 | 6.552 | 6.655 |
+| (9006,9306) | 19.635 | 20.358 | 6.479 | 6.579 |
+| (9007,9307) | 38.081 | 37.754 | 5.969 | 5.965 |
+| (9008,9308) | 14.117 | 19.103 | 7.010 | 7.186 |
+
+Means: incumbent outage 2D 23.525 m, outage 3D 23.905 m, NIS 6.634; p0_x4 outage 2D 24.544 m, outage 3D 24.925 m, NIS 6.751.  p0_x4 was lower on only 2 of 5 validation seeds and failed the pre-registered mean-2D, 4/5-seed, and mean-3D confirmation checks (NIS passed).  The pre-registered rule therefore **retains the incumbent**; no baseline parameter changed.
+This is a direct example of why tuning-seed outage alone was not trusted and why
+the validation confirmation/incumbent protection was pre-registered.
+
+**Final freeze.**  Final selected candidate: `q_incumbent_a1e4_g30`.
+`configs/nav_conventional.yaml` is unchanged and byte-identical to the
+pre-registered base; SHA-256
+`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`.  Final parameters: q_accel_bias
+2.492736359e-7 m²/s⁵, q_gyro_bias 5.641063329e-11 rad²/s³, q_accel 5.087e-8,
+q_gyro 1.9038e-9, R/GNSS 0.5 m / 0.05 m/s, P0 unchanged as in Section 1, gate
+disabled.  The freeze record is
+`artifacts/logs/nav_baseline_regrid_frozen.json` (frozen 2026-12-20T15:36:14Z,
+SHA-256 `358ed1f979605bbe5c9c1e2895058a729931c427aad3f54dca4029d8480e758d`).  No
+verification seed, no 50-run outage result and no DNN result influenced the grid
+or choice.  The optional 0.5×/2× step-bias amplitude sensitivity was not run; it
+is not a Gate A blocker (recorded in the freeze record).
+
+**Not tuned / D032 final status**: the frozen Q/R/P0 above, gate (disabled) and
+update stride (every valid GNSS epoch) are unchanged.  R×2 and R×0.5 were tested
+and NIS-ineligible; P0×4 was tuning-best but failed validation; P0×0.25 was worse;
+all nearby Q alternatives are either within the 2% incumbent-protection margin or
+worse.  The learned filter's PVA-only Q is diagnostic; the AI engineer may propose
+a different Q for training, but it must not be tuned on verification seeds.
 
 **Gating sensitivity**: both primary configs have `gate_enabled: false`; the
 `FilterConfig` default is false.  If a gate-enabled sensitivity is run, the same
@@ -252,11 +351,20 @@ identical rejection.
   (pre-D029 initial tuning grid), `artifacts/logs/nav_baseline_validation.json`
   (D029 re-validation on tuning + validation seeds), and
   `artifacts/logs/nav_nees_nis_evidence.json` (D029).
+* D032 fairness regrid: pre-registration
+  `artifacts/logs/nav_baseline_regrid_prereg.json` (+ `.sha256`), runner
+  `scripts/nav_baseline_regrid_d029.py`, per-seed tuning
+  `artifacts/logs/nav_baseline_regrid_tuning.json`, validation
+  `artifacts/logs/nav_baseline_regrid_validation.json`, final freeze
+  `artifacts/logs/nav_baseline_regrid_frozen.json` (config SHA-256
+  `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`).
 * Exact test run at Gate N / D029 addendum: `MPLCONFIGDIR=.cache/mpl python3 -m pytest
   tests -q` from the repository root → **71 passed** (53.37 s on 2026-12-20;
   `tests/conftest.py` puts `src` on the path, so `PYTHONPATH=src` is optional).
   `scripts/nav_smoke.py` and `scripts/nav_allan.py` were also re-run under D029
-  and their artifacts are in `artifacts/verification/`.
+  and their artifacts are in `artifacts/verification/`.  D032 added the runner
+  script and artifacts but changed no navigation code or YAML parameters; the
+  certified nav suite and frozen-config hash are unchanged.
 
 ## 4. Known limitations, assumptions and what was NOT verified
 
@@ -278,7 +386,13 @@ Not verified at Gate N / D029 addendum (by design/scope):
 * No claim that the tuned baseline is globally optimal.  Tuning used two seeds per
   grid point; outage error is seed-sensitive because on/off step biases and the
   D029 constant draws are random.  Validation uses five disjoint seeds and reports
-  the aggregate; the D029 re-validation required no baseline change.
+  the aggregate; the D029 re-validation required no baseline change.  D032
+  pre-registered the grid, protected the incumbent within a 2% margin, and
+  validated the pre-registered best challenger (P0×4): it looked 19% better on the
+  two tuning seeds but failed validation (higher mean 2D/3D outage; lower on only
+  2/5 seeds), so the frozen baseline was retained.  Tuning-seed noise is therefore
+  material, and the validation confirmation was necessary.  The optional
+  0.5×/2× step-bias amplitude sensitivity was not run (not a Gate A blocker).
 * The 300 s mixed template is fixed (speed/heading/turn/sign jitter by geometry
   seed); windows can start at 0–300 s but `start_time_s + duration_s` must be
   ≤ 300 s.  Longer training sets should use more geometry seeds and/or slicing.
@@ -330,6 +444,15 @@ Not verified at Gate N / D029 addendum (by design/scope):
   distribution, seed determinism, geometry independence, component sums and shared
   filter realization are tested (including `test_d029_constant_turn_on_realization_is_shared_by_both_filters`).
   BNO055 secondary behavior is unchanged.
+* D032: pre-registered baseline-fairness regrid under D029 (sweep of Q bias PSDs,
+  R covariance, and P0 alternatives; tuning seeds 9001/9002, validation
+  9004–9008; pre-registration created 2026-12-20T15:26:38Z, SHA-256
+  `21ff8a6962c4434a2089a271f5497e019fd1065ad52c473769d0ccd866ffc854`).  The best
+  eligible tuning challenger (P0×4) failed pre-registered validation; the frozen
+  config is unchanged.  Final config SHA-256
+  `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`.  Evidence:
+  `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json` and
+  `scripts/nav_baseline_regrid_d029.py`.
 * The early `np.einsum` matrix-matrix call in F was corrected to true `skew(v) @ J`
   multiplication; F finite-difference tests pass after the fix.  (The affected terms
   are small relative to gravity/Coriolis at terrestrial speeds; the FD test tolerance

@@ -1,0 +1,506 @@
+{
+  "artifact": "D032 conventional-baseline fairness regrid under D029: PRE-REGISTRATION",
+  "decision": "D032",
+  "owner": "nav-engineer",
+  "status": "PRE-REGISTERED; written before any D032 grid run on tuning or validation seeds; immutable once created",
+  "created_utc": "2026-12-20T15:26:38Z",
+  "created_local": "2026-12-20T23:26:38+08:00",
+  "lead_instruction": "Lead-approved D032 option (b): pre-register candidate grid, selection metric, tie-break and seeds before running; select on tuning seeds; confirm on disjoint validation seeds; freeze config/hash before Gate C; only development seeds <10,000; no verification seeds or 50-run outage results may influence the choice.",
+  "scope": "Conventional 15-state loose GNSS/INS baseline under the final D029 ADIS16465-class distribution. Learned filter, DNN training, verification data and 50-run outage results are not involved.",
+  "prior_evidence_note": "The incumbent's prior D029 re-validation metrics in artifacts/logs/nav_baseline_validation.json were generated before this pre-registration. They are not used to choose the candidate grid or rules. No D032 grid candidate (including R/P0 variants) has been evaluated on tuning or validation seeds before this file was written.",
+  "frozen_base_config": {
+    "path": "configs/nav_conventional.yaml",
+    "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "q_accel": 5.087e-08,
+    "q_accel_bias": 2.492736359e-07,
+    "q_gyro": 1.9038e-09,
+    "q_gyro_bias": 5.641063329e-11,
+    "gnss_pos_std_m": 0.5,
+    "gnss_vel_std_m_s": 0.05,
+    "gate_enabled": false,
+    "p0_diag": [
+      9.0,
+      9.0,
+      9.0,
+      0.25,
+      0.25,
+      0.25,
+      0.001218,
+      0.001218,
+      0.12187,
+      0.0025,
+      0.0025,
+      0.0025,
+      2.5e-05,
+      2.5e-05,
+      2.5e-05
+    ]
+  },
+  "simulation_distribution": {
+    "sim_config": "configs/sim_mixed.yaml",
+    "sim_config_sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+    "imu_profile": "configs/nav_imu_adis16465.yaml",
+    "imu_profile_sha256": "4a596785f09805623babce79ef0a0fd337bfd4aa3b361a6649605db16d0333a1",
+    "d029": "ADIS primary includes fixed turn-on 0 + per-seed uniform constant turn-on draw (+/-0.02 m/s^2 accel, +/-0.0002 rad/s gyro per axis), stationary GM, on/off step and white noise",
+    "protocol": "300 s mixed trajectory, GNSS 1 Hz, IMU 50 Hz, outage [120,180) s, data-only align_gnss_aided, gate disabled for all candidates, same sim data per seed shared by every candidate",
+    "d029_amplitudes": "fixed at the certified D029 values; not varied in this grid"
+  },
+  "seeds": {
+    "tuning": [
+      [
+        9001,
+        9301
+      ],
+      [
+        9002,
+        9302
+      ]
+    ],
+    "validation": [
+      [
+        9004,
+        9304
+      ],
+      [
+        9005,
+        9305
+      ],
+      [
+        9006,
+        9306
+      ],
+      [
+        9007,
+        9307
+      ],
+      [
+        9008,
+        9308
+      ]
+    ],
+    "seed_format": "[geometry_seed, trial_seed]",
+    "forbidden": "No seed >=10,000; verification seeds 10,000-10,004 and 20,000-20,049; no 50-run verification outage results."
+  },
+  "gm_driving_psd": {
+    "accel": 2.4927363590471992e-11,
+    "gyro": 1.8803544431278306e-12,
+    "formula": "2*sigma_BI^2/tau_c"
+  },
+  "candidates": [
+    {
+      "label": "q_incumbent_a1e4_g30",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 1 of incumbent (approx 10000 x GM), q_gyro_bias x 1 of incumbent (approx 30 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "q_a3e3_g30",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 0.3 of incumbent (approx 3000 x GM), q_gyro_bias x 1 of incumbent (approx 30 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 7.478209077e-08,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 3000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 0.3,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "q_a3e4_g30",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 3 of incumbent (approx 30000 x GM), q_gyro_bias x 1 of incumbent (approx 30 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 7.478209077e-07,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 30000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 3.0,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "q_a1e4_g10",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 1 of incumbent (approx 10000 x GM), q_gyro_bias x 0.333333 of incumbent (approx 10 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 1.880354443e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 10.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 0.3333333333333333,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "q_a1e4_g100",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 1 of incumbent (approx 10000 x GM), q_gyro_bias x 3.33333 of incumbent (approx 100 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 1.8803544430000001e-10,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 100.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 3.3333333333333335,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "q_a3e3_g100",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 0.3 of incumbent (approx 3000 x GM), q_gyro_bias x 3.33333 of incumbent (approx 100 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 7.478209077e-08,
+      "q_gyro_bias": 1.8803544430000001e-10,
+      "q_accel_bias_multiplier_x_gm_approx": 3000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 100.0,
+      "q_accel_bias_scale_vs_incumbent": 0.3,
+      "q_gyro_bias_scale_vs_incumbent": 3.3333333333333335,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "q_a3e4_g100",
+      "description": "bias random-walk Q scaled around the incumbent: q_accel_bias x 3 of incumbent (approx 30000 x GM), q_gyro_bias x 3.33333 of incumbent (approx 100 x GM); R/P0/gate unchanged",
+      "q_accel_bias": 7.478209077e-07,
+      "q_gyro_bias": 1.8803544430000001e-10,
+      "q_accel_bias_multiplier_x_gm_approx": 30000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 100.0,
+      "q_accel_bias_scale_vs_incumbent": 3.0,
+      "q_gyro_bias_scale_vs_incumbent": 3.3333333333333335,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "r_cov2",
+      "description": "GNSS measurement R covariance x 2 (both position and velocity stds x sqrt(2)); incumbent Q/P0/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.7071067811865476,
+      "gnss_vel_std_m_s": 0.07071067811865477,
+      "r_covariance_scale": 2.0,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "r_cov0p5",
+      "description": "GNSS measurement R covariance x 0.5 (both position and velocity stds x sqrt(0.5)); incumbent Q/P0/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.3535533905932738,
+      "gnss_vel_std_m_s": 0.03535533905932738,
+      "r_covariance_scale": 0.5,
+      "p0_scale": 1.0,
+      "p0_diag": [
+        9.0,
+        9.0,
+        9.0,
+        0.25,
+        0.25,
+        0.25,
+        0.001218,
+        0.001218,
+        0.12187,
+        0.0025,
+        0.0025,
+        0.0025,
+        2.5e-05,
+        2.5e-05,
+        2.5e-05
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "p0_x4",
+      "description": "all 15 P0 covariance diagonal entries x 4 (one-sigma x sqrt(4)); incumbent Q/R/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 4.0,
+      "p0_diag": [
+        36.0,
+        36.0,
+        36.0,
+        1.0,
+        1.0,
+        1.0,
+        0.004872,
+        0.004872,
+        0.48748,
+        0.01,
+        0.01,
+        0.01,
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      "gate_enabled": false
+    },
+    {
+      "label": "p0_x0p25",
+      "description": "all 15 P0 covariance diagonal entries x 0.25 (one-sigma x sqrt(0.25)); incumbent Q/R/gate unchanged",
+      "q_accel_bias": 2.492736359e-07,
+      "q_gyro_bias": 5.641063329e-11,
+      "q_accel_bias_multiplier_x_gm_approx": 10000.0,
+      "q_gyro_bias_multiplier_x_gm_approx": 30.0,
+      "q_accel_bias_scale_vs_incumbent": 1.0,
+      "q_gyro_bias_scale_vs_incumbent": 1.0,
+      "gnss_pos_std_m": 0.5,
+      "gnss_vel_std_m_s": 0.05,
+      "r_covariance_scale": 1.0,
+      "p0_scale": 0.25,
+      "p0_diag": [
+        2.25,
+        2.25,
+        2.25,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0003045,
+        0.0003045,
+        0.0304675,
+        0.000625,
+        0.000625,
+        0.000625,
+        6.25e-06,
+        6.25e-06,
+        6.25e-06
+      ],
+      "gate_enabled": false
+    }
+  ],
+  "candidate_grid_sha256": "2e72f9338e6a44351a31688dca3f501bb302ca2bc93424a1fdc2cf7daad20b29",
+  "metrics": {
+    "primary": "mean outage_2d_rms_m over the two tuning seeds (for selection); outage_2d_rms_m is the 2D N/E position RMS over IMU epochs 120 <= t < 180 s and is reported per seed for every candidate.",
+    "secondary": "per-seed outage_2d_rms_m and outage_3d_rms_m; mean outage_3d_rms_m; aided_pre_3d_rms_m (30<=t<120 s); post_2d_rms_m (180<=t<240 s); outage_end_2d_error_m; NIS mean over all used updates and gated counts; used update counts. NIS/NEES alone are not evidence of outage fairness."
+  },
+  "eligibility": "Tuning mean NIS over all used updates across the two tuning seeds must be in [5.0, 7.0] (expected 6 for 6 dof; pre-registered approximate-consistency guard with a +/-1.0 band to accommodate finite/correlated samples; it is not the selection objective). The incumbent is also evaluated as a candidate. Candidates outside the band are ineligible; if no non-incumbent is eligible, the incumbent remains frozen.",
+  "selection_on_tuning": {
+    "ranking": "Among eligible candidates, rank ascending by mean outage_2d_rms_m over the two tuning seeds. Let m* be the lowest eligible mean.",
+    "incumbent_protection": "If the incumbent is eligible and its mean outage_2d_rms_m <= 1.02 * m*, the tuning finalist is the incumbent. Otherwise the tuning finalist is an eligible candidate attaining m*.",
+    "tie_break": "Among eligible candidates within 2% relative of m* (and when choosing the finalist if not covered by incumbent protection), prefer lower |tuning mean NIS - 6|; then lower mean outage_3d_rms_m; then lower q_gyro_bias scale vs incumbent; then lower q_accel_bias scale vs incumbent; then lexicographically smaller candidate label.",
+    "best_challenger_for_validation": "The highest-ranked eligible non-incumbent candidate under the same ranking/tie-break, regardless of whether the incumbent is the tuning finalist. If none exists, validation covers only the incumbent.",
+    "rationale": "Primary endpoint follows the verification endpoint (2D N/E position RMS over the 60 s outage) and uses both tuning seeds equally; the 2% incumbent-protection/tie margin avoids replacing the frozen baseline for seed-noise-level differences with only two tuning seeds. The validation set is disjoint and pre-registered; validation can veto the tuning finalist but cannot promote a non-finalist."
+  },
+  "validation_confirmation": {
+    "seed_pairs": [
+      [
+        9004,
+        9304
+      ],
+      [
+        9005,
+        9305
+      ],
+      [
+        9006,
+        9306
+      ],
+      [
+        9007,
+        9307
+      ],
+      [
+        9008,
+        9308
+      ]
+    ],
+    "runs": "Run the incumbent and the best eligible non-incumbent challenger (if any) on all five validation seeds, paired by seed and identical data/init/outage. Report per-seed and mean metrics.",
+    "final_rule_if_tuning_finalist_is_incumbent": "Freeze the incumbent. Validation of the challenger is pre-registered confirmatory/diagnostic evidence and cannot replace the incumbent, because selection was pre-registered on tuning seeds.",
+    "final_rule_if_tuning_finalist_is_challenger": "Freeze the challenger only if (a) its mean validation outage_2d_rms_m is lower than the incumbent's, (b) its per-seed outage_2d_rms_m is lower than the incumbent's on at least 4 of the 5 validation seeds, (c) its validation mean NIS over used updates is in [5.0, 7.0], and (d) its mean validation outage_3d_rms_m is lower than the incumbent's. Otherwise the incumbent remains frozen.",
+    "no_selection_on_validation": "Validation cannot promote a candidate that was not the tuning finalist; it can only confirm or veto the tuning finalist."
+  },
+  "freeze": {
+    "path": "configs/nav_conventional.yaml",
+    "if_incumbent": "Do not modify the config file; final SHA-256 equals frozen_base_config.sha256.",
+    "if_challenger": "Write the challenger's q/r/p0 parameters into configs/nav_conventional.yaml (all other fields unchanged), record the new SHA-256 and parameter diff, then freeze before Gate C.",
+    "record": "Record final config path, SHA-256, selected candidate, decision reason and all per-seed metrics in artifacts/logs and docs/nav_assumptions.md."
+  },
+  "procedural_rules": [
+    "Pre-registration is written before any D032 tuning or validation simulation/filter run.",
+    "No post-hoc changes to candidates, eligibility band, metrics, seeds, ranking, tie-break, validation rule or freeze rule after seeing results.",
+    "No verification seeds 10,000-10,004 or 20,000-20,049, and no 50-run verification outage results or DNN results, may be used.",
+    "All candidate runs use the same D029 simulator/profile and the same data-only alignment; only the specified filter Q/R/P0 parameters change.",
+    "Per-seed outage metrics for every candidate on the tuning seeds must be reported in artifacts/logs; validation metrics are reported for the pre-registered validation set."
+  ],
+  "script_contract": {
+    "path": "scripts/nav_baseline_regrid_d029.py",
+    "will_read_candidates_from": "this pre-registration file",
+    "will_verify_base_config_sha256": true,
+    "tuning_output": "artifacts/logs/nav_baseline_regrid_tuning.json",
+    "validation_output": "artifacts/logs/nav_baseline_regrid_validation.json",
+    "will_record": "preregistration file SHA-256, candidate grid hash, exact commands, per-seed and aggregate metrics, selection and validation decisions"
+  },
+  "preregistration_file_sha256_sidecar": "artifacts/logs/nav_baseline_regrid_prereg.sha256"
+}

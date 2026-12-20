@@ -6,17 +6,18 @@ Update this file at each gate and before handovers; do not remove history — ap
 
 ## Current phase
 
-**Phase 3 — Gate N core and D029 addendum certified; AI Gate A tests + pilot training in progress;
-verification data-only work continues; baseline fairness regrid (D032) in progress.** The lead created `ai-engineer` and `verification-engineer` after the
+**Phase 3 — Gate N core and D029 addendum certified; AI Gate A tests green + pilot training in
+progress; verification data gate accepted (protocol v0.4); D032 baseline fairness regrid frozen.**
+The lead created `ai-engineer` and `verification-engineer` after the
 orchestrator certified Gate N. `critic` is not yet created. Gate A production work is under way;
 AI main training is unblocked after the orchestrator certified the Gate N addendum (D029), but
 the lead compute decision (D034) is: proceed with Gate A tests + the reduced pilot checkpoint,
 do NOT start the 8 h × 500-epoch run; run the 50-pair verification with the pilot checkpoint and
 label it pilot-scale. Verification is restricted to data-only work until Gate C (critic acceptance); final DNN outage
 claims wait for critic acceptance. Gate A remains the next production gate; Gates C, V, M follow.
-nav-engineer is running the D032 conventional-baseline fairness regrid under D029 on development
-seeds <10,000 (pre-registered grid/metric, select on tuning, confirm on disjoint validation,
-freeze before Gate C). Gate A certifies mechanics, reproducibility, causality/leakage, and
+nav-engineer has completed the D032 conventional-baseline fairness regrid under D029 on
+development seeds <10,000 (pre-registered grid/metric, select on tuning, confirm on disjoint
+validation, incumbent retained and frozen; see the D032 freeze section). Gate A certifies mechanics, reproducibility, causality/leakage, and
 integration; it is not a paper-scale training result (D034). After Gate A I must send the lead
 pilot learning diagnostics and, only if needed, a bounded extension proposal (wall-clock cap +
 expected value); no automatic multi-hour extension.
@@ -65,7 +66,8 @@ output (D026).
 - D032: conventional-baseline fairness under D029 — lead-approved option (b): pre-registered
   candidate grid/metric, tuning seeds 9001/9002/9301/9302, disjoint validation 9004–9008/9304–9308,
   final config/hash frozen before Gate C, no verification seeds or 50-run outcomes; critic
-  explicit audit. In progress.
+  explicit audit. **Frozen**: incumbent retained; config SHA-256 `62ef439f...ddee2bb`; evidence
+  in artifacts/logs and docs/nav_assumptions.md; see D032 baseline freeze section.
 - D033: float32 training is not equivalent to the float64 reference (zero-policy 20 s: ~2 m vs
   ~30 m final position error; loss ~1.3 vs ~51.6). CPU float64 only for training/validation and
   verification; document for critic; no precision-optimization detour.
@@ -96,7 +98,7 @@ Lead decisions received 2026-12-20 (recorded in D005/D006/D007/D024 and contract
 | Role | Agent name | Status | Current assignment |
 |---|---|---|---|
 | Orchestrator | orchestrator | running | contracts, decisions, state, gate reviews, final synthesis |
-| Navigation | nav-engineer | running | D032 baseline fairness regrid/revalidation under D029; docs/evidence |
+| Navigation | nav-engineer | idle at D032 freeze | available for Gate M mechanism analysis; D032 evidence frozen |
 | AI | ai-engineer | running | Gate A tests + 80-epoch pilot on final D029 distribution; 8 h/500 run not started (D034) |
 | Critic | critic | not created | Gate C after Gate A (lead creates) |
 | Verification | verification-engineer | running | data-only pre-work; Gate V after Gate C |
@@ -113,7 +115,7 @@ Sibling-to-sibling messaging works (orchestrator ↔ nav-engineer verified).
 | Gate A | DNN + training + integration | in progress: tests + pilot (80 epochs); 8 h/500 run not started | — |
 | Data gate (data-only pre-work) | i2Nav mirror subset, audit/manifest/checksums/license, causal GNSS stream + full 6x6 R, calibration/lever arm, protocol v0.3, 18 verification tests | **accepted** 2026-12-20 | verification/reports/data_preparation_status.md; data/manifests/i2nav_robot_manifest.json; protocol v0.4; 18 passed (orchestrator re-run); v0.4 clarifications complete (SHA-256 ca084b6d...fba72a) |
 | Gate C | independent audit, no critical findings; includes D032 baseline fairness audit | not started (critic not yet created) | — |
-| Gate V | open data, fully-aided, 50-trial 60 s outage, real pilot | data-only work in progress; final after Gate C | — |
+| Gate V | open data, fully-aided, 50-trial 60 s outage, real pilot | data gate accepted; D032 baseline frozen; waits for Gate C + AI checkpoint | — |
 | Gate M | mechanism/explanation, data sufficiency, final report | not started | — |
 
 ## Repository scaffold (created 2026-12-20)
@@ -170,9 +172,8 @@ artifacts/verification/    verification predictions/metrics/figures
 
 ## Open coordination items
 
-1. nav-engineer: D032 baseline-fairness regrid under D029 on development seeds <10,000,
-   pre-registered grid/metric, select on tuning, confirm on disjoint validation, freeze config
-  /hash before Gate C; evidence in artifacts/logs and docs/nav_assumptions.md.
+1. nav-engineer: D032 done and frozen (config/hash in state and decisions); remain available for
+   Gate M mechanism analysis and any nav-owned fixes requested by critic/verification.
 2. ai-engineer: Gate A model/training; main training unblocked on the certified D029
    distribution. Deliver a verification-usable checkpoint; document loss weighting, CNN
    kernel/pooling, dropout placement, gain-head init/clipping, normalization buffers, achieved
@@ -182,7 +183,9 @@ artifacts/verification/    verification predictions/metrics/figures
    cross-covariance, protocol draft). Do not run final DNN outage comparisons before Gate C.
    Record final generator distribution (D029) and grey/red/blue plot contract in protocol.
 4. critic (not yet created by lead): after Gate A, audit D005/D006/D007/D024/D026/D027/D029/D032
-   and the AI/verification evidence; critical findings block Gate V.
+   and the AI/verification evidence; critical findings block Gate V. D032 baseline is frozen:
+   config SHA-256 62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb,
+   incumbent retained after pre-registered tuning/validation; evidence in artifacts/logs.
 5. AGENTS.md is the durable role map; role/ownership changes require lead approval, a decision
    entry, and updates to AGENTS.md/state. Orchestrator corrects metadata only.
 
@@ -241,3 +244,15 @@ building00 descriptive stress sequence not gated; full 6x6 R + sensitivities; ex
 counts: 1,800 s pilot / 1,440 s scored, qualified five 1,500 s / 1,200 s, stress building00 300 s /
 240 s; no extrapolation to 2 h/9 h; Gate V preconditions). Protocol SHA-256
 `ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a`. Accepted; route to critic.
+
+
+## D032 baseline freeze (2026-12-20T15:36:14Z)
+
+D032 is complete and the conventional baseline is frozen: the pre-registered 11-candidate grid
+on dev seeds selected P0×4 as tuning finalist, which failed the pre-registered validation
+confirmation; the incumbent `q_incumbent_a1e4_g30` is retained. `configs/nav_conventional.yaml`
+SHA-256 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` (unchanged from
+the pre-registered base). R×2/R×0.5 were NIS-ineligible; all Q alternatives were within the 2%
+protection margin or worse. Evidence: `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json`
+and docs/nav_assumptions.md. No verification seed, 50-run outage result or DNN result was used.
+The 0.5×/2× step-bias sensitivity was not run. The critic must audit D032 explicitly.

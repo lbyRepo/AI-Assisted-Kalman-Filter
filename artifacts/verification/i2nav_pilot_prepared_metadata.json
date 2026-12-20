@@ -33,6 +33,23 @@
         88.76083300000028,
         328.7608330000003
       ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 9065.0,
+        "pilot_end_abs_sow_s": 9365.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 61001,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12003,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48801,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1244,
+        "n_truth_total": 244171,
+        "n_imu50_total": 62232,
+        "full_common_overlap_s": 1200.9806000000008
+      },
       "frame_alignment": {
         "gnss_index": 27,
         "gnss_time_sow": 9064.0,
@@ -214,6 +231,23 @@
         128.288321,
         368.288321
       ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 181364.0,
+        "pilot_end_abs_sow_s": 181664.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60000,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12003,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48000,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1872,
+        "n_truth_total": 422001,
+        "n_imu50_total": 93603,
+        "full_common_overlap_s": 1871.0
+      },
       "frame_alignment": {
         "gnss_index": 0,
         "gnss_time_sow": 181296.0,
@@ -395,6 +429,23 @@
         89.85489300001063,
         329.85489300001063
       ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 198899.0,
+        "pilot_end_abs_sow_s": 199199.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60000,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12000,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48000,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1326,
+        "n_truth_total": 357201,
+        "n_imu50_total": 66333,
+        "full_common_overlap_s": 1325.0
+      },
       "frame_alignment": {
         "gnss_index": 0,
         "gnss_time_sow": 198870.0,
@@ -576,6 +627,23 @@
         92.31910599999537,
         332.3191059999954
       ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 96825.0,
+        "pilot_end_abs_sow_s": 97125.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60267,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12002,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48227,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1401,
+        "n_truth_total": 277082,
+        "n_imu50_total": 70074,
+        "full_common_overlap_s": 1372.991399999999
+      },
       "frame_alignment": {
         "gnss_index": 27,
         "gnss_time_sow": 96820.0,
@@ -757,6 +825,23 @@
         87.7695789999998,
         327.7695789999998
       ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 109747.0,
+        "pilot_end_abs_sow_s": 110047.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60000,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12003,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48000,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1248,
+        "n_truth_total": 304001,
+        "n_imu50_total": 62431,
+        "full_common_overlap_s": 1247.0
+      },
       "frame_alignment": {
         "gnss_index": 0,
         "gnss_time_sow": 109720.0,
@@ -938,6 +1023,23 @@
         99.5256570000056,
         339.5256570000056
       ],
+      "window_counts": {
+        "pilot_start_abs_sow_s": 111914.0,
+        "pilot_end_abs_sow_s": 112214.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60238,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12002,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48194,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1487,
+        "n_truth_total": 277102,
+        "n_imu50_total": 74391,
+        "full_common_overlap_s": 1379.9806000000099
+      },
       "frame_alignment": {
         "gnss_index": 15,
         "gnss_time_sow": 111890.0,

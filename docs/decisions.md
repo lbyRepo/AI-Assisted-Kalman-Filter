@@ -409,3 +409,20 @@ learned-gain claim tested." No automatic multi-hour extension: after Gate A the 
 must send the lead the pilot learning diagnostics and, if warranted, a bounded proposal with a
 wall-clock cap and expected value; the lead decides. The D032 baseline regrid continues on
 development seeds only and must be frozen before Gate C.
+
+**D032 completion/freeze (2026-12-20T15:36:14Z).** The pre-registered regrid was run on dev
+seeds only (pre-reg SHA-256 21ff8a6962c4434a2089a271f5497e019fd1065ad52c473769d0ccd866ffc854;
+grid SHA-256 2e72f9338e6a44351a31688dca3f501bb302ca2bc93424a1fdc2cf7daad20b29). Eleven
+candidates were tested; R×2 and R×0.5 were NIS-ineligible; no Q alternative beat the incumbent
+beyond the 2% protection margin; P0×4 was tuning-best (mean outage 2D 11.882 m vs incumbent
+14.693 m) but failed the pre-registered confirmation on validation (mean 24.544 m vs 23.525 m;
+lower on only 2/5 seeds; mean 3D 24.925 m vs 23.905 m; NIS passed). The incumbent was therefore
+retained and `configs/nav_conventional.yaml` remains byte-identical to the pre-registered base,
+SHA-256 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`. Evidence: tuning
+`artifacts/logs/nav_baseline_regrid_tuning.json` (SHA 8b5b6e3d...), validation
+`nav_baseline_regrid_validation.json` (SHA 8b09e2d9...), freeze record
+`nav_baseline_regrid_frozen.json` (SHA 358ed1f9...), documented in docs/nav_assumptions.md. No
+verification seed, no 50-run outage result and no DNN result influenced the grid/choice. The
+optional 0.5×/2× step-bias amplitude sensitivity was not run (not a Gate A blocker). The critic
+must audit the order, seeds, pre-registration, selection, validation and frozen hash as an
+explicit D032 audit item.
