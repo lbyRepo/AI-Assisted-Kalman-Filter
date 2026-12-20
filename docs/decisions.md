@@ -713,3 +713,13 @@ deadline before Gate V. No Major may be carried without explicit lead approval. 
 v0.6 target (1c4f8064…) remains unchanged unless the critic finds actual text errors; S1/S2 are
 already required by §6/D031. No final 50-pair or real-pilot outage runs until Gate C acceptance
 and M-3 code/sensitivities are approved. D038 closed; D032 final; D040 primary; D039 inactive.
+
+## D044 — S3 quality-screened GNSS sensitivity omitted (lead-approved)
+2026-12-21. Status: Accepted.
+The D031/protocol §6 real-pilot sensitivity list is S1 (diagonal R, no within-epoch p–v cross
+term) and S2 (conventional-only position-only/velocity-inflated; learned 9×6 interface unchanged),
+both of which are implemented/scheduled for Gate V. S3 (raw vs quality-screened real GNSS) is
+optional and is omitted: raw GNSS remains the primary stream, and quality screening would
+introduce a new causal, reference-free screening rule and extra scope not required by D031. This
+omission is explicit (not silently dropped), to be recorded in non-frozen final-run/approval
+documentation and the Gate V report; the frozen v0.6 target (1c4f8064…) is unchanged.

@@ -135,7 +135,9 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
   (D037-B) path requires Gate C/critic approval and a frozen protocol. building00 is a
   descriptive independent-truth/degraded-GNSS stress sequence; five other sequences share the
   OEM7 receiver with their GNSS/INS truth. The primary independent fully-aided evidence is the
-  simulation.
+  simulation. D031 sensitivities: S1 diagonal-R and S2 conventional-only position-only/
+  velocity-inflated are scheduled; S3 quality-screened GNSS is omitted with lead-approved
+  rationale (D044; raw GNSS primary; new causal screening rule out of scope).
 - **Protocols:** live v0.5 (`verification/protocol.md`, SHA-256 `66a56262...`); v0.6 diagnostic-gate
   fallback and D037/D039 proposals await critic/lead acceptance; the v0.6 target is frozen at
   SHA-256 1c4f8064… (D041). D039 (no-drift equivalence test) is inactive.

@@ -597,3 +597,13 @@ summaries regenerated in frozen convention (30-D N +8.717e-5/E −3.9658e-4; 31-
 −3.9585e-4); float32 signed vectors flipped; originals archived in
 artifacts/logs/ai/errata_M1_estimate_minus_truth/originals; docs/hashes/errata finishing. m-7
 closed. Critic full report/re-audits pending. D043 bar: zero unresolved Critical+Major.
+
+
+## S3 omission approved (lead, 2026-12-21; D044)
+
+S3 quality-screened real GNSS sensitivity omitted with lead-approved rationale: D031 requires
+S1 diagonal-R and S2 conventional-only position-only/velocity-inflated; S3 optional and would add
+a new causal quality-screening rule/scope. Raw GNSS remains primary. Verification to record the
+omission explicitly in non-frozen final_run_plan/working/approval docs and Gate V report; frozen
+v0.6 target unchanged; critic to confirm explicit. S1/S2 implementation/tests still required
+before Gate C acceptance; no final runs.
