@@ -695,3 +695,21 @@ estimate−truth; AI-engineer is correcting/relabelling them, preserving origina
 hashes/docs (MSE/float32 conclusions unchanged). Internal `src/dlkf/nn/losses.py` uses
 estimate−truth for sign-invariant smooth-L1/squared losses; it produces no signed slope/error
 claim and is not changed.
+
+## D043 — Gate C acceptance bar and batch-2 findings disposition (lead)
+2026-12-21. Status: Accepted.
+(1) M-2 (`--mode both` guard bypass) must be fixed and critic-re-audited before Gate C acceptance;
+a final-like `--mode both` path bypassing the fully-aided gate is not acceptable in the
+deliverable runner. (2) M-3: D031/protocol §6 real-pilot sensitivities S1 (diagonal R) and S2
+(conventional-only position-only/velocity-inflated; learned 9×6 interface unchanged) must be
+implemented with tests and scheduled before Gate V, and the critic must verify the
+implementation/tests before Gate C acceptance; S3 is optional if feasible, otherwise record a
+lead-approved omission rationale. Actual sensitivity results belong to Gate V; the code and
+frozen protocol must exist at Gate C. (3) Gate C acceptance bar: zero unresolved Critical **and**
+zero unresolved Major; M-1 (sign fix/errata, including AI signed-error artifacts), M-2 and M-3
+must be closed and re-audited; minors affecting interpretation, reproducibility or report
+accuracy must be closed; purely cosmetic minors may be carried only with a named owner and
+deadline before Gate V. No Major may be carried without explicit lead approval. (4) The frozen
+v0.6 target (1c4f8064…) remains unchanged unless the critic finds actual text errors; S1/S2 are
+already required by §6/D031. No final 50-pair or real-pilot outage runs until Gate C acceptance
+and M-3 code/sensitivities are approved. D038 closed; D032 final; D040 primary; D039 inactive.

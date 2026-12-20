@@ -42,9 +42,10 @@ Bosch BNO055 (datasheet, checked 2026-12-20):
   ADIS = 23 µg/√Hz.
 * `bias_instability_ug`: σ [m/s²] = value · 10⁻⁶ g₀; ADIS = 3.6 µg.
 * `bias_instability_deg_per_hr`: σ [rad/s] = value · π/180 / 3600; ADIS = 2 °/hr.
-* VRW [m/s/√hr] is N_a · 60; the ADIS noise density corresponds to
-  ≈0.0138 m/s/√hr.  The contract's earlier "0.012 m/s/√hr" is consistent with the
-  ~20 µg/√Hz class value; the vendor noise-density figure is used.
+* VRW [m/s/√hr] is N_a · 60; the ADIS 23 µg/√Hz noise density corresponds to
+  23e-6 · 9.80665 · 60 ≈ 0.01353 m/s/√hr.  The contract's earlier
+  "0.012 m/s/√hr" corresponds to the ~20 µg/√Hz class value; the vendor
+  23 µg/√Hz figure is used.
 * White noise per sample at dt: σ_sample = noise_density/√dt.  This gives
   `sigma_A(τ)=N/√τ` in Allan analysis.
 

@@ -566,3 +566,18 @@ M-1 scope expanded: `float32_vs_float64_check.py` signed error vectors also esti
 correct/relabel, preserve originals, update hashes/docs. Internal `losses.py` estimate−truth is
 sign-invariant squared/SmoothL1 loss only; no production/training change.
 
+
+
+## D043 lead decisions on Gate C findings (2026-12-21)
+
+Gate C acceptance bar: zero unresolved Critical **and** zero unresolved Major. M-1, M-2, M-3 must
+be closed and critic-re-audited before Gate C acceptance. Minors affecting interpretation,
+reproducibility or report accuracy must be closed; cosmetic minors may be carried only with named
+owner + deadline before Gate V. M-2: fix `--mode both` guard bypass before Gate C. M-3: implement
+S1 diagonal-R and S2 conventional position-only/velocity-inflated (learned 9×6 unchanged) with
+tests/schedule before Gate C; S3 optional or lead-approved omission; results at Gate V. Frozen
+v0.6 target 1c4f8064… unchanged. No final runs until Gate C acceptance and M-3 approved.
+Status: m-7 nav doc arithmetic fixed (nav-engineer; committed); m-2 brief/final-report m-3 fixed
+(orchestrator); M-1 fix/errata (AI, incl. float32 signed vectors and full AI error audit),
+M-2/M-3/m-1/m-5/m-6 (verification), m-2 config comments/m-8 (AI) in progress. Critic full report
+and re-audits pending.
