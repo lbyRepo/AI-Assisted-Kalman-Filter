@@ -1,4 +1,4 @@
-# Verification protocol (Gate V) — v0.3 (pre-registration draft)
+# Verification protocol (Gate V) — v0.4 (pre-registration draft)
 
 **Status:** DRAFT for orchestrator/critic review, 2026-12-20 (Asia/Singapore).
 **Owner:** verification-engineer. **Pre-registration rule:** thresholds, endpoints, seeds and
@@ -41,6 +41,13 @@ generalization or outage-performance conclusion? The critic must audit whether t
 training scale is sufficient for any performance conclusion. Any multi-hour training extension
 requires a lead-approved bounded proposal and is not launched by verification. No paper-scale
 training, paper-scale reproduction or real-world headline claim is made.
+
+**Primary independent evidence (lead clarification, 2026-12-20).** The primary independent
+fully-aided / no-divergence / no-drift evidence is the **simulation** with independent simulated
+truth (§4.6). The five qualified real sequences (Section 5.1) use the same OEM7 receiver for the
+test GNSS and the reference truth; their fully-aided results are an **integration/pilot check with
+an explicit correlated-reference caveat**, not independent fully-aided confidence. `building00`
+has independent MM/INS truth but degraded GNSS and is a descriptive stress sequence only.
 
 The paper's proprietary 42 h real data, 8 h simulation set and code are unavailable. The paper's
 real-data sensor is a BNO055; the present simulation primary is ADIS16465-class industrial and the
@@ -405,6 +412,41 @@ reported vertical std ≤ **0.25 m**. From the audit: `building02`, `playground0
 reported separately as an **independent-truth / degraded-GNSS stress pilot** and is not part of
 the pass/fail fully-aided gate. This rule uses only GNSS quality metadata, not truth.
 
+**Primary independence caveat (lead clarification, 2026-12-20).** The five qualified sequences
+have GNSS/INS reference truth generated from the **same OEM7 receiver** as the test GNSS `.pos`
+stream. They are therefore an **integration/pilot check with a correlated-reference caveat**, not
+independent fully-aided/no-drift evidence. The primary independent fully-aided/no-drift evidence
+remains the simulation (§4.6).
+
+**building00 stress sequence (descriptive only; not gated).** `building00` has independent
+MM/INS (LiDAR map-matching) truth, but its GNSS is degraded: the OEM7 stream covers 1,243 s at
+1 Hz (1,244 epochs, no gaps in span), but 34.9 % of epochs are outside 5 robust σ of the
+reference and there are several long degradation intervals (e.g., ~9456–9548, 9582–9670,
+10136–10169 s); its first-300 s window has p95 horizontal std norm 0.407 m and vertical 0.732 m
+and still contains isolated gross outliers. What this allows: a **descriptive** comparison of both
+filters against independent truth under documented degraded-GNSS conditions, including outlier
+episodes, and a data-sufficiency/stress discussion. What it does not allow: a clean fully-aided
+error-floor/tracking pass/fail result, a GNSS-quality-consistent independent confidence check, or
+a clean 60 s outage analysis. It is reported descriptively only and is **not** used for the
+pass/fail fully-aided gate.
+
+**Exact usable window counts (after moving-start/GNSS/truth overlap).**
+
+| Sequence | Truth | Set | Pilot start SOW [s] | Pilot window [s] | GNSS epochs pilot (used/total) | Scored window [s] | Scored GNSS | Scored 50 Hz IMU | Truth covers scored | Full common overlap [s] |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|---:|
+| building00 | MM/INS | stress (not gated) | 9065.0 | 300 | 300/300 | 240 | 240 | 12003 | yes | 1201.0 |
+| building02 | GNSS/INS | qualified | 181364.0 | 300 | 300/300 | 240 | 240 | 12003 | yes | 1871.0 |
+| playground00 | GNSS/INS | qualified | 198899.0 | 300 | 300/300 | 240 | 240 | 12000 | yes | 1325.0 |
+| street00 | GNSS/INS | qualified | 96825.0 | 300 | 300/300 | 240 | 240 | 12002 | yes | 1373.0 |
+| street01 | GNSS/INS | qualified | 109747.0 | 300 | 300/300 | 240 | 240 | 12003 | yes | 1247.0 |
+| street02 | GNSS/INS | qualified | 111914.0 | 300 | 300/300 | 240 | 240 | 12002 | yes | 1380.0 |
+
+Total pilot: 6 × 300 s = **1,800 s (30 min)**, of which 1,440 s is scored after the 60 s burn-in;
+qualified subset: 5 × 300 s = **1,500 s (25 min)**, 1,200 s scored; stress `building00`: 300 s,
+240 s scored. Full common IMU∩GNSS∩truth overlap is 8,397 s (2.33 h); the pilot therefore uses a
+limited 1,800 s (30 min) and is **not** extrapolated to the paper's 2 h/9 h real experiments. A
+longer full-overlap run may be descriptive only and is not part of the gate.
+
 ### 5.2 Filters and stream
 
 - Primary comparison: 6-D PV stream (Section 3.3) for both filters; R from Section 3.3; frozen
@@ -460,8 +502,14 @@ feasible or if the fully-aided gate fails, record that and stop.
   gating in the primary (gate disabled for both filters).
 - Sensor/sample-rate mismatch: paper real sensor BNO055; public pilot ADIS16465 (200→50 Hz).
   Zero-shot OOD performance is expected to differ from simulation.
-- 300 s per sequence × 6 = 30 min primary pilot vs 2.6 h available; no paper-scale real
-  training; UrbanNav not processed (no RTKLIB-equivalent PV).
+- **Limited 300 s windows with 60 s burn-in.** Six pilots × 300 s = 1,800 s (30 min); scored
+  after burn-in = 1,440 s; qualified five = 1,500 s (scored 1,200 s); stress `building00` = 300 s.
+  This is a limited pilot and must not be extrapolated to the paper's 2 h / 9 h real claims.
+  Full common overlap is 8,397 s (2.33 h) of the 9,377 s (2.6 h) truth acquisition.
+- **Correlated reference caveat:** the five qualified sequences use the same OEM7 receiver for
+  test GNSS and GNSS/INS reference truth; they are an integration/pilot check and not independent
+  fully-aided/no-drift evidence. The simulation is the primary independent evidence.
+- No paper-scale real training; UrbanNav not processed (no RTKLIB-equivalent PV).
 - The paper's 42 h / 8 h / 9 h datasets and code are unavailable; simulation remains primary.
 
 ## 6. Sensitivities (pre-registered, secondary)
@@ -530,6 +578,13 @@ claimed σ, NIS/NEES, plots), `artifacts/verification/real_pilot/` (per-sequence
 
 ## 9. Order of execution and gates
 
+**Gate V waits for:** (i) Gate C critic acceptance with no unresolved critical findings,
+(ii) the AI **pilot-scale** checkpoint and documented AI API, and (iii) the frozen **D032**
+conventional baseline config (retuned only on dev seeds <10 000). No final DNN comparison or
+Gate V claim is made before these. Pilot-window selection (first moving GNSS epoch, 300 s window,
+60 s burn-in) and all pre-registered thresholds in Section 10 are frozen before results; any
+change after results requires a dated change-log entry and orchestrator approval.
+
 1. Data-only pre-work (this phase): downloads, manifest/checksums, audit, causal streaming,
    prep scripts/tests, protocol draft. No final DNN outage comparisons.
 2. Gate C: critic acceptance of the implementation; no unresolved critical findings.
@@ -585,7 +640,11 @@ fully-aided gate is tracking/no-divergence/no-drift only.
 - [ ] Decide whether the real pilot's optional outage/held-out analysis is run after the
       fully-aided gates.
 - [ ] Confirm with orchestrator/critic the qualification rule and the interpretation of the
-      real-pilot NIS/NEES limitation.
+      real-pilot NIS/NEES limitation, including the correlated-reference caveat and building00
+      descriptive-only status.
+- [ ] Exact usable window counts are recorded in
+      `artifacts/verification/i2nav_pilot_prepared_metadata.json`; freeze them with the final
+      run artifacts.
 
 ## 12. Change log
 
@@ -594,6 +653,7 @@ fully-aided gate is tracking/no-divergence/no-drift only.
 | 2026-12-20 | v0.1 | Initial data-only draft; D029 section marked pending | Gate N addendum in progress |
 | 2026-12-20 | v0.2 | D029 certified: final generator distribution and seed streams recorded; D030 six-sequence mirror subset and D031 R (full within-epoch p–v cross-covariance) recorded; moved to first moving-GNSS pilot start; added qualification thresholds, real-pilot thresholds, plotting contract and NIS/NEES criteria | Orchestrator/lead confirmations (D029/D030/D031); critic review pending |
 | 2026-12-20 | v0.3 | Lead decisions: use AI **pilot-scale** checkpoint and separate "implementation verified" from "paper's learned-gain claim tested" (critic audits training sufficiency); official calibration obtained (missing-calibration caveat resolved); D032 baseline regrid in progress, dev seeds only, freeze before Gate C | Orchestrator relay of lead decisions |
+| 2026-12-20 | v0.4 | Orchestrator data-gate acceptance; explicit primary-independence statement (simulation is the independent fully-aided/no-drift evidence; five qualified real sequences have a correlated-reference caveat); building00 stress sequence descriptive only (not gated); exact usable window counts table (1,800 s pilot / 1,440 s scored / qualified 1,500 s / stress 300 s; no extrapolation to 2 h/9 h); D031 R and sensitivities retained; Gate V preconditions (Gate C, AI pilot-scale checkpoint/API, frozen D032) and frozen-window/threshold rule | Orchestrator/lead clarifications (2026-12-20) |
 
 ---
 

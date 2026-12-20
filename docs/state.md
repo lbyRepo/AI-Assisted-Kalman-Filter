@@ -111,7 +111,7 @@ Sibling-to-sibling messaging works (orchestrator ↔ nav-engineer verified).
 | Gate N | nav core + simulator + tests + API | **certified**; addendum (D029) certified | 67 tests passed; orchestrator review 2026-12-20 |
 | Gate N addendum | per-seed constant bias distribution/tests/baseline revalidation | **certified** 2026-12-20 | 71 tests passed; constant-bias dataset/tests/validation evidence; AI main training unblocked |
 | Gate A | DNN + training + integration | in progress: tests + pilot (80 epochs); 8 h/500 run not started | — |
-| Data gate (data-only pre-work) | i2Nav mirror subset, audit/manifest/checksums/license, causal GNSS stream + full 6x6 R, calibration/lever arm, protocol v0.3, 18 verification tests | **accepted** 2026-12-20 | verification/reports/data_preparation_status.md; data/manifests/i2nav_robot_manifest.json; protocol.md; 18 passed (orchestrator re-run); proof conditions for v0.4 clarifications outstanding |
+| Data gate (data-only pre-work) | i2Nav mirror subset, audit/manifest/checksums/license, causal GNSS stream + full 6x6 R, calibration/lever arm, protocol v0.3, 18 verification tests | **accepted** 2026-12-20 | verification/reports/data_preparation_status.md; data/manifests/i2nav_robot_manifest.json; protocol v0.4; 18 passed (orchestrator re-run); v0.4 clarifications complete (SHA-256 ca084b6d...fba72a) |
 | Gate C | independent audit, no critical findings; includes D032 baseline fairness audit | not started (critic not yet created) | — |
 | Gate V | open data, fully-aided, 50-trial 60 s outage, real pilot | data-only work in progress; final after Gate C | — |
 | Gate M | mechanism/explanation, data sufficiency, final report | not started | — |
@@ -234,3 +234,10 @@ protocol/report v0.4):
   post-result changes to window selection or thresholds.
 Raw data remain under gitignored data/raw and are not redistributed; only derived
 results/checksums/manifests are committed.
+
+Protocol v0.4 update (2026-12-20): the verification-engineer added the required clarifications
+(simulation primary independent evidence; correlated-reference caveat for five real sequences;
+building00 descriptive stress sequence not gated; full 6x6 R + sensitivities; exact usable window
+counts: 1,800 s pilot / 1,440 s scored, qualified five 1,500 s / 1,200 s, stress building00 300 s /
+240 s; no extrapolation to 2 h/9 h; Gate V preconditions). Protocol SHA-256
+`ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a`. Accepted; route to critic.

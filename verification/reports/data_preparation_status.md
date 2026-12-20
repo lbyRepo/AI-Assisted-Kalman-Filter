@@ -19,7 +19,7 @@ contain final learned-filter results.
 | `verification/scripts/mc_metrics.py` | Error/metric definitions, reacquisition, NIS/NEES, paired/cluster bootstrap, fully-aided gate. |
 | `verification/scripts/run_sim_verification.py` | Simulation runner for the 50-trial fully-aided and outage experiments (prepared; final runs pending Gate C and frozen checkpoint/config). |
 | `verification/tests/test_i2nav_prep.py`, `test_protocol.py` | Causal-velocity, R, decimation, frame-alignment, seed-mapping and protocol-contract tests. |
-| `verification/protocol.md` (v0.3) | Draft Gate V pre-registration, including D029 distribution, plotting contract, claim separation and thresholds. |
+| `verification/protocol.md` (v0.4) | Gate V pre-registration: D029 distribution, plotting contract, no-covariance DLKF label, claim separation, primary-independence/building00/window-count clarifications and thresholds. |
 | `artifacts/verification/smoke_sim/` | Labelled pipeline smoke test only (dev seeds 9001/9301, **zero dummy policy**, not a learned result, not verification seeds). |
 
 ## 2. Acquisition status (D030)
@@ -93,12 +93,35 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
   `building00` (0.407 m / 0.732 m p95) is a separate independent-truth/degraded-GNSS stress
   pilot, not part of the pass/fail gate.
 - Pilot window: 300 s from the moving start; score after 60 s burn-in; 6-D PV stream primary.
+- **Primary independent evidence:** the simulation (independent simulated truth), not the real
+  sequences. The five qualified real sequences use the same OEM7 receiver for test GNSS and
+  GNSS/INS reference truth; treat them as an **integration/pilot check with a correlated-reference
+  caveat**, not independent fully-aided confidence.
+- **building00 stress sequence (descriptive only):** independent MM/INS truth but degraded GNSS
+  (1,244 GNSS epochs / 1,243 s reachable at 1 Hz with no gaps, but 34.9 % of epochs outside
+  5 robust σ of truth and long degradation intervals; first-300 s p95 horizontal std norm
+  0.407 m, vertical 0.732 m). It permits a descriptive filter comparison against independent
+  truth under documented degraded-GNSS conditions, including outliers; it does not permit a clean
+  fully-aided error-floor/tracking pass/fail result or clean outage analysis, and is **not** used
+  for the pass/fail gate.
+- **Exact usable windows:** all six pilots have 300 s windows with 300/300 GNSS epochs used and
+  full truth coverage of the 240 s scored window. Scored 50 Hz IMU epochs: building00 12,003;
+  building02 12,003; playground00 12,000; street00 12,002; street01 12,003; street02 12,002.
+  Totals: pilot 1,800 s (30 min), scored 1,440 s; qualified five 1,500 s / scored 1,200 s; stress
+  building00 300 s / scored 240 s. Full common IMU∩GNSS∩truth overlap is 8,397 s. This is a
+  limited pilot and must not be extrapolated to the paper's 2 h/9 h real claims.
+- **Frozen treatment:** constant full 6×6 R with within-epoch p–v covariance, residual cross-time
+  and velocity timing correlations documented, diagonal-R and position-only sensitivities
+  retained. Gate V waits for Gate C, the AI pilot-scale checkpoint/API, and the frozen D032
+  baseline; pilot-window selection and thresholds are frozen before results (changes logged and
+  orchestrator-approved).
 - Planned checks/sensitivities and thresholds are in `verification/protocol.md` §4–6.
 - Real-pilot runner pending the AI API/checkpoint; the prep module and tests are ready.
 
-## 6. Protocol and claim separation (lead decisions)
+## 6. Protocol and claim separation (lead decisions; orchestrator data gate accepted 2026-12-20)
 
-- `verification/protocol.md` v0.3 records the D029 certified distribution and seed streams,
+- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests 18 passed).
+- `verification/protocol.md` v0.4 records the D029 certified distribution and seed streams,
   D030 subset, D031 R construction, the grey/red/blue Monte Carlo plot contract
   (SensorFusionDemo Lesson 4, MIT; see `docs/references.md`), the **no-covariance learned-filter
   label**, D017 reacquisition definition, NIS/NEES criteria for the conventional MBKF only, and
@@ -109,6 +132,9 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
   extension is launched.
 - D032 baseline regrid is in progress on dev seeds <10 000 and must be frozen before Gate C;
   final Q/R/P0 values and SHA-256 are not hard-coded in the protocol.
+- v0.4 adds the primary-independence statement, building00 descriptive-only stress status, exact
+  window counts, and the Gate V preconditions (Gate C + AI pilot-scale checkpoint/API + frozen
+  D032 baseline); pilot windows and thresholds are frozen before results.
 
 ## 7. Commands run
 
