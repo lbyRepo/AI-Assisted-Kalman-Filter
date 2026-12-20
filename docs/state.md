@@ -1089,3 +1089,18 @@ ef4ac124…); full pytest 116 passed; plan/frozen-analysis unchanged. Approved f
 e82f17c4…; D054 scope matches. Nav to freeze v2/hashes before first run, execute, record zeroed
 counts 3000/1500 + interval bounds, manifest, D050 framing; no edits after first run. Critic audit
 of Gate M evidence/mechanism and final report review follow. No primary reruns.
+
+
+## Gate M code scope committed and execution started (2026-12-21 ~01:41)
+
+Nav commit fae7ccc: default-off learned-only outage correction hook + tests + protocol addendum v2
++ diagnostic runner/selftest. Code-scope hashes: runners.py 39adf1c1…; tests/test_nav_learned.py
+78fa1401…; addendum e82f17c4…; scripts nav_gate_m_policies 3eb09468…, nav_gate_m_metrics b9f46ab6…,
+nav_gate_m_run f8ac10ce…, nav_gate_m_selftest 6f192091…; pre_execution_manifest b90f2f75…; selftest
+20f4bbc9… (all checks pass); nav tests 73 passed; full suite 116 passed (73 nav incl. 2 hook tests
++ 43 AI); plan/frozen-analysis/initial.pt unchanged. Execution started in order: reproduction
+gate on six primary pairs (learned_normal + K_init 300 s outage/aided, 120 s/30 s; >2% mismatch
+stop), then full matrix + same-seed conventional + zero_held hook (intervals (120,180)/(60,90),
+zeroed counts 3000/1500), analysis and mechanism report under artifacts/logs/nav_gate_m/
+(DIAGNOSTIC only). No verification seeds/primary/50-pair/31-D/retraining/tuning; no edits after
+first run. Final report nav+AI count updated to 116. Gate V accepted (D053).

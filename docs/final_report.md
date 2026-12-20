@@ -13,9 +13,9 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
 
 1. **Does the implementation work?** **Yes**, at the implemented and independently audited
    scope. Gate N and its D029 addendum, Gate A and Gate C were certified; Gate C was accepted on
-   2026-12-21 (critic report SHA-256 `591bdb55…` + activation addendum `6ed8e622…`). The 114
-   navigation+AI tests and the verification suite (69 collected: 68 passed + 1 state-aware skip
-   after activation) pass; frame/mechanism/Jacobian finite-difference checks, ideal-replay tests,
+   2026-12-21 (critic report SHA-256 `591bdb55…` + activation addendum `6ed8e622…`). The 116
+   navigation+AI tests (114 at Gate V plus 2 Gate M default-off hook tests) and the verification
+   suite (69 collected: 68 passed + 1 state-aware skip after activation) pass; frame/mechanism/Jacobian finite-difference checks, ideal-replay tests,
    data-only initialization tests, no-policy-call and hidden-freeze tests, deterministic
    training/resume and checkpoint API/parity pass. Both filters pass the pre-registered 50-pair
    fully-aided admissibility gate under v0.6. The implementation reproduces the paper's DLKF
@@ -182,7 +182,8 @@ and the formal 50-pair fully-aided run passed both for both filters.
 
 ### 5.1 Gate evidence
 
-- Gate N: 67 tests; D029 addendum: 71 tests; Gate A: 114 tests (independent rerun).
+- Gate N: 67 tests; D029 addendum: 71 tests; Gate A: 114 tests (independent rerun); Gate M
+  default-off hook: +2 tests -> current navigation+AI suite 116 passed.
 - Data gate: 18 verification tests at data acceptance; 66 tests at Gate C acceptance; final
   Gate V suite: 69 collected (68 passed + 1 state-aware skip) covering
   protocol/guards/M-2/M-3/plot/activation suites; six-sequence mirror manifest/audit.
@@ -190,7 +191,7 @@ and the formal 50-pair fully-aided run passed both for both filters.
   `591bdb55…` plus activation re-audit addendum `docs/critic_report_activation_addendum.md`
   SHA-256 `6ed8e622…`; no Critical findings; no open Major (M-1/M-2/M-3 closed); activation
   re-audit 55/55; at activation 68 collected (67 passed + 1 state-aware skip), 69 after Gate V
-  additions; 114 nav+AI tests. The first-activation/rollback
+  additions; 114 nav+AI tests at activation, 116 after Gate M hook tests. The first-activation/rollback
   ordering event (01:02:22–01:04:00) is audited as a documented process deviation with no final
   or verification-seed runs/data in the interval; records are preserved. v0.6 and D039 are
   activated (live protocol = frozen target `1c4f8064…`; approval/activation records in
@@ -199,7 +200,8 @@ and the formal 50-pair fully-aided run passed both for both filters.
   corrections commit 62c5358). Report `verification/reports/verification_report.md` SHA-256
   `727975f1…`; summary `artifacts/verification/gate_v_summary.json` SHA-256 `355a67a4…`; critic
   consolidated Gate V audit `docs/critic_report_gate_v.md` SHA-256 `c9f5607c…` (93/93 checks;
-  m-14 closed; no Critical/Major); 69 collected (68 passed + 1 state-aware skip); 114 nav+AI tests.
+  m-14 closed; no Critical/Major); 69 collected (68 passed + 1 state-aware skip); 116 nav+AI
+  tests (114 at Gate V + 2 Gate M hook tests).
   Simulation 50-pair fully-aided + outage, consistency windows, plots, real-pilot primary and
   S1/S2 are complete and audited; D037-B not run; Gate M mechanism finalization pending. The first
   activation/rollback ordering event is documented in section 9.
