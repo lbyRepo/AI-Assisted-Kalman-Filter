@@ -112,6 +112,10 @@ the Gate N addendum. Data-only work continues meanwhile.
    comparison; the critic audits sufficiency). Do not launch any multi-hour training extension;
    any extension requires a lead-approved bounded proposal. The official i2Nav lever arm
    [0, -0.07, -0.365] m FRD is available (D030); apply it identically to both filters.
+   Per D035, explicitly report the training/verification distribution mismatch (the pilot trains
+   on 60 s t=0-start windows; verification uses 300 s trajectories, 60 s outages at 120-180 s,
+   and different initialization histories), state the out-of-distribution risks and
+   interpretation limits, and do not silently treat the pilot as representative.
 
 ## Metrics/protocol pre-registration
 

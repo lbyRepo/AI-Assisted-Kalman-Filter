@@ -381,6 +381,11 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
    stride, warm-up ramp, batch/optimizer/scheduler as specified; leakage audit (no reference
    features, no test seeds). Training/validation must use the same generator distribution as
    Gate V verification.
+   Document the training-window initialization/length/outage protocol versus the 50-run
+   verification protocol, whether the verification states/lengths are out-of-distribution for
+   the trained policy, and the resulting interpretation limits (D035). Data-only alignment must
+   be used throughout; reference PVA may not be substituted to make mid-trajectory training
+   windows work.
 4. The largest feasible paper-faithful run; checkpoints + logs + configs; report scale honestly.
 5. Integration: checkpoint loads in the verification environment; policy matches nav API; CPU
    float64 (and float32 if used) reproducible; hidden-state carry and freeze tested.
@@ -409,6 +414,10 @@ claims not supported by artifacts. Noncritical findings are tracked and fixed wh
    NIS/NEES consistency claim for it (user instruction 2026-12-20; see D026). The learned filter
    must pass the tracking/divergence/drift checks before outage results are interpreted. Report
    failure honestly.
+   The verification report must explicitly state the training/verification distribution mismatch
+   (window lengths, start/initialization protocol, outage timing, out-of-distribution states) and
+   the resulting limits on interpreting the learned comparison; the pilot-scale learned model is
+   not silently treated as representative (D034/D035).
 3. **50 paired Monte Carlo trials, 50 unique seeds**, at least five held-out trajectories,
    industrial IMU with 1σ GM bias instability + on/off bias, disjoint training/test seeds, 60 s
    GNSS outage, identical data/init for both filters. **Ownership: the 50-run Monte Carlo

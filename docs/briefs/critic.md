@@ -121,6 +121,12 @@ critical findings.
   the final report separates "implementation verified" from "the paper's learned-gain claim
   tested", and no multi-hour extension was launched without a lead-approved bounded proposal.
   Audit whether the achieved training is sufficient to support any performance conclusion.
+- D035: verify the Gate A report and docs/ai_api.md state the exact training-window
+  initialization protocol versus the 50-run verification protocol, whether verification
+  states/lengths are OOD for the t=0-only 60 s training windows, and the interpretation limits;
+  verify data-only alignment was used throughout and reference PVA was not substituted to make
+  mid-trajectory windows work. Verify the verification report explicitly reports the
+  training/verification distribution mismatch instead of treating the pilot as representative.
 - D030: verify mirror provenance/license, raw data not redistributed/checksummed, official
   calibration/lever-arm provenance and sign audit, and that all data references use the
   six-sequence/~2.6 h subset.

@@ -44,6 +44,13 @@ checkpoint is not a paper-scale result. Do not start the 8 h/500-epoch run. Afte
 learning diagnostics and, only if needed, a bounded extension proposal (wall-clock cap + expected
 value) to the orchestrator for lead decision; no automatic multi-hour extension.
 
+D035 (lead): 60 s windows and t=0-only training starts are accepted only as documented pilot
+deviations, not paper-faithful. Gate A report/docs/ai_api.md must state the exact training-window
+initialization protocol vs the 50-run verification protocol, whether verification states/lengths
+are out-of-distribution for the trained model, evidence that data-only alignment was used
+throughout (no reference PVA substitution to make mid-trajectory windows work), and the resulting
+interpretation limits. No 30-D ablation launch yet; include a bounded plan/ETA after the pilot.
+
 ## What to build
 
 ### Model (paper-faithful, assumptions explicit)
