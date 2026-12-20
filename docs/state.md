@@ -434,3 +434,14 @@ diagnostics across seeds/window lengths (no learned covariance claim; original N
 D038 evidence prominent). D039 equivalence wording remains separate/inactive until critic+lead
 approval before the formal 50-run. Live protocol v0.5 remains; Gate V waits critic review and
 Gate C. Gate A certification still follows task-7 only; 30-D ablation still running at last check.
+
+
+## D038 closed (2026-12-21 00:22)
+
+D038 finalized as failed tuning (no validation), task-1 completed; no navigation code/config
+changed. D032 remains final at SHA 62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb.
+Final hashes: pre-reg 0ca9f2e3...; tuning JSON 3b864407...; result record 2a673a62...; nav tests
+71 passed. Tuning outage degradation: incumbent 14.693 m; a15g3 16.447 m; a10g3 15.895 m;
+x10 21.529 m; x30 27.559 m. 15-D NEES tail was binding; no candidate passed. Fallback option (2)
+confirmed; v0.6 diagnostic-gate protocol authorized for critic review; D039 equivalence inactive.
+No validation artifacts. Standby for task-7/30-D, Gate A certification and critic.

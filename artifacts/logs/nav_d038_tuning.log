@@ -1,0 +1,28 @@
+[tuning] seed=(9001,9301) d032_incumbent NEES15=43.78 tail=0.350 NIS=6.42 out2d=3.98
+[tuning] seed=(9001,9301) q_bias_x3_both NEES15=20.44 tail=0.103 NIS=6.04 out2d=2.44
+[tuning] seed=(9001,9301) q_bias_x10_both NEES15=11.38 tail=0.021 NIS=5.80 out2d=11.35
+[tuning] seed=(9001,9301) q_bias_x30_both NEES15=8.66 tail=0.000 NIS=5.66 out2d=20.98
+[tuning] seed=(9001,9301) q_bias_a6_g3 NEES15=15.13 tail=0.043 NIS=5.92 out2d=3.00
+[tuning] seed=(9001,9301) q_bias_a10_g3 NEES15=12.71 tail=0.023 NIS=5.84 out2d=4.23
+[tuning] seed=(9001,9301) q_bias_a15_g3 NEES15=11.38 tail=0.009 NIS=5.79 out2d=5.48
+[tuning] seed=(9001,9301) q_bias_a10_g3_p0x4 NEES15=12.84 tail=0.023 NIS=5.85 out2d=4.43
+[tuning] seed=(9001,9301) q_bias_a10_g3_pva2 NEES15=12.54 tail=0.022 NIS=5.84 out2d=4.58
+[tuning] seed=(9001,9301) q_bias_a10_g3_r2 NEES15=9.23 tail=0.013 NIS=3.00 out2d=5.07
+[tuning] seed=(9001,9301) p0_x4 NEES15=46.10 tail=0.399 NIS=6.49 out2d=0.74
+[tuning] seed=(9001,9301) r_cov2 NEES15=38.89 tail=0.319 NIS=3.42 out2d=8.97
+[tuning] seed=(9002,9302) d032_incumbent NEES15=39.36 tail=0.434 NIS=6.41 out2d=25.41
+[tuning] seed=(9002,9302) q_bias_x3_both NEES15=18.75 tail=0.089 NIS=6.08 out2d=27.31
+[tuning] seed=(9002,9302) q_bias_x10_both NEES15=9.79 tail=0.006 NIS=5.87 out2d=31.70
+[tuning] seed=(9002,9302) q_bias_x30_both NEES15=6.78 tail=0.000 NIS=5.76 out2d=34.13
+[tuning] seed=(9002,9302) q_bias_a6_g3 NEES15=14.66 tail=0.034 NIS=5.99 out2d=27.55
+[tuning] seed=(9002,9302) q_bias_a10_g3 NEES15=12.48 tail=0.011 NIS=5.93 out2d=27.56
+[tuning] seed=(9002,9302) q_bias_a15_g3 NEES15=11.14 tail=0.006 NIS=5.89 out2d=27.41
+[tuning] seed=(9002,9302) q_bias_a10_g3_p0x4 NEES15=12.38 tail=0.011 NIS=5.93 out2d=25.99
+[tuning] seed=(9002,9302) q_bias_a10_g3_pva2 NEES15=12.20 tail=0.011 NIS=5.92 out2d=27.55
+[tuning] seed=(9002,9302) q_bias_a10_g3_r2 NEES15=9.73 tail=0.008 NIS=3.04 out2d=26.76
+[tuning] seed=(9002,9302) p0_x4 NEES15=39.84 tail=0.410 NIS=6.44 out2d=23.02
+[tuning] seed=(9002,9302) r_cov2 NEES15=35.39 tail=0.343 NIS=3.37 out2d=26.55
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_d038_tuning.json
+eligible: []
+tuning finalist: None
+validation candidates: []

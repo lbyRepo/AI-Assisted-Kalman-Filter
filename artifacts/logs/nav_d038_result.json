@@ -1,0 +1,465 @@
+{
+  "artifact": "D038 conventional-baseline consistency/outage-fairness regrid: failure/fallback record",
+  "decision": "D038",
+  "owner": "nav-engineer",
+  "status": "FAILED_CONSISTENCY_AT_TUNING; lead-confirmed fallback option (2); D032 remains frozen",
+  "record_created_utc": "2026-12-20T16:21:39Z",
+  "record_created_local": "2026-12-21T00:21:39+08:00",
+  "pre_registration": {
+    "path": "artifacts/logs/nav_d038_prereg.json",
+    "sha256": "0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9",
+    "created_utc": "2026-12-20T16:11:49Z",
+    "approval": "Reviewed and approved by orchestrator before any grid run; pooled counts-weighted consistency aggregation accepted. Approval message sent before tuning; no grid run preceded approval.",
+    "candidate_grid_sha256": "c288bb626889e6d7c1836158e380f3956d26ab7d422fd1a75d749a991847a222"
+  },
+  "commands": {
+    "tuning": "PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 scripts/nav_d038_regrid.py --phase tuning --workers 4",
+    "validation": "NOT RUN \u2014 pre-registered stage 1 returned empty consistency-eligible set; validation phase exits with fallback and no validation artifact was written.",
+    "tests": "MPLCONFIGDIR=.cache/mpl python3 -m pytest tests/test_nav_*.py -q"
+  },
+  "stage_stopped": "stage1_tuning_consistency_gate",
+  "validation_run": false,
+  "validation_candidates": [],
+  "validation_artifact_expected": "artifacts/logs/nav_d038_validation.json",
+  "validation_artifact_exists": false,
+  "tuning_evidence": {
+    "path": "artifacts/logs/nav_d038_tuning.json",
+    "sha256": "3b86440786cd245cdd21e000e713c6ba50fa7f3c0f3793ee513b86da7f59d334",
+    "created_utc": "2026-12-20T16:19:50Z",
+    "eligible": [],
+    "selection_reason": "No candidate passed the pooled tuning consistency bands; D038 stops at tuning and recommends the option (2) fallback.",
+    "candidate_count": 12,
+    "candidate_table": [
+      {
+        "label": "d032_incumbent",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 1.0,
+          "q_gyro_bias_scale_vs_d032": 1.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          3.980482,
+          25.405509
+        ],
+        "mean_tuning_outage_2d_rms_m": 14.692995722100623,
+        "mean_tuning_outage_3d_rms_m": 18.399157533163446,
+        "mean_tuning_aided_pre_3d_rms_m": 0.27385613817396515,
+        "pooled_nis_mean": 6.4173689413268304,
+        "pooled_nis_tail_fraction": 0.004149377593360996,
+        "pooled_nees15_mean": 41.573574038367404,
+        "pooled_nees15_tail_fraction": 0.3920089992500625,
+        "pooled_nees9_mean": 19.15237950392132,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": false
+        }
+      },
+      {
+        "label": "q_bias_x3_both",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 3.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          2.440716,
+          27.306772
+        ],
+        "mean_tuning_outage_2d_rms_m": 14.873744068311549,
+        "mean_tuning_outage_3d_rms_m": 18.87056613077229,
+        "mean_tuning_aided_pre_3d_rms_m": 0.27881578381294464,
+        "pooled_nis_mean": 6.05981050664929,
+        "pooled_nis_tail_fraction": 0.002074688796680498,
+        "pooled_nees15_mean": 19.59300244454042,
+        "pooled_nees15_tail_fraction": 0.09607532705607866,
+        "pooled_nees9_mean": 10.687036799514859,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_x10_both",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 10.0,
+          "q_gyro_bias_scale_vs_d032": 10.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          11.354144,
+          31.704498
+        ],
+        "mean_tuning_outage_2d_rms_m": 21.529321014571643,
+        "mean_tuning_outage_3d_rms_m": 23.087921593693004,
+        "mean_tuning_aided_pre_3d_rms_m": 0.2824669542456498,
+        "pooled_nis_mean": 5.833307594889994,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 10.587374141292221,
+        "pooled_nees15_tail_fraction": 0.013290559120073327,
+        "pooled_nees9_mean": 7.118041282915824,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_x30_both",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 30.0,
+          "q_gyro_bias_scale_vs_d032": 30.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          20.982802,
+          34.134513
+        ],
+        "mean_tuning_outage_2d_rms_m": 27.55865735493438,
+        "mean_tuning_outage_3d_rms_m": 28.073406221385483,
+        "mean_tuning_aided_pre_3d_rms_m": 0.2844152725981894,
+        "pooled_nis_mean": 5.710179706877501,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 7.719139087388908,
+        "pooled_nees15_tail_fraction": 0.0,
+        "pooled_nees9_mean": 5.980521441958577,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": true,
+          "nees9_mean_in_range_reported": false
+        }
+      },
+      {
+        "label": "q_bias_a6_g3",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 6.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          3.002329,
+          27.553422
+        ],
+        "mean_tuning_outage_2d_rms_m": 15.277875707796689,
+        "mean_tuning_outage_3d_rms_m": 18.743739409072624,
+        "mean_tuning_aided_pre_3d_rms_m": 0.28016267855461896,
+        "pooled_nis_mean": 5.952645077217189,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 14.895662965447146,
+        "pooled_nees15_tail_fraction": 0.03887176068660945,
+        "pooled_nees9_mean": 8.871492798735785,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": true,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_a10_g3",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 10.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          4.225927,
+          27.563728
+        ],
+        "mean_tuning_outage_2d_rms_m": 15.89482755926486,
+        "mean_tuning_outage_3d_rms_m": 18.644609852779745,
+        "mean_tuning_aided_pre_3d_rms_m": 0.2810330632086435,
+        "pooled_nis_mean": 5.88463732686056,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 12.591686439523736,
+        "pooled_nees15_tail_fraction": 0.017081909840846596,
+        "pooled_nees9_mean": 7.9318425048353145,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": true,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_a15_g3",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 15.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          5.483415,
+          27.41113
+        ],
+        "mean_tuning_outage_2d_rms_m": 16.44727274209658,
+        "mean_tuning_outage_3d_rms_m": 18.565383259606275,
+        "mean_tuning_aided_pre_3d_rms_m": 0.28166727310327866,
+        "pooled_nis_mean": 5.835889011902369,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 11.258507447064352,
+        "pooled_nees15_tail_fraction": 0.007916006999416716,
+        "pooled_nees9_mean": 7.357377015611545,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": true,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_a10_g3_p0x4",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 10.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 4.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          4.432909,
+          25.98549
+        ],
+        "mean_tuning_outage_2d_rms_m": 15.209199520630529,
+        "mean_tuning_outage_3d_rms_m": 17.95237944875857,
+        "mean_tuning_aided_pre_3d_rms_m": 0.28142256851214575,
+        "pooled_nis_mean": 5.890580573529684,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 12.607161552449002,
+        "pooled_nees15_tail_fraction": 0.01716523623031414,
+        "pooled_nees9_mean": 7.921594046278205,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": true,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_a10_g3_pva2",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 10.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 2.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          4.579999,
+          27.545427
+        ],
+        "mean_tuning_outage_2d_rms_m": 16.062712998570724,
+        "mean_tuning_outage_3d_rms_m": 18.717788014134328,
+        "mean_tuning_aided_pre_3d_rms_m": 0.2810571678667359,
+        "pooled_nis_mean": 5.879965871198277,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 12.367909595491806,
+        "pooled_nees15_tail_fraction": 0.01654028830930756,
+        "pooled_nees9_mean": 7.851594793301674,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": true,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": true
+        }
+      },
+      {
+        "label": "q_bias_a10_g3_r2",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 10.0,
+          "q_gyro_bias_scale_vs_d032": 3.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 2.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          5.072118,
+          26.758263
+        ],
+        "mean_tuning_outage_2d_rms_m": 15.915190229846836,
+        "mean_tuning_outage_3d_rms_m": 18.764302004815583,
+        "mean_tuning_aided_pre_3d_rms_m": 0.27853551883549765,
+        "pooled_nis_mean": 3.0171403093143696,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 9.483291505812877,
+        "pooled_nees15_tail_fraction": 0.010540788267644362,
+        "pooled_nees9_mean": 5.231349245569383,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": false,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": false
+        }
+      },
+      {
+        "label": "p0_x4",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 1.0,
+          "q_gyro_bias_scale_vs_d032": 1.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 4.0,
+          "r_covariance_scale_vs_d032": 1.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          0.741102,
+          23.023163
+        ],
+        "mean_tuning_outage_2d_rms_m": 11.882132344075293,
+        "mean_tuning_outage_3d_rms_m": 16.98345310015501,
+        "mean_tuning_aided_pre_3d_rms_m": 0.27456236574978793,
+        "pooled_nis_mean": 6.464039241023877,
+        "pooled_nis_tail_fraction": 0.004149377593360996,
+        "pooled_nees15_mean": 42.96935776190289,
+        "pooled_nees15_tail_fraction": 0.4046746104491292,
+        "pooled_nees9_mean": 20.33369081569808,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": true,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": false
+        }
+      },
+      {
+        "label": "r_cov2",
+        "modifications": {
+          "q_accel_bias_scale_vs_d032": 1.0,
+          "q_gyro_bias_scale_vs_d032": 1.0,
+          "q_pva_scale_vs_d032": 1.0,
+          "p0_scale_vs_d032": 1.0,
+          "r_covariance_scale_vs_d032": 2.0
+        },
+        "per_seed_outage_2d_rms_m_values": [
+          8.965834,
+          26.552929
+        ],
+        "mean_tuning_outage_2d_rms_m": 17.75938156700102,
+        "mean_tuning_outage_3d_rms_m": 20.348163315452283,
+        "mean_tuning_aided_pre_3d_rms_m": 0.2692686743078034,
+        "pooled_nis_mean": 3.3951942683933587,
+        "pooled_nis_tail_fraction": 0.0,
+        "pooled_nees15_mean": 37.143112676404535,
+        "pooled_nees15_tail_fraction": 0.33143071410715774,
+        "pooled_nees9_mean": 15.357240561127428,
+        "eligible": false,
+        "checks": {
+          "nis_mean_in_range": false,
+          "nis_tail_ok": true,
+          "nees15_mean_in_range": false,
+          "nees15_tail_ok": false,
+          "nees9_mean_in_range_reported": false
+        }
+      }
+    ]
+  },
+  "failure_summary": "No candidate passed the pooled tuning NIS+NEES consistency gate (NIS mean 4.5-7.5 and NIS tail >22.458 <=0.5%; 15-D NEES mean 11.25-18.75 and tail >37.697 <=0.5%). The 15-D NEES tail was the binding constraint: candidates with mean in band remained above 0.5% tail, while candidates with tail at/below 0.5% over-corrected the mean below 11.25 or violated NIS. Consistent with the lead early-fallback conditions, no validation was run and no candidate was forced.",
+  "implementation_diagnosis": {
+    "reproduction": "Frozen D032 independent reproduction matched verification exactly for 300 s fully aided, 60-300 s: 9601/9601 NEES15 41.397, NEES9 17.226, NIS 6.336; 9004/9304 62.215/28.598/7.261; 9005/9305 31.444/14.019/6.513; 120 s also matched.",
+    "ablation_9601_300s": {
+      "full": {
+        "nees15": 41.397,
+        "nees9": 17.226,
+        "nis": 6.336
+      },
+      "step_only": {
+        "nees15": 41.105,
+        "nees9": 17.175,
+        "nis": 6.328
+      },
+      "no_step": {
+        "nees15": 7.151,
+        "nees9": 5.335,
+        "nis": 5.613
+      },
+      "gm_only": {
+        "nees15": 7.14,
+        "nees9": 5.326,
+        "nis": 5.613
+      },
+      "constant_only": {
+        "nees15": 6.899,
+        "nees9": 5.206,
+        "nis": 5.608
+      },
+      "white_only": {
+        "nees15": 6.89,
+        "nees9": 5.198,
+        "nis": 5.608
+      }
+    },
+    "matched_white_only_filter_check": {
+      "nees15": 16.543,
+      "nees9": 7.192,
+      "nis": 5.701,
+      "nees15_tail": 0.0,
+      "nis_tail": 0.0,
+      "filter_bias_q": 0.0,
+      "p0_bias_scale": 0.01
+    },
+    "conclusion": "No implementation defect found. Failure tracks the unmodelled on/off step-bias process; NIS/NEES extraction, covariance alignment, PD checks and P/T conventions are sound. The 15-state random-walk bias cannot simultaneously satisfy the strong mean and tail bands under step jumps.",
+    "evidence": {
+      "artifacts/logs/nav_nees_diagnostic_frozen.json": "e9e5c128a66f17df3dc5e329832ffb15521228ee380fa4a129ff79e44253080e",
+      "artifacts/logs/nav_nees_diagnostic_ablation.json": "f74535c97ae9fa249c3149f166b8d9aabc25fd3d34be6ced85051967ff0f77cf",
+      "artifacts/logs/nav_nees_diagnostic_white_matched.json": "187fb8f734235b33c931e8dec093876213974bce279d128331f9a44a4bae8d75"
+    }
+  },
+  "outage_degradation_of_conservative_candidates": "Tuning mean outage 2D: incumbent 14.693 m; q_bias_x10_both 21.529 m (1.465x); q_bias_x30_both 27.559 m (1.876x); q_bias_a15_g3 16.447 m (1.119x); q_bias_a10_g3 15.895 m (1.082x); q_bias_a6_g3 15.278 m (1.040x). q_bias_x10_both mean NEES15 10.587 is below the 11.25 lower band with tail 0.0133; q_bias_a15_g3 mean 11.259/tail 0.0079. More conservative covariance reduces NEES mean/tail but increases outage error; no candidate satisfies consistency and fairness.",
+  "final_baseline": {
+    "decision": "Lead confirmed fallback option (2): D032 remains the frozen final conventional baseline; no further Q/R/P0 regrids.",
+    "config_path": "configs/nav_conventional.yaml",
+    "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "changed": false,
+    "D032_evidence_preserved": true,
+    "D032_label": "current frozen baseline; not superseded by D038"
+  },
+  "tests": {
+    "command": "MPLCONFIGDIR=.cache/mpl python3 -m pytest tests/test_nav_*.py -q",
+    "result": "71 passed in 61.01 s (0:01:01)",
+    "run_timestamp_utc": "2026-12-20T16:21:25Z",
+    "log": "artifacts/logs/nav_d038_tests.log"
+  },
+  "verification_seeds_used": false,
+  "real_pilot_or_dnn_used": false,
+  "fifty_run_outage_results_used": false,
+  "tuning_log": "artifacts/logs/nav_d038_tuning.log"
+}

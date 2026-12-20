@@ -6,7 +6,10 @@ what was chosen, how the baseline was tuned (only on seeds < 10 000), what was
 tested, and what was **not** verified at Gate N.  The D029 addendum (per-seed
 constant turn-on bias for the ADIS primary profile) and the D032 pre-registered
 baseline-fairness regrid are recorded in Sections 2 and 5; neither required a
-change to the frozen navigation config/filter.
+change to the frozen navigation config/filter.  The later D038 consistency/
+outage-fairness regrid failed at its pre-registered tuning gate; following the
+pre-registered fallback and the lead's confirmation of option (2), D032 remains
+the frozen final conventional baseline (not superseded) and no config changed.
 
 ## 1. Paper under-specification and chosen conventions
 
@@ -315,6 +318,102 @@ tracked covariance.  A gate-only-on-baseline comparison is explicitly disallowed
 The core test constructs both cores with a 100 m outlier and confirms equal NIS and
 identical rejection.
 
+### D038 pre-registered consistency/outage-fairness regrid — stopped at tuning; fallback option (2)
+
+**Pre-registration and approval.**  File `artifacts/logs/nav_d038_prereg.json`
+(created 2026-12-20T16:11:49Z; SHA-256
+`0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9`; sidecar
+`artifacts/logs/nav_d038_prereg.sha256`; candidate-grid SHA-256
+`c288bb626889e6d7c1836158e380f3956d26ab7d422fd1a75d749a991847a222`).  The
+orchestrator reviewed and approved this pre-registration **before any D038 grid
+run**.  It fixes 12 Q/R/P0-only candidates (15-state architecture), tuning seeds
+9001/9301 and 9002/9302, validation seeds 9004–9008/9304–9308, fully-aided
+300 s scoring at 60–300 s, NIS band 4.5–7.5 with tail >22.458 ≤0.005, 15-D NEES
+band 11.25–18.75 with tail >37.697 ≤0.005, the 9-D PVA band as reported-only, and
+the outage-fairness tolerance (means ≤1.10× incumbent, per-seed 2D ≤1.50×).  No
+verification seed, real-pilot datum, DNN result or 50-run outage result was used.
+The grid was run with
+`PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 scripts/nav_d038_regrid.py --phase tuning --workers 4`;
+no validation phase was run.
+
+**Diagnostic basis — no implementation defect.**  Independent reproduction of the
+frozen D032 300 s fully-aided results matched verification exactly (9601/9601:
+NEES15 41.397, NEES9 17.226, NIS 6.336; 9004/9304: 62.215/28.598/7.261;
+9005/9305: 31.444/14.019/6.513; 120 s values also matched).  P_hist row counts
+match state epochs and all P are positive definite.  Simulator-component ablation
+on 9601/9601, 300 s, frozen filter:
+full 41.397 NEES15 / 17.226 NEES9 / NIS 6.336; on/off-step-only
+41.105 / 17.175 / 6.328; no-step 7.151 / 5.335 / 5.613; GM-only
+7.140 / 5.326 / 5.613; constant-D029-only 6.899 / 5.206 / 5.608; white-only
+6.890 / 5.198 / 5.608.  A model-matched white-only diagnostic (filter bias
+Q=0, P0 bias ×0.01) gives NEES15 16.543, NEES9 7.192, NIS 5.701 with zero tail
+fractions.  The failure therefore tracks the unmodelled on/off step-bias process
+(the known 15-state random-walk bias-model deficiency), not extraction, timing,
+GM or the D029 constant draw.  Group marginals for 9601 (300 s, t≥60) are
+position 2.47, velocity 6.28, attitude 5.26, accel bias 14.99, gyro bias 6.21
+(expected 3 per 3-state group), PVA 17.23 (expected 9), full 41.40 (expected 15);
+for 9004 accel bias is 24.43, gyro bias 12.06, PVA 28.60, and for 9005 accel bias
+8.64, gyro bias 7.85, PVA 14.02.  The accel-bias group is the largest, matching
+verification's observation.  Evidence:
+`artifacts/logs/nav_nees_diagnostic_frozen.json`,
+`nav_nees_diagnostic_ablation.json`, `nav_nees_diagnostic_white_matched.json`,
+`nav_d038_probe_*.json`; diagnostic script `scripts/nav_nees_diagnose.py`.
+
+**Pre-registered candidate table (tuning phase, per-seed outage and pooled
+consistency; all seeds <10 000).**  Tail columns are fractions above the respective
+χ² 0.999 thresholds.  Every candidate was run in both fully-aided and 60 s-outage
+modes on the two tuning seeds; scale fields are relative to the D032 frozen
+values.  "Eligible" means all four gating consistency checks pass.
+
+| candidate | 9001 out2d [m] | 9002 out2d [m] | mean out2d [m] | mean out3d [m] | NIS mean | NIS tail | NEES15 mean | NEES15 tail | eligible |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| d032_incumbent | 3.980 | 25.406 | 14.693 | 18.399 | 6.417 | 0.0041 | 41.574 | 0.3920 | no |
+| q_bias_x3_both | 2.441 | 27.307 | 14.874 | 18.871 | 6.060 | 0.0021 | 19.593 | 0.0961 | no |
+| q_bias_x10_both | 11.354 | 31.704 | 21.529 | 23.088 | 5.833 | 0.0000 | 10.587 | 0.0133 | no |
+| q_bias_x30_both | 20.983 | 34.135 | 27.559 | 28.073 | 5.710 | 0.0000 | 7.719 | 0.0000 | no |
+| q_bias_a6_g3 | 3.002 | 27.553 | 15.278 | 18.744 | 5.953 | 0.0000 | 14.896 | 0.0389 | no |
+| q_bias_a10_g3 | 4.226 | 27.564 | 15.895 | 18.645 | 5.885 | 0.0000 | 12.592 | 0.0171 | no |
+| q_bias_a15_g3 | 5.483 | 27.411 | 16.447 | 18.565 | 5.836 | 0.0000 | 11.259 | 0.0079 | no |
+| q_bias_a10_g3_p0x4 | 4.433 | 25.985 | 15.209 | 17.952 | 5.891 | 0.0000 | 12.607 | 0.0172 | no |
+| q_bias_a10_g3_pva2 | 4.580 | 27.545 | 16.063 | 18.718 | 5.880 | 0.0000 | 12.368 | 0.0165 | no |
+| q_bias_a10_g3_r2 | 5.072 | 26.758 | 15.915 | 18.764 | 3.017 | 0.0000 | 9.483 | 0.0105 | no |
+| p0_x4 | 0.741 | 23.023 | 11.882 | 16.983 | 6.464 | 0.0041 | 42.969 | 0.4047 | no |
+| r_cov2 | 8.966 | 26.553 | 17.759 | 20.348 | 3.395 | 0.0000 | 37.143 | 0.3314 | no |
+
+**Stage where D038 stopped and result.**  Stage 1 (tuning) stopped: **no candidate
+passed the pre-registered consistency gate**, so the validation phase was not
+invoked.  No `artifacts/logs/nav_d038_validation.json` exists.  The binding
+constraint was the 15-D NEES tail: q_bias_a15_g3 had mean 11.259 (inside the band)
+but tail 0.0079 > 0.005; q_bias_a10_g3 had 12.592/0.0171;
+q_bias_a10_g3_pva2 12.368/0.0165; q_bias_x10_both had mean 10.587 (below the lower
+band) with tail 0.0133; q_bias_x30_both tail 0.0000 but mean 7.719 (over-corrected
+below band); q_bias_x3_both 19.593/0.0961.  All candidates except `r_cov2`
+(NIS 3.395) and `q_bias_a10_g3_r2` (NIS 3.017) had NIS mean inside 4.5–7.5, and
+NIS tail passed all.  Tuning outage also degraded for the more conservative
+candidates: mean outage 2D was 14.693 m for the incumbent vs 21.529 m
+(q_bias_x10_both, 1.465×), 27.559 m (q_bias_x30_both, 1.876×), 16.447 m
+(q_bias_a15_g3, 1.119×), 15.895 m (q_bias_a10_g3, 1.082×).  This is the
+pre-registered early-fallback condition: the stronger consistency bands are not
+satisfied by the narrow Q/R/P0 grid, and the candidates that reduce NEES tail
+most either over-correct the mean, violate NIS, or degrade outage fairness.
+Evidence: `artifacts/logs/nav_d038_tuning.json` (created 2026-12-20T16:19:50Z,
+SHA-256 `3b86440786cd245cdd21e000e713c6ba50fa7f3c0f3793ee513b86da7f59d334`), `artifacts/logs/nav_d038_result.json`,
+and the pre-registration above.
+
+**Final status (lead-confirmed fallback option (2)).**  The lead confirmed option
+(2): **D032 remains the frozen final conventional baseline; no further Q/R/P0
+regrids and no config change.**  `configs/nav_conventional.yaml` is byte-identical
+to its D032 hash
+`62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` (no new
+baseline hash).  D032 evidence in this file and under `artifacts/logs/` is
+preserved; D032 is **not** labeled superseded.  The failed D038 pre-registration,
+tuning evidence and no-defect/step-bias ablation are retained for critic audit;
+option (2)'s verification-protocol amendment is a lead/verification/orchestrator
+matter.  Navigation test rerun after D038:
+`MPLCONFIGDIR=.cache/mpl python3 -m pytest tests/test_nav_*.py -q` → **71 passed in
+61.01 s** (2026-12-20; no navigation code or config was changed by D038).
+
+
 ## 3. Evidence map
 
 * Test command: `MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q` (or
@@ -365,6 +464,15 @@ identical rejection.
   and their artifacts are in `artifacts/verification/`.  D032 added the runner
   script and artifacts but changed no navigation code or YAML parameters; the
   certified nav suite and frozen-config hash are unchanged.
+* D038 consistency/fairness regrid: pre-registration
+  `artifacts/logs/nav_d038_prereg.json` (+ `.sha256`), runner
+  `scripts/nav_d038_regrid.py`, tuning evidence
+  `artifacts/logs/nav_d038_tuning.json`, outcome record
+  `artifacts/logs/nav_d038_result.json`, and NEES diagnostics
+  `artifacts/logs/nav_nees_diagnostic_{frozen,ablation,white_matched}.json` plus
+  `nav_d038_probe_*.json`.  D038 stopped at tuning and validated no candidate; D032
+  remains frozen at SHA-256
+  `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`.
 
 ## 4. Known limitations, assumptions and what was NOT verified
 
@@ -444,6 +552,15 @@ Not verified at Gate N / D029 addendum (by design/scope):
   distribution, seed determinism, geometry independence, component sums and shared
   filter realization are tested (including `test_d029_constant_turn_on_realization_is_shared_by_both_filters`).
   BNO055 secondary behavior is unchanged.
+* D038: pre-registered consistency/outage-fairness regrid under the D029
+  distribution.  Pre-registration `nav_d038_prereg.json` (SHA-256
+  `0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9`) was approved
+  before any grid run.  No candidate satisfied the stronger NIS+NEES bands at
+  tuning; the validation phase was not run.  Lead confirmed fallback option (2):
+  D032 remains the frozen final conventional baseline (config SHA-256
+  `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`), no config or
+  Q/R/P0 change, and D032 is not superseded.  Evidence:
+  `artifacts/logs/nav_d038_{prereg,tuning,result}.json`.
 * D032: pre-registered baseline-fairness regrid under D029 (sweep of Q bias PSDs,
   R covariance, and P0 alternatives; tuning seeds 9001/9002, validation
   9004–9008; pre-registration created 2026-12-20T15:26:38Z, SHA-256

@@ -621,3 +621,13 @@ window lengths (no covariance/NEES claim for the learned filter; original NEES f
 prominent). The D039 no-drift equivalence wording remains separate and inactive until critic+lead
 approval before the formal 50-run. Gate V waits for critic review and Gate C. No verification
 seeds or DNN results were used for D038.
+
+**D038 final record (2026-12-21T00:22Z).** D038 is closed as a failed pre-registered tuning
+attempt; validation was not run; D032 remains final and unchanged. Final artifacts/hashes:
+pre-registration SHA 0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9;
+tuning JSON SHA 3b86440786cd245cdd21e000e713c6ba50fa7f3c0f3793ee513b86da7f59d334; result
+record SHA 2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab; no validation JSON
+exists; nav tests 71 passed (D038 did not change code/config). Tuning outage degradation:
+incumbent mean 14.693 m; q_bias_a15_g3 16.447 m (1.119×), a10g3 15.895 m (1.082×), x10 21.529 m
+(1.465×), x30 27.559 m (1.876×). The 15-D NEES tail ≤0.5% was the binding constraint. Full
+details in artifacts/logs/nav_d038_{prereg,tuning,result}.json and docs/nav_assumptions.md.
