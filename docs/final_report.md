@@ -196,7 +196,7 @@ and the formal 50-pair fully-aided run passed both for both filters.
   activated (live protocol = frozen target `1c4f8064…`; approval/activation records in
   `verification/protocol_approvals/`).
 - Gate V: **COMPLETE** (task-5 completed; verification commit 93bee84). Report
-  `verification/reports/verification_report.md` SHA-256 `e0950417…`; summary
+  `verification/reports/verification_report.md` SHA-256 `727975f1…`; summary
   `artifacts/verification/gate_v_summary.json` SHA-256 `355a67a4…`; 69 collected (68 passed + 1
   state-aware skip); 114 nav+AI tests. Simulation 50-pair fully-aided + outage, consistency
   windows, plots, real-pilot primary and S1/S2 are complete; critic audited simulation MC 54/54 and

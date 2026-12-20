@@ -1013,3 +1013,14 @@ authorization covers this hook/test; no extra approval. Nav to update claim stat
 addendum/hook hashes to critic/me, execute after critic pre-review. Verification m-14 report
 corrections in progress (report hash 727975f1…; awaiting commit), critic to close m-14 and deliver
 consolidated Gate V audit. Primary negative/real results frozen.
+
+
+## m-14 report-only corrections committed (2026-12-21 ~01:33)
+
+Verification commit 62c5358; new Gate V report SHA
+727975f1dea0ef3957bf170fdefe7a63100cd6d62884a95206e408b13891f33a; gate_v_summary unchanged
+355a67a4…; only report/status-doc labels changed; no result JSON/CSV/figdata/NPZ/plot changes
+or reruns. All critic m-14 items addressed (18 PNGs; S2 0.0159; NIS mean/tail split + original
+v0.5 outage NIS-tail failure; NEES wording; qualified-five real consistency scope; historical
+labels). Sent to critic for m-14 closure/consolidated Gate V audit. Task-5 complete; no further
+verification runs. Gate M awaits critic pre-review of task-6 addendum.
