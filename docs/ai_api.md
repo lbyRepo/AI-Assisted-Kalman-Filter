@@ -10,11 +10,17 @@ schedule; all of those are used through `src/dlkf/nav/**`.  Reference PVA is use
 in the loss and validation metrics; it never enters policy inputs, features, or the
 filter.
 
-Gate status: **Gate A implementation, 31-D pilot, and 30-D ablation pilot (task-7)
-complete; awaiting orchestrator certification; critic audit (Gate C) follows.**
-Paper-scale training was not run (see §9–§10).  The 30-D ablation pilot was run after
-the initial Gate A report on the same protocol/data seeds; it does not show a meaningful
-advantage for the 31-D extension (see §9.2A).
+Gate status: **Gate A implementation and both pilot runs complete; Gate A certified;
+critic audit (Gate C) active; D040 applies.**  Paper-scale training was not run (see
+§9–§10).  **D040 (supersedes D006):** the paper-consistent **30-D** LSTM input is the
+**primary verification candidate**; the **31-D** CNN-scalar extension is retained as a
+reported **ablation/sensitivity** only, with no separate 50-pair run.  The **frozen
+verification candidate** is `artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
+`611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`; the 31-D ablation
+checkpoint is `artifacts/checkpoints/ai/pilot_31d/best.pt`, SHA-256
+`1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`.  Both checkpoints
+and all results are preserved.  No 30-D/31-D 50-pair runs have been performed by AI;
+the 6-seed 300 s fully-aided analog E-slope CI warning applies to both models.
 
 ---
 
@@ -30,33 +36,34 @@ MPLCONFIGDIR=.cache/mpl python3 -m pytest tests -q
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
   --config configs/ai_smoke.yaml --run-id smoke_31d --overwrite
 
-# Reduced 31-D primary pilot (100 x 60 s windows = 1.67 h simulated, 80 epochs)
-PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
-  --config configs/ai_pilot_31d.yaml --run-id pilot_31d --overwrite
-
-# Reduced 30-D ablation pilot (task-7; same data/seeds/protocol; CNN bypassed)
+# Reduced 30-D paper-consistent PRIMARY pilot (D040, task-7; 100 x 60 s, 80 epochs)
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
   --config configs/ai_pilot_30d.yaml --run-id pilot_30d --overwrite
 
-# Paired 31-D vs 30-D comparison analysis (pilot_comparison.json/.md)
+# Reduced 31-D CNN-scalar ablation/sensitivity pilot (D040; same protocol/data/seeds)
+PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.train \
+  --config configs/ai_pilot_31d.yaml --run-id pilot_31d --overwrite
+
+# Paired 30-D primary vs 31-D ablation comparison (pilot_comparison.json/.md; D040)
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 artifacts/logs/ai/compare_pilots.py
 
 # Unexecuted full-scale configs (8 h pool, 500 epochs, batch 50); NOT run (see §9).
 # They retain the D035 60 s-window/t=0 deviations, so they are not paper-faithful either.
-#   configs/ai_train_31d.yaml (primary), configs/ai_train_30d.yaml (ablation)
+#   configs/ai_train_30d.yaml (paper-consistent primary candidate), configs/ai_train_31d.yaml (31-D ablation/sensitivity candidate)
 
-# Evaluate a checkpoint on the configured validation seeds/pool (120 s, 30 s outage)
+# Evaluate the frozen verification candidate (30-D primary) on the configured validation pool
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.evaluate \
-  --checkpoint artifacts/checkpoints/ai/pilot_31d/best.pt \
-  --config configs/ai_pilot_31d.yaml \
-  --out artifacts/logs/ai/pilot_31d/best_validation.json
+  --checkpoint artifacts/checkpoints/ai/pilot_30d/best.pt \
+  --config configs/ai_pilot_30d.yaml \
+  --out artifacts/logs/ai/pilot_30d/best_validation.json
+# (31-D ablation/sensitivity: use artifacts/checkpoints/ai/pilot_31d/best.pt + configs/ai_pilot_31d.yaml.)
 
-# Evaluate a checkpoint on a single simulated dataset (production alignment path)
+# Evaluate a checkpoint on a single simulated dataset (production alignment path; 30-D primary)
 PYTHONPATH=src MPLCONFIGDIR=.cache/mpl python3 -m dlkf.nn.evaluate \
-  --checkpoint artifacts/checkpoints/ai/pilot_31d/best.pt \
-  --config configs/ai_pilot_31d.yaml --mode sim_dataset \
+  --checkpoint artifacts/checkpoints/ai/pilot_30d/best.pt \
+  --config configs/ai_pilot_30d.yaml --mode sim_dataset \
   --geometry-seed 9601 --trial-seed 9701 --duration-s 300 \
-  --outage 120 180 --out artifacts/logs/ai/pilot_31d/validation_9601_300s.json
+  --outage 120 180 --out artifacts/logs/ai/pilot_30d/validation_9601_300s.json
 ```
 
 `train_from_config(cfg, ...)` and `load_policy(path)` are the programmatic entry points.
@@ -68,7 +75,8 @@ import torch
 from dlkf.nn import load_policy
 from dlkf.nav import (FilterConfig, SimConfig, simulate, align_gnss_aided, run_learned)
 
-policy = load_policy("artifacts/checkpoints/ai/pilot_31d/best.pt")  # eval(), CPU float64
+policy = load_policy("artifacts/checkpoints/ai/pilot_30d/best.pt")  # D040 frozen verification candidate (30-D primary); eval(), CPU float64
+# 31-D ablation/sensitivity checkpoint: artifacts/checkpoints/ai/pilot_31d/best.pt
 ds = simulate(SimConfig.from_yaml("configs/sim_mixed.yaml"), seed=20000, geometry_seed=10000)
 flt = FilterConfig.from_yaml("configs/nav_learned.yaml")
 init = align_gnss_aided(ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid,
@@ -123,22 +131,26 @@ policy(cnn_window[B_a, M=50, 15], features30[B_a, 30], hidden)
 * The same `forward` is used in training and inference.  Dropout is active only in
   `train()` mode; `eval()` disables it.  There are no batch-statistics layers.  The
   model is deterministic in eval mode.
-* The 30-D ablation is `input_mode="30"`: the CNN is not instantiated at all (no CNN
-  parameters) and the LSTM input is the 30 features only.  The nav runner still passes
-  a window; it is ignored.  The 31-D primary is `[CNN scalar, 30 features]`.
+* The **paper-consistent 30-D primary (D040)** is `input_mode="30"`: the CNN is not
+  instantiated at all (no CNN parameters) and the LSTM input is the 30 features only.
+  The nav runner still passes a window; it is ignored.  The **31-D CNN-scalar
+  ablation/sensitivity** (D040; D006 superseded) is `input_mode="31"`:
+  `[CNN scalar, 30 features]`.  D040 changes the primary/ablation role labels and the
+  verification candidate, not the policy code or the two input modes; the code's
+  `PolicyConfig.input_mode` default remains unchanged.
 
-### 2.2 Architecture (frozen by contract §4.4; paper §2; D006)
+### 2.2 Architecture (frozen by contract §4.4; paper §2; D040 supersedes D006 role labels)
 
 | Component | Implementation |
 |---|---|
 | CNN encoder (31-D only) | `Conv1d(15→32, kernel 3, stride 1, padding 1, 'same') → LeakyReLU(0.01) → Conv1d(32→1, kernel 3, padding 1) → LeakyReLU(0.01) → global average over M` |
 | CNN readout | global average over the 50 time steps to one scalar per sample |
-| LSTM | 4 stacked layers, hidden size 256, input 31 (primary) or 30 (ablation), zero initial hidden, LSTM dropout 0 |
+| LSTM | 4 stacked layers, hidden size 256, input 30 (paper-consistent primary per D040) or 31 (CNN-scalar ablation/sensitivity; D006 superseded), zero initial hidden, LSTM dropout 0 |
 | FC | `256 → 512 → 256` with LeakyReLU(0.01) |
 | Dropout | `0.5` after the FC1 activation (between FC1 and FC2) and after the FC2 activation (between FC2 and the heads); active only in `train()` |
 | Heads | three separate linear layers: gain `256→54` (reshaped row-major to `9x6`), accel correction `256→3`, gyro correction `256→3` |
 | Outputs | linear, no clipping/normalisation/nonlinearity at inference |
-| Parameters | 2,154,845 (31-D) / 2,152,252 (30-D ablation), counted in `tests/test_nn_model.py` |
+| Parameters | 2,152,252 (30-D primary) / 2,154,845 (31-D ablation/sensitivity), counted in `tests/test_nn_model.py` |
 
 **Assumptions not fixed by the paper** (recorded here, in the config, and in each
 checkpoint's `architecture` block):
@@ -150,9 +162,10 @@ checkpoint's `architecture` block):
 * Dropout placement as above; the paper says dropout layers are integrated between
   fully connected layers and reports rate 0.5.  No dropout is placed inside the LSTM or
   CNN (`lstm_dropout=0`).
-* Primary LSTM input width 31 = CNN scalar + 30 features: this is the approved
-  implementation extension D006, not the paper's stated 1×30.  The 30-D ablation
-  bypasses the CNN completely.
+* LSTM input width: **30-D is the paper-consistent primary per D040** (30 features,
+  CNN bypassed); the 31-D `[CNN scalar, 30 features]` input is the earlier D006
+  implementation extension, now retained as a reported ablation/sensitivity only
+  (D006 superseded by D040).  Both modes remain implemented and tested.
 * Head initialisation is an engineering choice (the paper is silent): all head *weights*
   are initialised to zero; the gain-head *bias* is initialised to the one-step
   MBKF-like diagonal gain `K_init = P0 Hᵀ (H P0 Hᵀ + R)^{-1}` with `H=[I6 0]` at the
@@ -380,7 +393,7 @@ files:
 
 | File | Coverage |
 |---|---|
-| `tests/test_nn_model.py` | 31-D/30-D forward shapes; CNN bypass and no CNN parameters in the ablation; zero hidden/batch-leading hidden layout; train/eval parity with dropout disabled; dropout active in train and off in eval; no batch-dependent state/BatchNorm; head initialisation (`K_init`, zero correction); normalisation buffers affect forward and round-trip through state dict; frozen parameter counts; invalid-shape errors; architecture guard rejects deviations; forward signature has no truth/reference arguments |
+| `tests/test_nn_model.py` | 30-D primary/31-D ablation forward shapes; CNN bypass and no CNN parameters in the 30-D primary; zero hidden/batch-leading hidden layout; train/eval parity with dropout disabled; dropout active in train and off in eval; no batch-dependent state/BatchNorm; head initialisation (`K_init`, zero correction); normalisation buffers affect forward and round-trip through state dict; frozen parameter counts; invalid-shape errors; architecture guard rejects deviations; forward signature has no truth/reference arguments |
 | `tests/test_nn_losses.py` | smooth-L1 values; known geodesic rotations and quaternion sign; P/V/attitude component losses and gradients; inverse-EMA adaptive weights (balance, clipping, normalisation); EMA detach/decay; outage vs aided RMS metric behavior |
 | `tests/test_nn_config.py` | all AI configs validate; seed ranges and forbidden verification seeds; training/validation disjointness; config rejects non-float64/non-CPU and non-paper architectures; final simulator distribution (ADIS profile + D029 bounds + GNSS noise + trajectory family) matches verification config; config hash/seed manifest stability; warm-up/ramp length schedule; deterministic outage/stride sampler ranges; K_init formula; mixed-start history alignment; forbidden seeds rejected before simulation |
 | `tests/test_nn_training.py` | end-to-end training through `run_learned`; logs/checkpoints; seed manifest; D029 profile in data manifest; normalisation floor; checkpoint load/eval metric parity; production-path `SimDataset` evaluation; deterministic same-seed training and resume == uninterrupted; small overfit loss decrease; no policy call during outage + hidden freeze across outage with the real policy (B=1 and mixed B=2); gradients reach the gain/IMU-correction heads at step 0 and all CNN/LSTM/FC parameters after one update; finite-difference gradient check through the policy and runner; truth-mutation test showing policy inputs are unchanged while the loss changes; no reference in alignment; verification seeds unused by configs |
@@ -416,11 +429,15 @@ The float64 CPU loop is the reference for training and verification.
 
 | run | config | training windows | simulated hours | epochs | optimizer steps | batch | wall time | best validation loss |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| smoke 31-D | `configs/ai_smoke.yaml` | 4 × 8 s | 0.0089 h | 3 | 6 | 2 | 8.5 s | 0.140887 (epoch 2) |
-| pilot 31-D (primary) | `configs/ai_pilot_31d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1171.4 s (≈19.5 min) | 0.828322 (epoch 79) |
-| full-scale 31-D / 30-D (unexecuted; retains D035 60 s/t=0 deviations, not paper-faithful) | `configs/ai_train_31d.yaml`, `ai_train_30d.yaml` | 480 × 60 s planned | 8 h planned | 500 planned | 5000 planned | 50 | not run | — |
-| pilot 30-D (ablation, task-7) | `configs/ai_pilot_30d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1355.5 s (≈22.6 min) | 0.828773 (epoch 69) |
+| smoke (31-D code path; not a verification candidate) | `configs/ai_smoke.yaml` | 4 × 8 s | 0.0089 h | 3 | 6 | 2 | 8.5 s | 0.140887 (epoch 2) |
+| pilot 31-D (CNN-scalar ablation/sensitivity; D040) | `configs/ai_pilot_31d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1171.4 s (≈19.5 min) | 0.828322 (epoch 79) |
+| full-scale 30-D primary / 31-D ablation candidate (unexecuted; retains D035 60 s/t=0 deviations, not paper-faithful) | `configs/ai_train_30d.yaml`, `ai_train_31d.yaml` | 480 × 60 s planned | 8 h planned | 500 planned | 5000 planned | 50 | not run | — |
+| **pilot 30-D (paper-consistent primary; frozen verification candidate; D040)** | `configs/ai_pilot_30d.yaml` | 100 × 60 s | 1.667 h | 80 | 160 | 50 | 1355.5 s (≈22.6 min) | 0.828773 (epoch 69) |
 
+* Config file basenames and header comments created before D040 (including the
+  "primary"/"ablation" wording in `configs/ai_pilot_*.yaml` and
+  `configs/ai_train_*.yaml`) are retained unchanged as run evidence; D040 role
+  labels are those used in this document and the Gate A report.
 * All runs used **CPU float64** (Apple M4, 24 GB; 4 PyTorch threads), data-only
   `align_gnss_aided`, dropout 0.5 in training only, Adam lr 1e-3 / weight decay 1e-5,
   cosine annealing, global gradient-norm clipping 1.0, batch 50 for the pilots and the
@@ -435,47 +452,61 @@ The float64 CPU loop is the reference for training and verification.
   configs/ai_pilot_31d.yaml --run-id pilot_31d --overwrite` (stdout:
   `artifacts/logs/ai/pilot_31d_stdout.log`).  The smoke run used the same command with
   `configs/ai_smoke.yaml --run-id smoke_31d`.
-* **Pilot checkpoint paths and SHA-256:**
-  * verification candidate:
-    `artifacts/checkpoints/ai/pilot_31d/best.pt`,
-    SHA-256 `1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`;
-  * K_init-only comparator:
-    `artifacts/checkpoints/ai/pilot_31d/initial.pt`,
-    SHA-256 `3076acbf22db43ec9057b06f4d9e615c3df1cd99a6802d425bd7ba395d218c23`;
-  * resumable last checkpoint:
-    `artifacts/checkpoints/ai/pilot_31d/last.pt`,
-    SHA-256 `1d32e2517bcbc3f8c473f033bb388439ca4c663863770d6f40539c9b795857a8`.
-  * Smoke best: `artifacts/checkpoints/ai/smoke_31d/best.pt`, SHA-256
-    `a531b91963c95115bd546e0ca3ffadcb778db2c7d14504f2489585364890c138`.
-  * 30-D ablation pilot (task-7): verification candidate
+* **Checkpoint paths and SHA-256 (D040 roles):**
+  * **Frozen verification candidate — 30-D paper-consistent primary:**
     `artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
     `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`;
-    last `artifacts/checkpoints/ai/pilot_30d/last.pt`, SHA-256
+    last/resumable `artifacts/checkpoints/ai/pilot_30d/last.pt`, SHA-256
     `2333e5986703717f23a8466882d5d6276007cfac2b96846e12edb65404942356`;
-    initial `artifacts/checkpoints/ai/pilot_30d/initial.pt`, SHA-256
+    initial/K_init comparator `artifacts/checkpoints/ai/pilot_30d/initial.pt`, SHA-256
     `39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5`.
     Config hash `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`;
     same AI code SHA `b1fbb69b...`; git HEAD `97f8552c...` (`git_dirty=true`).
-  * All 31-D artifact hashes are in
-    `artifacts/logs/ai/pilot_31d/artifact_hashes.txt`; 30-D/comparison hashes are in
-    `artifacts/logs/ai/pilot_30d/artifact_hashes.txt`.
-* Pilot run metadata: config hash
-  `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`; AI source
-  SHA-256 `b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46`;
-  git HEAD `f5acd39b4b1b19b2789eef4a28a0a35e74b5439c` with `git_dirty=true`
-  (AI files uncommitted); Python 3.13.9, torch 2.10.0.  Logs/curves:
-  `artifacts/logs/ai/pilot_31d/{summary.json,epochs.jsonl,steps.jsonl,validation.jsonl,loss_curves.png,validation_metrics.png,grad_norm.png,history_summary.json}`.
+  * **31-D CNN-scalar ablation/sensitivity:** `artifacts/checkpoints/ai/pilot_31d/best.pt`,
+    SHA-256 `1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`;
+    last `artifacts/checkpoints/ai/pilot_31d/last.pt`, SHA-256
+    `1d32e2517bcbc3f8c473f033bb388439ca4c663863770d6f40539c9b795857a8`;
+    initial/K_init comparator `artifacts/checkpoints/ai/pilot_31d/initial.pt`, SHA-256
+    `3076acbf22db43ec9057b06f4d9e615c3df1cd99a6802d425bd7ba395d218c23`.
+    Config hash `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`;
+    git HEAD `f5acd39b...` (`git_dirty=true`).
+  * Smoke best (31-D code path; not a verification candidate):
+    `artifacts/checkpoints/ai/smoke_31d/best.pt`, SHA-256
+    `a531b91963c95115bd546e0ca3ffadcb778db2c7d14504f2489585364890c138`.
+  * Artifact hashes: `artifacts/logs/ai/pilot_30d/artifact_hashes.txt`,
+    `artifacts/logs/ai/pilot_31d/artifact_hashes.txt`, and
+    `artifacts/logs/ai/final_artifact_hashes.txt`.
+* Run metadata: 30-D primary config hash
+  `c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04`; 31-D ablation
+  config hash `7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f`;
+  AI source SHA-256 `b1fbb69bcc0270bd8a9a8278b47c62aba02e3951eb63206fc2d8f65c392d3c46`;
+  git HEAD `97f8552c...` (30-D) / `f5acd39b...` (31-D), both `git_dirty=true`;
+  Python 3.13.9, torch 2.10.0.  Checkpoint load (frozen verification candidate):
+  `from dlkf.nn import load_policy; policy = load_policy("artifacts/checkpoints/ai/pilot_30d/best.pt")`
+  (returns CPU float64 `eval()` model; pass `hidden=None` to `run_learned` as in
+  docs/ai_api.md §1; no covariance claim, D026).  The 31-D ablation loads identically
+  from `artifacts/checkpoints/ai/pilot_31d/best.pt`.
+* Logs/curves: 30-D primary in `artifacts/logs/ai/pilot_30d/`, 31-D ablation in
+  `artifacts/logs/ai/pilot_31d/` — `summary.json`, `epochs.jsonl`, `steps.jsonl`,
+  `validation.jsonl`, `loss_curves.png`, `validation_metrics.png`, `grad_norm.png`,
+  `history_summary.json`, `normalization.json`, `seeds.json`, `data_manifest.json`.
 * Seeds: training geometry **2000–2099**, trial **4000–4099**; validation geometry
   **9601–9606**, trial **9701–9706**; slice RNG seed 5151, normalisation RNG seed 6161,
   training seed 4242 (model init/dropout/shuffle), per-epoch condition RNG
-  `SeedSequence([4242, epoch, 1009])`.  Every seed is listed in
-  `seeds.json`/`data_manifest.json`; no seed in 10 000–10 004 or 20 000–20 049 was used.
-  The D029 per-window constant turn-on bias draws are in
-  `artifacts/logs/ai/pilot_31d/d029_turn_on_draws.json` (bound ±0.02 m/s² accel,
-  ±0.0002 rad/s gyro); the file was verified against fresh simulator runs of the first
-  training and validation windows (constant in time, matching `bias_*_const`).
+  `SeedSequence([4242, epoch, 1009])`.  The same seeds are used by both pilots; every
+  seed is listed in each run's `seeds.json`/`data_manifest.json`; no seed in
+  10 000–10 004 or 20 000–20 049 was used.  The D029 per-window constant turn-on bias
+  draws (bound ±0.02 m/s² accel, ±0.0002 rad/s gyro) are in
+  `artifacts/logs/ai/pilot_31d/d029_turn_on_draws.json` (verified against fresh
+  simulator runs; constant in time) and identically in
+  `artifacts/logs/ai/pilot_30d/d029_turn_on_draws.json` (same trial seeds).
 
-### 9.2 Pre-registered validation results (120 s windows, fixed outage [60,90) s, stride 1 s)
+### 9.2 31-D CNN-scalar ablation/sensitivity — pre-registered validation results (120 s windows, fixed outage [60,90) s, stride 1 s)
+
+D040 designates the 30-D model as primary; this subsection preserves the complete 31-D
+ablation/sensitivity pilot record (the paper-consistent 30-D primary results and the
+controlled comparison are in §9.2A).  The frozen verification candidate is the 30-D
+checkpoint.
 
 Selection metric = unweighted smooth-L1 PVA loss over the 6 validation windows
 (`validation_total_unweighted_loss`), lower is better; the initial policy (epoch 0) is
@@ -555,11 +586,12 @@ validation seeds:
 * Confidence/consistency: the learned filter has no covariance output; no NIS/NEES claim
   (D026).  `track_covariance: false` was used for training and the Gate A evaluations.
 
-### 9.2A 30-D ablation pilot and 31-D vs 30-D comparison (task-7)
+### 9.2A 30-D paper-consistent primary and 31-D ablation/sensitivity — comparison (task-7; D040)
 
-The authorized 30-D ablation (`configs/ai_pilot_30d.yaml`, CNN bypassed/no CNN
-parameters) was trained on the identical 100×60 s windows, seeds, validation pool,
-optimizer/schedule, and CPU float64 path.  Its D029 per-window turn-on draws are
+The paper-consistent 30-D model (`configs/ai_pilot_30d.yaml`, CNN bypassed/no CNN
+parameters) — the **primary verification candidate per D040** (previously called the
+ablation in D006-era notes) — was trained on the identical 100×60 s windows, seeds,
+validation pool, optimizer/schedule, and CPU float64 path.  Its D029 per-window turn-on draws are
 identical to the 31-D run because the trial seeds are identical (the profile draw
 depends only on the trial seed); `artifacts/logs/ai/pilot_30d/d029_turn_on_draws.json`
 is therefore a copy of the shared draw manifest.  It completed 80 epochs/160 steps in 1355.5 s
@@ -569,14 +601,14 @@ difference).  Both initial policies are behaviourally identical (zero head weigh
 K_init, zero correction; maximum per-seed validation-loss difference 0.0).  Best
 pre-registered 120 s validation results:
 
-| metric (validation seeds 9601–9606/9701–9706) | 31-D best | 30-D best | paired 31-D − 30-D mean | 31-D better | 95% paired bootstrap CI |
+| metric (validation seeds 9601–9606/9701–9706) | 31-D ablation best | 30-D primary best | paired 31-D − 30-D mean | 31-D better | 95% paired bootstrap CI |
 |---|---:|---:|---:|---:|---:|
 | unweighted validation loss | 0.828322 | 0.828773 | −0.000451 | 3/6 | [−0.078329, 0.060411] |
 | outage 2D RMS [m] | 9.11361 | 9.43244 | −0.002662 | 3/6 | [−0.839822, 0.763518] |
 | aided 2D RMS [m] | 0.67301 | 0.67627 | −0.00291 | 2/6 | [−0.015228, 0.005835] |
 | loss position / velocity / attitude | 0.79155 / 0.03673 / 4.44e-5 | 0.79114 / 0.03759 / 4.48e-5 | +0.000414 / −0.000865 / ≈0 | 3/6 each | all include 0 |
 
-All primary paired CIs include zero.  Other 120 s metrics: 30-D outage 3D 9.82917 m,
+All paired CIs on the primary validation metrics include zero.  Other 120 s metrics: 30-D primary outage 3D 9.82917 m,
 velocity 0.98928 m/s, attitude 0.01071 rad; aided 3D 0.81104 m, velocity 0.09933 m/s,
 attitude 0.00902 rad (31-D corresponding values: 9.52693 m, 0.96653 m/s, 0.00909 rad,
 0.80857 m, 0.09852 m/s, 0.00954 rad).  On the 300 s validation-seed analog, 31-D was
@@ -588,29 +620,36 @@ a ≈1 mm effect); outage 2D difference −0.8463 m (4/6 seeds, CI [−2.146, +0
 includes 0).  Both best models pass the fully-aided magnitude thresholds and both fail
 the E-slope CI condition on these 6 validation seeds.
 
-**Conclusion on the 31-D extension.**  The pilot does **not** justify the D006 31-D
-extension empirically: 31-D and 30-D are statistically indistinguishable on the
-pre-registered validation loss and the outage/aided metrics, the only paired CI
-excluding zero is a practically negligible ≈1 mm 300 s aided 2D difference, and 31-D
-adds 2,593 parameters (≈0.12%) for no meaningful gain.  The 30-D configuration matches
-the paper's stated 1×30 LSTM input and is the simpler, paper-consistent choice.  This is
-limited to one run per architecture, six validation seeds used for selection for both
-runs (not an independent test), 60 s t=0 windows, and pilot scale (D035); it does not
-rule out a small paper-scale advantage, but the burden of proof is not met here.  Both
-checkpoints are delivered; the 31-D remains the approved primary per D006 and the
-current verification candidate unless the lead/orchestrator chooses the 30-D checkpoint
-as the paper-consistent configuration.  Machine-readable details:
-`artifacts/logs/ai/pilot_comparison.json`; concise summary:
+**Conclusion and D040 designation.**  The controlled pilot does **not** justify the
+31-D CNN-scalar extension empirically: the 30-D and 31-D models are statistically
+indistinguishable on the pre-registered validation loss and the outage/aided metrics
+(all paired 95% CIs include zero), the only paired CI excluding zero is a practically
+negligible ≈1 mm 300 s aided 2D difference, and 31-D adds 2,593 parameters (≈0.12%) for
+no meaningful gain.  The 30-D input matches the paper's stated 1×30 LSTM input and is
+the simpler, paper-consistent configuration.  **D040 (lead decision; supersedes D006)**
+therefore designates the 30-D model as the **primary verification candidate** and
+retains the 31-D CNN-scalar extension as a **reported ablation/sensitivity only**, with
+no separate 50-pair run.  The **frozen verification candidate** is
+`artifacts/checkpoints/ai/pilot_30d/best.pt` (SHA-256
+`611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`); the 31-D ablation
+checkpoint is `artifacts/checkpoints/ai/pilot_31d/best.pt` (SHA-256
+`1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`).  Both checkpoints
+and all results are preserved.  This is limited to one run per architecture, six
+validation seeds used for selection for both runs (not an independent test), 60 s t=0
+windows, and pilot scale (D035); it does not rule out a small paper-scale advantage.
+The 6-seed 300 s fully-aided analog E-slope CI warning applies to **both** models.  No
+30-D or 31-D 50-pair run has been performed by AI; Gate C is pending.  Machine-readable
+details: `artifacts/logs/ai/pilot_comparison.json`; concise summary:
 `artifacts/logs/ai/pilot_comparison.md`; per-seed 120 s metrics:
-`artifacts/logs/ai/pilot_{31d,30d}/validation_per_seed_120s.json`.
+`artifacts/logs/ai/pilot_{30d,31d}/validation_per_seed_120s.json`.
 
 ### 9.3 What was not achieved / limitations
 
 * **No paper-scale training.**  The 8 h × 500-epoch schedule was not run; the pilot is
   100 × 60 s windows (1.667 h), 80 epochs, 160 optimizer steps, batch 50, CPU float64.
-  The 31-D input is the D006 implementation extension; the paper's stated 30-D input
-  corresponds to the 30-D ablation now run as a pilot (task-7, §9.2A).  No paper
-  numeric claim is made.
+  D040 supersedes D006: the paper-consistent 30-D input is the primary verification
+  candidate; the 31-D CNN-scalar extension is retained as a reported ablation/sensitivity
+  only (both pilots completed; §9.2A).  No paper numeric claim is made.
 * **Pilot deviations (D035).**  60 s windows and t=0-only training starts; outages from
   epoch 40 (warm-up including ramp) rather than the literal first-20 reading; all
   training windows start at the static t=0 template point.  Mid-trajectory windows were
@@ -618,7 +657,7 @@ as the paper-consistent configuration.  Machine-readable details:
   the OOD consequences).
 * **OOD verification.**  Verification uses 300 s trajectories with a 60 s outage and
   late figure-eight/altitude manoeuvres that the 60 s t=0 training windows never see.
-  The pilot 300 s outage analog shows large residual error (39.8 m 2D RMS); the 50-run
+  The pilot 300 s outage analog shows large residual error (31-D ablation 39.8 m, 30-D primary 40.8 m 2D RMS); the 50-run
   comparison is a pilot test of this checkpoint, not a paper-scale verdict.
 * **Fully-aided marginality.**  On the 6-seed 300 s analog the pilot bests' E-slope 95%
   CIs exclude 0 for both 31-D and 30-D despite all magnitude thresholds passing; the
@@ -627,14 +666,17 @@ as the paper-consistent configuration.  Machine-readable details:
   "Adaptive-weight diagnostic" block: the inverse-EMA raw attitude weight is far above
   the upper clip 50, so the attitude term is underweighted by roughly 60× in the
   early/typical training regime; the pre-registered selection metric is position-
-  dominated.  The final pilot nevertheless lowered aided attitude to 0.0095 rad (120 s)
-  and 0.0173 rad (300 s analog), but a future pre-registered run should consider a
-  larger/removed upper clip and/or a selection constraint including the fully-aided
-  attitude/no-drift gates.  This was not changed in the pilot.
-* **30-D ablation is pilot-scale only and does not justify 31-D.**  It was trained
-  after the initial Gate A report (task-7; 80 epochs, 1.667 h, one run) and performs
-  equivalently to 31-D within paired-seed uncertainty; no paper-scale or independent
-  architecture claim is made.
+  dominated.  The final 31-D ablation/30-D primary aided attitude was 0.0095/0.0090 rad
+  at 120 s and 0.0173/0.0204 rad on the 300 s analog (both below the 0.03 rad threshold);
+  a future pre-registered run should still consider a larger/removed upper clip and/or
+  a selection constraint including the fully-aided attitude/no-drift gates.  This was
+  not changed in the pilots.
+* **Both pilots are pilot-scale; D040 selection.**  The paper-consistent 30-D model is
+  the primary verification candidate (D040; D006 superseded); the 31-D CNN-scalar
+  extension is retained as a reported ablation/sensitivity only, with no separate
+  50-pair run.  Each run is 80 epochs/1.667 h/one run; no paper-scale or independent
+  architecture claim is made.  No 30-D/31-D 50-pair runs have been performed; Gate C
+  is pending.
 * **No real-data training** (per repository policy).
 
 
@@ -703,11 +745,12 @@ dropped from all shipped configs.  The builder option remains for experiments/te
 and is not used by any shipped config.
 
 **(3) Limits on interpreting the learned-filter outage comparison.**  The learned
-checkpoint is a **pilot-scale** model: 100 × 60 s training windows (1.67 h simulated),
-80 epochs, batch 50, CPU float64; the paper's 8 h × 500-epoch model is not reproduced
-and is not run (lead compute decision).  The 31-D input is the approved D006 extension,
-not the paper's stated 30-D; the 30-D ablation pilot was run under task-7 (see
-§9.2A) and did not show a meaningful 31-D advantage.  The comparison must be against the final conventional baseline frozen at Gate C
+checkpoints (30-D primary, 31-D ablation) are **pilot-scale** models: 100 × 60 s
+training windows (1.67 h simulated), 80 epochs, batch 50, CPU float64; the paper's
+8 h × 500-epoch model is not reproduced and is not run (lead compute decision).  D040
+(superseding D006) designates the paper-consistent 30-D model as the primary
+verification candidate and retains the 31-D CNN-scalar extension as a reported
+ablation/sensitivity only (both pilots in §9.2A).  The comparison must be against the final conventional baseline frozen at Gate C
 (currently D032, `configs/nav_conventional.yaml`, SHA-256
 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; a D038 conventional
 baseline consistency regrid is in progress and may supersede it before Gate C), on the
@@ -740,8 +783,9 @@ pre-registered selection metric is the unweighted sum, which is position-dominat
 does not enforce the verification attitude threshold.  This is an explicit engineering
 limitation of both pilots' adaptive-weight/clip choice, recorded for the critic; the
 pilots' configs and selection rule were not changed mid-run.  See §9 for the burn-in
-validation numbers; the final 31-D/30-D aided attitudes were 0.0095/0.0090 rad at 120 s
-and 0.0173/0.0204 rad on the 300 s analog (both below the 0.03 rad threshold).  A future
+validation numbers; the final 30-D primary/31-D ablation aided attitudes were
+0.0090/0.0095 rad at 120 s and 0.0204/0.0173 rad on the 300 s analog (both below the
+0.03 rad threshold).  A future
 pre-registered run could raise the upper clip and/or include the fully-aided
 attitude/no-drift constraints in selection; no further training is proposed here.
 
@@ -749,18 +793,21 @@ attitude/no-drift constraints in selection; no further training is proposed here
 
 ## 10. Open items / bounded next steps
 
-* **30-D ablation (task-7) — completed.**  `configs/ai_pilot_30d.yaml` was trained on
-  the same protocol/data/seeds (100×60 s, 80 epochs, batch 50, CPU float64; wall
-  1355.5 s / 22.6 min under concurrent load) and delivered
-  `artifacts/checkpoints/ai/pilot_30d/best.pt`.  The comparison (§9.2A,
-  `artifacts/logs/ai/pilot_comparison.md`) shows no meaningful advantage for the 31-D
-  CNN-scalar extension; the 30-D matches the paper's stated input and is at least as
-  good within paired-seed uncertainty.  No 31-D-specific extension is justified at
-  pilot scale.  No further training is proposed here; any further training (e.g.
-  more/longer windows or revised weighting) would be a new pre-registered experiment
-  requiring explicit lead approval and is not launched.
-* **30-D/main 8 h × 500-epoch configs** (`configs/ai_train_31d.yaml`,
-  `configs/ai_train_30d.yaml`) are prepared but unexecuted; the lead's compute decision
+* **D040 role assignment — 30-D primary; 31-D ablation/sensitivity.**  D040 supersedes
+  D006: the paper-consistent 30-D model is the primary verification candidate with
+  **frozen verification candidate** checkpoint
+  `artifacts/checkpoints/ai/pilot_30d/best.pt`, SHA-256
+  `611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779`; the 31-D
+  CNN-scalar extension is retained as a reported ablation/sensitivity only
+  (`artifacts/checkpoints/ai/pilot_31d/best.pt`, SHA-256
+  `1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757`), with no separate
+  50-pair run.  Both task-7 pilot runs are complete (same 100×60 s, 80 epochs, batch 50,
+  CPU float64); the controlled comparison showed no meaningful 31-D advantage.  The
+  6-seed 300 s fully-aided analog E-slope CI warning applies to both models.  No
+  30-D/31-D 50-pair runs have been performed by AI; Gate C is pending.  No further
+  training is proposed here.
+* **Full-scale 30-D primary / 31-D ablation configs** (`configs/ai_train_30d.yaml`,
+  `configs/ai_train_31d.yaml`) are prepared but unexecuted; the lead's compute decision
   is that the 8 h/500-epoch schedule is GPU-class and is not run in this session.  They
   retain the D035 60 s-window/t=0 deviations and are therefore not paper-faithful even
   if run.  They remain configurations only and are not evidence.

@@ -16,7 +16,7 @@ the frozen final conventional baseline (not superseded) and no config changed.
 | item | paper status | implementation |
 |---|---|---|
 | Initial alignment | not specified (filter initial state, initial covariance, lever arm handling) | data-only `align_gnss_aided`: first valid GNSS p/v, accelerometer levelling over a 1 s window, GNSS-velocity heading when moving else configured yaw prior, zero initial biases, P0 from config. Oracle truth init exists only in `align_oracle_truth` for labelled tests. Both filters receive the same initial state and PVA covariance. |
-| LSTM input width | text/figure say 1×30; text also concatenates CNN output | nav core returns 30 engineered features + a raw `(M,15)` CNN window. The 31-D primary (`[CNN scalar, 30]`) vs 30-D ablation is implemented in the AI policy (contract D006). |
+| LSTM input width | text/figure say 1×30; text also concatenates CNN output | nav core returns 30 engineered features + a raw `(M,15)` CNN window. The 30-D primary (paper-consistent; D040) and the 31-D CNN-scalar extension as a reported ablation/sensitivity (D006 superseded) are implemented in the AI policy. |
 | Feature timing | feature names appear to use the current posterior | causal one-update lag: `[xpost_{k-1}-xpost_{k-2}, xpost_{k-1}-xpred_{k-1}, y_k-y_{k-1}, innovation_k]` (D007). In closed loop xpred=0 so groups 2 and 4 equal previous xpost and current innovation; the current xpost is never used. |
 | Missing feature history | unspecified | term-wise zero fill (literal D007). At the first active update groups 1 and 2 are zero, group 3 is the absolute `y_0`, group 4 is the innovation. AI normalization should account for this. |
 | Attitude in features | "3-D attitude" unspecified | ZYX Euler `(roll,pitch,yaw)` in radians; yaw is wrapped to `[-pi,pi]`, so long turns can show ±π jumps in the CNN window. The policy may unwrap/replace this feature if desired; the core does not silently modify it. |
@@ -478,7 +478,8 @@ matter.  Navigation test rerun after D038:
 
 Not verified at Gate N / D029 addendum (by design/scope):
 
-* No CNN-LSTM implementation, training, ablation (31-D vs 30-D), or learned outage
+* No CNN-LSTM implementation, training, ablation (30-D primary vs 31-D CNN-scalar
+  extension; D040), or learned outage
   performance.  The learned shell was exercised with dummy policies and gradient
   finite-difference checks only.  No claim about the paper's 0.63 m / 1.43 m outage
   results is made.

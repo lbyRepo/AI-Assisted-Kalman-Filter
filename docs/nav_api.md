@@ -277,8 +277,10 @@ run_learned(imu, dt_imu, gnss_pv, gnss_valid, update_mask, policy, init_state,
   leading batch dimension; it may be `None` for a stateless policy.  If the initial
   hidden is None and the policy returns a hidden for active samples, a zero full-batch
   hidden tree is created for the other samples.  Inputs are raw physical units; the
-  policy owns all normalization (D009).  The policy may internally build the 31-D
-  primary input `[CNN scalar output, 30 features]` or use the 30-D ablation.
+  policy owns all normalization (D009).  The paper-consistent primary is the 30-D
+  LSTM input (D040); the policy may internally build the 31-D CNN-scalar extension
+  `[CNN scalar output, 30 features]` as a reported ablation/sensitivity (D006
+  superseded).
 * `FilterRunResult` fields: `mode`, `state_dim`, `t_imu` (from start), `t_gnss`,
   `start_imu_index`, `gnss_to_imu`, `gnss_imu_time`, `gnss_time_error`, trajectories
   `p_ned/v_ned/euler/q_nb/lat/lon/h` with shape `(B,T,·)`, `b_a/b_g` (conventional),
@@ -322,8 +324,9 @@ update `xpost_prev=xpost_prev2=xpred_prev=y_prev=0`, so the first group and grou
 are zero, group 3 is the absolute `y_0` and group 4 is the innovation.  `k` counts
 active updates for that sample; outage/stride-skipped epochs do not advance history,
 so `y_k-y_{k-1}` spans them.  Current `xpost_k` is never used (causality).  The
-separate `features30` and `cnn_windows` allow the AI policy to implement either the
-31-D primary (CNN scalar + 30) or 30-D ablation.
+separate `features30` and `cnn_windows` allow the AI policy to implement the 30-D
+primary (paper-consistent; D040) or the 31-D CNN-scalar extension as a reported
+ablation/sensitivity (D006 superseded).
 
 ## Simulator and datasets
 
