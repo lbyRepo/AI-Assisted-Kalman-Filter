@@ -764,3 +764,35 @@ unchanged; old positive E values only in labelled history/errata; m-2 YAML equal
 documented; D038 wording clean; m-8 confirmed. One new minor m-12: docs/ai_api.md quick-start
 example uses verification seeds (20000/10000); AI is replacing it with a dev pair and refreshing
 `final_artifact_hashes.txt`; M-1 closes after m-12 re-audit.
+
+## D046 — v0.6 protocol accepted by lead (frozen target 1c4f8064…)
+2026-12-21. Status: Accepted; activation authorized (no text changes to target).
+The lead formally approved adoption of the frozen v0.6 target SHA-256
+`1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c` as the accepted protocol,
+including §4.13 D038 fallback diagnostic gate. Conditions: D032 final baseline; D038
+failed/no validation; NIS/NEES mandatory conventional-MBKF diagnostics; no covariance/NEES claim
+for the learned filter; both filters tracking/no-divergence/no-drift; original NEES failure and
+D038 evidence prominent; per-window NIS/NEES run/reported; M-2 gate path enforced; approval
+records/hashes filed; historical status lines handled via D041/activation metadata. Verification
+authorized to activate with no test data consumed. The v0.6 approval record's
+`gate_c_accepted=true` requirement is satisfied per the lead-approved workflow with notes that
+Gate C was recommended by critic report (SHA 591bdb55…) and final closure follows the critic
+activation re-audit.
+
+## D047 — D039 §4.12 no-drift equivalence approved for pre-data activation
+2026-12-21. Status: Accepted; active after protocol activation and before formal 50-pair data.
+The lead approved the D039 equivalence rule exactly as reviewed: axes N/E, |mean OLS slope| ≤
+0.002 m/s per axis and both trial-level and trajectory-clustered 95% CIs entirely within ±0.002
+m/s, TOST alpha 0.025 one-sided, D-axis descriptive only, frozen `e = true − estimate` convention,
+original v0.5 CI/magnitude always reported, reviewed-draft/target hashes and explicit approval
+record in metadata, no test data consumed by activation, no post-hoc activation. Frozen target
+1c4f8064… unchanged; historical "not in force" text handled by records, not a silent edit.
+
+## D048 — D037 exploratory (B) conditionally approved; endorsements; m-3 closed
+2026-12-21. Status: Accepted.
+D037 exploratory real-pilot outage path (B) approved only after Gate C acceptance and active
+protocol; learned real tracking-only fully-aided gate must pass; frozen 30-D checkpoint,
+D032/D031 and sensitivities unchanged; no tuning; non-gate-qualified labels and
+correlated-reference/pilot-scale caveats prominent; not part of the primary claim. Lead endorsed
+D040 30-D primary/31-D ablation, D005/D007/D024/D026/D027/D030/D031/D036, and S3 omission per
+D044. m-3 final-report test count fixed to 66 verification tests and accepted.

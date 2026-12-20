@@ -730,3 +730,15 @@ original v0.5 result/magnitude always reported; D-axis descriptive; frozen sign 
 post-hoc activation), APPROVE D037 exploratory (B) conditionally. m-3 fixed; awaiting lead
 approvals, then verification activation, critic activation re-audit, Gate C acceptance, Gate V.
 No final runs.
+
+
+## Lead formal approvals for v0.6/D039/D037-B (2026-12-21; D046-D048)
+
+v0.6 accepted at 1c4f8064… incl. §4.13 (D046); D039 §4.12 equivalence approved for pre-data
+activation (D047); D037 exploratory B conditionally approved (D048); D040/D005/D007/D024/D026/
+D027/D030/D031/D036 endorsed; S3 omission D044 accepted; m-3 accepted. Activation authorized
+with no test data; verification activating now per activation_procedure.md. Guard nuance:
+V06 approval record requires gate_c_accepted=true; it will carry notes that Gate C was recommended
+by critic report SHA 591bdb55…, lead approved v0.6/activation on 2026-12-21, and final Gate C
+closure follows the critic activation re-audit. Critic standing by for activation re-audit; Gate V
+and final runs remain blocked until Gate C acceptance.
