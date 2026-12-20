@@ -1048,3 +1048,18 @@ covariance/baseline-consistency claim; no further primary/31-D/retuning runs. Ga
 once critic approves task-6 addendum, dev/validation only, frozen primary + default-off hook.
 Critic reviews Gate M evidence + final claims; final report routed to lead. Awaiting critic
 addendum approval and nav execution.
+
+
+## Gate M task-6 pre-execution approval and D054 scope (2026-12-21 ~01:34)
+
+Critic approved matrix + default-off hook/tests (addendum v1 SHA 3cd18bb3… cited; hook reviewed;
+initial.pt K_init confirmed; hook tests 2/2; full tests 116 passed; no regression). Addendum
+updated to v2 SHA e82f17c4… (status + implemented-hook record) and frozen for critic re-check;
+nav instructed not to execute until critic confirms v2. D054 records authorized code scope:
+runners.py default-off hook, tests/test_nav_learned.py, scripts/nav_gate_m_*, addendum,
+artifacts/logs/nav_gate_m/ DIAGNOSTIC only; no configs/checkpoints/default/verification/AI; no
+edits after first run. Nav to commit + send exact code-scope hashes; then execute confirmed
+matrix/seed set (reproduction gate first; 300 s (120,180)/120 s (60,90); counts 3000/1500; same-
+seed conventional; optional 9004–9008; D050 framing; no verification seeds/50-pair/31-D/tuning/
+retraining/primary reruns). Critic audits Gate M evidence/mechanism + final report. Gate V accepted
+(D053).

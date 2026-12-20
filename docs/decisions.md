@@ -945,3 +945,22 @@ or baseline-consistency claim; no further primary/31-D/retuning runs. Gate M may
 critic approves the task-6 addendum, on dev/validation seeds only, with the frozen primary and
 diagnostic hook default-off. Critic must review Gate M evidence and final report claims/limits
 before release; final report routed to lead for final approval.
+
+## D054 — Gate M task-6 code-scope authorization and addendum v2
+2026-12-21. Status: Accepted (lead Gate M execution authorization; critic pre-review).
+Authorized code/doc scope for task-6: `src/dlkf/nav/runners.py` default-off diagnostic hook
+(`zero_held_correction_at_outage` only; default path byte-identical; learned-only; finite
+interval validation; zeroes held correction only for propagation intervals whose endpoint is in
+(lo,hi]; restores in finally; records zeroed indices/interval; post-check no policy calls in
+[lo,hi)); regression tests in `tests/test_nav_learned.py`; `scripts/nav_gate_m_*` analysis
+runners; `docs/nav_gate_m_task6_protocol_addendum.md`; DIAGNOSTIC outputs under
+`artifacts/logs/nav_gate_m/` only. No configs, checkpoints, default behavior, verification or AI
+files changed; no edits after the first Gate M run. Addendum v2 SHA-256 e82f17c4… (status +
+implemented-hook record) supersedes v1 3cd18bb3… (which the critic cited in its pre-execution
+approval); v2 is frozen for critic re-check before execution. Critic reviewed the hook/tests:
+initial.pt K_init confirmed, hook tests 2/2 pass, full tests 116 passed; plan/frozen-analysis
+hashes unchanged. Conditions: reproduction gate first (40.85/9.43/186.21/29.27/0.6397/0.6919;
+>2% mismatch stop), 300 s (120,180)/120 s (60,90) zeroed counts 3000/1500, no policy calls in
+outage, hidden freeze/correction resumption, wrappers for all matrix variants, same-seed
+conventional, optional 9004–9008 only, D050 framing, no verification seeds/50-pair/31-D/tuning/
+retraining/primary reruns.
