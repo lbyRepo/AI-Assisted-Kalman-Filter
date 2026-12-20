@@ -1,0 +1,59 @@
+{
+  "all_checks_pass": true,
+  "artifact": "Gate M wrapper/hook integration self-test",
+  "checks": {
+    "K_init_definition": true,
+    "best_checkpoint_sha": true,
+    "freeze_gain_definition": true,
+    "hook_300s_style_count_for_8s_test": true,
+    "hook_hidden_freeze": true,
+    "hook_no_policy_calls_in_outage": true,
+    "hook_post_outage_correction_resumption": true,
+    "hook_zeroed_times_bounds": true,
+    "initial_checkpoint_sha": true,
+    "initial_correction_zero": true,
+    "initial_gain_constant_and_matches_K_init_diag": true,
+    "learned_normal_matches_trained": true,
+    "zero_correction_definition": true,
+    "zero_held_wrapper_matches_learned_normal": true,
+    "zero_policy_definition": true
+  },
+  "details": {
+    "K_init_all_batch_constant": true,
+    "K_init_att_absmax": 0.0,
+    "K_init_diag": [
+      0.9729729890823364,
+      0.9729729890823364,
+      0.9729729890823364,
+      0.9900990128517151,
+      0.9900990128517151,
+      0.9900990128517151
+    ],
+    "checkpoint_hashes": {
+      "best": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "initial": "39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5"
+    },
+    "code_hashes": {
+      "policies.py": "3eb094688657d455ba138bd69329f5776545f9d3ceb11d2c03588b3094da19cb",
+      "runners.py": "39adf1c11bcda3920dc2fe2f2d463e6dee9662895f79e03295e0b0d2772cdf2d",
+      "selftest.py": "6f192091e714cd786b3db009160bef5a781317340a1f28876fe6f63b6e7c7021"
+    },
+    "hook_integration": {
+      "first_post_outage_call_time_s": 6.0,
+      "outage_policy_calls": 0,
+      "policy_calls": 7,
+      "post_outage_propagation_error_m": 0.0,
+      "post_outage_q_error": 0.0,
+      "zeroed_count": 100,
+      "zeroed_first_time_s": 4.02,
+      "zeroed_last_time_s": 6.0
+    },
+    "wrapper_definitions": {
+      "K_init_att_absmax": 0.0,
+      "initial_correction_zero": true
+    }
+  },
+  "diagnostic_not_gate_v": true,
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "note": "Pre-flight wrapper/hook integration test on frozen checkpoints and a short dev-seed simulation; not an intervention result; not Gate V evidence."
+}

@@ -395,3 +395,164 @@ def test_finite_difference_gradient_through_learned_runner():
         fd = (lp - lm) / (2 * h)
         g = float(auto[name].item())
         assert abs(fd - g) <= 2e-3 * max(1.0, abs(fd), abs(g)) + 1e-7, (name, fd, g)
+
+
+# ---------------------------------------------------------------------------
+# Gate M diagnostic hook regression tests (default-OFF; task-6 only)
+# ---------------------------------------------------------------------------
+def _run_direct(ds, fl, policy, *, init, fc, hidden=None, valid=None, **kw):
+    v = ds.gnss_valid[None] if valid is None else valid
+    return run_learned(
+        torch.as_tensor(ds.imu_raw, dtype=D)[None], ds.dt_imu,
+        torch.as_tensor(ds.gnss_pv, dtype=D)[None], v, None, policy, init.state, hidden,
+        fl, ds.reference, t_imu=T(ds.t_imu), t_gnss=T(ds.t_gnss), P_init=init.P[None],
+        store_features=True, **kw,
+    )
+
+
+class _ConstCorrectionPolicy(torch.nn.Module):
+    """Deterministic policy for testing the outage-only zero-held-correction hook."""
+
+    def __init__(self, corr=(0.02, -0.01, 0.005, 0.0005, -0.0002, 0.0001), hidden_inc=1.0, gain=0.0):
+        super().__init__()
+        K = torch.zeros(9, 6, dtype=D)
+        K[0:3, 0:3] = gain * torch.eye(3, dtype=D)
+        K[3:6, 3:6] = gain * torch.eye(3, dtype=D)
+        self.register_buffer("K0", K)
+        self.register_buffer("c0", torch.tensor(corr, dtype=D))
+        self.hidden_inc = float(hidden_inc)
+        self.hidden_inputs = []
+        self.calls = 0
+
+    def forward(self, cnn, f30, hidden):
+        self.calls += 1
+        if hidden is not None:
+            self.hidden_inputs.append(float(hidden.sum().item()))
+        b = cnn.shape[0]
+        hidden_new = hidden + self.hidden_inc if hidden is not None else hidden
+        return (self.K0.expand(b, 9, 6).to(cnn.dtype),
+                self.c0.expand(b, 6).to(cnn.dtype), hidden_new)
+
+
+def _assert_tensor_values_equal(va, vb):
+    """Exact value equality, treating NaN as equal (NaN payloads are irrelevant)."""
+    if not torch.is_floating_point(va):
+        assert torch.equal(va, vb)
+        return
+    assert torch.equal(torch.isnan(va), torch.isnan(vb))
+    va0 = torch.nan_to_num(va, nan=0.0)
+    vb0 = torch.nan_to_num(vb, nan=0.0)
+    assert torch.equal(va0, vb0)
+
+
+def _assert_run_bits_equal(a, b):
+    for name in ("p_ned", "v_ned", "euler", "q_nb", "lat", "lon", "h",
+                 "b_a", "b_g", "P_hist", "P_final", "hidden", "policy_calls_per_sample"):
+        va, vb = getattr(a, name), getattr(b, name)
+        if va is None or vb is None:
+            assert va is None and vb is None, name
+        else:
+            _assert_tensor_values_equal(va, vb)
+    for name in ("t_imu", "t_gnss", "gnss_to_imu", "gnss_imu_time", "gnss_time_error"):
+        assert torch.equal(getattr(a, name), getattr(b, name)), name
+    assert a.policy_call_count == b.policy_call_count
+    assert a.policy_call_times == b.policy_call_times
+    assert set(a.updates.keys()) == set(b.updates.keys())
+    for k, va in a.updates.items():
+        vb = b.updates[k]
+        if torch.is_tensor(va):
+            _assert_tensor_values_equal(va, vb)
+        elif isinstance(va, float) and math.isnan(va):
+            assert isinstance(vb, float) and math.isnan(vb)
+        else:
+            assert va == vb, f"updates[{k}]"
+    if a.features is not None:
+        assert set(a.features.keys()) == set(b.features.keys())
+        for k, va in a.features.items():
+            vb = b.features[k]
+            if torch.is_tensor(va):
+                assert torch.equal(va, vb), f"features[{k}]"
+            else:
+                assert va == vb, f"features[{k}]"
+
+
+def test_gate_m_hook_default_is_bit_identical_on_dev_seed():
+    fl = _cfg_learned()
+    fc = _cfg_conv()
+    ds = _sim(duration=10.0, seed=9501, geometry_seed=9001, outages=((4.0, 6.0),))
+    init = align_gnss_aided(ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid, ds.t_gnss, ds.reference, fc)
+    p1, p2 = _ConstCorrectionPolicy(), _ConstCorrectionPolicy()
+    hidden = torch.zeros(1, 1, dtype=D)
+    r_default = _run_direct(ds, fl, p1, init=init, fc=fc, hidden=hidden)
+    r_none = _run_direct(ds, fl, p2, init=init, fc=fc, hidden=hidden, diagnostic_zero_correction_interval_s=None)
+    _assert_run_bits_equal(r_default, r_none)
+    assert "diagnostic_zeroed_imu_indices" not in r_default.updates
+    assert "diagnostic_zero_correction_interval_s" not in r_default.updates
+
+
+def test_gate_m_hook_zeroes_only_held_correction_inside_outage():
+    from dlkf.nav.core import LearnedFilter
+
+    fl = _cfg_learned()
+    fc = _cfg_conv()
+    ds = _sim(duration=10.0, seed=9501, geometry_seed=9001, outages=((4.0, 6.0),))
+    init = align_gnss_aided(ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid, ds.t_gnss, ds.reference, fc)
+    hidden = torch.zeros(1, 1, dtype=D)
+    p_norm = _ConstCorrectionPolicy()
+    p_hook = _ConstCorrectionPolicy()
+    r_norm = _run_direct(ds, fl, p_norm, init=init, fc=fc, hidden=hidden)
+    r_hook = _run_direct(ds, fl, p_hook, init=init, fc=fc, hidden=hidden,
+                         diagnostic_zero_correction_interval_s=(4.0, 6.0))
+
+    # Pre-outage states are identical; no policy calls inside the outage; the
+    # post-outage policy sees the frozen hidden state (one count per pre-outage call).
+    i4 = int(round(4.0 / ds.dt_imu))
+    i6 = int(round(6.0 / ds.dt_imu))
+    assert torch.equal(r_hook.p_ned[:, : i4 + 1], r_norm.p_ned[:, : i4 + 1])
+    assert r_hook.updates["policy_called_event"][(ds.t_gnss >= 4.0) & (ds.t_gnss < 6.0)].sum().item() == 0
+    assert all(not (4.0 <= t < 6.0) for t in r_hook.policy_call_times)
+    assert r_hook.policy_call_count == r_norm.policy_call_count
+    assert torch.equal(r_hook.hidden, r_norm.hidden)
+    # hidden input count before the outage is preserved into the first post-outage call
+    pre_calls = sum(1 for t in r_hook.policy_call_times if t < 4.0)
+    first_post = next(i for i, t in enumerate(r_hook.policy_call_times) if t >= 6.0)
+    assert p_hook.hidden_inputs[first_post] == pytest.approx(float(pre_calls))
+
+    # The hook zeroes exactly the propagation intervals with endpoint in (4, 6].
+    z_idx = r_hook.updates["diagnostic_zeroed_imu_indices"].tolist()
+    expected = [i for i in range(len(ds.t_imu)) if 4.0 < float(ds.t_imu[i]) <= 6.0]
+    assert z_idx == expected and len(z_idx) > 0
+    assert r_hook.updates["diagnostic_zero_correction_interval_s"].tolist() == [4.0, 6.0]
+
+    # Inside the outage, the hook trajectory equals pure zero-correction propagation
+    # from the state at t=4 s.
+    st = NavState(
+        lat=r_hook.lat[:, i4], lon=r_hook.lon[:, i4], h=r_hook.h[:, i4],
+        v=r_hook.v_ned[:, i4], q=r_hook.q_nb[:, i4], b_a=None, b_g=None,
+    )
+    manual = LearnedFilter(fl, ds.reference, st, imu_correction=torch.zeros(1, 6, dtype=D),
+                           track_covariance=False)
+    imu = torch.as_tensor(ds.imu_raw, dtype=D)
+    max_p = 0.0
+    max_q = 0.0
+    for i in range(i4 + 1, i6 + 1):
+        manual.propagate(imu[i][None], ds.dt_imu)
+        p_manual = manual.state.position_ned(ds.reference)
+        max_p = max(max_p, float(torch.max(torch.abs(p_manual - r_hook.p_ned[:, i]))))
+        max_q = max(max_q, float(torch.max(torch.abs(manual.state.q - r_hook.q_nb[:, i]))))
+    assert max_p < 1e-10, max_p
+    assert max_q < 1e-12, max_q
+    # Normal run differs inside the outage (the held correction was actually used there).
+    assert float(torch.max(torch.abs(r_norm.p_ned[:, i6] - r_hook.p_ned[:, i6]))) > 1e-3
+
+    # The held correction resumes immediately after the outage: one more propagation
+    # from the t=6 state with the normal correction matches the hook state at t=6.02.
+    st6 = NavState(
+        lat=r_hook.lat[:, i6], lon=r_hook.lon[:, i6], h=r_hook.h[:, i6],
+        v=r_hook.v_ned[:, i6], q=r_hook.q_nb[:, i6], b_a=None, b_g=None,
+    )
+    c = torch.tensor([0.02, -0.01, 0.005, 0.0005, -0.0002, 0.0001], dtype=D)[None]
+    after6 = LearnedFilter(fl, ds.reference, st6, imu_correction=c, track_covariance=False)
+    after6.propagate(imu[i6 + 1][None], ds.dt_imu)
+    assert torch.allclose(after6.state.position_ned(ds.reference), r_hook.p_ned[:, i6 + 1], atol=1e-10, rtol=0)
+    assert torch.allclose(after6.state.q, r_hook.q_nb[:, i6 + 1], atol=1e-12, rtol=0)

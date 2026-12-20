@@ -1,0 +1,173 @@
+{
+  "artifact": "Gate M task-6 pre-execution manifest (code scope, frozen inputs, planned matrix)",
+  "authorization": "D051/D052/D054; lead task-6 assignment and execution authorization; critic pre-execution approval of addendum v2 e82f17c4... and hook/tests",
+  "created_utc": "2026-12-20T17:40:51Z",
+  "diagnostic_not_gate_v": true,
+  "git_head_at_manifest_creation": "7c705afc0cd96fd04c983a21e7760a244dcb1d45",
+  "git_status_short": [
+    "M src/dlkf/nav/runners.py",
+    " M tests/test_nav_learned.py",
+    "?? artifacts/logs/nav_gate_m/",
+    "?? artifacts/logs/nav_gate_m_tests.log",
+    "?? docs/nav_gate_m_task6_protocol_addendum.md",
+    "?? scripts/nav_gate_m_metrics.py",
+    "?? scripts/nav_gate_m_policies.py",
+    "?? scripts/nav_gate_m_run.py",
+    "?? scripts/nav_gate_m_selftest.py"
+  ],
+  "hashes": {
+    "artifacts/checkpoints/ai/pilot_30d/best.pt": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "artifacts/checkpoints/ai/pilot_30d/initial.pt": "39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5",
+    "artifacts/logs/nav_gate_m/protocol_addendum.sha256": "3548da86eb26090b20684bff8538808788a485351f0801b9c0697c3d934a8563",
+    "artifacts/logs/nav_gate_m/selftest.json": "20f4bbc984117a97567db962ec139ac3015101e4abe16c557b7dd3ef47b5c273",
+    "artifacts/logs/nav_gate_m/selftest.log": "9849db39fcd195ca1a1d19d8d414c12ea8389bb14b1bb4b9c168205667692eb7",
+    "artifacts/logs/nav_gate_m_frozen_analysis.json": "d9ab16c6eb00b54c35f7cde14cdae693dc08345fc4e20f93dd192abb8fed36e7",
+    "artifacts/logs/nav_gate_m_tests.log": "ef4ac124fa61fdf438468f196c08ce9d330f745bdacba9010d368f00e0216e59",
+    "configs/ai_pilot_30d.yaml": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0",
+    "configs/sim_mixed.yaml": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+    "docs/nav_gate_m_plan.md": "fb1c3150ed4ef3f383ae201d1b54ad1af31fe7f3d065cdc8bbe320a0c0b10c5f",
+    "docs/nav_gate_m_task6_protocol_addendum.md": "e82f17c449cf291ee121f61031504a8048b14b48922825796ba2eb863f2752d0",
+    "scripts/nav_gate_m_frozen_analysis.py": "3d343bc6d7fdefda9bcca6acb79936358560b77c3d21a32c4578973f4c3a6076",
+    "scripts/nav_gate_m_metrics.py": "b9f46ab62aad0075263501a697426ab040533881d2c71b97b8ad669b4412fe2e",
+    "scripts/nav_gate_m_policies.py": "3eb094688657d455ba138bd69329f5776545f9d3ceb11d2c03588b3094da19cb",
+    "scripts/nav_gate_m_run.py": "f8ac10ce0135226be7ee65984aa86c72263681b3c3d8e15870f355b512a735a9",
+    "scripts/nav_gate_m_selftest.py": "6f192091e714cd786b3db009160bef5a781317340a1f28876fe6f63b6e7c7021",
+    "src/dlkf/nav/runners.py": "39adf1c11bcda3920dc2fe2f2d463e6dee9662895f79e03295e0b0d2772cdf2d",
+    "tests/test_nav_learned.py": "78fa140178ecaa1d3cff5dabaaed886f92f075173319582183bb1e6ca1baf79b"
+  },
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "no_primary_50pair_rerun": true,
+  "no_retraining_or_tuning": true,
+  "no_verification_seeds": true,
+  "notes": "Addendum v2 and hook/tests are frozen for execution; no edits to hook/addendum/definitions after the first official Gate M run. Task-6 runner/code scope is listed in hashes.",
+  "outputs_root": "artifacts/logs/nav_gate_m/ (DIAGNOSTIC only; no writes to verification/AI/frozen primary paths)",
+  "planned_commands": [
+    "PYTHONPATH=src python3 scripts/nav_gate_m_selftest.py",
+    "PYTHONPATH=src python3 scripts/nav_gate_m_run.py --stage reproduce",
+    "PYTHONPATH=src python3 scripts/nav_gate_m_run.py --stage matrix --seed-set primary"
+  ],
+  "protocols": {
+    "120_outage": {
+      "expected_zeroed_count": 1500,
+      "hook_interval": [
+        60.0,
+        90.0
+      ],
+      "length_s": 120.0,
+      "outage": [
+        60.0,
+        90.0
+      ]
+    },
+    "300_fully_aided": {
+      "length_s": 300.0,
+      "outage": null,
+      "scoring": "aided [60,300)"
+    },
+    "300_outage": {
+      "expected_zeroed_count": 3000,
+      "hook_interval": [
+        120.0,
+        180.0
+      ],
+      "length_s": 300.0,
+      "outage": [
+        120.0,
+        180.0
+      ]
+    }
+  },
+  "reproduction_gate": {
+    "baselines": {
+      "K_init_120_outage_2d_m": 29.27342609469282,
+      "K_init_300_fully_aided_2d_m": 0.6919311308860365,
+      "K_init_300_outage_2d_m": 186.20983832013897,
+      "learned_normal_120_outage_2d_m": 9.432443424556645,
+      "learned_normal_300_fully_aided_2d_m": 0.6396591583398197,
+      "learned_normal_300_outage_2d_m": 40.84803395021201
+    },
+    "note": "learned_normal uses default no-hook path; compared against pre-hook frozen AI analog records.",
+    "tolerance_relative": 0.02
+  },
+  "seed_sets": {
+    "primary": [
+      {
+        "geometry_seed": 9601,
+        "trial_seed": 9701
+      },
+      {
+        "geometry_seed": 9602,
+        "trial_seed": 9702
+      },
+      {
+        "geometry_seed": 9603,
+        "trial_seed": 9703
+      },
+      {
+        "geometry_seed": 9604,
+        "trial_seed": 9704
+      },
+      {
+        "geometry_seed": 9605,
+        "trial_seed": 9705
+      },
+      {
+        "geometry_seed": 9606,
+        "trial_seed": 9706
+      }
+    ],
+    "secondary_optional_predeclared": [
+      {
+        "geometry_seed": 9004,
+        "trial_seed": 9304
+      },
+      {
+        "geometry_seed": 9005,
+        "trial_seed": 9305
+      },
+      {
+        "geometry_seed": 9006,
+        "trial_seed": 9306
+      },
+      {
+        "geometry_seed": 9007,
+        "trial_seed": 9307
+      },
+      {
+        "geometry_seed": 9008,
+        "trial_seed": 9308
+      }
+    ]
+  },
+  "task": "task-6 Gate M mechanism investigation",
+  "variants_by_protocol": {
+    "120_outage": [
+      "learned_normal",
+      "K_init",
+      "freeze_gain",
+      "zero_correction",
+      "zero_held_correction_at_outage",
+      "zero_policy",
+      "conventional"
+    ],
+    "300_fully_aided": [
+      "learned_normal",
+      "K_init",
+      "freeze_gain",
+      "zero_correction",
+      "zero_policy",
+      "conventional"
+    ],
+    "300_outage": [
+      "learned_normal",
+      "K_init",
+      "freeze_gain",
+      "zero_correction",
+      "zero_held_correction_at_outage",
+      "zero_policy",
+      "conventional"
+    ]
+  }
+}

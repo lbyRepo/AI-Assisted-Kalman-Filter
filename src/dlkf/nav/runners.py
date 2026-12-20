@@ -216,6 +216,34 @@ def _parse_policy_output(out: Any, hidden_old: Any, B_act: int, state_dim: int, 
 
 
 # ---------------------------------------------------------------------------
+# Diagnostic hook validation (Gate M; default OFF, never used by Gate V)
+# ---------------------------------------------------------------------------
+def _normalize_diagnostic_zero_correction_interval(
+    interval: Optional[Tuple[float, float]],
+) -> Optional[Tuple[float, float]]:
+    """Validate an optional diagnostic outage-only zero-held-correction interval.
+
+    The hook exists solely for the Gate M ``zero_held_correction_at_outage``
+    intervention: for IMU propagation intervals whose endpoint ``t_i`` lies in
+    ``(lo, hi]`` the held 6-D correction is treated as zero, while the real
+    held correction is preserved/restored outside that interval and during
+    active policy updates.  Default ``None`` must leave the production path
+    unchanged (the hook branch is never entered and no extra diagnostics keys
+    are added).
+    """
+    if interval is None:
+        return None
+    if not isinstance(interval, (tuple, list)) or len(interval) != 2:
+        raise ValueError("diagnostic_zero_correction_interval_s must be a (lo, hi) pair")
+    lo, hi = float(interval[0]), float(interval[1])
+    if not (math.isfinite(lo) and math.isfinite(hi)):
+        raise ValueError("diagnostic_zero_correction_interval_s bounds must be finite")
+    if lo < 0.0 or hi < lo:
+        raise ValueError("diagnostic_zero_correction_interval_s requires 0 <= lo <= hi")
+    return (lo, hi)
+
+
+# ---------------------------------------------------------------------------
 # Shared driver
 # ---------------------------------------------------------------------------
 def _run(
@@ -239,6 +267,7 @@ def _run(
     start_imu_index: int = 0,
     store_features: bool = True,
     store_covariance: bool = False,
+    diagnostic_zero_correction_interval_s: Optional[Tuple[float, float]] = None,
 ) -> FilterRunResult:
     if mode not in _STATE_DIM:
         raise ValueError(mode)
@@ -248,6 +277,13 @@ def _run(
         raise ValueError("conventional mode must not receive a policy (no DNN in conventional path)")
     if dt_imu <= 0:
         raise ValueError("dt_imu must be positive")
+    zero_corr_interval = _normalize_diagnostic_zero_correction_interval(
+        diagnostic_zero_correction_interval_s
+    )
+    if zero_corr_interval is not None and mode != "learned":
+        raise ValueError(
+            "diagnostic_zero_correction_interval_s is only valid for the 9-state learned runner"
+        )
     state_dim = _STATE_DIM[mode]
 
     imu_t = _ensure_batch3(_to_tensor(imu, name="imu"), "imu")
@@ -377,10 +413,30 @@ def _run(
     policy_call_times: List[float] = []
     states: List[NavState] = []
     p_hist: List[torch.Tensor] = []
+    diagnostic_zeroed_imu_indices: List[int] = []
 
     for i in range(start_imu_index, T):
         if i > start_imu_index:
-            core.propagate(imu_t[:, i], dt_imu)
+            # Gate M diagnostic hook: default OFF.  When an interval is supplied,
+            # ignore the held correction only for propagation intervals whose
+            # endpoint lies in (lo, hi]; the actual held correction is restored
+            # immediately so later propagation/updates see the normal value.
+            zero_held = False
+            if zero_corr_interval is not None:
+                lo, hi = zero_corr_interval
+                zero_held = lo < float(t_imu_t[i].item()) <= hi
+            if zero_held:
+                if core.imu_correction is None:
+                    raise RuntimeError("diagnostic zero-correction hook requires a held correction")
+                held_correction = core.imu_correction
+                core.imu_correction = torch.zeros_like(held_correction)
+                diagnostic_zeroed_imu_indices.append(i)
+                try:
+                    core.propagate(imu_t[:, i], dt_imu)
+                finally:
+                    core.imu_correction = held_correction
+            else:
+                core.propagate(imu_t[:, i], dt_imu)
             window.append(state_feature_row(core.state, imu_t[:, i], ref))
         # --------------------------------------------------------- GNSS events
         for j in events_by_imu.get(i, []):
@@ -451,6 +507,21 @@ def _run(
         states.append(core.state)
         if store_covariance and core.P is not None:
             p_hist.append(core.P.detach())
+
+    if zero_corr_interval is not None:
+        lo, hi = zero_corr_interval
+        calls_in_outage = [t for t in policy_call_times if lo <= t < hi]
+        if calls_in_outage:
+            raise RuntimeError(
+                "diagnostic zero-held-correction precondition failed: policy was called at "
+                f"{calls_in_outage} inside outage interval [{lo}, {hi}); no policy calls are allowed there"
+            )
+        upd["diagnostic_zero_correction_interval_s"] = torch.tensor(
+            [lo, hi], dtype=torch.float64
+        )
+        upd["diagnostic_zeroed_imu_indices"] = torch.tensor(
+            diagnostic_zeroed_imu_indices, dtype=torch.long
+        )
 
     # ---- stack trajectory -------------------------------------------------
     p_ned = torch.stack([s.position_ned(ref) for s in states], dim=1)
@@ -557,12 +628,20 @@ def run_learned(
     start_imu_index: int = 0,
     store_features: bool = True,
     store_covariance: bool = False,
+    diagnostic_zero_correction_interval_s: Optional[Tuple[float, float]] = None,
 ) -> FilterRunResult:
     """Differentiable 9-state learned filter with an external policy.
 
     ``policy(cnn_window(B_a,M,15), features30(B_a,30), hidden)`` must return
     ``(gain(B_a,9,6), imu_correction(B_a,6), hidden_new)`` and is called only
     for active samples at active GNSS events.
+
+    ``diagnostic_zero_correction_interval_s`` is a Gate M-only, default-OFF
+    diagnostic hook (never used by Gate V): when ``(lo, hi)`` is supplied, the
+    held correction is treated as zero only for propagation intervals whose
+    endpoint lies in ``(lo, hi]``; the held value is restored immediately and
+    no policy calls are permitted inside ``[lo, hi)``.  Passing ``None`` is
+    byte-identical to the production path.
     """
     return _run(
         "learned", imu, dt_imu, gnss_pv, gnss_valid, update_mask, policy,
@@ -570,6 +649,7 @@ def run_learned(
         t_imu=t_imu, t_gnss=t_gnss, gnss_to_imu=gnss_to_imu,
         mapping_mode=mapping_mode, P_init=P_init, start_imu_index=start_imu_index,
         store_features=store_features, store_covariance=store_covariance,
+        diagnostic_zero_correction_interval_s=diagnostic_zero_correction_interval_s,
     )
 
 

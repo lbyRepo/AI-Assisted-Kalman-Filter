@@ -1,0 +1,21 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "best_checkpoint_sha": true,
+    "initial_checkpoint_sha": true,
+    "initial_gain_constant_and_matches_K_init_diag": true,
+    "initial_correction_zero": true,
+    "learned_normal_matches_trained": true,
+    "K_init_definition": true,
+    "freeze_gain_definition": true,
+    "zero_correction_definition": true,
+    "zero_held_wrapper_matches_learned_normal": true,
+    "zero_policy_definition": true,
+    "hook_300s_style_count_for_8s_test": true,
+    "hook_zeroed_times_bounds": true,
+    "hook_no_policy_calls_in_outage": true,
+    "hook_hidden_freeze": true,
+    "hook_post_outage_correction_resumption": true
+  }
+}
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_gate_m/selftest.json
