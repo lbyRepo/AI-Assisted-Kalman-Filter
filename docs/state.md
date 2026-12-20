@@ -1132,3 +1132,19 @@ Mechanism: no bias states; static/weak gain+correction; residual/true learned 1.
 (+0.3 m); gain helps over K_init; OOD amplifies in-distribution gap; implementation/leakage
 excluded. D050 framing. Final report updated with Gate M mechanism; critic auditing mechanism/
 claims; task-6 not marked complete pending audit/acceptance.
+
+
+## Critic Gate M audit PASS; m-15/m-16 report-only (2026-12-21 ~01:53)
+
+Critic Gate M audit PASS (no Critical/Major): mechanism report 5a81489e…, evidence 53dab75b…,
+verdicts 9c3275ec…, final_manifest 88d7ee10… (80/80 files match); code fae7ccc, evidence 235cec7,
+manifest ed20a45; no edits after first run; frozen Gate V/checkpoint/config unchanged; primary seeds
+only; reproduction exact/1.3e-5; hook 3000/1500/0 calls; 116 tests; independent raw-NPZ recompute
+matches aggregates/residuals/gain staticity/early windows; H1–H7 supported; D050 framing approved
+in substance. m-15 nav report/evidence metadata only (run_manifest matrix_stdout entry; freeze_gain
+wording "no material improvement"; mean-vs-aggregate footnote; optional t=120 boundary note;
+refresh manifest/hashes); m-16 final-report edits (early conventional 0–60 s attitude transient
+outside 60–300 s scoring; "overdetermined"→multi-cause; "due to"→"consistent with" NEES; zero_held
+table footnote; add scripts/nav_gate_m_analyze.py; then update pending→audited after nav fixes,
+cite critic Gate M report/D055). No reruns/code/primary changes. Awaiting nav revised hashes,
+critic re-check, then Gate M acceptance (D055), task-6 complete, final report to lead.

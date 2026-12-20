@@ -32,8 +32,9 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
    final error, reacquisition) all favour the conventional filter. This is an honest negative
    result for **this pilot-scale 30-D model under the OOD 60 s-outage/300 s-horizon protocol**
    (80 epochs, t=0-only 60 s training, D035), not a refutation of the paper's paper-scale claim.
-3. **Why or why not?** Gate M (section 5.4) finds the negative result is overdetermined by
-   model-class and pilot-training limitations, not an implementation or leakage defect. The
+3. **Why or why not?** Gate M (section 5.4) finds the negative result is multi-cause
+   (predominantly structural + pilot-training limitations, with OOD amplification), not an
+   implementation or leakage defect. The
    learned 9-state filter has no bias states; its trained gain/correction are effectively static
    and far too small to cancel the simulated D029 total IMU bias (residual/true 1.025 accel /
    1.066 gyro vs conventional 0.639 / 0.804), and its near-zero attitude gain leaves attitude
@@ -159,9 +160,9 @@ and the formal 50-pair fully-aided run passed both for both filters.
   attitude, reacquisition time, paired bootstrap CIs, trajectory-clustered sensitivity, win rate.
 - **Fully-aided gate (accepted v0.6 + D039):** tracking/no-divergence/no-secular-drift for both
   filters; conventional NIS/NEES remain mandatory conventional-MBKF diagnostics (the original
-  stronger NIS/NEES gate failed on D032 due to the unmodelled on/off steps; D038 could not fix it
-  without degrading outage fairness, so accepted v0.6 records them as mandatory diagnostics and
-  makes no baseline covariance-consistency claim). The learned filter has no covariance claim.
+  stronger NIS/NEES gate failed on D032, consistent with the unmodelled on/off step bias; D038
+  could not fix it without degrading outage fairness, so accepted v0.6 records them as mandatory
+  diagnostics and makes no baseline covariance-consistency claim). The learned filter has no covariance claim.
   D039 equivalence was activated before the formal 50-pair data; the original v0.5 CI/magnitude
   result is always reported alongside it.
 - **Plots:** grey individual runs, blue empirical 1σ across 50 runs, red claimed 1σ
@@ -317,7 +318,10 @@ same pairs):
 | `zero_policy` (K=0, c=0) | 955.81 | 2641.99 | 0.03213 |
 | conventional D032 | **26.29** | **0.2147** | **0.00417** |
 
-At 300 s/60 s, aggregate 2D outage RMS is 40.85 m learned vs 27.25 m conventional; conventional
+*Note:* this is an outage-only diagnostic variant: it is identical to `learned_normal` through
+the aided phase and was not run as a separate fully-aided variant (hence "—" in the fully-aided
+columns). The 300 s full-aided/outage table reports per-seed means; aggregate 2D RMS is the pooled
+value. At 300 s/60 s, aggregate 2D outage RMS is 40.85 m learned vs 27.25 m conventional; conventional
 wins 4/6 pairs. At 120 s/30 s, learned 8.72 m vs conventional 6.13 m mean; both degrade with
 horizon/outage length, so OOD amplifies an already-present gap rather than creating it alone.
 
@@ -352,8 +356,9 @@ horizon/outage length, so OOD amplifies an already-present gap rather than creat
    Learned correction is neutral for 2D and slightly adverse for attitude in full aid
    (0.01617 vs 0.01469 rad). The learned filter does not reach the conventional filter.
 6. **Baseline context.** D032 is NIS-consistent (6.55) but 15-D NEES-inconsistent (43.67, tail
-   0.412; outage-window 65.16) with high bias Q; D038 failed; D032 remains final. It is a
-   model-deficient comparator, not an oracle, and it still outperforms the pilot learned filter.
+   0.412; outage-window 65.16), consistent with its high bias Q; D038 failed; D032 remains final.
+   It is a model-deficient comparator, not an oracle, and it still outperforms the pilot learned
+   filter.
 7. **Implementation/leakage excluded.** Exact/no-hook reproduction, default-off hook integration
    checks, zero policy calls inside outages, hidden freeze, seed/hash isolation, no truth inputs,
    and 116 passing tests; independently audited by critic probes. No pipeline, seed, checkpoint or
@@ -364,6 +369,13 @@ horizon/outage length, so OOD amplifies an already-present gap rather than creat
 the 9-state shell with K_init already gives 0.692 m vs 0.215 m, training improves it only to
 0.640 m, the attitude gain rows are near zero, there are no bias states, and selection is
 position-dominated; horizon OOD compounds the late attitude drift but is not the sole cause.
+
+**Fairness note on the early transient:** the conventional filter has a larger 0–60 s attitude
+transient (0.03624 rad) than the learned filter (0.00454 rad), but it resolves to ~0.0056 rad by
+60–120 s and stays flat (~0.004 rad). That transient lies outside the pre-registered 60–300 s
+scoring window; the learned filter's attitude then grows across the scored window. This is
+reported to avoid overstating either filter, and the same phenomenon is in the mechanism report
+(§3.5/§5).
 
 **Data-sufficiency/follow-up.** The 50-pair simulation supports the negative primary result and the
 six-seed matrix supports only a descriptive mechanism ranking; paper-scale data, code and 8 h
@@ -395,8 +407,8 @@ paper-scale follow-up requires a separate lead-approved, pre-registered protocol
 ## 7. Limitations and threats to validity
 
 - Pilot-scale learned model (1.667 h, 80 epochs, 100×60 s t=0 windows); not paper scale.
-  Gate M found this is an overdetermined model-class + pilot-training limitation: no learned bias
-  states, effectively static/weak gain and correction (residual/true bias 1.025/1.066 vs
+  Gate M found this is a multi-cause (predominantly structural + pilot-training; OOD
+  amplification) limitation: no learned bias states, effectively static/weak gain and correction (residual/true bias 1.025/1.066 vs
   conventional 0.639/0.804), near-zero attitude gain, position-dominated selection and a
   structural fully-aided deficit (K_init 0.692 m vs conventional 0.215 m). No implementation or
   leakage defect was found.
@@ -409,9 +421,9 @@ paper-scale follow-up requires a separate lead-approved, pre-registered protocol
 - 30-D vs 31-D selection on validation data only; 31-D sensitivity must not be read as a
   50-pair result.
 - Learned filter has no covariance; no NIS/NEES/claimed-1σ claim for it.
-- Conventional baseline NEES inconsistency over 300 s due to the unmodelled on/off step bias;
-  D038 failed; D032 remains final and its NIS/NEES are reported as mandatory diagnostics under
-  accepted v0.6; no baseline covariance-consistency claim.
+- Conventional baseline NEES inconsistency over 300 s, consistent with the unmodelled on/off step
+  bias; D038 failed; D032 remains final and its NIS/NEES are reported as mandatory diagnostics
+  under accepted v0.6; no baseline covariance-consistency claim.
 - Real-pilot truth correlation, conservative 6×6 R, unmodelled cross-time correlation; NIS/NEES
   fail; no real-data covariance validation. The conventional gate fails playground00 under the
   primary R; S2 velocity-inflation makes all five pass, identifying the primary failure as a
@@ -450,8 +462,9 @@ paper-scale follow-up requires a separate lead-approved, pre-registered protocol
   `artifacts/logs/nav_gate_m/mechanism_evidence.json` SHA-256 `53dab75b…`,
   `mechanism_verdicts.json` SHA-256 `9c3275ec…`, `final_manifest.json` SHA-256 `88d7ee10…`;
   plan `docs/nav_gate_m_plan.md`; task-6 addendum v2 `docs/nav_gate_m_task6_protocol_addendum.md`
-  SHA-256 `e82f17c4…`; code scope commit `fae7ccc`; critic mechanism/final-claims review pending.
-  Diagnostic evidence only; primary/real results frozen.
+  SHA-256 `e82f17c4…`; code scope commit `fae7ccc`; `scripts/nav_gate_m_analyze.py`; critic
+  mechanism/final-claims review (to be cited with Gate M acceptance record). Diagnostic evidence
+  only; primary/real results frozen.
 - Protocol approvals/activation: `verification/protocol_approvals/**`,
   `verification/protocol_history/**` (first attempt, rollback, clean activation, pre-activation
   snapshots).
