@@ -49,6 +49,11 @@ status, and the D038 failure record; it does **not** contain final learned-filte
 | `verification/reports/real_pilot_consistency_investigation.md` | Probable-cause record for the real-pilot conventional consistency failure (no tuning). |
 | `verification/reports/final_run_plan.md` | Exact post-Gate A/C/v0.6 commands, v0.6 admissibility and D039 conditional guards. |
 | `verification/reports/v06_gate_and_d039_guard.md` | Implementation note for critic review: v0.6/D039 approval guards, runner flags, gate behavior, metadata fields, tests. |
+| `verification/reports/s3_quality_screen_omission.md` | D044 lead-approved S3 omission rationale and recording locations. |
+| `verification/protocol_drafts/M3_real_pilot_sensitivities_worknote.md` | M-3 S1/S2 exact R constructions, flags, schedule, S3 omission, tests. |
+| `verification/protocol_drafts/activation_procedure.md` + `verification/scripts/activate_protocol.py` | Prepared state-aware v0.6/D039 activation procedure/script (not activated; no data consumed). |
+| `verification/protocol_history/pre_activation_snapshot_20261221/` | Pre-activation snapshot (live v0.5, constants, target/archives, approval state, key tests; no data). |
+| `verification/reports/d039_sign_convention_note.md` | M-1 frozen-convention sign confirmation and critic evidence paths; target unchanged. |
 | `verification/scripts/dev_seed_consistency_control.py` | Dev-seed conventional-MBKF NIS/NEES control (no learned filter, no verification seeds). |
 | `artifacts/verification/smoke_sim/` | Labelled pipeline smoke test only (dev seeds 9001/9301, **zero dummy policy**, not a learned result, not verification seeds). |
 | `verification/reports/real_pilot_consistency_investigation.md` | Real-pilot conventional consistency investigation and probable causes (no tuning). |
@@ -151,7 +156,7 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
 
 ## 6. Protocol and claim separation (lead decisions; orchestrator data gate accepted 2026-12-20)
 
-- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 50 passed). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`; v0.5 (SHA-256 66a56262…) is the current accepted protocol.
+- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 66 passed). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`; v0.5 (SHA-256 66a56262…) is the current accepted protocol.
 - `verification/protocol.md` v0.5 records the D029 certified distribution and seed streams,
   D030 subset, D031 R construction, the grey/red/blue Monte Carlo plot contract
   (SensorFusionDemo Lesson 4, MIT; see `docs/references.md`), the **no-covariance learned-filter
@@ -190,7 +195,7 @@ PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --outdir artifacts/verification/smoke_sim
 ```
 
-Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 50 passed (including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair and runner-refusal tests).
+Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64. Verification tests now 66 passed (including no-drift equivalence diagnostics, D-axis diagnostic, v0.6/D039 approval guards, D040 frozen-primary/no-31-D-50-pair, M-2 runner guards, M-3 S1/S2, m-5 covariance PD, m-6 caption and activation-procedure tests).
 
 ## 8. Open items / blockers
 
@@ -297,3 +302,45 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
 - **Pending work:** no final 50-pair/DNN or real-pilot outage runs until critic review/Gate C and
   v0.6 acceptance; continue data-only/batch-runner preparation and tests. The labelled
   zero-policy smoke is preserved as D036 evidence and is not a Gate V result.
+
+
+## 11. Gate C batch-2 findings closure (non-frozen; frozen v0.6 target 1c4f8064… unchanged)
+
+No final 50-pair/real-pilot runs; no activation; target untouched.
+
+- **M-2 (closed, awaiting critic re-audit):** `run_sim_verification.py` refuses final-like
+  `--mode both` (two-step `--mode fully_aided` then `--mode outage --confirm-aided-gate`
+  preserved); `is_final_like = not dev_specs`; every dev-pair geometry/trial seed must be
+  <10000 (rejects 10000–10004/20000–20049 and any ≥10000); `--policy zero` without dev pairs is
+  refused. Tests: `verification/tests/test_runner_guards.py` (4 tests) plus existing D040/outage
+  guard tests.
+- **M-3 (closed, awaiting critic re-audit):** `run_real_pilot.py` flags
+  `--sensitivity {none,s1_diag_r,s2_pos_only}`. S1 = `R_metadata_diagonal` (R_pv=0, same
+  variances); S2 = primary full R with R_vv ×1e6 (R_pp/R_pv retained; position-only/velocity-
+  inflated). Both conventional-only; learned 9×6 unchanged and learned filter not run; outage+
+  sensitivity refused; sensitivity outputs separate files/outdirs; scheduled in
+  `final_run_plan.md` (S1/S2) with S3 omitted per lead-approved D044
+  (`s3_quality_screen_omission.md`; approval metadata/run_info/summary). Tests:
+  `test_real_pilot_sensitivities.py` (5 tests). Dry-runs on street00 pass; actual results Gate V.
+- **m-1 (closed):** D038-pending metadata removed from `protocol_constants.py`,
+  `consistency_windows.py`, `run_real_pilot.py`; D038 failed/closed, D032 final, NIS/NEES
+  mandatory diagnostics/no baseline consistency claim.
+- **m-5 (closed):** `mc_metrics.covariance_diagnostics` + gate `covariance_check` (conventional
+  15×15 P_hist PD/min eigenvalue over full run and scored window; fails gate on non-PD/non-finite;
+  learned required=False/no covariance claim). Dev smoke 30-D: min eigenvalue 4.26e-10 >0,
+  covariance_pd pass. Tests: `test_covariance_pd.py` (2 tests).
+- **m-6 (closed):** `plot_mc.plot_reacquisition` caption uses actual run counts (n/n_trials);
+  dev-smoke caption test `test_reacquisition_caption_uses_run_count_not_hardcoded_50`.
+- **m-2 config trace:** `ai_config_hash_trace` records run-recorded (30-D c220cb95…; 31-D
+  7e6d3717…) and current-file (30-D fe054418…; 31-D 9f66056c…) hashes with comment-only note;
+  checkpoint SHA-256 (611d1e98… primary) authoritative; no run refusal on file-hash difference.
+- **Activation (prepared, not run):** target stays byte-identical 1c4f8064…; acceptance relies on
+  approval records, activation record and run metadata; live copy would be byte-identical target.
+  `activate_protocol.py --check/--snapshot/--activate`; pre-activation snapshot at
+  `verification/protocol_history/pre_activation_snapshot_20261221/`; state-aware tests updated
+  (`test_protocol.py`, `test_d039_approval.py`) without weakening guards; temp-root activation
+  tests in `test_activation_protocol.py`. No approval records/flags true; no data consumed.
+- **Evidence for critic re-audit:** `verification/reports/gate_c_batch2_fix_report.md` (mapping),
+  `verification/reports/final_run_plan.md`, `verification/scripts/`, `verification/tests/`,
+  dev-only artifacts `artifacts/verification/dev_check_m5/`, `artifacts/verification/real_sens_dry_s1/`,
+  `..._s2/`, batch 30-D cross-check artifacts/comparison JSON.

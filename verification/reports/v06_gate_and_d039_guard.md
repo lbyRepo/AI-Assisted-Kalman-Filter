@@ -89,7 +89,7 @@ The gate summary records the same fields plus `conventional_consistency` (origin
   `refusing --admissibility-rule v0.6: v0.6 protocol approval flag is not set ...`.
 - `--no-drift-rule equivalence` currently exits with
   `refusing --no-drift-rule equivalence: D039 equivalence flag is not set ...`.
-- Tests (`verification/tests`, 50 passed): `test_d039_approval.py` covers archive/defaults, D039
+- Tests (`verification/tests`, 66 passed): `test_d039_approval.py` covers archive/defaults, D039
   and v0.6 guard accept/reject cases, missing approval/Gate C/hash mismatches, and runner
   refusals; `test_d040_primary_model.py` covers D040 hashes/frozen primary/no-31-D-50-pair and
   the runner refusal; `test_no_drift.py` covers original/equivalence and D-axis diagnostic;
@@ -112,3 +112,23 @@ The gate summary records the same fields plus `conventional_consistency` (origin
    `--no-drift-rule equivalence` on both runs. Otherwise omit.
 3. Run the final commands in `verification/reports/final_run_plan.md` and report both original and
    v0.6 results; D032/D038 evidence remains prominent.
+
+
+## Batch-2/M-2/M-3 closure (non-frozen; target 1c4f8064… unchanged)
+
+- **M-2:** final-like `--mode both` refused; two-step gate plan preserved; dev-pair seeds
+  validated <10000; no-dev zero-policy refused; `is_final_like = not dev_specs`. Tests:
+  `test_runner_guards.py` plus existing D040/outage guards.
+- **M-3:** real-pilot `--sensitivity s1_diag_r|s2_pos_only` conventional-only flags; S1 diagonal
+  R (R_pv=0); S2 velocity-variance block ×1e6 (R_pp/R_pv retained); learned 9×6 unchanged and
+  learned filter not run; sensitivity outputs separate; schedule in `final_run_plan.md`; S3
+  omitted per D044 recorded in `s3_quality_screen_omission.md`, approval template, run_info and
+  summary. Tests: `test_real_pilot_sensitivities.py`.
+- **m-5:** gate `covariance_check` requires conventional 15×15 P_hist finite and min eigenvalue
+  >0 (full run; scored min reported); learned required=False/no covariance claim. Tests:
+  `test_covariance_pd.py`; dev smoke min eig 4.26e-10 >0.
+- **m-1/m-6/m-2:** D038 metadata closed; reacquisition caption n/n_trials; `ai_config_hash_trace`
+  records run-recorded and current-file AI config hashes (checkpoint authoritative; no refusal).
+- **Activation:** `activation_procedure.md` + `activate_protocol.py`; pre-activation snapshot
+  `protocol_history/pre_activation_snapshot_20261221/`; state-aware tests; temp-root activation
+  tests; no activation, no data consumed, no final runs.

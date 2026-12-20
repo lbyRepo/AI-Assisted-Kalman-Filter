@@ -648,6 +648,54 @@ def no_drift_diagnostics(
     return out
 
 
+def covariance_diagnostics(
+    p_hist: np.ndarray,
+    t_imu: Optional[np.ndarray] = None,
+    start_s: float = pc.AIDED_SCORING_START_S,
+    end_s: float = pc.AIDED_SCORING_END_S,
+) -> Dict[str, Any]:
+    """Positive-definiteness / minimum-eigenvalue report for a covariance history.
+
+    ``p_hist`` is (T,N,N) for the scored run (conventional MBKF P_hist).  All
+    finite epochs are checked; the scored-window minimum is also reported.  A
+    covariance is positive definite iff it is finite and min eigenvalue > 0.
+    """
+    P = np.asarray(p_hist, dtype=float)
+    if P.ndim != 3 or P.shape[1] != P.shape[2]:
+        raise ValueError(f"p_hist must be (T,N,N); got {P.shape}")
+    finite_epochs = np.isfinite(P).all(axis=(1, 2))
+    Ps = 0.5 * (P + np.swapaxes(P, 1, 2))
+    n = int(P.shape[0])
+
+    def _min_eig(mask: np.ndarray) -> float:
+        idx = np.where(mask & finite_epochs)[0]
+        if idx.size == 0:
+            return float("nan")
+        return float(np.min(np.linalg.eigvalsh(Ps[idx])))
+
+    min_all = _min_eig(np.ones(n, dtype=bool))
+    min_scored = float("nan")
+    scored_epochs = 0
+    if t_imu is not None:
+        t = np.asarray(t_imu, dtype=float)
+        if len(t) == n:
+            mask_scored = (t >= start_s) & (t < end_s)
+            scored_epochs = int(mask_scored.sum())
+            min_scored = _min_eig(mask_scored)
+    positive = bool(bool(finite_epochs.all()) and math.isfinite(min_all) and min_all > 0.0)
+    return {
+        "n_epochs": n,
+        "n_nonfinite_epochs": int((~finite_epochs).sum()),
+        "all_finite": bool(finite_epochs.all()),
+        "min_eigenvalue": min_all,
+        "min_eigenvalue_scored": min_scored,
+        "n_scored_epochs": scored_epochs,
+        "positive_definite": positive,
+        "scoring_window": [float(start_s), float(end_s)],
+        "note": "conventional-MBKF covariance P_hist (15x15); positive definite iff finite and min eigenvalue > 0",
+    }
+
+
 # ---------------------------------------------------------------------------
 # Gate evaluation
 # ---------------------------------------------------------------------------
@@ -669,7 +717,7 @@ def aggregate_from_per_run(rows: List[Dict[str, Any]], key_mse: str, key_rms: st
 def simulation_aided_gate(
     rows: List[Dict[str, Any]], slopes_n: Sequence[float], slopes_e: Sequence[float],
     slopes_d: Optional[Sequence[float]] = None,
-    *, no_drift_rule: str = "v0.5",
+    *, no_drift_rule: str = "v0.5", require_covariance_pd: bool = True,
 ) -> Dict[str, Any]:
     """Evaluate Section 4.6 thresholds from per-run fully-aided metrics.
 
@@ -736,8 +784,44 @@ def simulation_aided_gate(
         "pass_rms": bool(np.all(rms2 <= th["per_run_2d_rms_m"])) if len(rms2) else False,
         "pass_max_error": bool(np.all(max2 <= th["max_2d_error_m"])) if len(max2) else False,
     }
+    # Covariance positive-definiteness / min eigenvalue (protocol no-divergence criterion).
+    if require_covariance_pd:
+        cov_min = np.array([r.get("cov_min_eig", np.nan) for r in rows], dtype=float)
+        cov_scored = np.array([r.get("cov_min_eig_scored", np.nan) for r in rows], dtype=float)
+        cov_all = np.array([bool(r.get("cov_all_finite", False)) for r in rows], dtype=bool)
+        cov_ok = bool(
+            len(rows) > 0
+            and np.isfinite(cov_min).all()
+            and cov_all.all()
+            and (cov_min > 0.0).all()
+        )
+        out["covariance_check"] = {
+            "required": True,
+            "filter": "conventional",
+            "n_runs": int(len(rows)),
+            "per_run_min_eigenvalue": [float(x) for x in cov_min],
+            "min_eigenvalue": (
+                float(np.nanmin(cov_min)) if np.isfinite(cov_min).any() else float("nan")
+            ),
+            "min_eigenvalue_scored": (
+                float(np.nanmin(cov_scored)) if np.isfinite(cov_scored).any() else float("nan")
+            ),
+            "all_finite": bool(cov_all.all()) if len(cov_all) else False,
+            "non_pd_runs": int((~np.isfinite(cov_min) | (cov_min <= 0.0)).sum()) if len(cov_min) else 0,
+            "pass": cov_ok,
+            "note": "conventional 15x15 covariance; PD iff finite and min eigenvalue > 0 over full run; scored min reported",
+        }
+    else:
+        cov_ok = True
+        out["covariance_check"] = {
+            "required": False,
+            "filter": "learned",
+            "pass": True,
+            "note": "learned filter has no covariance/NIS/NEES claim; conventional-only PD/min-eigenvalue check applies; learned diagnostic covariance not stored (track_covariance=False)",
+        }
     # Aggregate thresholds
     checks = {
+        "covariance_pd": cov_ok,
         "aggregate_2d_rms": out["aggregate_position_2d"]["aggregate_rms"] <= th["aggregate_2d_rms_m"],
         "aggregate_3d_rms": out["aggregate_position_3d"]["aggregate_rms"] <= th["aggregate_3d_rms_m"],
         "aggregate_velocity_rms": out["aggregate_velocity_3d"]["aggregate_rms"] <= th["aggregate_velocity_rms_m_s"],

@@ -1,0 +1,108 @@
+{
+  "created_local": "2026-12-21T00:51:39+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --mode fully_aided --sensitivity s2_pos_only --sequences street00 --dry-run --outdir artifacts/verification/real_sens_dry_s2",
+  "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+  "git": {
+    "commit": "4dd50253ca77a262e944d426372cb6fd4577755d",
+    "dirty": true,
+    "status_lines": [
+      "M artifacts/logs/ai/compare_pilots.py",
+      " M artifacts/logs/ai/float32_vs_float64_check.json",
+      " M artifacts/logs/ai/float32_vs_float64_check.py",
+      " M artifacts/logs/ai/float32_vs_float64_check_stdout.txt",
+      " M artifacts/logs/ai/gate_a_report.md",
+      " M artifacts/logs/ai/pilot_30d/analyze_pilot.py",
+      " M artifacts/logs/ai/pilot_30d/burnin_validation.json",
+      " M artifacts/logs/ai/pilot_31d/analyze_pilot.py",
+      " M artifacts/logs/ai/pilot_31d/burnin_validation.json",
+      " M artifacts/logs/ai/pilot_comparison.json",
+      " M artifacts/logs/ai/pilot_comparison.md",
+      " M configs/ai_pilot_30d.yaml",
+      " M configs/ai_pilot_31d.yaml",
+      " M configs/ai_train_30d.yaml",
+      " M configs/ai_train_31d.yaml",
+      " M docs/ai_api.md",
+      " M verification/scripts/consistency_windows.py",
+      " M verification/scripts/mc_metrics.py",
+      " M verification/scripts/plot_mc.py",
+      " M verification/scripts/protocol_constants.py",
+      " M verification/scripts/run_real_pilot.py",
+      " M verification/scripts/run_sim_verification.py",
+      " M verification/tests/test_no_drift.py",
+      "?? artifacts/critic/",
+      "?? artifacts/logs/ai/errata_M1_estimate_minus_truth/",
+      "?? artifacts/verification/real_sens_dry_s1/",
+      "?? verification/tests/test_covariance_pd.py"
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "torch_threads": 4,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "mode": "fully_aided",
+  "dry_run": true,
+  "analysis_status": "dry_run",
+  "sensitivity": "s2_pos_only",
+  "sensitivity_label": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+  "learned_filter_run": false,
+  "primary_claim": false,
+  "conventional_only": true,
+  "s2_velocity_variance_inflation_factor": 1000000.0,
+  "scheduled_d031_sensitivities": [
+    "s1_diag_r",
+    "s2_pos_only"
+  ],
+  "s3_quality_screened_gnss": "omitted_per_D044",
+  "s3_omission_rationale": "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044: raw GNSS remains the primary stream; S3 is optional and would introduce a new causal, reference-free quality-screening rule and scope. D031-required sensitivities are S1 diagonal R and S2 conventional-only position-only/velocity-inflated; S1/S2 are implemented/scheduled for Gate V.",
+  "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+  "zero_policy_smoke": false,
+  "gate_qualified_real_pilot_outage_under_current_protocol": false,
+  "exploratory_d037_b": false,
+  "d038_baseline_consistency_status": "D038 failed/closed at pre-registered tuning (no validation); D032 remains final",
+  "d038_result_sha256": "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab",
+  "sequences": [
+    "street00"
+  ],
+  "qualified_sequences": [
+    "building02",
+    "playground00",
+    "street00",
+    "street01",
+    "street02"
+  ],
+  "stress_sequence": "building00",
+  "pilot_duration_s": 300.0,
+  "burnin_s": 60.0,
+  "protocol_version": "v0.5",
+  "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+  "config_hashes": {
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+  "policy": {
+    "policy_mode": "conventional_sensitivity_only",
+    "checkpoint": null,
+    "learned_filter_run": false,
+    "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "note": "D031/M-3 conventional-only sensitivity; learned filter not run; learned 9x6 interface unchanged"
+  },
+  "learned_config_overrides": {
+    "track_covariance": false
+  },
+  "notes": [
+    "Real pilot is secondary/limited; the 50-run simulation is the primary claim.",
+    "Qualified five use the same OEM7 receiver for test GNSS and reference truth (correlated-reference caveat).",
+    "building00 is descriptive stress-only; not part of the pass/fail gate.",
+    "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
+    "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
+    "No final run before Gate C, frozen primary 30-D pilot checkpoint, frozen D032 baseline, and v0.6 acceptance/approval as applicable; D038 failed/closed, D032 final.",
+    "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified).",
+    "D031/M-3 sensitivities: S1 diagonal R (R_pv=0) and S2 conventional-only position-only/velocity-inflated (R_vv x1e6, R_pp/R_pv retained) are scheduled for Gate V; learned 9x6 interface unchanged and learned filter not run for S1/S2.",
+    "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044 (raw GNSS remains primary; optional causal screening would add a new rule/scope)."
+  ]
+}

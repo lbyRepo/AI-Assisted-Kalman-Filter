@@ -1,0 +1,129 @@
+"""Activation procedure tests (non-destructive; temp-root activation; no verification data)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import shutil
+
+import pytest
+
+import activate_protocol as AP
+import protocol_constants as pc
+
+
+def _sha(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_pre_activation_snapshot_contains_no_data_and_preserves_target(tmp_path):
+    live_before = _sha(pc.PROTOCOL_PATH)
+    target_before = _sha(pc.ROOT / AP.TARGET_REL)
+    snap = AP.snapshot_pre_activation(pc.ROOT, tmp_path / "snap_pre")
+    manifest = json.loads((snap / "manifest.json").read_text())
+    assert manifest["target_sha256"] == AP.TARGET_SHA
+    assert manifest["v05_sha256"] == AP.V05_SHA
+    assert manifest["d039_archive_sha256"] == AP.D039_ARCHIVE_SHA
+    assert _sha(snap / AP.TARGET_REL) == AP.TARGET_SHA
+    assert _sha(snap / AP.V05_SNAPSHOT_REL) == AP.V05_SHA
+    assert not any("artifacts/verification" in k or "artifacts/critic" in k for k in manifest["files"])
+    assert _sha(pc.PROTOCOL_PATH) == live_before
+    assert _sha(pc.ROOT / AP.TARGET_REL) == target_before
+
+
+def test_activation_refuses_without_confirm_and_current_state_is_consistent(tmp_path):
+    live_before = _sha(pc.PROTOCOL_PATH)
+    with pytest.raises(SystemExit):
+        AP.activate(pc.ROOT, confirm_lead_approval=False)
+    assert _sha(pc.PROTOCOL_PATH) == live_before
+    st = AP.readiness(pc.ROOT)
+    assert st["target_sha256"] == AP.TARGET_SHA
+    if pc.PROTOCOL_VERSION == "v0.5":
+        assert not st["ready"]  # no approval records pre-acceptance
+        assert st["already_activated"] is False
+        assert st["v06_approval_present"] is False
+    else:
+        assert st["already_activated"] is True
+        assert st["ready"] is True
+        assert st["v06_approval_present"] is True
+
+
+def _make_temp_root(tmp_path, *, with_d039: bool):
+    root = tmp_path / ("root_d039" if with_d039 else "root_v06")
+    for rel in [
+        AP.TARGET_REL, AP.DRAFT_REL, AP.D039_ARCHIVE_REL, AP.V05_SNAPSHOT_REL,
+        AP.LIVE_REL, AP.CONSTANTS_REL, "verification/scripts/approval_guard.py",
+    ]:
+        dst = root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pc.ROOT / rel, dst)
+    # v0.5 live (synthetic approval run starts pre-activation)
+    shutil.copy2(pc.ROOT / "verification/protocol_history/protocol_v0.5.md", root / AP.LIVE_REL)
+    apdir = root / "verification" / "protocol_approvals"
+    apdir.mkdir(parents=True, exist_ok=True)
+    tmpl = json.loads((pc.ROOT / AP.V06_TEMPLATE_REL).read_text())
+    tmpl.update({
+        "approved": True, "critic_approved": True, "lead_approved": True, "gate_c_accepted": True,
+        "critic": "critic", "lead": "lead", "approval_date": "2026-12-21",
+        "protocol_version": "v0.6", "protocol_sha256": AP.TARGET_SHA,
+        "reviewed_draft_sha256": AP.TARGET_SHA, "diagnostic_gate_section": "4.13",
+        "s3_omission": "S3 omitted per lead-approved D044",
+        "d031_sensitivities": ["s1_diag_r", "s2_pos_only"],
+        "gate_a_certification": "docs/reports/gate_a_certification.md",
+    })
+    (root / AP.V06_APPROVAL_REL).write_text(json.dumps(tmpl, indent=2) + "\n")
+    if with_d039:
+        d = json.loads((pc.ROOT / "verification/protocol_approvals/D039_no_drift_equivalence_approval.template.json").read_text())
+        d.update({
+            "approved": True, "critic_approved": True, "lead_approved": True,
+            "critic": "critic", "lead": "lead", "approval_date": "2026-12-21",
+            "protocol_version": "v0.6", "protocol_sha256": AP.TARGET_SHA,
+            "reviewed_draft_sha256": AP.D039_ARCHIVE_SHA, "no_drift_section": "4.12",
+        })
+        (root / AP.D039_APPROVAL_REL).write_text(json.dumps(d, indent=2) + "\n")
+    return root
+
+
+def test_temp_root_activation_v06_and_optional_d039(tmp_path):
+    for with_d039 in (False, True):
+        root = _make_temp_root(tmp_path, with_d039=with_d039)
+        st = AP.readiness(root)
+        assert st["ready"] is True, st["errors"]
+        assert st["already_activated"] is False
+        rec = AP.activate(root, confirm_lead_approval=True, snapshot_dir=root / "snap_pre")
+        # frozen target unchanged; live is byte-identical target; approval record authoritative
+        assert _sha(root / AP.TARGET_REL) == AP.TARGET_SHA
+        assert _sha(root / AP.LIVE_REL) == AP.TARGET_SHA
+        assert (root / AP.LIVE_REL).read_bytes() == (root / AP.TARGET_REL).read_bytes()
+        c = (root / AP.CONSTANTS_REL).read_text()
+        assert 'PROTOCOL_VERSION = "v0.6"' in c
+        assert "V06_PROTOCOL_APPROVED = True" in c
+        assert ("D039_NO_DRIFT_EQUIVALENCE_APPROVED = True" in c) is with_d039
+        assert rec["d039_active"] is with_d039
+        assert rec["live_is_byte_identical_to_frozen_target"] is True
+        assert (root / AP.ACTIVATION_RECORD_REL).exists()
+        assert (root / "snap_pre" / "manifest.json").exists()
+        post = AP.readiness(root)
+        assert post["already_activated"] is True and post["ready"] is True, post["errors"]
+        # no final-run artifacts created by activation
+        assert not (root / "artifacts").exists()
+        # a second activation must be refused
+        with pytest.raises(SystemExit):
+            AP.activate(root, confirm_lead_approval=True)
+
+
+def test_ai_config_hash_trace_and_d038_metadata_closed():
+    import consistency_windows as C
+    import run_real_pilot as RP
+
+    tr = pc.ai_config_hash_trace()
+    assert tr["primary_30d"]["run_recorded_sha256"] == "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04"
+    assert tr["ablation_31d"]["run_recorded_sha256"] == "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f"
+    assert tr["primary_30d"]["checkpoint_sha256"] == pc.PRIMARY_MODEL_CHECKPOINT_SHA256
+    assert tr["primary_30d"]["checkpoint_sha256_authoritative"] is True
+    assert _sha(pc.ROOT / "configs/ai_pilot_30d.yaml") == tr["primary_30d"]["current_file_sha256"]
+    assert _sha(pc.ROOT / "configs/ai_pilot_31d.yaml") == tr["ablation_31d"]["current_file_sha256"]
+    assert "comment-only" in tr["primary_30d"]["note"]
+    assert "pending" not in pc.CONVENTIONAL_BASELINE_STATUS.lower()
+    assert "D038 failed/closed" in pc.D038_STATUS and "D032 remains final" in pc.D038_STATUS
+    assert "D038 pending" not in pathlib.Path(C.__file__).read_text(encoding="utf-8")

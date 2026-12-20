@@ -1,8 +1,10 @@
 """Pre-registration checks: seeds, outage window, thresholds, plot contract."""
 from __future__ import annotations
 
+import hashlib
 import pathlib
 
+import approval_guard as AG
 import protocol_constants as pc
 
 
@@ -133,14 +135,13 @@ def test_accepted_v04_protocol_snapshot_hash_preserved():
 
 
 def test_protocol_v05_records_d032_d035_and_gate_status():
+    """D032/D035 content persists in the live accepted protocol; gate-status wording is state-aware."""
     text = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
     norm = " ".join(text.split())
     for item in [
         pc.PROTOCOL_VERSION,
         pc.CONVENTIONAL_BASELINE_SHA256,
         "D035",
-        "Gate A is not yet certified",
-        "Gate C has not yet been created",
         "start_mode: zero",
         "1.67 h",
         "60 s windows",
@@ -150,7 +151,13 @@ def test_protocol_v05_records_d032_d035_and_gate_status():
         "align_oracle_truth",
         "62ef439f",
     ]:
-        assert item in text or item in norm, f"protocol v0.5 missing: {item}"
+        assert item in text or item in norm, f"accepted protocol missing: {item}"
+    if pc.PROTOCOL_VERSION == "v0.5":
+        assert "Gate A is not yet certified" in norm
+        assert "Gate C has not yet been created" in norm
+    else:
+        assert pc.PROTOCOL_VERSION == "v0.6"
+        assert "Gate A" in text and "Gate C" in text
 
 
 def test_protocol_history_records_accepted_v04_and_live_v05_hash():
@@ -163,12 +170,16 @@ def test_protocol_history_records_accepted_v04_and_live_v05_hash():
 
 
 def test_accepted_v05_snapshot_hash_preserved_and_is_live():
-    import hashlib
-
     snap = pc.ROOT / "verification" / "protocol_history" / "protocol_v0.5.md"
     assert hashlib.sha256(snap.read_bytes()).hexdigest() == pc.PROTOCOL_V05_SHA256
-    assert hashlib.sha256(pc.PROTOCOL_PATH.read_bytes()).hexdigest() == pc.PROTOCOL_V05_SHA256
-    assert pc.PROTOCOL_VERSION == "v0.5"
+    live = hashlib.sha256(pc.PROTOCOL_PATH.read_bytes()).hexdigest()
+    if pc.PROTOCOL_VERSION == "v0.5":
+        assert live == pc.PROTOCOL_V05_SHA256
+        assert pc.V06_PROTOCOL_APPROVED is False
+    else:
+        assert pc.PROTOCOL_VERSION == "v0.6"
+        assert pc.V06_PROTOCOL_APPROVED is True
+        assert live == pc.V06_REVIEWED_DRAFT_SHA256
 
 
 def test_v06_draft_for_critic_review_and_not_the_live_protocol():
@@ -193,11 +204,18 @@ def test_v06_draft_for_critic_review_and_not_the_live_protocol():
         "D032",
     ]:
         assert item in text or item in norm, f"v0.6 draft missing: {item}"
-    # The live protocol must remain the accepted v0.5, not the v0.6 draft.
+    # History-preserving: before activation live is accepted v0.5; after activation live is the
+    # byte-identical frozen v0.6 target with flags/approval records authoritative.
     live = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
-    assert "v0.6 DRAFT" not in live
-    assert "4.13 D038 fallback diagnostic-gate amendment" not in live
-    assert pc.PROTOCOL_VERSION == "v0.5"
+    if pc.PROTOCOL_VERSION == "v0.5":
+        assert "v0.6 DRAFT" not in live
+        assert "4.13 D038 fallback diagnostic-gate amendment" not in live
+        assert pc.V06_PROTOCOL_APPROVED is False
+    else:
+        assert pc.PROTOCOL_VERSION == "v0.6"
+        assert pc.V06_PROTOCOL_APPROVED is True
+        assert "4.13 D038 fallback diagnostic-gate amendment" in live
+        assert hashlib.sha256(pc.PROTOCOL_PATH.read_bytes()).hexdigest() == pc.V06_REVIEWED_DRAFT_SHA256
 
 
 def test_evidence_records_exist_and_preserve_early_smoke_and_nees_numbers():
@@ -227,16 +245,37 @@ def test_v06_draft_contains_d039_no_drift_equivalence_wording_only():
         "10,000",
     ]:
         assert item in draft or item in norm, f"v0.6 draft missing D039 item: {item}"
-    # The accepted live protocol remains v0.5 and retains the original CI-contains-0 criterion.
+    # State-aware: pre-activation live v0.5 lacks §4.12; activated live v0.6 target contains it.
     live = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
-    assert "4.12 Proposed no-drift" not in live
-    assert "95 % paired" in live
-    assert "must contain 0" in live
+    if pc.PROTOCOL_VERSION == "v0.5":
+        assert "4.12 Proposed no-drift" not in live
+        assert "95 % paired" in live
+        assert "must contain 0" in live
+    else:
+        assert "4.12 Proposed no-drift" in live
+        assert "95 % paired" in live
 
 
-def test_d039_equivalence_not_active_in_v05():
-    assert pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED is False
-    assert pc.PROTOCOL_VERSION == "v0.5"
+def test_d039_equivalence_state_consistent_with_live_protocol():
     live = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
-    assert "must contain 0" in live
-    assert "D039" not in live
+    if pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED:
+        assert pc.PROTOCOL_VERSION == "v0.6"
+        assert pc.D039_APPROVAL_PATH.exists()
+        meta = AG.load_d039_approval(
+            protocol_path=pc.PROTOCOL_PATH,
+            approval_path=pc.D039_APPROVAL_PATH,
+            approved_flag=True,
+            protocol_version=pc.PROTOCOL_VERSION,
+            reviewed_draft_path=pc.D039_REVIEWED_DRAFT_PATH,
+            reviewed_draft_sha256=pc.D039_REVIEWED_DRAFT_SHA256,
+        )
+        assert meta["approved"] is True
+    else:
+        assert not pc.D039_APPROVAL_PATH.exists()
+        if pc.PROTOCOL_VERSION == "v0.5":
+            assert "must contain 0" in live
+            assert "D039" not in live
+        else:
+            # Target contains the separate/inactive §4.12 wording; D039 is not active.
+            assert "4.12 Proposed no-drift" in live
+            assert "must contain 0" in live

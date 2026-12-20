@@ -79,3 +79,18 @@ guard.
 - The accepted v0.5 protocol remains live until v0.6 acceptance; no final 50-pair/DNN runs before
   Gate C and v0.6 acceptance. D032 remains the final baseline; D040 freezes the 30-D checkpoint
   as primary (31-D reported as ablation/sensitivity only, no separate 50-pair run).
+
+
+## M-3 / D031 sensitivities and S3 omission (non-frozen; target unchanged)
+
+- D031-required real-pilot sensitivities are S1 diagonal R (R_pv=0, same per-axis variances) and
+  S2 conventional-only position-only/velocity-inflated (primary full R with velocity variance
+  block ×1e6; learned 9×6 interface unchanged and learned filter not run). Both are implemented
+  and scheduled for Gate V in `verification/reports/final_run_plan.md` with separate outdirs and
+  sensitivity-specific summary/metrics filenames.
+- **S3 quality-screened real GNSS is omitted per lead-approved D044** (raw GNSS remains primary;
+  optional causal screening would add a new rule/scope). Recorded in
+  `verification/reports/s3_quality_screen_omission.md`, `final_run_plan.md`, approval template
+  (`s3_omission`, `d031_sensitivities`), run_info/summary and the Gate V report.
+- Implementation worknote: `verification/protocol_drafts/M3_real_pilot_sensitivities_worknote.md`.
+- Frozen v0.6 target 1c4f8064… unchanged; no final runs before Gate C acceptance.

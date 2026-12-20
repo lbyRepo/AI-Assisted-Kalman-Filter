@@ -10,8 +10,11 @@ this script refuses any learned-filter file.
 
 The original pre-registered bands (NIS mean 4.5-7.5, NIS chi2_6(0.999) tail
 <= 0.5%, 15-D NEES mean 11.25-18.75, NEES chi2_15(0.999) tail <= 0.5%) are
-included for reference.  Under D038 the stronger gate remains in force pending
-resolution; regardless, the diagnostics are reported, not tuned.
+included for reference.  D038 failed/closed and D032 is final; under the frozen v0.6 draft
+(NOT in force; live accepted protocol is v0.5) conventional NIS/NEES are mandatory
+conventional-only diagnostics, not admissibility gates, while the original v0.5 stronger-gate
+result is reported alongside.  No baseline covariance-consistency claim is made; the
+diagnostics are reported, not tuned.
 """
 from __future__ import annotations
 
@@ -151,7 +154,11 @@ def main() -> int:
             continue
         res = process_dir(fig_dir)
         res["mode"] = mode
-        res["note"] = ("Conventional-MBKF diagnostics only; no learned covariance; pre-registered bands shown for reference; D038 pending; no tuning.")
+        res["note"] = (
+            "Conventional-MBKF diagnostics only; no learned covariance; original pre-registered "
+            "bands shown for reference; D038 failed/closed, D032 final; v0.6 draft diagnostic-gate "
+            "rule (not in force); no baseline covariance-consistency claim; no tuning."
+        )
         all_out[mode] = res
         (outdir / f"consistency_windows_{mode}.json").write_text(
             json.dumps(res, indent=2) + "\n", encoding="utf-8"

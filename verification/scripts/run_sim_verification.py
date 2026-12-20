@@ -275,6 +275,13 @@ def _score_outcome(
         }
         if name == "conventional":
             P = res.P_hist[0].cpu().numpy()  # (T,15,15)
+            cov = M.covariance_diagnostics(P, res.t_imu.cpu().numpy())
+            m["cov_available"] = True
+            m["cov_all_finite"] = cov["all_finite"]
+            m["cov_min_eig"] = cov["min_eigenvalue"]
+            m["cov_min_eig_scored"] = cov["min_eigenvalue_scored"]
+            m["cov_positive_definite"] = cov["positive_definite"]
+            m["covariance_diagnostics"] = cov
             sd = np.sqrt(np.maximum(np.diagonal(P, axis1=1, axis2=2)[:, :9], 0.0))
             npz["claimed_sigma_fig"] = sd[fig_idx]
             npz["t_imu_full"] = res.t_imu.cpu().numpy()
@@ -296,6 +303,12 @@ def _score_outcome(
             m["nis_stats"] = nis_stats
             m["nees_stats"] = nees_stats
         out.setdefault("npz", {})[name] = npz
+        if name == "learned":
+            m["cov_available"] = False
+            m["covariance_diagnostics"] = {
+                "required": False,
+                "note": "learned diagnostic covariance not stored (track_covariance=False); no learned covariance/NIS/NEES claim",
+            }
     return out
 
 
@@ -549,6 +562,29 @@ def main() -> int:
             )
         except ValueError as exc:
             raise SystemExit(f"refusing --no-drift-rule equivalence: {exc}")
+    dev_specs = args.dev_pairs if args.dev_pairs else args.dev_pair
+    if args.policy == "zero" and not dev_specs:
+        raise SystemExit(
+            "refusing --policy zero without --dev-pair/--dev-pairs: the zero dummy policy is a "
+            "dev-seed smoke/cross-check only; final runs require the frozen primary 30-D checkpoint"
+        )
+    dev_pairs_parsed = None
+    if dev_specs:
+        dev_pairs_parsed = []
+        for i, part in enumerate([x.strip() for x in dev_specs.split(",") if x.strip()]):
+            try:
+                g_s, s_s = part.split(":")
+                g, sd = int(g_s), int(s_s)
+            except Exception as exc:  # noqa: BLE001
+                raise SystemExit(f"invalid dev pair {part!r} (expected GEOMETRY:SEED)") from exc
+            if not (0 <= g < 10000 and 0 <= sd < 10000):
+                raise SystemExit(
+                    f"refusing dev pair {part!r}: dev geometry/trial seeds must both be <10000 "
+                    "(verification seeds 10000-10004/20000-20049 must never be used as dev pairs)"
+                )
+            dev_pairs_parsed.append({
+                "trial_index": i, "trial_seed": sd, "geometry_seed": g, "dev_smoke": True
+            })
     if args.policy == "checkpoint" and not args.checkpoint:
         ap.error("--checkpoint is required for --policy checkpoint")
     torch.set_num_threads(int(args.torch_threads))
@@ -572,14 +608,8 @@ def main() -> int:
         if args.policy == "checkpoint" else "zero_dummy_smoke"
     )
 
-    dev_specs = args.dev_pairs if args.dev_pairs else args.dev_pair
-    if dev_specs:
-        pair_list = []
-        for i, part in enumerate([x.strip() for x in dev_specs.split(",") if x.strip()]):
-            g, s = part.split(":")
-            pair_list.append({
-                "trial_index": i, "trial_seed": int(s), "geometry_seed": int(g), "dev_smoke": True
-            })
+    if dev_pairs_parsed is not None:
+        pair_list = dev_pairs_parsed
     else:
         pairs = pc.trial_pairs()
         if args.trial_indices:
@@ -623,6 +653,7 @@ def main() -> int:
         ),
         "policy": policy_meta,
         "checkpoint_role": ckpt_role,
+        "ai_config_hash_trace": pc.ai_config_hash_trace(),
         "primary_model_label": pc.PRIMARY_MODEL_LABEL,
         "primary_model_frozen": bool(pc.PRIMARY_MODEL_FROZEN),
         "primary_model_checkpoint_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
@@ -656,7 +687,7 @@ def main() -> int:
     # Final outage runs must be preceded by a passing fully-aided gate summary for
     # the same frozen configs/checkpoint and all 50 pairs.  Dev-seed / zero-policy
     # smoke runs are exempt (they are not verification results).
-    is_final_like = (not dev_specs) and args.policy == "checkpoint"
+    is_final_like = not dev_specs
     if is_final_like and ckpt_role != "primary_30d":
         raise SystemExit(
             "refusing final 50-pair run: D040 requires the frozen primary 30-D checkpoint "
@@ -664,11 +695,13 @@ def main() -> int:
             "(SHA-256 " + str((policy_meta or {}).get("checkpoint_sha256")) + "). "
             "31-D is sensitivity only and must not get a separate 50-pair run."
         )
-    if args.mode in ("outage", "both") and is_final_like:
-        if args.mode == "both":
-            print("WARNING: --mode both runs the outage without a gate file; the protocol requires "
-                  "running --mode fully_aided first and then --mode outage with --confirm-aided-gate")
-        elif not args.confirm_aided_gate:
+    if args.mode == "both" and is_final_like:
+        raise SystemExit(
+            "refusing final --mode both: final 50-pair runs must use the two-step plan: "
+            "run --mode fully_aided first, review the gate, then --mode outage --confirm-aided-gate"
+        )
+    if args.mode == "outage" and is_final_like:
+        if not args.confirm_aided_gate:
             raise SystemExit(
                 "refusing final outage run: run --mode fully_aided first, review the gate, then pass "
                 "--confirm-aided-gate"
@@ -792,6 +825,7 @@ def main() -> int:
             "n_trials": len(outcomes),
             "dev_smoke": bool(any(o.get("dev_smoke") for o in outcomes)),
             "checkpoint_role": ckpt_role,
+            "ai_config_hash_trace": pc.ai_config_hash_trace(),
             "primary_model_label": pc.PRIMARY_MODEL_LABEL,
             "primary_model_frozen": bool(pc.PRIMARY_MODEL_FROZEN),
             "primary_model_checkpoint_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
@@ -823,7 +857,9 @@ def main() -> int:
                 slopes_e = [r.get("slope_e_m_s", np.nan) for r in frows]
                 slopes_d = [r.get("slope_d_m_s", np.nan) for r in frows]
                 summary["filters"][fname]["gate"] = M.simulation_aided_gate(
-                    frows, slopes_n, slopes_e, slopes_d, no_drift_rule=args.no_drift_rule
+                    frows, slopes_n, slopes_e, slopes_d,
+                    no_drift_rule=args.no_drift_rule,
+                    require_covariance_pd=(fname == "conventional"),
                 )
             summary["conventional_consistency"] = aggregate_consistency(
                 [o["filters"]["conventional"] for o in outcomes], dim=15

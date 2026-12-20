@@ -8,12 +8,18 @@ p-v cross-covariance from the reported GNSS standard deviations, the officially
 calibrated lever arm, data-only initialization at the first moving GNSS epoch,
 300 s windows with a 60 s burn-in, and the qualified-five fully-aided gate.
 
-The learned filter is the frozen pilot-scale checkpoint (loaded with
-dlkf.nn.load_policy, eval mode, CPU float64); its diagnostic covariance is
-disabled (track_covariance=False) and no covariance/NIS/NEES claim is made for
-it.  The conventional MBKF uses the frozen D032 baseline Q/P0 with only R and
-the lever arm overridden for the real stream; its NIS/NEES consistency is
-reported separately.
+The learned filter is the frozen primary 30-D pilot-scale checkpoint (D040;
+loaded with dlkf.nn.load_policy, eval mode, CPU float64); its diagnostic
+covariance is disabled (track_covariance=False) and no covariance/NIS/NEES
+claim is made for it.  The conventional MBKF uses the frozen D032 baseline
+Q/P0 with only R and the lever arm overridden for the real stream; its NIS/NEES
+consistency is reported separately.
+
+D031/M-3 sensitivities (conventional-only; learned 9x6 interface unchanged):
+--sensitivity s1_diag_r (diagonal R, R_pv=0) and --sensitivity s2_pos_only
+(velocity variance block inflated 1e6x; position-only).  S3 quality-screened
+GNSS is omitted per lead-approved D044.  Sensitivity runs do not run the
+learned filter and are not primary results.
 
 No final run should be started before Gate C acceptance, the frozen pilot
 checkpoint and the frozen D032 baseline.  Use --dry-run for data-only
@@ -108,6 +114,86 @@ def load_policy(args):
     }
 
 
+SENSITIVITY_LABELS = {
+    "none": "primary (D031 full 6x6 R, both filters)",
+    "s1_diag_r": "S1 diagonal R (conventional only; R_pv=0, same per-axis variances)",
+    "s2_pos_only": "S2 position-only/velocity-inflated (conventional only; velocity variance block inflated)",
+}
+
+
+def learned_enabled(sensitivity: str) -> bool:
+    """The learned filter runs only for primary runs; S1/S2 are conventional-only (D031/M-3)."""
+    return sensitivity == "none"
+
+
+def output_names(args) -> Dict[str, str]:
+    if args.sensitivity != "none":
+        tag = f"real_fully_aided_sensitivity_{args.sensitivity}"
+        return {
+            "run_info": f"run_info_{tag}.json",
+            "metrics": f"{tag}_metrics.csv",
+            "summary": f"{tag}_summary.json",
+            "dry_run": f"real_pilot_dry_run_sensitivity_{args.sensitivity}.json",
+            "figdata": f"fully_aided_sensitivity_{args.sensitivity}",
+        }
+    return {
+        "run_info": f"run_info_real_{args.mode}.json",
+        "metrics": f"real_{args.mode}_metrics.csv",
+        "summary": (
+            "real_outage_summary.json" if args.mode == "outage" else "real_fully_aided_summary.json"
+        ),
+        "dry_run": "real_pilot_dry_run.json",
+        "figdata": args.mode,
+    }
+
+
+def sensitivity_R(p: Dict[str, Any], sensitivity: str) -> tuple[np.ndarray, Dict[str, Any]]:
+    """Return the effective conventional-filter R and metadata for primary/S1/S2.
+
+    S1: diagonal R from ``R_metadata_diagonal`` (R_pv=0, same per-axis variances).
+    S2: primary full R with the velocity variance block R_vv multiplied by
+        ``S2_VELOCITY_VARIANCE_INFLATION`` (1e6), keeping R_pp and R_pv; this makes the
+        velocity measurement effectively ignored (position-only/velocity-inflated).
+        Conventional-only; the learned 9x6 interface is unchanged and the learned
+        filter is not run for S1/S2.
+    """
+    if sensitivity == "none":
+        return np.asarray(p["R_metadata"]["R"], dtype=float), dict(p["R_metadata"])
+    if sensitivity == "s1_diag_r":
+        meta = dict(p["R_metadata_diagonal"])
+        meta["construction"] = (
+            "diagonal R (R_pv=0; same per-axis R_pp and R_vv as primary); "
+            "S1 conventional-only diagonal-R sensitivity"
+        )
+        meta["sensitivity"] = "s1_diag_r"
+        meta["note"] = "conventional-only; learned 9x6 interface unchanged and learned filter not run"
+        return np.asarray(meta["R"], dtype=float), meta
+    if sensitivity == "s2_pos_only":
+        base = np.asarray(p["R_metadata"]["R"], dtype=float)
+        factor = float(pc.S2_VELOCITY_VARIANCE_INFLATION)
+        R = base.copy()
+        R[3:6, 3:6] *= factor
+        R = 0.5 * (R + R.T)
+        eig = np.linalg.eigvalsh(R)
+        if eig.min() <= 0:
+            raise ValueError(f"S2 velocity-inflated R is not positive definite (min eig {eig.min():.3e})")
+        meta = dict(p["R_metadata"])
+        meta.update({
+            "R": R.tolist(),
+            "construction": (
+                f"primary full 6x6 R with velocity variance block R_vv multiplied by {factor:g}; "
+                "R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity"
+            ),
+            "velocity_variance_inflation_factor": factor,
+            "min_eigenvalue": float(eig.min()),
+            "include_within_epoch_pv_cross": True,
+            "sensitivity": "s2_pos_only",
+            "note": "conventional-only; learned 9x6 interface unchanged and learned filter not run",
+        })
+        return R, meta
+    raise ValueError(f"unknown sensitivity {sensitivity!r}")
+
+
 def write_csv(path: pathlib.Path, rows: List[Dict[str, Any]]) -> None:
     import csv
 
@@ -152,14 +238,15 @@ def build_sequence_run(
     imask = (p["t_imu"] >= t0 - 2.0) & (p["t_imu"] <= t1)
     t_imu = p["t_imu"][imask].copy()
     imu_rates = p["imu"]["imu_rates"][imask].copy()
-    R = np.asarray(p["R_metadata"]["R"], dtype=float)
+    R, R_meta = sensitivity_R(p, args.sensitivity)
+    R_primary = np.asarray(p["R_metadata"]["R"], dtype=float)
     lever = tuple(float(x) for x in p["lever_arm_body"])
     conv_cfg = dataclasses.replace(
         conv_base, R=R.tolist(), lever_arm_body=lever
     )
     conv_cfg.validate()
     learned_cfg = dataclasses.replace(
-        learned_base, R=R.tolist(), lever_arm_body=lever, track_covariance=False
+        learned_base, R=R_primary.tolist(), lever_arm_body=lever, track_covariance=False
     )
     learned_cfg.validate()
     outage_window = None
@@ -188,7 +275,9 @@ def build_sequence_run(
         "learned_cfg": learned_cfg,
         "init": init,
         "R": R,
-        "R_meta": p["R_metadata"],
+        "R_meta": R_meta,
+        "R_primary": R_primary,
+        "sensitivity": args.sensitivity,
         "lever": lever,
         "outage_window": outage_window,
         "scoring_start": float(p["scoring_window_rel"][0]),
@@ -215,13 +304,17 @@ def run_sequence(seq: str, args, conv_base, learned_base, policy, policy_meta) -
         d["ref"], t_imu=ti_t, t_gnss=tg_t, P_init=init.P[None],
         start_imu_index=init.imu_index, store_features=False, store_covariance=True,
     )
-    with torch.no_grad():
-        rl = run_learned(
-            imu_t, p["imu"]["dt_imu"], gnss_t, valid_t, valid_t, policy, init.state, None,
-            d["learned_cfg"], d["ref"], t_imu=ti_t, t_gnss=tg_t, P_init=None,
-            start_imu_index=init.imu_index, store_features=False, store_covariance=False,
-        )
+    rl = None
+    if learned_enabled(args.sensitivity):
+        with torch.no_grad():
+            rl = run_learned(
+                imu_t, p["imu"]["dt_imu"], gnss_t, valid_t, valid_t, policy, init.state, None,
+                d["learned_cfg"], d["ref"], t_imu=ti_t, t_gnss=tg_t, P_init=None,
+                start_imu_index=init.imu_index, store_features=False, store_covariance=False,
+            )
     if args.mode == "outage":
+        if rl is None:
+            raise RuntimeError(f"{seq}: outage mode requires the learned filter (sensitivity must be none)")
         a, b = d["outage_window"]
         for x in rl.policy_call_times:
             if a <= x < b:
@@ -242,15 +335,22 @@ def run_sequence(seq: str, args, conv_base, learned_base, policy, policy_meta) -
         "qualified": seq in pc.QUALIFIED_REAL_SEQUENCES,
         "descriptive_only": seq not in pc.QUALIFIED_REAL_SEQUENCES,
         "mode": args.mode,
+        "sensitivity": args.sensitivity,
+        "sensitivity_label": SENSITIVITY_LABELS[args.sensitivity],
+        "learned_filter_run": bool(rl is not None),
+        "primary_claim": bool(args.sensitivity == "none" and args.mode != "outage"),
         "t0": d["t0"],
         "t1": d["t1"],
         "outage_window": d["outage_window"],
         "scoring_window": [d["scoring_start"], d["scoring_end"]],
         "window_counts": p["window_counts"],
         "R": d["R"].tolist(),
-        "R_sigma_pos_ned_m": p["R_metadata"]["sigma_pos_ned_m"],
-        "R_sigma_vel_ned_m_s": p["R_metadata"]["sigma_vel_ned_m_s"],
-        "R_quantile": p["R_metadata"]["quantile"],
+        "R_metadata": d["R_meta"],
+        "R_construction": d["R_meta"].get("construction"),
+        "R_min_eigenvalue": d["R_meta"].get("min_eigenvalue"),
+        "R_sigma_pos_ned_m": d["R_meta"]["sigma_pos_ned_m"],
+        "R_sigma_vel_ned_m_s": d["R_meta"]["sigma_vel_ned_m_s"],
+        "R_quantile": d["R_meta"]["quantile"],
         "lever_arm_body": list(d["lever"]),
         "init_diagnostics": init.diagnostics,
         "init_sha256": hashlib.sha256(
@@ -266,7 +366,7 @@ def run_sequence(seq: str, args, conv_base, learned_base, policy, policy_meta) -
             ]).tobytes()
         ).hexdigest(),
         "policy_calls_inside_outage": int(0),
-        "policy_calls": int(rl.policy_call_count),
+        "policy_calls": int(rl.policy_call_count) if rl is not None else 0,
         "filters": {},
     }
     if args.mode == "outage":
@@ -274,7 +374,8 @@ def run_sequence(seq: str, args, conv_base, learned_base, policy, policy_meta) -
         out["policy_calls_inside_outage"] = int(
             sum(1 for x in rl.policy_call_times if a <= x < b)
         )
-    for name, res in (("conventional", rc), ("learned", rl)):
+    res_pairs = [("conventional", rc)] + ([("learned", rl)] if rl is not None else [])
+    for name, res in res_pairs:
         err = M.pva_errors(res.p_ned[0], res.v_ned[0], res.q_nb[0], truth_p, truth_v, truth_q)
         if args.mode == "outage":
             ow = d["outage_window"]
@@ -320,7 +421,10 @@ def run_sequence(seq: str, args, conv_base, learned_base, policy, policy_meta) -
             npz["t_gnss"] = d["t_gnss"].copy()
             npz["nees"] = nees["nees"].cpu().numpy()
         out.setdefault("npz", {})[name] = npz
-    out["figdata_dir"] = str(ROOT / "artifacts" / "verification" / "real_pilot" / "figdata" / args.mode)
+    figdata_mode = (
+        f"fully_aided_sensitivity_{args.sensitivity}" if args.sensitivity != "none" else args.mode
+    )
+    out["figdata_dir"] = str(ROOT / "artifacts" / "verification" / "real_pilot" / "figdata" / figdata_mode)
     return out
 
 
@@ -333,6 +437,8 @@ def main() -> int:
     ap.add_argument("--policy", choices=["checkpoint", "zero"], default="checkpoint")
     ap.add_argument("--checkpoint", default=None)
     ap.add_argument("--sequences", default=",".join(pc.ALL_REAL_SEQUENCES))
+    ap.add_argument("--sensitivity", choices=["none", "s1_diag_r", "s2_pos_only"], default="none",
+                    help="D031/M-3 conventional-only real-pilot sensitivity: S1 diagonal R or S2 position-only/velocity-inflated; S3 omitted per D044; learned filter not run")
     ap.add_argument("--pilot-duration", type=float, default=pc.REAL_PILOT_DURATION_S)
     ap.add_argument("--burnin", type=float, default=pc.REAL_BURNIN_S)
     ap.add_argument("--outdir", default=str(ROOT / "artifacts" / "verification" / "real_pilot"))
@@ -343,12 +449,17 @@ def main() -> int:
                     help="D037 B: required attestation that Gate C and critic approval for the non-gate-qualified exploratory real-pilot outage were obtained")
     ap.add_argument("--torch-threads", type=int, default=4)
     args = ap.parse_args()
-    if not args.dry_run and args.policy == "checkpoint" and not args.checkpoint:
+    if args.sensitivity != "none" and args.mode != "fully_aided":
+        raise SystemExit(
+            "--sensitivity is conventional-only and fully-aided only; refusing --mode outage with a sensitivity"
+        )
+    if args.sensitivity == "none" and not args.dry_run and args.policy == "checkpoint" and not args.checkpoint:
         ap.error("--checkpoint is required for --policy checkpoint")
     torch.set_num_threads(int(args.torch_threads))
     outdir = pathlib.Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     sequences = [s.strip() for s in args.sequences.split(",") if s.strip()]
+    out_names = output_names(args)
 
     if args.mode == "outage" and not args.dry_run:
         gate_path = outdir / "real_fully_aided_summary.json"
@@ -377,7 +488,21 @@ def main() -> int:
     conv_base = FilterConfig.from_yaml(conv_path)
     learned_base = FilterConfig.from_yaml(learned_path)
 
-    policy, policy_meta = (None, {"policy_mode": "dry_run"}) if args.dry_run else load_policy(args)
+    if args.sensitivity != "none":
+        policy = None
+        policy_meta = {
+            "policy_mode": "conventional_sensitivity_only",
+            "checkpoint": None,
+            "learned_filter_run": False,
+            "primary_model_context_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
+            "note": "D031/M-3 conventional-only sensitivity; learned filter not run; learned 9x6 interface unchanged",
+        }
+        if args.checkpoint:
+            policy_meta["ignored_checkpoint"] = str(args.checkpoint)
+    elif args.dry_run:
+        policy, policy_meta = None, {"policy_mode": "dry_run", "learned_filter_run": False}
+    else:
+        policy, policy_meta = load_policy(args)
     protocol_sha = file_sha256(pc.PROTOCOL_PATH)
     run_info = {
         "created_local": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -393,14 +518,30 @@ def main() -> int:
         "dry_run": bool(args.dry_run),
         "analysis_status": (
             "dry_run" if args.dry_run else
-            ("zero_policy_smoke_NOT_A_GATE_V_RESULT" if args.policy == "zero" else
-             ("EXPLORATORY_NOT_GATE_QUALIFIED_D037_B" if args.mode == "outage" else
-              "candidate_real_pilot_fully_aided_pending_Gate_C"))
+            (f"real_pilot_conventional_sensitivity_{args.sensitivity}_NOT_PRIMARY"
+             if args.sensitivity != "none" else
+             ("zero_policy_smoke_NOT_A_GATE_V_RESULT" if args.policy == "zero" else
+              ("EXPLORATORY_NOT_GATE_QUALIFIED_D037_B" if args.mode == "outage" else
+               "candidate_real_pilot_fully_aided_pending_Gate_C")))
         ),
-        "zero_policy_smoke": bool(args.policy == "zero"),
+        "sensitivity": args.sensitivity,
+        "sensitivity_label": SENSITIVITY_LABELS[args.sensitivity],
+        "learned_filter_run": bool(args.sensitivity == "none" and not args.dry_run),
+        "primary_claim": bool(args.sensitivity == "none" and args.mode != "outage" and not args.dry_run),
+        "conventional_only": bool(args.sensitivity != "none"),
+        "s2_velocity_variance_inflation_factor": (
+            float(pc.S2_VELOCITY_VARIANCE_INFLATION) if args.sensitivity == "s2_pos_only" else None
+        ),
+        "scheduled_d031_sensitivities": list(pc.D031_SENSITIVITIES),
+        "s3_quality_screened_gnss": pc.S3_QUALITY_SCREENED_GNSS_STATUS,
+        "s3_omission_rationale": pc.S3_OMISSION_RATIONALE,
+        "primary_model_context_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
+        "ai_config_hash_trace": pc.ai_config_hash_trace(),
+        "zero_policy_smoke": bool(args.policy == "zero" and args.sensitivity == "none" and not args.dry_run),
         "gate_qualified_real_pilot_outage_under_current_protocol": False,
         "exploratory_d037_b": bool(args.mode == "outage"),
-        "d038_baseline_consistency_status": "pending",
+        "d038_baseline_consistency_status": pc.D038_STATUS,
+        "d038_result_sha256": pc.D038_RESULT_SHA256,
         "sequences": sequences,
         "qualified_sequences": list(pc.QUALIFIED_REAL_SEQUENCES),
         "stress_sequence": pc.STRESS_REAL_SEQUENCE,
@@ -421,11 +562,13 @@ def main() -> int:
             "building00 is descriptive stress-only; not part of the pass/fail gate.",
             "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
             "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
-            "No final run before Gate C, frozen pilot checkpoint, frozen D032 baseline and D038 baseline-consistency resolution.",
+            "No final run before Gate C, frozen primary 30-D pilot checkpoint, frozen D032 baseline, and v0.6 acceptance/approval as applicable; D038 failed/closed, D032 final.",
             "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified).",
+            "D031/M-3 sensitivities: S1 diagonal R (R_pv=0) and S2 conventional-only position-only/velocity-inflated (R_vv x1e6, R_pp/R_pv retained) are scheduled for Gate V; learned 9x6 interface unchanged and learned filter not run for S1/S2.",
+            "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044 (raw GNSS remains primary; optional causal screening would add a new rule/scope).",
         ],
     }
-    save_json(outdir / f"run_info_real_{args.mode}.json", run_info)
+    save_json(outdir / out_names["run_info"], run_info)
 
     outcomes: List[Dict[str, Any]] = []
     for seq in sequences:
@@ -445,10 +588,13 @@ def main() -> int:
                 "init_gnss_index": d["init"].gnss_index,
                 "init_imu_index": d["init"].imu_index,
                 "scoring_window": [d["scoring_start"], d["scoring_end"]],
+                "sensitivity": args.sensitivity,
+                "sensitivity_label": SENSITIVITY_LABELS[args.sensitivity],
                 "R": d["R"].tolist(),
-        "R_sigma_pos_ned_m": p["R_metadata"]["sigma_pos_ned_m"],
-                "R_sigma_vel_ned_m_s": p["R_metadata"]["sigma_vel_ned_m_s"],
-                "R_min_eigenvalue": p["R_metadata"]["min_eigenvalue"],
+                "R_construction": d["R_meta"].get("construction"),
+                "R_sigma_pos_ned_m": d["R_meta"]["sigma_pos_ned_m"],
+                "R_sigma_vel_ned_m_s": d["R_meta"]["sigma_vel_ned_m_s"],
+                "R_min_eigenvalue": d["R_meta"].get("min_eigenvalue"),
                 "window_counts": p["window_counts"],
             }
             outcomes.append(info)
@@ -456,21 +602,22 @@ def main() -> int:
                   "R sigma", info["R_sigma_pos_ned_m"])
             continue
         out = run_sequence(seq, args, conv_base, learned_base, policy, policy_meta)
-        fig_dir = outdir / "figdata" / args.mode
+        fig_dir = outdir / "figdata" / out_names["figdata"]
         fig_dir.mkdir(parents=True, exist_ok=True)
+        out["figdata_dir"] = str(fig_dir)
         for fname, npz in out.get("npz", {}).items():
             np.savez_compressed(fig_dir / f"seq_{seq}_{fname}.npz", **npz)
         out.pop("npz", None)
         outcomes.append(out)
-        for name in ("conventional", "learned"):
-            m = out["filters"][name]
+        for name, m in out["filters"].items():
             print(f"{seq} {args.mode} {name}: 2D={m.get('rms_2d_m', float('nan')):.3f} m "
                   f"3D={m.get('rms_3d_m', float('nan')):.3f} m")
     if args.dry_run:
-        save_json(outdir / "real_pilot_dry_run.json", {
+        dry_path = outdir / out_names["dry_run"]
+        save_json(dry_path, {
             "run_info": run_info, "prepared": outcomes,
         })
-        print(f"wrote {outdir / 'real_pilot_dry_run.json'}")
+        print(f"wrote {dry_path}")
         return 0
 
     # ---- summary ----------------------------------------------------------
@@ -494,34 +641,56 @@ def main() -> int:
                     "nees_fraction_above_0p999": nees.get("fraction_above_0p999", np.nan),
                 })
             rows.append(row)
-    write_csv(outdir / f"real_{args.mode}_metrics.csv", rows)
+    write_csv(outdir / out_names["metrics"], rows)
 
     qualified = [o for o in outcomes if o["qualified"]]
     summary: Dict[str, Any] = {
         "run_info": run_info,
         "analysis_status": run_info.get("analysis_status"),
-        "zero_policy_smoke": bool(args.policy == "zero"),
+        "sensitivity": args.sensitivity,
+        "sensitivity_label": SENSITIVITY_LABELS[args.sensitivity],
+        "learned_filter_run": bool(any("learned" in o["filters"] for o in outcomes)),
+        "primary_claim": bool(args.sensitivity == "none" and args.mode != "outage"),
+        "conventional_only": bool(args.sensitivity != "none"),
+        "s2_velocity_variance_inflation_factor": (
+            float(pc.S2_VELOCITY_VARIANCE_INFLATION) if args.sensitivity == "s2_pos_only" else None
+        ),
+        "scheduled_d031_sensitivities": list(pc.D031_SENSITIVITIES),
+        "s3_quality_screened_gnss": pc.S3_QUALITY_SCREENED_GNSS_STATUS,
+        "s3_omission_rationale": pc.S3_OMISSION_RATIONALE,
+        "primary_model_context_sha256": pc.PRIMARY_MODEL_CHECKPOINT_SHA256,
+        "ai_config_hash_trace": pc.ai_config_hash_trace(),
+        "zero_policy_smoke": bool(args.policy == "zero" and args.sensitivity == "none"),
         "gate_qualified_real_pilot_outage_under_current_protocol": False,
         "exploratory_d037_b": bool(args.mode == "outage"),
         "per_sequence": outcomes,
         "qualified_sequences": [o["sequence"] for o in qualified],
         "stress_sequences": [o["sequence"] for o in outcomes if not o["qualified"]],
         "primary_independent_evidence": False,
-        "note": "Real pilot is secondary/limited (correlated-reference caveat); simulation is the primary independent evidence. D037: no gate-qualified real-pilot outage; exploratory B only after Gate C + critic approval. D038: baseline consistency regrid pending.",
+        "note": "Real pilot is secondary/limited (correlated-reference caveat); simulation is the primary independent evidence. D037: no gate-qualified real-pilot outage; exploratory B only after Gate C + critic approval. D038 failed/closed; D032 final; conventional NIS/NEES are mandatory diagnostics/no covariance-validation claim (original v0.5 stronger-gate failure preserved). D031/M-3: S1/S2 are conventional-only secondary sensitivities; S3 omitted per lead-approved D044.",
     }
-    if args.policy == "zero":
+    if args.sensitivity != "none":
+        summary["label"] = (
+            f"SECONDARY SENSITIVITY (not primary; conventional MBKF only; {SENSITIVITY_LABELS[args.sensitivity]}; "
+            "learned 9x6 interface unchanged and learned filter not run; S3 omitted per D044)"
+        )
+        summary["qualified_learned_gate_pass"] = None
+        summary["learned_filter_note"] = "not run (conventional-only D031/M-3 sensitivity; learned 9x6 interface unchanged)"
+    if args.policy == "zero" and args.sensitivity == "none":
         summary["NOT_A_GATE_V_RESULT"] = "zero dummy policy smoke only; no AI checkpoint used; not a learned-filter result"
     if args.mode == "outage":
         summary["label"] = "EXPLORATORY — NOT GATE-QUALIFIED (D037 B); correlated OEM7 reference; pilot-scale learned model; not part of the primary claim"
     if args.mode == "fully_aided":
-        for name in ("conventional", "learned"):
+        gate_names = ["conventional"] if args.sensitivity != "none" else ["conventional", "learned"]
+        for name in gate_names:
             gates = {o["sequence"]: o["filters"][name].get("gate", {}) for o in outcomes}
             qualified_pass = all(
                 gates[o["sequence"]].get("pass", False) for o in qualified
             ) if qualified else False
             summary[f"qualified_{name}_gate_pass"] = bool(qualified_pass)
             summary[f"all_{name}_gates"] = gates
-        summary["qualified_learned_gate_pass"] = bool(summary.get("qualified_learned_gate_pass", False))
+        if args.sensitivity == "none":
+            summary["qualified_learned_gate_pass"] = bool(summary.get("qualified_learned_gate_pass", False))
         summary["conventional_consistency"] = M.consistency_aggregate(
             [o["filters"]["conventional"] for o in qualified], dim=9
         )
@@ -531,18 +700,24 @@ def main() -> int:
             and summary["conventional_consistency"].get("nees_pass_mean", False)
             and summary["conventional_consistency"].get("nees_pass_tail", False)
         )
-        save_json(outdir / "real_fully_aided_summary.json", summary)
-        print("qualified learned gate pass:", summary["qualified_learned_gate_pass"])
+        summary_path = outdir / out_names["summary"]
+        save_json(summary_path, summary)
+        if args.sensitivity == "none":
+            print("qualified learned gate pass:", summary["qualified_learned_gate_pass"])
+        else:
+            print("SENSITIVITY (not primary; conventional-only; learned not run):", args.sensitivity)
         print("qualified conventional gate pass:", summary["qualified_conventional_gate_pass"])
         print("conventional consistency pass:", summary["conventional_consistency_pass"])
+        print(f"wrote {summary_path}")
     else:
         gp = outdir / "real_fully_aided_summary.json"
         if gp.exists():
             summary["fully_aided_gate_summary_sha256"] = file_sha256(gp)
             summary["fully_aided_gate_summary"] = str(gp)
-        save_json(outdir / "real_outage_summary.json", summary)
-        print(f"wrote {outdir / 'real_outage_summary.json'}")
-    print(f"wrote {outdir / f'real_{args.mode}_metrics.csv'}")
+        summary_path = outdir / out_names["summary"]
+        save_json(summary_path, summary)
+        print(f"wrote {summary_path}")
+    print(f"wrote {outdir / out_names['metrics']}")
     return 0
 
 

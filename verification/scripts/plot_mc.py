@@ -425,7 +425,8 @@ def plot_reacquisition(out_dir: pathlib.Path, csv_path: pathlib.Path) -> List[pa
     ax.set_xticklabels(["conventional MBKF", "learned DLKF (pilot-scale)"])
     ax.set_ylabel("reacquisition time after outage [s]")
     ax.set_title("Reacquisition (D017; 5 consecutive epochs; censored at 60 s)")
-    ax.text(0.5, 1.02, f"censored: conventional {int(cconv.sum())}/50, learned {int(clearn.sum())}/50",
+    ax.text(0.5, 1.02,
+            f"censored: conventional {int(cconv.sum())}/{len(cconv)}, learned {int(clearn.sum())}/{len(clearn)}",
             transform=ax.transAxes, ha="center", va="bottom", fontsize=8)
     ax.grid(alpha=0.25, axis="y")
     fig.tight_layout()

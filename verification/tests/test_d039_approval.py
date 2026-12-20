@@ -18,8 +18,19 @@ def test_reviewed_draft_archive_and_defaults():
     text = pc.D039_REVIEWED_DRAFT_PATH.read_text(encoding="utf-8")
     assert "4.12 Proposed no-drift equivalence amendment" in text
     assert "NOT in force" in text
-    assert pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED is False
-    assert not pc.D039_APPROVAL_PATH.exists()
+    if pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED:
+        assert pc.D039_APPROVAL_PATH.exists()
+        meta = AG.load_d039_approval(
+            protocol_path=pc.PROTOCOL_PATH,
+            approval_path=pc.D039_APPROVAL_PATH,
+            approved_flag=True,
+            protocol_version=pc.PROTOCOL_VERSION,
+            reviewed_draft_path=pc.D039_REVIEWED_DRAFT_PATH,
+            reviewed_draft_sha256=pc.D039_REVIEWED_DRAFT_SHA256,
+        )
+        assert meta["approved"] is True
+    else:
+        assert not pc.D039_APPROVAL_PATH.exists()
     tmpl = json.loads(pc.D039_APPROVAL_TEMPLATE_PATH.read_text(encoding="utf-8"))
     assert tmpl["approved"] is False
     assert tmpl["critic_approved"] is False
@@ -76,8 +87,19 @@ def test_approval_guard_requires_flag_file_hashes_and_both_approvals(tmp_path):
 
 
 def test_v06_guard_defaults_archive_and_template():
-    assert pc.V06_PROTOCOL_APPROVED is False
-    assert not pc.V06_APPROVAL_PATH.exists()
+    if pc.V06_PROTOCOL_APPROVED:
+        assert pc.V06_APPROVAL_PATH.exists()
+        meta = AG.load_v06_acceptance(
+            protocol_path=pc.PROTOCOL_PATH,
+            approval_path=pc.V06_APPROVAL_PATH,
+            approved_flag=True,
+            protocol_version=pc.PROTOCOL_VERSION,
+            reviewed_draft_path=pc.V06_REVIEWED_DRAFT_PATH,
+            reviewed_draft_sha256=pc.V06_REVIEWED_DRAFT_SHA256,
+        )
+        assert meta["approved"] is True and meta["gate_c_accepted"] is True
+    else:
+        assert not pc.V06_APPROVAL_PATH.exists()
     assert pc.V06_REVIEWED_DRAFT_PATH.exists()
     h = hashlib.sha256(pc.V06_REVIEWED_DRAFT_PATH.read_bytes()).hexdigest()
     assert h == pc.V06_REVIEWED_DRAFT_SHA256
@@ -146,20 +168,25 @@ def test_v06_acceptance_guard_requires_approval_hashes_and_gate_c(tmp_path):
 
 
 def test_runner_refuses_unapproved_v06_and_d039_equivalence(tmp_path):
+    """Pre-acceptance refusal test; state-aware so it does not run after activation."""
     import os
     import subprocess
     import sys
 
+    if pc.V06_PROTOCOL_APPROVED and pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED:
+        pytest.skip("v0.6 and D039 are activated; pre-acceptance refusal test not applicable")
     env = dict(os.environ)
     env["PYTHONPATH"] = str(pc.ROOT / "src")
     base = [sys.executable, str(pc.ROOT / "verification" / "scripts" / "run_sim_verification.py"),
             "--mode", "fully_aided", "--policy", "zero", "--dev-pair", "9001:9301",
             "--outdir", str(tmp_path / "out")]
-    r = subprocess.run(base + ["--admissibility-rule", "v0.6"], cwd=pc.ROOT, env=env,
-                       capture_output=True, text=True)
-    assert r.returncode != 0
-    assert "v0.6 protocol approval flag is not set" in (r.stdout + r.stderr)
-    r = subprocess.run(base + ["--no-drift-rule", "equivalence"], cwd=pc.ROOT, env=env,
-                       capture_output=True, text=True)
-    assert r.returncode != 0
-    assert "D039 equivalence flag is not set" in (r.stdout + r.stderr)
+    if not pc.V06_PROTOCOL_APPROVED:
+        r = subprocess.run(base + ["--admissibility-rule", "v0.6"], cwd=pc.ROOT, env=env,
+                           capture_output=True, text=True)
+        assert r.returncode != 0
+        assert "v0.6 protocol approval flag is not set" in (r.stdout + r.stderr)
+    if not pc.D039_NO_DRIFT_EQUIVALENCE_APPROVED:
+        r = subprocess.run(base + ["--no-drift-rule", "equivalence"], cwd=pc.ROOT, env=env,
+                           capture_output=True, text=True)
+        assert r.returncode != 0
+        assert "D039 equivalence flag is not set" in (r.stdout + r.stderr)

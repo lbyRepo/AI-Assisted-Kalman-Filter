@@ -7,7 +7,12 @@ frozen primary 30-D checkpoint is available; the v0.6 acceptance target is froze
 frozen baseline**. **D040: the 30-D checkpoint is the frozen primary learned checkpoint; 31-D is
 reported as an ablation/sensitivity only, with no separate 31-D 50-pair run.** The live accepted protocol is v0.5 (SHA-256
 `66a56262…`); the v0.6 draft is authorized for critic review but is **not accepted/in force**.
-D039 (§4.12) is separate and inactive. No final results exist.
+D039 (§4.12) is separate and inactive. No final results exist. **Final-like `--mode both` is
+refused (M-2); final 50-pair runs are two-step only: `--mode fully_aided`, review gate, then
+`--mode outage --confirm-aided-gate`. Dev pairs must have both geometry/trial seeds <10000; zero
+policy is allowed only with dev pairs. D031/M-3 sensitivities S1/S2 are conventional-only and
+scheduled below; S3 is omitted per lead-approved D044. Activation follows the approved workflow
+(see `verification/protocol_drafts/activation_procedure.md`); no activation until lead approves.
 
 ## Preconditions and freezes (record before any run)
 
@@ -59,6 +64,15 @@ D039 (§4.12) is separate and inactive. No final results exist.
    tuning or normalization. No D032/D038 retuning.
 6. Record exact commands, config/checkpoint/protocol hashes, environment (Python 3.13.9, torch
    2.10.0, CPU float64), and acceptance records in `run_info_*`/summary artifacts.
+7. **AI pilot config hash trace (m-2):** the frozen v0.6 target lists the run-recorded config
+   hashes (30-D `c220cb95…`; 31-D `7e6d3717…`). Current files changed only by comments (30-D
+   `fe054418…`; 31-D `9f66056c…`; YAML values equal). Run metadata records both run-recorded and
+   current-file hashes (`ai_config_hash_trace`) with a comment-only note; do NOT refuse a run on
+   the current-file hash difference. The checkpoint SHA-256 (`611d1e98…` primary) is authoritative.
+8. **Activation:** only after critic re-audit/full Gate C report, lead approval and activation
+   with acceptance records; the frozen target stays byte-identical 1c4f8064… and approval
+   records/run metadata are authoritative (see activation procedure). No final runs before Gate C
+   acceptance.
 
 ## 1. Batch-equivalence check with the frozen primary 30-D checkpoint (dev seeds only)
 
@@ -107,7 +121,24 @@ PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
 Review `artifacts/verification/mc/fully_aided_sim_summary.json`:
 
 - Admissibility under v0.6: tracking/no-divergence/no-drift gates for **both** filters must pass
-  the unchanged thresholds; per-run sanity; no learned covariance/NIS/NEES claim.
+  the unchanged thresholds; per-run sanity; no learned covariance/NIS/NEES claim. The
+  conventional 15×15 covariance PD/min-eigenvalue check (m-5) is in the gate summary
+  (`covariance_check`: full-run and scored min eigenvalue; gate fails on non-PD/non-finite P);
+  learned diagnostic covariance is not stored/claimed.
+- **S1/S2 schedule (conventional-only; separate outdirs; actual results at Gate V):** after the
+  primary fully-aided run, run:
+  ```bash
+  PYTHONPATH=src python3 verification/scripts/run_real_pilot.py \
+    --mode fully_aided --sensitivity s1_diag_r \
+    --outdir artifacts/verification/real_pilot_s1_diag_r
+  PYTHONPATH=src python3 verification/scripts/run_real_pilot.py \
+    --mode fully_aided --sensitivity s2_pos_only \
+    --outdir artifacts/verification/real_pilot_s2_pos_only
+  ```
+  These are conventional-only (learned 9×6 unchanged and **not run**; no outage mode); outputs
+  are sensitivity-specific (`real_fully_aided_sensitivity_*`) and are not primary or D037-B gate
+  summaries. S3 quality-screened GNSS is **omitted per lead-approved D044** (recorded in
+  `s3_quality_screen_omission.md`, approval metadata, run_info/summary and Gate V report).
 - Conventional NIS/NEES are **mandatory diagnostics** reported across seeds/window lengths and
   against the original v0.5 criteria; the original stronger-gate pass/fail must be reported
   prominently, not hidden. D032/D038 evidence is preserved; no baseline covariance-consistency
@@ -158,7 +189,9 @@ and D038/D032 limitations must be prominent. No gate-qualified real-pilot outage
 A). D037 B exploratory outage only if Gate C + critic approval, the learned real tracking-only
 fully-aided gate passes, and `--confirm-full-aided-pass --confirm-exploratory-approval` are given;
 run it in a clearly labelled exploratory outdir and keep it out of the primary claim. D032/D031 R
-and frozen checkpoint only; no tuning.
+and frozen checkpoint only; no tuning. **S1/S2 conventional-only sensitivities are scheduled
+separately above** (separate outdirs/labels; learned 9×6 unchanged and not run; S3 omitted per
+D044).
 
 ## 4b. 31-D ablation/sensitivity — reported only; NO separate 50-pair run (D040)
 

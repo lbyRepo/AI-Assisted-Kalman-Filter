@@ -47,3 +47,29 @@ def test_learned_annotation_explicitly_states_no_covariance():
     assert "No covariance P" in a
     assert "No claimed 1-sigma" in a
     assert "NEES" in a
+
+
+def test_reacquisition_caption_uses_run_count_not_hardcoded_50(tmp_path, monkeypatch):
+    import csv
+
+    monkeypatch.setattr(plot_mc.plt, "close", lambda fig: None)
+    csv_path = tmp_path / "mc_paired_trials.csv"
+    rows = [
+        {"conventional_reacq_s": "10.0", "learned_reacq_s": "12.0",
+         "conventional_reacq_censored": "False", "learned_reacq_censored": "False"},
+        {"conventional_reacq_s": "20.0", "learned_reacq_s": "25.0",
+         "conventional_reacq_censored": "False", "learned_reacq_censored": "False"},
+        {"conventional_reacq_s": "60.0", "learned_reacq_s": "60.0",
+         "conventional_reacq_censored": "True", "learned_reacq_censored": "True"},
+    ]
+    with csv_path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    paths = plot_mc.plot_reacquisition(tmp_path, csv_path)
+    assert paths and paths[0].exists()
+    fig = plot_mc.plt.gcf()
+    texts = [t.get_text() for t in fig.axes[0].texts]
+    assert any("conventional 1/3" in t and "learned 1/3" in t for t in texts), texts
+    assert all("/50" not in t for t in texts)
+    plot_mc.plt.close(fig)

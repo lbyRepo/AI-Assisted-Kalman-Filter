@@ -89,3 +89,15 @@ The frozen v0.6 target `V06_critic_review_1c4f8064.md` (hash unchanged) contains
 numeric slope claim and defines `e = true − estimate`; D039 reviewed archive unchanged. The AI is
 issuing errata for its scripts/summaries/plots/docs. Evidence: `artifacts/critic/d039_analog_30d/`;
 verification record: `verification/reports/d039_sign_convention_note.md`.
+
+
+## Pre-activation snapshot and M-2/M-3 closure (non-frozen; target unchanged)
+
+- Pre-activation snapshot: `verification/protocol_history/pre_activation_snapshot_20261221/`
+  (live v0.5, constants, frozen target/archives, approval state and key tests; no data). Activation
+  procedure: `verification/protocol_drafts/activation_procedure.md` +
+  `verification/scripts/activate_protocol.py`; not activated until lead approves v0.6/D039.
+- Frozen target `V06_critic_review_1c4f8064.md` unchanged. M-2 hardening, M-3 S1/S2
+  conventional-only sensitivities, S3 omission (D044), m-1/m-5/m-6 and AI config hash trace are
+  recorded in `verification/reports/gate_c_batch2_fix_report.md` and `data_preparation_status.md`;
+  tests 66 passed. No final runs.

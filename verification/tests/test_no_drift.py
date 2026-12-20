@@ -23,6 +23,7 @@ def _gate_rows(n: int = 10):
             "attitude_mse": 1e-4, "attitude_rms_rad": 0.01,
             "half1_mse_2d": 0.01, "half2_mse_2d": 0.01,
             "max_2d_error_m": 0.5,
+            "cov_all_finite": True, "cov_min_eig": 1.0, "cov_min_eig_scored": 1.0,
         })
     return rows
 

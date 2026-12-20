@@ -1,0 +1,167 @@
+{
+  "created_local": "2026-12-21T00:53:35+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_sim_verification.py --mode fully_aided --policy checkpoint --checkpoint artifacts/checkpoints/ai/pilot_30d/best.pt --dev-pair 9001:9301 --batch-size 1 --outdir artifacts/verification/dev_check_m5",
+  "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+  "git": {
+    "commit": "2b7ead7245647d0b4b93725234a6ebdb6239bdae",
+    "dirty": true,
+    "status_lines": [
+      "M artifacts/logs/ai/compare_pilots.py",
+      " M artifacts/logs/ai/final_artifact_hashes.txt",
+      " M artifacts/logs/ai/float32_vs_float64_check.json",
+      " M artifacts/logs/ai/float32_vs_float64_check.py",
+      " M artifacts/logs/ai/float32_vs_float64_check_stdout.txt",
+      " M artifacts/logs/ai/gate_a_report.md",
+      " M artifacts/logs/ai/pilot_30d/analyze_pilot.py",
+      " M artifacts/logs/ai/pilot_30d/artifact_hashes.txt",
+      " M artifacts/logs/ai/pilot_30d/burnin_validation.json",
+      " M artifacts/logs/ai/pilot_31d/analyze_pilot.py",
+      " M artifacts/logs/ai/pilot_31d/artifact_hashes.txt",
+      " M artifacts/logs/ai/pilot_31d/burnin_validation.json",
+      " M artifacts/logs/ai/pilot_comparison.json",
+      " M artifacts/logs/ai/pilot_comparison.md",
+      " M configs/ai_pilot_30d.yaml",
+      " M configs/ai_pilot_31d.yaml",
+      " M configs/ai_train_30d.yaml",
+      " M configs/ai_train_31d.yaml",
+      " M docs/ai_api.md",
+      " M verification/scripts/consistency_windows.py",
+      " M verification/scripts/mc_metrics.py",
+      " M verification/scripts/plot_mc.py",
+      " M verification/scripts/protocol_constants.py",
+      " M verification/scripts/run_real_pilot.py",
+      " M verification/scripts/run_sim_verification.py",
+      " M verification/tests/test_no_drift.py",
+      " M verification/tests/test_plot_mc.py",
+      "?? artifacts/critic/",
+      "?? artifacts/logs/ai/errata_M1_estimate_minus_truth/",
+      "?? artifacts/verification/real_sens_dry_s1/",
+      "?? artifacts/verification/real_sens_dry_s2/",
+      "?? verification/tests/test_covariance_pd.py",
+      "?? verification/tests/test_real_pilot_sensitivities.py",
+      "?? verification/tests/test_runner_guards.py"
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "torch_threads": 4,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "configs": {
+    "sim": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/sim_mixed.yaml",
+    "conventional": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_conventional.yaml",
+    "learned": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_learned.yaml"
+  },
+  "config_hashes": {
+    "configs/sim_mixed.yaml": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "policy": {
+    "policy_mode": "checkpoint",
+    "checkpoint": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+    "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "checkpoint_created_utc": "2026-12-20T16:22:44Z",
+    "training": {
+      "epoch": 69,
+      "global_step": 140,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "selection_metric": "validation_total_unweighted_loss",
+    "best_epoch": 69,
+    "best_metric": 0.82877302934576,
+    "run_config_name": "ai_pilot_30d",
+    "model_config": {
+      "input_mode": "30",
+      "window_samples": 50,
+      "cnn_in_channels": 15,
+      "cnn_channels": [
+        32,
+        1
+      ],
+      "cnn_kernel_sizes": [
+        3,
+        3
+      ],
+      "cnn_pool": "global_avg",
+      "feature_dim": 30,
+      "lstm_hidden": 256,
+      "lstm_layers": 4,
+      "lstm_dropout": 0.0,
+      "fc_sizes": [
+        512,
+        256
+      ],
+      "dropout": 0.5,
+      "leaky_relu_slope": 0.01,
+      "normalize_cnn": true,
+      "normalize_features": true,
+      "norm_eps": 1e-06
+    }
+  },
+  "checkpoint_role": "primary_30d",
+  "ai_config_hash_trace": {
+    "primary_30d": {
+      "path": "configs/ai_pilot_30d.yaml",
+      "run_recorded_sha256": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+      "current_file_sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+      "current_file_equals_run_recorded": false,
+      "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+      "checkpoint_sha256_authoritative": true,
+      "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+    },
+    "ablation_31d": {
+      "path": "configs/ai_pilot_31d.yaml",
+      "run_recorded_sha256": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+      "current_file_sha256": "9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413",
+      "current_file_equals_run_recorded": false,
+      "checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+      "checkpoint_sha256_authoritative": true,
+      "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+    }
+  },
+  "primary_model_label": "30-D primary (D040)",
+  "primary_model_frozen": true,
+  "primary_model_checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+  "ablation_model_checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+  "no_separate_31d_50pair_run": true,
+  "learned_config_overrides": {
+    "track_covariance": false
+  },
+  "pairs": [
+    {
+      "trial_index": 0,
+      "trial_seed": 9301,
+      "geometry_seed": 9001,
+      "dev_smoke": true
+    }
+  ],
+  "modes": [
+    "fully_aided"
+  ],
+  "batch_size": 1,
+  "protocol_version": "v0.5",
+  "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+  "admissibility_rule": "v0.5",
+  "v06_protocol_approved": false,
+  "v06_reviewed_draft_path": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/verification/protocol_drafts/V06_critic_review_1c4f8064.md",
+  "v06_reviewed_draft_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "v06_acceptance": null,
+  "conventional_consistency_gate_required": true,
+  "no_drift_rule": "v0.5",
+  "d039_no_drift_equivalence_approved": false,
+  "d039_reviewed_draft_path": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/verification/protocol_drafts/D039_v0.6draft_reviewed_ae26d1df.md",
+  "d039_reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+  "no_drift_approval": null,
+  "notes": [
+    "No training or tuning; frozen configs/checkpoints only.",
+    "Both filters receive the same simulated dataset and data-only init per trial.",
+    "Learned covariance tracking disabled for verification; no DLKF covariance claim.",
+    "Batched path is a runtime optimisation; single-trial path is the reference.",
+    "Dev-pair runs (<10000) are smoke/cross-check only and are not verification results."
+  ]
+}
