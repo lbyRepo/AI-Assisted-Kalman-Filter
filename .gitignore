@@ -1,0 +1,14 @@
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+# Raw datasets (downloaded, large, not redistributed)
+data/raw/
+data/downloads/
+# Temporary
+tmp/
+*.tmp

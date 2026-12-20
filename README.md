@@ -1,0 +1,66 @@
+# DLKF reproduction testbed
+
+Reproduction and independent verification testbed for:
+
+> S. Li, M. Mikhaylov, T. Pany, R. Menghani, N. Mikhaylov, **Deep-Learning-Assisted Kalman
+> Filter for GNSS/MEMS IMU Integration in GNSS-Denied Environments**, *NAVIGATION* 73 (2026),
+> DOI 10.33012/navi.787. Local paper: `shuoli_2026.pdf`.
+
+The testbed implements
+
+- a 15-state error-state, loosely coupled GNSS/INS Kalman filter (conventional baseline),
+- the paper's DLKF mechanism: a 9-state filter whose 9×6 Kalman gain and 6-D body-axis IMU
+  correction are produced by a CNN-LSTM, trained end-to-end through the filter,
+- a 3-D trajectory/IMU/GNSS simulator with an ADIS16465-class industrial IMU profile (Allan-derived
+  ARW/VRW, 1σ Gauss–Markov bias instability, on/off step bias) and a BNO055-like secondary profile,
+- a verification suite: fully-aided checks, 50 paired Monte Carlo trials with a 60 s GNSS outage
+  (industrial IMU, held-out trajectories), and open-data pilots (i2Nav-Robot; UrbanNav if feasible).
+
+**Status and exact results are tracked in [`docs/state.md`](docs/state.md).** This README is
+updated as gates complete; no claim is final until `docs/final_report.md` is complete.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| [`docs/contracts.md`](docs/contracts.md) | frozen conventions, interfaces, acceptance gates, scope |
+| [`docs/decisions.md`](docs/decisions.md) | decision log with rationale |
+| [`docs/state.md`](docs/state.md) | live gate status, risks, handovers |
+| `docs/nav_api.md`, `docs/ai_api.md` | exact public APIs and assumptions |
+| `src/dlkf/nav/` | frames, mechanization, shared PyTorch error-state core, simulator, features |
+| `src/dlkf/nn/` | CNN-LSTM policy, losses, training, inference |
+| `configs/` | frozen experiment configs |
+| `tests/` | unit, gradient, parity, leakage, and integration tests |
+| `verification/` | open-data preparation, verification scripts and reports |
+| `artifacts/` | checkpoints, logs, verification predictions/metrics/figures |
+| `data/` | raw downloads (gitignored) and manifests |
+
+## Conventions at a glance
+
+- Navigation frame NED; IMU body frame FRD; WGS-84; Hamilton scalar-first `q_nb` (body→NED).
+- Error state `x = true − estimate`; attitude `R_true = Exp([δψ]×) R_hat`; feedback then reset.
+- Conventional: 15 states `[δp, δv, δψ, δb_a, δb_g]`; learned: 9 states `[δp, δv, δψ]` with
+  DNN K(9×6) and IMU correction(6); no DNN call and held correction during GNSS outages.
+- 50 Hz IMU, 1 Hz GNSS, 1 s (M=50) windows, LSTM input 31-D primary (CNN scalar + 30 causal
+  features) with 30-D ablation; see contracts for the paper ambiguity and timing decisions.
+- Production initialization is data-only (`align_gnss_aided`); reference PVA is used only for
+  loss/scoring (or labelled test-only oracles).
+
+## Quickstart
+
+To be filled at Gate N/A with the exact commands for tests, simulation, training, and
+verification. The final verification report will contain exact command lines, seeds, configs and
+metrics.
+
+## Data
+
+Open data sources: [i2Nav-Robot](https://github.com/i2Nav-WHU/i2Nav-Robot) (primary; only
+IMU/GNSS/truth text files are used) and
+[UrbanNav](https://github.com/IPNL-POLYU/UrbanNavDataset) (secondary). Raw datasets are not
+redistributed here; download/preparation scripts and manifests live in `verification/` and
+`data/manifests/`. The paper's proprietary 42 h real data and code are not public.
+
+## Governance
+
+Five roles: orchestrator, nav-engineer, ai-engineer, critic, verification-engineer. Write
+ownership and acceptance gates are specified in [`docs/contracts.md`](docs/contracts.md#1-roles-and-write-ownership).
