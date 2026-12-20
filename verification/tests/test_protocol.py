@@ -116,3 +116,47 @@ def test_protocol_records_requirements_and_no_covariance_label():
     # The learned filter must never be assigned a claimed covariance in the spec.
     assert "Never draw a red claimed bound for the learned filter" in text
     assert pc.PLOT_LEARNED_LABEL.split(":")[0] in text
+
+
+def test_frozen_d032_baseline_hash_matches_config():
+    import hashlib
+
+    p = pc.ROOT / "configs" / "nav_conventional.yaml"
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == pc.CONVENTIONAL_BASELINE_SHA256
+
+
+def test_accepted_v04_protocol_snapshot_hash_preserved():
+    import hashlib
+
+    p = pc.ROOT / "verification" / "protocol_history" / "protocol_v0.4.md"
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == pc.PROTOCOL_V04_SHA256
+
+
+def test_protocol_v05_records_d032_d035_and_gate_status():
+    text = pc.PROTOCOL_PATH.read_text(encoding="utf-8")
+    norm = " ".join(text.split())
+    for item in [
+        pc.PROTOCOL_VERSION,
+        pc.CONVENTIONAL_BASELINE_SHA256,
+        "D035",
+        "Gate A is not yet certified",
+        "Gate C has not yet been created",
+        "start_mode: zero",
+        "1.67 h",
+        "60 s windows",
+        "out-of-distribution",
+        "pilot-scale",
+        "Mid-trajectory",
+        "align_oracle_truth",
+        "62ef439f",
+    ]:
+        assert item in text or item in norm, f"protocol v0.5 missing: {item}"
+
+
+def test_protocol_history_records_accepted_v04_and_live_v05_hash():
+    text = (pc.ROOT / "verification" / "protocol_history" / "README.md").read_text(encoding="utf-8")
+    assert pc.PROTOCOL_V04_SHA256 in text
+    import hashlib
+
+    live = hashlib.sha256(pc.PROTOCOL_PATH.read_bytes()).hexdigest()
+    assert live in text

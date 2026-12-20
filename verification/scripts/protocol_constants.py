@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frozen constants for the Gate V verification protocol (v0.3).
+"""Frozen constants for the Gate V verification protocol (v0.5).
 
 Keep this module in sync with `verification/protocol.md`.  The seed mapping,
 outage window, bootstrap seeds and thresholds are pre-registered before final
@@ -108,6 +108,9 @@ REAL_RULES = {
     "imu_rate_hz": 50.0,
 }
 LEVER_ARM_BODY_FRD = (0.0, -0.07, -0.365)
+CONVENTIONAL_BASELINE_SHA256 = "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb"
+PROTOCOL_VERSION = "v0.5"
+PROTOCOL_V04_SHA256 = "ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a"
 QUALIFIED_REAL_SEQUENCES = ("building02", "playground00", "street00", "street01", "street02")
 STRESS_REAL_SEQUENCE = "building00"
 ALL_REAL_SEQUENCES = ("building00", "building02", "playground00", "street00", "street01", "street02")

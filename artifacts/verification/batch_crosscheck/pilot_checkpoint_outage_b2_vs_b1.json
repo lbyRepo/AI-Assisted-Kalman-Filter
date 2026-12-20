@@ -1,0 +1,134 @@
+{
+  "dir_a": "artifacts/verification/batch_ckpt_b2_outage",
+  "dir_b": "artifacts/verification/batch_ckpt_b1_outage",
+  "modes": {
+    "outage": {
+      "ok": true,
+      "max_numeric_abs_diff": 3.730349362740526e-14,
+      "max_figdata_abs_diff": 1.9539925233402755e-14,
+      "columns": {
+        "mse_2d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "rms_2d_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "mse_3d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "rms_3d_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "velocity_mse_3d": {
+          "ok": true,
+          "max_abs_diff": 3.730349362740526e-14
+        },
+        "velocity_rms_m_s": {
+          "ok": true,
+          "max_abs_diff": 8.43769498715119e-15
+        },
+        "attitude_mse": {
+          "ok": true,
+          "max_abs_diff": 1.0842021724855044e-18
+        },
+        "attitude_rms_rad": {
+          "ok": true,
+          "max_abs_diff": 2.0816681711721685e-17
+        },
+        "max_2d_error_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "peak_2d_error_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "pre_outage_aided_2d_rms_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "final_2d_error_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "final_3d_error_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "n_outage_samples": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "reacquisition_time_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "reacquisition_confirmation_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "reacquisition_censored": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "reacquisition_threshold_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "n_post_gnss_epochs": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "first_post_gnss_time_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "reacquisition_first_epoch_time_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "filter": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "trial_index": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "trial_seed": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "geometry_seed": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "dataset_sha256": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "init_sha256": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "policy_calls": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "policy_calls_inside_outage": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        }
+      },
+      "figdata_ok": true,
+      "figdata_issues": {},
+      "n_trials_a": 4,
+      "n_trials_b": 4
+    }
+  },
+  "pass": true
+}

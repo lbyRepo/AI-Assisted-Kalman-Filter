@@ -1,0 +1,92 @@
+{
+  "created_local": "2026-12-20T23:37:40+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_sim_verification.py --mode fully_aided --policy zero --dev-pairs 9001:9301,9001:9302,9002:9303 --batch-size 3 --outdir artifacts/verification/batch_smoke_b3",
+  "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+  "git": {
+    "commit": "f5acd39b4b1b19b2789eef4a28a0a35e74b5439c",
+    "dirty": true,
+    "status_lines": [
+      "M artifacts/verification/i2nav_pilot_prepared_metadata.json",
+      " M docs/nav_assumptions.md",
+      " M verification/scripts/i2nav_prep.py",
+      " M verification/scripts/protocol_constants.py",
+      " M verification/scripts/run_sim_verification.py",
+      "?? artifacts/logs/nav_baseline_regrid_frozen.json",
+      "?? artifacts/logs/nav_baseline_regrid_prereg.json",
+      "?? artifacts/logs/nav_baseline_regrid_prereg.sha256",
+      "?? artifacts/logs/nav_baseline_regrid_tuning.json",
+      "?? artifacts/logs/nav_baseline_regrid_validation.json",
+      "?? configs/ai_pilot_30d.yaml",
+      "?? configs/ai_pilot_31d.yaml",
+      "?? configs/ai_sim_train.yaml",
+      "?? configs/ai_smoke.yaml",
+      "?? configs/ai_train_30d.yaml",
+      "?? configs/ai_train_31d.yaml",
+      "?? scripts/nav_baseline_regrid_d029.py",
+      "?? src/dlkf/nn/",
+      "?? tests/test_nn_config.py",
+      "?? tests/test_nn_helpers.py",
+      "?? tests/test_nn_losses.py",
+      "?? tests/test_nn_model.py",
+      "?? tests/test_nn_training.py",
+      "?? verification/scripts/plot_mc.py"
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "torch_threads": 4,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "configs": {
+    "sim": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/sim_mixed.yaml",
+    "conventional": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_conventional.yaml",
+    "learned": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/configs/nav_learned.yaml"
+  },
+  "config_hashes": {
+    "configs/sim_mixed.yaml": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "policy": {
+    "policy_mode": "zero_dummy_smoke",
+    "checkpoint": null
+  },
+  "learned_config_overrides": {
+    "track_covariance": false
+  },
+  "pairs": [
+    {
+      "trial_index": 0,
+      "trial_seed": 9301,
+      "geometry_seed": 9001,
+      "dev_smoke": true
+    },
+    {
+      "trial_index": 1,
+      "trial_seed": 9302,
+      "geometry_seed": 9001,
+      "dev_smoke": true
+    },
+    {
+      "trial_index": 2,
+      "trial_seed": 9303,
+      "geometry_seed": 9002,
+      "dev_smoke": true
+    }
+  ],
+  "modes": [
+    "fully_aided"
+  ],
+  "batch_size": 3,
+  "protocol_version": "v0.4",
+  "notes": [
+    "No training or tuning; frozen configs/checkpoints only.",
+    "Both filters receive the same simulated dataset and data-only init per trial.",
+    "Learned covariance tracking disabled for verification; no DLKF covariance claim.",
+    "Batched path is a runtime optimisation; single-trial path is the reference.",
+    "Dev-pair runs (<10000) are smoke/cross-check only and are not verification results."
+  ]
+}

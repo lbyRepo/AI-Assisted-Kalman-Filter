@@ -1,0 +1,4 @@
+trial_index,trial_seed,geometry_seed,conventional_2d_rms_m,learned_2d_rms_m,difference_learned_minus_conventional,win_learned,conventional_reacq_s,learned_reacq_s,conventional_reacq_censored,learned_reacq_censored
+0,9301,9001,3.980482178876212,1380.7648584475435,1376.7843762686673,False,0.0,60.0,False,True
+1,9302,9001,39.577470295261726,490.61962468094544,451.0421543856837,False,0.0,60.0,False,True
+2,9303,9002,21.053230206099634,517.1232580820073,496.07002787590767,False,0.0,60.0,False,True

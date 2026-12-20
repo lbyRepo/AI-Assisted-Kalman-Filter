@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Simulation-side Gate V verification runner.
+"""Simulation-side Gate V verification runner (single-trial and batched paths).
 
 Runs the frozen conventional MBKF and the frozen AI pilot-scale policy on the
 50 paired (geometry, trial) seeds, either without outages (fully-aided gate) or
 with the pre-registered 60 s outage at 120-180 s.  Produces per-trial metrics,
 per-trial figure data, paired bootstrap statistics and gate summaries.
 
-This script does NOT train or tune anything.  It refuses to run on verification
-seeds before the operator has:
-  * a frozen conventional baseline config (D032),
-  * a frozen learned checkpoint (pilot-scale),
-  * Gate C acceptance (checked operationally, not by this script).
-Use ``--dev-pair`` for labelled smoke tests on dev seeds (<10 000).
+Batching: trials that share the same t_imu/t_gnss grids, reference frame and
+data-only init epoch are stacked and filtered together (the nav drivers support
+leading batch dimensions); this is a runtime optimisation only.  The batched
+path is cross-checked against the single-trial path on dev seeds (<10 000) by
+``verification/scripts/check_batch_equivalence.py``; final runs record both
+the code path and the batch size.  Verification evidence for the 50-trial
+experiment still uses each trial separately extracted from the batch.
+
+This script does NOT train or tune anything.  Use ``--dev-pair(s)`` for
+labelled smoke/cross-check tests on dev seeds (<10 000).  Final runs on the
+frozen verification seeds require Gate C, the AI pilot-scale checkpoint/API and
+the frozen D032 baseline (recorded operationally, not enforced here).
 """
 from __future__ import annotations
 
@@ -27,7 +33,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
-from scipy.stats import chi2
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -41,6 +46,7 @@ from dlkf.nav import (  # noqa: E402
     run_learned,
     simulate,
 )
+from dlkf.nav.state import NavState  # noqa: E402
 import mc_metrics as M  # noqa: E402
 import protocol_constants as pc  # noqa: E402
 
@@ -71,8 +77,9 @@ def git_state() -> Dict[str, Any]:
 
 def hash_dataset(ds) -> str:
     h = hashlib.sha256()
-    for k in sorted(ds.numeric_arrays()):
-        arr = np.ascontiguousarray(ds.numeric_arrays()[k])
+    arrays = ds.numeric_arrays()
+    for k in sorted(arrays):
+        arr = np.ascontiguousarray(arrays[k])
         h.update(k.encode())
         h.update(arr.tobytes())
     return h.hexdigest()
@@ -129,57 +136,88 @@ def load_policy(args):
 
 
 def config_hashes(paths: Sequence[pathlib.Path]) -> Dict[str, str]:
-    return {
-        str(p.resolve().relative_to(ROOT)) if p.exists() and str(p.resolve()).startswith(str(ROOT)) else str(p): file_sha256(p)
-        for p in paths if p.exists()
+    out = {}
+    for p in paths:
+        if not p.exists():
+            continue
+        key = str(p.resolve().relative_to(ROOT)) if str(p.resolve()).startswith(str(ROOT)) else str(p)
+        out[key] = file_sha256(p)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Trial result extraction
+# ---------------------------------------------------------------------------
+@dataclasses.dataclass
+class _TrialResult:
+    """Per-trial view of a (possibly batched) FilterRunResult."""
+
+    mode: str
+    t_imu: torch.Tensor
+    p_ned: torch.Tensor
+    v_ned: torch.Tensor
+    q_nb: torch.Tensor
+    b_a: Optional[torch.Tensor]
+    b_g: Optional[torch.Tensor]
+    P_hist: Optional[torch.Tensor]
+    updates: Dict[str, torch.Tensor]
+    gnss_to_imu: torch.Tensor
+    start_imu_index: int
+    policy_call_times: List[float]
+    policy_call_count: int
+
+
+def _wrap_batch_result(res, b: int, mode: str) -> _TrialResult:
+    updates = {
+        "used": res.updates["used"][b : b + 1],
+        "active": res.updates["active"][b : b + 1],
     }
+    if "nis" in res.updates:
+        updates["nis"] = res.updates["nis"][b : b + 1]
+    return _TrialResult(
+        mode=mode,
+        t_imu=res.t_imu,
+        p_ned=res.p_ned[b : b + 1],
+        v_ned=res.v_ned[b : b + 1],
+        q_nb=res.q_nb[b : b + 1],
+        b_a=(res.b_a[b : b + 1] if res.b_a is not None else None),
+        b_g=(res.b_g[b : b + 1] if res.b_g is not None else None),
+        P_hist=(res.P_hist[b : b + 1] if res.P_hist is not None else None),
+        updates=updates,
+        gnss_to_imu=res.gnss_to_imu,
+        start_imu_index=int(res.start_imu_index),
+        policy_call_times=list(res.policy_call_times),
+        policy_call_count=int(res.policy_call_count),
+    )
 
 
-# ---------------------------------------------------------------------------
-# One trial
-# ---------------------------------------------------------------------------
-def run_trial(
+def verify_trial_policy_and_masks(ds, init, results) -> None:
+    """Internal assertions for pairing/interface invariants."""
+    for name, res in results.items():
+        if name == "learned":
+            for a, b in ds.outage_intervals:
+                for x in res.policy_call_times:
+                    if a <= x < b:
+                        raise AssertionError("policy call inside outage")
+    if int(init.imu_index) != int(results["conventional"].start_imu_index):
+        raise AssertionError("conventional start index differs from init")
+    if int(init.imu_index) != int(results["learned"].start_imu_index):
+        raise AssertionError("learned start index differs from init")
+
+
+def _score_outcome(
     *,
-    sim_cfg: SimConfig,
-    conv_cfg: FilterConfig,
-    learned_cfg: FilterConfig,
-    policy,
+    ds,
+    init,
+    rc,
+    rl,
+    trial_index: int,
     trial_seed: int,
     geometry_seed: int,
-    trial_index: int,
     outage_mode: bool,
     fig_stride: int = 5,
 ) -> Dict[str, Any]:
-    ds = simulate(sim_cfg, seed=trial_seed, geometry_seed=geometry_seed)
-    init = align_gnss_aided(
-        ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid, ds.t_gnss, ds.reference,
-        conv_cfg, t_imu=ds.t_imu,
-    )
-    T_imu = ds.imu_raw.shape[0]
-    Tg = ds.gnss_pv.shape[0]
-    valid_mask = torch.as_tensor(ds.gnss_valid, dtype=torch.bool).unsqueeze(0)
-    update_mask = valid_mask
-    imu = torch.as_tensor(ds.imu_raw, dtype=torch.float64).unsqueeze(0)
-    gnss = torch.as_tensor(ds.gnss_pv, dtype=torch.float64).unsqueeze(0)
-    t_imu = torch.as_tensor(ds.t_imu, dtype=torch.float64)
-    t_gnss = torch.as_tensor(ds.t_gnss, dtype=torch.float64)
-
-    # Conventional MBKF (no DNN, no grad, covariance stored for NIS/NEES only).
-    rc = run_conventional(
-        imu, ds.dt_imu, gnss, valid_mask[0], update_mask[0], init.state, conv_cfg,
-        ds.reference, t_imu=t_imu, t_gnss=t_gnss, P_init=init.P[None],
-        start_imu_index=init.imu_index, store_features=False, store_covariance=True,
-    )
-    # Learned DLKF (pilot checkpoint, no covariance tracked: track_covariance=False).
-    with torch.no_grad():
-        rl = run_learned(
-            imu, ds.dt_imu, gnss, valid_mask[0], update_mask[0], policy, init.state,
-            None, learned_cfg, ds.reference, t_imu=t_imu, t_gnss=t_gnss,
-            P_init=None, start_imu_index=init.imu_index, store_features=False,
-            store_covariance=False,
-        )
     verify_trial_policy_and_masks(ds, init, {"conventional": rc, "learned": rl})
-    # No policy call inside the configured outage.
     outage_calls = 0
     for a, b in ds.outage_intervals:
         outage_calls += sum(1 for x in rl.policy_call_times if a <= x < b)
@@ -187,13 +225,10 @@ def run_trial(
         raise RuntimeError(
             f"learned policy was called {outage_calls} times inside the outage; interface violation"
         )
-
     start = int(init.imu_index)
     truth_p = torch.as_tensor(ds.truth_p_ned_imu, dtype=torch.float64)[start:]
     truth_v = torch.as_tensor(ds.truth_v_ned_imu, dtype=torch.float64)[start:]
     truth_q = torch.as_tensor(ds.truth_q_imu, dtype=torch.float64)[start:]
-    bias_a_true = torch.as_tensor(ds.bias_a_total, dtype=torch.float64)[start:]
-    bias_g_true = torch.as_tensor(ds.bias_g_total, dtype=torch.float64)[start:]
 
     out: Dict[str, Any] = {
         "trial_index": int(trial_index),
@@ -211,11 +246,7 @@ def run_trial(
     }
 
     for name, res in (("conventional", rc), ("learned", rl)):
-        err = M.pva_errors(
-            res.p_ned[0], res.v_ned[0], res.q_nb[0], truth_p, truth_v, truth_q
-        )
-        if name == "conventional" and outage_mode:
-            pass
+        err = M.pva_errors(res.p_ned[0], res.v_ned[0], res.q_nb[0], truth_p, truth_v, truth_q)
         if outage_mode:
             m = M.outage_metrics(err, res.t_imu)
             reacq = M.reacquisition(
@@ -226,14 +257,12 @@ def run_trial(
             m.update(reacq)
         else:
             m = M.aided_metrics(err, res.t_imu)
-            m["max_2d_error_m"] = m.get("max_2d_error_m", float("nan"))
         m["filter"] = name
         m["trial_index"] = int(trial_index)
         m["trial_seed"] = int(trial_seed)
         m["geometry_seed"] = int(geometry_seed)
         out["filters"][name] = m
 
-        # Fig data (10 Hz) and conventional NIS/NEES.
         fig_idx = np.arange(0, err["dp"].shape[0], fig_stride)
         npz = {
             "t_fig": res.t_imu.cpu().numpy()[fig_idx],
@@ -258,33 +287,161 @@ def run_trial(
             nees_np = nees["nees"].cpu().numpy()
             npz["nees_fig"] = nees_np[fig_idx]
             npz["nees"] = nees_np
-            # per-trial consistency summary (dim 15 for simulation)
-            nis_stats = M.nis_stats(nis, ds.t_gnss, res.updates["used"][0].cpu().numpy(), start_s=60.0)
+            nis_stats = M.nis_stats(
+                nis, ds.t_gnss, res.updates["used"][0].cpu().numpy(), start_s=60.0
+            )
             nees_stats = M.nees_stats_dim(nees_np, res.t_imu.cpu().numpy(), 15, start_s=60.0)
             m["nis_stats"] = nis_stats
             m["nees_stats"] = nees_stats
         out.setdefault("npz", {})[name] = npz
-
     return out
+
+
+def run_trial(
+    *,
+    sim_cfg: SimConfig,
+    conv_cfg: FilterConfig,
+    learned_cfg: FilterConfig,
+    policy,
+    trial_seed: int,
+    geometry_seed: int,
+    trial_index: int,
+    outage_mode: bool,
+    fig_stride: int = 5,
+) -> Dict[str, Any]:
+    ds = simulate(sim_cfg, seed=trial_seed, geometry_seed=geometry_seed)
+    init = align_gnss_aided(
+        ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid, ds.t_gnss, ds.reference,
+        conv_cfg, t_imu=ds.t_imu,
+    )
+    imu = torch.as_tensor(ds.imu_raw, dtype=torch.float64).unsqueeze(0)
+    gnss = torch.as_tensor(ds.gnss_pv, dtype=torch.float64).unsqueeze(0)
+    valid = torch.as_tensor(ds.gnss_valid, dtype=torch.bool).unsqueeze(0)
+    t_imu = torch.as_tensor(ds.t_imu, dtype=torch.float64)
+    t_gnss = torch.as_tensor(ds.t_gnss, dtype=torch.float64)
+    rc = run_conventional(
+        imu, ds.dt_imu, gnss, valid, valid, init.state, conv_cfg, ds.reference,
+        t_imu=t_imu, t_gnss=t_gnss, P_init=init.P[None], start_imu_index=init.imu_index,
+        store_features=False, store_covariance=True,
+    )
+    with torch.no_grad():
+        rl = run_learned(
+            imu, ds.dt_imu, gnss, valid, valid, policy, init.state, None, learned_cfg,
+            ds.reference, t_imu=t_imu, t_gnss=t_gnss, P_init=None,
+            start_imu_index=init.imu_index, store_features=False, store_covariance=False,
+        )
+    return _score_outcome(
+        ds=ds, init=init, rc=rc, rl=rl, trial_index=trial_index, trial_seed=trial_seed,
+        geometry_seed=geometry_seed, outage_mode=outage_mode, fig_stride=fig_stride,
+    )
+
+
+def _stack_states(inits) -> NavState:
+    return NavState(
+        lat=torch.stack([i.state.lat for i in inits]),
+        lon=torch.stack([i.state.lon for i in inits]),
+        h=torch.stack([i.state.h for i in inits]),
+        v=torch.stack([i.state.v for i in inits]),
+        q=torch.stack([i.state.q for i in inits]),
+        b_a=torch.stack([i.state.b_a for i in inits]),
+        b_g=torch.stack([i.state.b_g for i in inits]),
+    )
+
+
+def _same_ref(a, b) -> bool:
+    da, db = a.to_dict(), b.to_dict()
+    return all(np.isclose(da[k], db[k], atol=0.0, rtol=0.0) for k in da)
+
+
+def run_group(
+    *,
+    sim_cfg: SimConfig,
+    conv_cfg: FilterConfig,
+    learned_cfg: FilterConfig,
+    policy,
+    specs: List[Dict[str, Any]],
+    outage_mode: bool,
+    batch_size: int,
+    fig_stride: int = 5,
+) -> List[Dict[str, Any]]:
+    """Run a group of trials, batching when their time grids/init epoch agree."""
+    if len(specs) <= 1 or batch_size <= 1:
+        return [
+            run_trial(
+                sim_cfg=sim_cfg, conv_cfg=conv_cfg, learned_cfg=learned_cfg, policy=policy,
+                trial_seed=s["trial_seed"], geometry_seed=s["geometry_seed"],
+                trial_index=s["trial_index"], outage_mode=outage_mode, fig_stride=fig_stride,
+            )
+            for s in specs
+        ]
+    dss, inits = [], []
+    for s in specs:
+        ds = simulate(sim_cfg, seed=s["trial_seed"], geometry_seed=s["geometry_seed"])
+        init = align_gnss_aided(
+            ds.imu_raw, ds.dt_imu, ds.gnss_pv, ds.gnss_valid, ds.t_gnss, ds.reference,
+            conv_cfg, t_imu=ds.t_imu,
+        )
+        dss.append(ds)
+        inits.append(init)
+    # Batching requires identical IMU/GNSS grids, reference frame and init epoch.
+    compatible = True
+    for ds, init in zip(dss[1:], inits[1:]):
+        compatible &= bool(np.array_equal(ds.t_imu, dss[0].t_imu))
+        compatible &= bool(np.array_equal(ds.t_gnss, dss[0].t_gnss))
+        compatible &= bool(float(ds.dt_imu) == float(dss[0].dt_imu))
+        compatible &= bool(_same_ref(ds.reference, dss[0].reference))
+        compatible &= bool(int(init.imu_index) == int(inits[0].imu_index))
+    if not compatible:
+        print("WARNING: batch incompatible; falling back to single-trial path for this group")
+        return [
+            run_trial(
+                sim_cfg=sim_cfg, conv_cfg=conv_cfg, learned_cfg=learned_cfg, policy=policy,
+                trial_seed=s["trial_seed"], geometry_seed=s["geometry_seed"],
+                trial_index=s["trial_index"], outage_mode=outage_mode, fig_stride=fig_stride,
+            )
+            for s in specs
+        ]
+    B = len(specs)
+    start = int(inits[0].imu_index)
+    imu = torch.stack([torch.as_tensor(ds.imu_raw, dtype=torch.float64) for ds in dss])
+    gnss = torch.stack([torch.as_tensor(ds.gnss_pv, dtype=torch.float64) for ds in dss])
+    valid = torch.stack([torch.as_tensor(ds.gnss_valid, dtype=torch.bool) for ds in dss])
+    t_imu = torch.as_tensor(dss[0].t_imu, dtype=torch.float64)
+    t_gnss = torch.as_tensor(dss[0].t_gnss, dtype=torch.float64)
+    state = _stack_states(inits)
+    P = torch.stack([i.P for i in inits])
+    rc = run_conventional(
+        imu, dss[0].dt_imu, gnss, valid, valid, state, conv_cfg, dss[0].reference,
+        t_imu=t_imu, t_gnss=t_gnss, P_init=P, start_imu_index=start,
+        store_features=False, store_covariance=True,
+    )
+    with torch.no_grad():
+        rl = run_learned(
+            imu, dss[0].dt_imu, gnss, valid, valid, policy, state, None, learned_cfg,
+            dss[0].reference, t_imu=t_imu, t_gnss=t_gnss, P_init=None,
+            start_imu_index=start, store_features=False, store_covariance=False,
+        )
+    # Fail loudly on an interface violation before extracting any trial.
+    for a, b in dss[0].outage_intervals:
+        if any(a <= x < b for x in rl.policy_call_times):
+            raise RuntimeError("learned policy was called inside the outage in the batched run")
+    outcomes = []
+    for b, (s, ds, init) in enumerate(zip(specs, dss, inits)):
+        rc_b = _wrap_batch_result(rc, b, "conventional")
+        rl_b = _wrap_batch_result(rl, b, "learned")
+        outcomes.append(
+            _score_outcome(
+                ds=ds, init=init, rc=rc_b, rl=rl_b, trial_index=s["trial_index"],
+                trial_seed=s["trial_seed"], geometry_seed=s["geometry_seed"],
+                outage_mode=outage_mode, fig_stride=fig_stride,
+            )
+        )
+    return outcomes
 
 
 # ---------------------------------------------------------------------------
 # Aggregation
 # ---------------------------------------------------------------------------
-def verify_trial_policy_and_masks(ds, init, results) -> None:
-    """Lightweight internal assertions for pairing/interface invariants."""
-    for name, res in results.items():
-        if name == "learned":
-            for a, b in ds.outage_intervals:
-                for x in res.policy_call_times:
-                    if a <= x < b:
-                        raise AssertionError("policy call inside outage")
-    if int(init.imu_index) != int(results["conventional"].start_imu_index):
-        raise AssertionError("conventional start index differs from init")
-    if int(init.imu_index) != int(results["learned"].start_imu_index):
-        raise AssertionError("learned start index differs from init")
-
-
 def aggregate_consistency(trial_rows: List[Dict[str, Any]], dim: int) -> Dict[str, Any]:
     n = sum(r["nis_stats"]["n"] for r in trial_rows)
     if n == 0:
@@ -296,7 +453,9 @@ def aggregate_consistency(trial_rows: List[Dict[str, Any]], dim: int) -> Dict[st
     nees_sum = sum(r["nees_stats"].get("mean", float("nan")) * r["nees_stats"]["n"] for r in trial_rows)
     nees_above = sum(r["nees_stats"].get("fraction_above_0p999", 0.0) * r["nees_stats"]["n"] for r in trial_rows)
     nees_within = sum(r["nees_stats"].get("fraction_within_0p95", 0.0) * r["nees_stats"]["n"] for r in trial_rows)
-    out = {
+    mean_nees = nees_sum / nees_n if nees_n else float("nan")
+    rng = pc.NEES_MEAN_RANGE_15 if dim == 15 else pc.NEES_MEAN_RANGE_9
+    return {
         "nis_n": int(n),
         "nis_mean": float(nis_sum / n),
         "nis_fraction_above_0p95": float(above95 / n),
@@ -305,18 +464,14 @@ def aggregate_consistency(trial_rows: List[Dict[str, Any]], dim: int) -> Dict[st
         "nis_pass_mean": bool(pc.NIS_MEAN_RANGE[0] <= nis_sum / n <= pc.NIS_MEAN_RANGE[1]),
         "nis_pass_tail": bool(above999 / n <= pc.TAIL_FRACTION_MAX),
         "nees_n": int(nees_n),
-        "nees_mean": float(nees_sum / nees_n) if nees_n else float("nan"),
+        "nees_mean": float(mean_nees),
         "nees_fraction_above_0p999": float(nees_above / nees_n) if nees_n else float("nan"),
         "nees_fraction_within_0p95": float(nees_within / nees_n) if nees_n else float("nan"),
         "nees_dim": int(dim),
-        "nees_pass_mean": bool(
-            (pc.NEES_MEAN_RANGE_15 if dim == 15 else pc.NEES_MEAN_RANGE_9)[0]
-            <= (nees_sum / nees_n if nees_n else -1)
-            <= (pc.NEES_MEAN_RANGE_15 if dim == 15 else pc.NEES_MEAN_RANGE_9)[1]
-        ),
+        "nees_mean_range": list(rng),
+        "nees_pass_mean": bool(rng[0] <= mean_nees <= rng[1]),
         "nees_pass_tail": bool((nees_above / nees_n) <= pc.TAIL_FRACTION_MAX if nees_n else False),
     }
-    return out
 
 
 def save_json(path: pathlib.Path, obj: Any) -> None:
@@ -356,6 +511,8 @@ def main() -> int:
     ap.add_argument("--learned-config", default=str(ROOT / "configs" / "nav_learned.yaml"))
     ap.add_argument("--trial-indices", default=None, help="e.g. 0-49 or 0,1,2 (default all 50)")
     ap.add_argument("--dev-pair", default=None, help="GEOMETRY:SEED smoke pair on dev seeds (<10000)")
+    ap.add_argument("--dev-pairs", default=None, help="comma-separated GEOMETRY:SEED dev pairs (<10000)")
+    ap.add_argument("--batch-size", type=int, default=10)
     ap.add_argument("--torch-threads", type=int, default=4)
     args = ap.parse_args()
     if args.policy == "checkpoint" and not args.checkpoint:
@@ -368,20 +525,23 @@ def main() -> int:
     sim_cfg = SimConfig.from_yaml(args.sim_config)
     sim_cfg_no_outage = None
     if args.mode in ("fully_aided", "both"):
-        # Same trial realisations with the configured outage removed.
         sim_cfg_no_outage = dataclasses.replace(
             sim_cfg, gnss=dataclasses.replace(sim_cfg.gnss, outages=[])
         )
     conv_cfg = FilterConfig.from_yaml(args.conventional_config)
-    learned_cfg_base = FilterConfig.from_yaml(args.learned_config)
-    # Verification-side learned override: no diagnostic covariance is generated;
-    # the learned trajectory does not depend on this flag (D026).
-    learned_cfg = dataclasses.replace(learned_cfg_base, track_covariance=False)
+    learned_cfg = dataclasses.replace(
+        FilterConfig.from_yaml(args.learned_config), track_covariance=False
+    )
     policy, policy_meta = load_policy(args)
 
-    if args.dev_pair:
-        g, s = args.dev_pair.split(":")
-        pair_list = [{"trial_index": 0, "trial_seed": int(s), "geometry_seed": int(g), "dev_smoke": True}]
+    dev_specs = args.dev_pairs if args.dev_pairs else args.dev_pair
+    if dev_specs:
+        pair_list = []
+        for i, part in enumerate([x.strip() for x in dev_specs.split(",") if x.strip()]):
+            g, s = part.split(":")
+            pair_list.append({
+                "trial_index": i, "trial_seed": int(s), "geometry_seed": int(g), "dev_smoke": True
+            })
     else:
         pairs = pc.trial_pairs()
         if args.trial_indices:
@@ -392,12 +552,15 @@ def main() -> int:
                     idxs.extend(range(int(a), int(b) + 1))
                 else:
                     idxs.append(int(part))
-            pair_list = [pairs[i] for i in idxs]
+            pair_list = [dict(pairs[i]) for i in idxs]
         else:
-            pair_list = pairs
+            pair_list = [dict(p) for p in pairs]
         for p in pair_list:
             p["dev_smoke"] = False
 
+    modes = ["fully_aided"] if args.mode == "fully_aided" else (
+        ["outage"] if args.mode == "outage" else ["fully_aided", "outage"]
+    )
     run_info = {
         "created_local": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "command": " ".join([sys.executable] + sys.argv),
@@ -423,47 +586,50 @@ def main() -> int:
         "policy": policy_meta,
         "learned_config_overrides": {"track_covariance": False},
         "pairs": pair_list,
-        "mode": args.mode,
-        "protocol_version": "v0.3",
+        "modes": modes,
+        "batch_size": int(args.batch_size),
+        "protocol_version": "v0.5",
         "notes": [
             "No training or tuning; frozen configs/checkpoints only.",
-            "Both filters receive the same simulated dataset and the same data-only init.",
+            "Both filters receive the same simulated dataset and data-only init per trial.",
             "Learned covariance tracking disabled for verification; no DLKF covariance claim.",
+            "Batched path is a runtime optimisation; single-trial path is the reference.",
+            "Dev-pair runs (<10000) are smoke/cross-check only and are not verification results.",
         ],
     }
     save_json(outdir / f"run_info_{args.mode}.json", run_info)
-    print(json.dumps({"mode": args.mode, "n_trials": len(pair_list), "policy": policy_meta.get("policy_mode")}))
+    print(json.dumps({"mode": args.mode, "n_trials": len(pair_list), "batch_size": args.batch_size,
+                      "policy": policy_meta.get("policy_mode")}))
 
     all_outcomes: List[Dict[str, Any]] = []
-    for p in pair_list:
-        for mode in (["fully_aided"] if args.mode == "fully_aided" else
-                     ["outage"] if args.mode == "outage" else ["fully_aided", "outage"]):
-            cfg = sim_cfg_no_outage if mode == "fully_aided" else sim_cfg
-            out = run_trial(
+    for mode in modes:
+        cfg = sim_cfg_no_outage if mode == "fully_aided" else sim_cfg
+        for start_i in range(0, len(pair_list), max(1, int(args.batch_size))):
+            chunk = pair_list[start_i : start_i + max(1, int(args.batch_size))]
+            outcomes = run_group(
                 sim_cfg=cfg, conv_cfg=conv_cfg, learned_cfg=learned_cfg, policy=policy,
-                trial_seed=p["trial_seed"], geometry_seed=p["geometry_seed"],
-                trial_index=p["trial_index"], outage_mode=(mode == "outage"),
+                specs=chunk, outage_mode=(mode == "outage"), batch_size=int(args.batch_size),
             )
-            out["mode"] = mode
-            out["dev_smoke"] = bool(p.get("dev_smoke"))
-            all_outcomes.append(out)
-            # save figure data
             fig_dir = outdir / "figdata" / mode
             fig_dir.mkdir(parents=True, exist_ok=True)
-            for fname, npz in out.get("npz", {}).items():
-                np.savez_compressed(
-                    fig_dir / f"trial{p['trial_index']:02d}_{p['trial_seed']}_{fname}.npz",
-                    **npz,
+            for out, spec in zip(outcomes, chunk):
+                out["mode"] = mode
+                out["dev_smoke"] = bool(spec.get("dev_smoke"))
+                all_outcomes.append(out)
+                for fname, npz in out.get("npz", {}).items():
+                    np.savez_compressed(
+                        fig_dir / f"trial{spec['trial_index']:02d}_{spec['trial_seed']}_{fname}.npz",
+                        **npz,
+                    )
+                print(
+                    f"trial {spec['trial_index']:02d} {mode:11s} seed={spec['trial_seed']} "
+                    f"geom={spec['geometry_seed']} "
+                    f"conv2D={out['filters']['conventional'].get('rms_2d_m', float('nan')):.3f} "
+                    f"learn2D={out['filters']['learned'].get('rms_2d_m', float('nan')):.3f}"
                 )
-            print(
-                f"trial {p['trial_index']:02d} {mode:11s} seed={p['trial_seed']} geom={p['geometry_seed']} "
-                f"conv2D={out['filters']['conventional'].get('rms_2d_m', float('nan')):.3f} "
-                f"learn2D={out['filters']['learned'].get('rms_2d_m', float('nan')):.3f}"
-            )
 
     # ---- aggregate --------------------------------------------------------
-    for mode in (["fully_aided"] if args.mode == "fully_aided" else
-                 ["outage"] if args.mode == "outage" else ["fully_aided", "outage"]):
+    for mode in modes:
         outcomes = [o for o in all_outcomes if o["mode"] == mode]
         rows = []
         for o in outcomes:
@@ -481,6 +647,7 @@ def main() -> int:
             "dev_smoke": bool(any(o.get("dev_smoke") for o in outcomes)),
             "config_hashes": run_info["config_hashes"],
             "policy": policy_meta,
+            "batch_size": int(args.batch_size),
             "filters": {},
         }
         for fname in ("conventional", "learned"):
@@ -496,18 +663,17 @@ def main() -> int:
                 slopes_n = [r.get("slope_n_m_s", np.nan) for r in frows]
                 slopes_e = [r.get("slope_e_m_s", np.nan) for r in frows]
                 summary["filters"][fname]["gate"] = M.simulation_aided_gate(frows, slopes_n, slopes_e)
-            conv_rows = [o["filters"]["conventional"] for o in outcomes]
-            summary["conventional_consistency"] = aggregate_consistency(conv_rows, dim=15)
+            summary["conventional_consistency"] = aggregate_consistency(
+                [o["filters"]["conventional"] for o in outcomes], dim=15
+            )
             summary["interface_checks"] = {
                 "policy_calls_inside_outage_total": int(sum(o["policy_calls_inside_outage"] for o in outcomes)),
-                "all_datasets_paired": True,
             }
             save_json(outdir / "fully_aided_sim_summary.json", summary)
         else:
-            # paired analysis
             by_trial = {}
             for o in outcomes:
-                by_trial.setdefault(o["trial_index"], {})[o["filters"]["learned"]["filter"]] = o
+                by_trial.setdefault(o["trial_index"], o)
             paired_rows = []
             for ti in sorted(by_trial):
                 o = by_trial[ti]
@@ -538,7 +704,6 @@ def main() -> int:
             summary["paired_primary_clustered"] = M.cluster_bootstrap(diffs, wins, clusters)
             summary["paired_primary"]["differences"] = diffs
             summary["paired_primary"]["wins"] = wins
-            # Secondary paired summary
             secondary = {}
             for key in (
                 "rms_3d_m", "final_2d_error_m", "peak_2d_error_m", "velocity_rms_m_s",
@@ -553,8 +718,10 @@ def main() -> int:
                 secondary[key] = M.paired_bootstrap(dd, ww)
             summary["paired_secondary"] = secondary
             summary["censoring"] = {
-                "learned_reacquisition_censored": int(sum(bool(o["filters"]["learned"].get("reacquisition_censored", False)) for o in outcomes)),
-                "conventional_reacquisition_censored": int(sum(bool(o["filters"]["conventional"].get("reacquisition_censored", False)) for o in outcomes)),
+                "learned_reacquisition_censored": int(sum(
+                    bool(o["filters"]["learned"].get("reacquisition_censored", False)) for o in outcomes)),
+                "conventional_reacquisition_censored": int(sum(
+                    bool(o["filters"]["conventional"].get("reacquisition_censored", False)) for o in outcomes)),
             }
             summary["conventional_consistency"] = aggregate_consistency(
                 [o["filters"]["conventional"] for o in outcomes], dim=15
@@ -564,7 +731,6 @@ def main() -> int:
             }
             save_json(outdir / "mc_outage_summary.json", summary)
         print(f"wrote {outdir / (mode + '_summary')}")
-
     return 0
 
 

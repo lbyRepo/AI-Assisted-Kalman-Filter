@@ -1,7 +1,9 @@
 # Data-preparation status — verification-engineer
 
-Date: 2026-12-20 (Asia/Singapore). Phase: data-only pre-work after Gate N and the
-certified D029 addendum; no Gate C acceptance yet. This report covers data acquisition, audit,
+Date: 2026-12-20 (Asia/Singapore), late update. Phase: data-only pre-work after Gate N and the
+certified D029 addendum; Gate A not yet certified and Gate C not yet created. Protocol v0.4 was
+accepted for the data gate; v0.5 adds the frozen D032 baseline and the D035 training/verification
+distribution mismatch (no threshold/window changes). This report covers data acquisition, audit,
 choice of i2Nav measurement stream/R, and the draft pre-registration protocol. It does **not**
 contain final learned-filter results.
 
@@ -17,9 +19,11 @@ contain final learned-filter results.
 | `artifacts/verification/i2nav_pilot_prepared_metadata.json` | Per-sequence windows, alignment offsets, R matrices, noise parameters. |
 | `verification/scripts/protocol_constants.py` | Frozen seed mapping, outage window, bootstrap seeds and thresholds. |
 | `verification/scripts/mc_metrics.py` | Error/metric definitions, reacquisition, NIS/NEES, paired/cluster bootstrap, fully-aided gate. |
-| `verification/scripts/run_sim_verification.py` | Simulation runner for the 50-trial fully-aided and outage experiments (prepared; final runs pending Gate C and frozen checkpoint/config). |
+| `verification/scripts/run_sim_verification.py` | Simulation runner for the 50-trial fully-aided and outage experiments; supports batched groups (default 10) and a single-trial reference path (prepared; final runs pending Gate A/Gate C and frozen checkpoint). |
+| `verification/scripts/check_batch_equivalence.py` | Compares batched vs single-trial per-trial metrics/figure data. |
+| `verification/reports/batch_runner_crosscheck.md` | Dev-seed batched-vs-single equivalence evidence. |
 | `verification/tests/test_i2nav_prep.py`, `test_protocol.py` | Causal-velocity, R, decimation, frame-alignment, seed-mapping and protocol-contract tests. |
-| `verification/protocol.md` (v0.4) | Gate V pre-registration: D029 distribution, plotting contract, no-covariance DLKF label, claim separation, primary-independence/building00/window-count clarifications and thresholds. |
+| `verification/protocol.md` (v0.5; v0.4 snapshot in `verification/protocol_history/`) | Gate V pre-registration: D029 distribution, plotting contract, no-covariance DLKF label, claim separation, primary-independence/building00/window counts, D032 baseline freeze, D035 training/verification mismatch and thresholds. |
 | `artifacts/verification/smoke_sim/` | Labelled pipeline smoke test only (dev seeds 9001/9301, **zero dummy policy**, not a learned result, not verification seeds). |
 
 ## 2. Acquisition status (D030)
@@ -120,7 +124,7 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
 
 ## 6. Protocol and claim separation (lead decisions; orchestrator data gate accepted 2026-12-20)
 
-- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests 18 passed).
+- Orchestrator accepted the data-only pre-work (data gate, 2026-12-20; verification tests now 22 passed). Protocol v0.4 SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a is preserved in `verification/protocol_history/protocol_v0.4.md`.
 - `verification/protocol.md` v0.4 records the D029 certified distribution and seed streams,
   D030 subset, D031 R construction, the grey/red/blue Monte Carlo plot contract
   (SensorFusionDemo Lesson 4, MIT; see `docs/references.md`), the **no-covariance learned-filter
@@ -130,11 +134,13 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
   pilot-scale. The report must separate "implementation verified" from "the paper's
   learned-gain claim tested"; the critic audits training sufficiency. No multi-hour training
   extension is launched.
-- D032 baseline regrid is in progress on dev seeds <10 000 and must be frozen before Gate C;
-  final Q/R/P0 values and SHA-256 are not hard-coded in the protocol.
-- v0.4 adds the primary-independence statement, building00 descriptive-only stress status, exact
-  window counts, and the Gate V preconditions (Gate C + AI pilot-scale checkpoint/API + frozen
-  D032 baseline); pilot windows and thresholds are frozen before results.
+- **D032 baseline frozen** (orchestrator, 2026-12-20T15:36:14Z): `configs/nav_conventional.yaml`
+  SHA-256 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; incumbent
+  `q_incumbent_a1e4_g30` retained; evidence
+  `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json`. Verification will
+  not change this hash.
+- v0.5 adds the D032 baseline freeze hash, the D035 training/verification distribution mismatch,
+  and the Gate A/Gate C status; no seed, window or threshold changed from v0.4.
 
 ## 7. Commands run
 
@@ -142,7 +148,9 @@ Full numbers: `data/manifests/i2nav_robot_audit.json`.
 python3 data/scripts/fetch_i2nav_robot.py
 python3 data/scripts/audit_i2nav_robot.py
 python3 verification/scripts/i2nav_prep.py
-python3 -m pytest verification/tests -q                      # 18 passed
+python3 -m pytest verification/tests -q                      # 22 passed (after v0.5 tests)
+PYTHONPATH=src python3 verification/scripts/run_sim_verification.py ... --dev-pairs ... --batch-size ...
+python3 verification/scripts/check_batch_equivalence.py --dir-a ... --dir-b ... --out ...   # dev-seed equivalence
 # labelled pipeline smoke test only (dev seeds, zero dummy policy):
 PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
   --mode fully_aided --policy zero --dev-pair 9001:9301 \
@@ -153,14 +161,52 @@ Environment: Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, torch 2.10.0, CPU float64
 
 ## 8. Open items / blockers
 
-- Gate C has not occurred; no final DNN outage comparison has been run.
-- AI pilot-scale checkpoint and `docs/ai_api.md` are not yet available; exact checkpoint path,
-  SHA-256 and AI config hash must be recorded before final runs. The checkpoint loader path
-  (`dlkf.nn.checkpoints.load_policy`) is present; the verification runner imports it.
-- D032 conventional baseline regrid not yet frozen; final numbers wait for the freeze.
-- `run_sim_verification.py` currently runs one trial per call (the per-trial code path is smoke
-  tested); a batched 10-trial-per-geometry path is being prepared to reduce final runtime.
+- Gate A is not yet certified and Gate C has not yet been created; no final DNN outage comparison
+  has been run.
+- `docs/ai_api.md` and the AI pilot checkpoint artifacts are now available, but the pilot training
+  is still in progress and Gate A is not yet certified; the selected checkpoint path/SHA-256 and
+  AI config hash must be frozen after Gate A. The verification runner uses the documented
+  `dlkf.nn.load_policy` loader (to be aligned) and records the checkpoint hash.
+- D032 conventional baseline is frozen (hash above); final numbers wait for Gate A and Gate C.
+- `run_sim_verification.py` now supports batched groups (default batch size 10) and a
+  single-trial reference path. Dev-seed cross-checks (`verification/reports/batch_runner_crosscheck.md`)
+  show bit-identical outputs for the zero policy and floating-point-equivalent outputs
+  (max metric difference ~3.7e-14) with the in-progress pilot checkpoint; final equivalence will be
+  repeated with the frozen Gate A checkpoint. No verification seeds were used for these checks.
 - Real-pilot runner not yet written; it will use the tested prep module and the AI checkpoint.
 - UrbanNav not processed (no RTK/RTKLIB-equivalent PV; documented limitation).
 - The real-pilot fully-aided gate and NIS/NEES limitation interpretation are subject to
   orchestrator/critic confirmation (protocol §11).
+
+
+## 9. Late updates (2026-12-20): D032 freeze, D035 mismatch, gate status
+
+- **D032 frozen:** `configs/nav_conventional.yaml` SHA-256
+  `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` (incumbent retained;
+  R×2/R×0.5 NIS-ineligible; P0×4 failed validation). Evidence under `artifacts/logs/` and
+  `docs/nav_assumptions.md`. This baseline is used unchanged for verification.
+- **D035 training/verification distribution mismatch (explicit):**
+  - AI pilot training: 100 windows × 60 s (1.67 h simulated), start at t=0 only
+    (`start_mode: zero`, `start0_fraction: 1.0`), per-window geometry/trial seeds <9000,
+    data-only `align_gnss_aided` at t=0, learned P0, zero initial biases/hidden; warm-up 20 s
+    epochs 1–20, length ramp to 60 s by epoch 40; outages only from epoch 40 (U[10,30] s, 10 s
+    start/5 s end margins); update stride {2,3,4,5} s; 80 epochs, batch 50, CPU float64.
+    Validation: 120 s t=0 windows, seeds 9601–9606/9701–9706, fixed outage [60,90) s, stride 1 s.
+  - 50-run verification: 300 s trajectories from t=0, same data-only alignment, D029 generator,
+    GNSS noise/outage application, zero initial hidden; outage [120,180) s, stride 1 s;
+    fully-aided check uses the same 300 s trajectories with no outage.
+  - OOD risks: 300 s horizon 5× training; 60 s outage 2–6× training; late mixed-template
+    manoeuvres from ~177 s unseen; update stride mismatch; hidden state must extrapolate 300 s;
+    feature/state distribution after t>60 s is not represented. Data-only alignment was used
+    throughout; mid-trajectory windows were dropped due to alignment-transient inflation
+    (~166 m / ~314 m feature std vs ~3 m), not rescued with reference truth (see `docs/ai_api.md`
+    §9).
+  - Interpretation limit: the 50-pair comparison can only test whether this pilot-scale model's
+    learned IMU correction/gain adaptation helps on out-of-distribution trials; it cannot support
+    the paper's claims or paper-scale conclusions. Simulation remains the primary claim but is
+    pilot-scale; the critic audits training sufficiency.
+- **Batch runner:** batched and single-trial dev-seed paths agree to floating-point precision for both filters and modes (zero policy bit-identical; in-progress pilot checkpoint max metric diff ~3.7e-14). Default final batch size 10; final cross-check to be repeated with the frozen Gate A checkpoint.
+- **Protocol v0.5** (live `verification/protocol.md`, SHA-256 `66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`) is ready for orchestrator/critic review; v0.4 snapshot/hash preserved. No seed/window/threshold changed.
+- **Gate status:** Gate A not yet certified; Gate C not yet created. Final DNN comparisons
+  until Gate A certification, Gate C acceptance, the frozen AI pilot-scale checkpoint/API and
+  the frozen D032 baseline (the latter is now done).

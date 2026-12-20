@@ -1,16 +1,22 @@
-# Verification protocol (Gate V) — v0.4 (pre-registration draft)
+# Verification protocol (Gate V) — v0.5 (pre-registration draft)
 
-**Status:** DRAFT for orchestrator/critic review, 2026-12-20 (Asia/Singapore).
+**Status:** DRAFT v0.5 for orchestrator/critic review, 2026-12-20 (Asia/Singapore). v0.4 was
+accepted by the orchestrator for the data gate (SHA-256
+`ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a`, snapshot in
+`verification/protocol_history/protocol_v0.4.md`); v0.5 extends v0.4 without changing any seed,
+window or threshold.
 **Owner:** verification-engineer. **Pre-registration rule:** thresholds, endpoints, seeds and
 metric definitions below are fixed before any final DNN outage/full-aided result is seen; any
 change after results requires a dated entry in the change log (Section 12) and orchestrator
 approval. No tuning of the conventional baseline, the learned model, Q/R or thresholds on
 verification seeds or real truth is permitted.
-**Phase:** data-only pre-work. Gate C (critic acceptance) has not yet occurred; no final DNN outage
-claim is made in this document. Items marked **PENDING** must be frozen before the affected run.
+**Phase / gate status:** data-only pre-work accepted. **Gate A is not yet certified; Gate C has
+not yet been created**; AI pilot training/checkpoint is in progress and not yet frozen; the D032
+conventional baseline is frozen. No final DNN comparison or Gate V claim is made in this
+document. Items marked **PENDING** must be frozen before the affected run.
 
 This protocol is consistent with `AGENTS.md`, `docs/contracts.md` §7.4, `docs/decisions.md`
-(D005, D006, D007, D016, D017, D018, D019, D023, D024, D026, D027, D029, D030, D031, D032) and
+(D005, D006, D007, D016, D017, D018, D019, D023, D024, D026, D027, D029, D030, D031, D032, D034, D035) and
 `docs/briefs/verification-engineer.md`. Where a brief and the contract conflict, the contract wins.
 
 ---
@@ -246,18 +252,23 @@ this is recorded as a limitation. It is not pooled with i2Nav/ADIS data.
 - Simulator: `dlkf.nav.simulate`, config `configs/sim_mixed.yaml` (300 s mixed 3-D trajectory,
   ADIS16465 primary profile, 50 Hz IMU, 1 Hz GNSS, outage `[120,180)` s, GNSS pos_std 0.5 m,
   vel_std 0.05 m/s per axis, white GNSS noise, outlier probability 0, zero lever arm).
-- Conventional baseline: final config `configs/nav_conventional.yaml` as frozen after the D032
-  re-tuning under D029 (nav-engineer; **only dev seeds <10 000**). D032 regrid is in progress at
-  the time of this draft and must be frozen before Gate C; verification does not run final
-  numbers until it is frozen. The exact Q/R/P0 values and SHA-256 are recorded at freeze; this
-  protocol does not hard-code the pre-D032 numbers. Gating disabled (same for both filters).
+- Conventional baseline (**D032 frozen 2026-12-20T15:36:14Z**): `configs/nav_conventional.yaml`,
+  SHA-256 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`. The pre-registered
+  dev-seed-only regrid retained the incumbent `q_incumbent_a1e4_g30`; R×2/R×0.5 were
+  NIS-ineligible and P0×4 failed pre-registered validation. Evidence:
+  `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json`. Verification does
+  not modify this config; gating disabled for both filters. Do not change this hash.
 - Learned shell config: `configs/nav_learned.yaml` (9-state shell, Q/R/P0 diagnostics).
-- Learned checkpoint(s): the **AI pilot-scale checkpoint** (primary 31-D; 30-D ablation if
-  delivered). Its exact path, SHA-256 and AI config hash must be recorded here and in the run
-  artifacts before any fully-aided/outage run. The model is labelled **pilot-scale** — it is not
-  the paper's 8 h/500-epoch model and cannot support a paper-scale performance claim. Loaded in
-  eval mode, CPU float64; no retraining, tuning or normalization fitted on verification data.
-  The critic audits whether the achieved training is sufficient for any performance conclusion.
+- Learned checkpoint(s): the AI **pilot-scale** checkpoint being produced under
+  `artifacts/checkpoints/ai/pilot_31d/` (primary 31-D; `best.pt`/`last.pt` from the Gate A run;
+  the 30-D ablation is prepared at `configs/ai_pilot_30d.yaml` but **not run** as of this draft;
+  Gate A not yet certified). The exact selected checkpoint path/SHA-256 and AI config hash must
+  be recorded here and in the run artifacts after Gate A/freeze and before any fully-aided/outage
+  run. The model is labelled **pilot-scale** — it is not the paper's 8 h/500-epoch model and
+  cannot support a paper-scale performance claim. Loaded through `dlkf.nn.load_policy` in eval
+  mode, CPU float64; no retraining, tuning or normalization fitted on verification data. The
+  critic audits whether the achieved training is sufficient for any performance conclusion.
+  Training/verification distribution mismatch is documented in §4.10 (D035).
 - Data-only initialization: `align_gnss_aided` once per trial; both filters receive the same
   state and 15×15 P (learned uses its leading 9×9 block). No reference PVA in init.
 - All seeds, config hashes, checkpoint hashes and code state are recorded per run.
@@ -401,6 +412,61 @@ For the conventional 15-state MBKF:
   covariance, NIS or NEES consistency statement is made for the learned filter; its internal
   diagnostic covariance is not a DLKF output and is kept separate from all plots/claims.
 
+### 4.10 Training/verification distribution mismatch (D035)
+
+The AI pilot was trained only on 60 s windows starting at t=0 (`configs/ai_pilot_31d.yaml`:
+100 windows × 60 s = 1.67 h simulated, 80 epochs, batch 50, CPU float64). Training windows use
+their own geometry/trial seeds (<9000) and the production data-only `align_gnss_aided` at the
+first valid GNSS epoch (t=0; GNSS PV at t=0 and instantaneous IMU sample 0), P0 from the learned
+config, zero initial biases and zero hidden state. **Reference PVA was never substituted.**
+Warm-up epochs 1–20 use 20 s windows, the length ramps to 60 s by epoch 40, and outages are
+enabled only from epoch 40 (one U[10,30] s outage with 10 s start / 5 s end margins per window;
+update stride draws {2,3,4,5} s). Validation uses 120 s t=0 windows (seeds 9601–9606 / 9701–9706)
+with fixed outage [60,90) s and stride 1 s. The 50-run verification (this protocol) uses 300 s
+trajectories from t=0, the same data-only `align_gnss_aided` at t=0, the same ADIS16465/D029
+generator, GNSS noise model and outage application (mask + NaN), zero initial hidden, outage
+[120,180) s and stride 1 s; the fully-aided check uses the same 300 s trajectories with no outage.
+
+| Aspect | AI pilot training | Validation | 50-run verification |
+|---|---|---|---|
+| Window length | 60 s (warm-up 20 s, ramp by epoch 40) | 120 s | 300 s |
+| Start | t=0 only (`start_mode: zero`, start0_fraction 1.0) | t=0 | t=0 |
+| Initialization | data-only `align_gnss_aided` at t=0; learned P0; zero hidden | same | same |
+| Outage | U[10,30] s, enabled only from epoch 40 | fixed [60,90) s | fixed [120,180) s (or none) |
+| Update stride | draws {2,3,4,5} s | 1 s | 1 s |
+| Scale | 100 × 60 s = 1.67 h, 80 epochs, batch 50, CPU float64 | 6 seeds | 5 geometries × 10 trial seeds |
+| Reference use | none in inputs/init; loss only | scoring/loss | scoring only |
+| Hidden state | zero initial | zero initial | zero initial, carried 300 s |
+
+**Out-of-distribution risks (D035).** (i) The 300 s horizon is 5× the 60 s training windows
+(2.5× validation); the feature/state distribution at t > 60 s is not represented. (ii) The 60 s
+outage is 2–6× the training outages (10–30 s), and the held IMU correction must bridge 60 s of
+no GNSS. (iii) The mixed template's late figure-eight / altitude / manoeuvre segments (from
+~177 s) are absent from every training and validation window. (iv) Training uses update strides
+{2,3,4,5} s and outages only from epoch 40; verification uses 1 Hz updates and a later, longer
+outage. (v) The hidden state must extrapolate over 300 s. (vi) The D029 per-trial constant bias
+draw has the same marginal distribution in training and verification, but the policy must infer
+the current draw from feature/hidden history. Initialization at t=0, generator profile, GNSS
+noise and outage application match; the length, outage, late-manoeuvre and update-stride
+conditions do not.
+
+**Data-only alignment throughout (D005/D035).** Every training/validation window and both smoke
+and pilot runs used `align_gnss_aided`; `align_oracle_truth` was never called by training,
+validation, normalization or inference. Mid-trajectory (random/mixed-start) windows were built
+and diagnosed but dropped: at a start inside the figure-eight turn the 1 s accelerometer-levelling
+roll was 0.29 rad vs the true 0.077 rad and the resulting feature standard deviations inflated
+to ~166 m / ~314 m (vs ~3 m for t=0-start windows); reference truth was not substituted to make
+them work. Details: `docs/ai_api.md` §9.
+
+**Limits on interpreting the learned-filter outage comparison.** Because of these mismatches, the
+50-pair comparison can at most test whether this pilot-scale model's learned IMU correction/gain
+adaptation is useful on out-of-distribution trials. It cannot support the paper's 0.63 m / 1.43 m
+or other paper-scale claims, and a negative result may reflect training scale or distribution
+mismatch rather than the method. The fully-aided gate must pass before outage interpretation
+(§4.6); the critic audits training sufficiency; Gate M mechanism analysis is required for any
+claimed explanation. No retuning on verification seeds. The simulation remains the primary claim,
+but it is **pilot-scale**.
+
 ## 5. Real-data pilot (secondary, limited)
 
 ### 5.1 Sequence qualification (metadata only)
@@ -509,6 +575,10 @@ feasible or if the fully-aided gate fails, record that and stop.
 - **Correlated reference caveat:** the five qualified sequences use the same OEM7 receiver for
   test GNSS and GNSS/INS reference truth; they are an integration/pilot check and not independent
   fully-aided/no-drift evidence. The simulation is the primary independent evidence.
+- **D035 training/verification mismatch:** the zero-shot learned model was trained on 60 s t=0
+  simulation windows with 10–30 s outages; the 300 s real windows (60 s burn-in) and any outage
+  analysis are out-of-distribution in horizon, manoeuvres, outage length and update stride. Real
+  learned results are pilot-scale and cannot support paper-scale claims.
 - No paper-scale real training; UrbanNav not processed (no RTKLIB-equivalent PV).
 - The paper's 42 h / 8 h / 9 h datasets and code are unavailable; simulation remains primary.
 
@@ -578,12 +648,15 @@ claimed σ, NIS/NEES, plots), `artifacts/verification/real_pilot/` (per-sequence
 
 ## 9. Order of execution and gates
 
-**Gate V waits for:** (i) Gate C critic acceptance with no unresolved critical findings,
-(ii) the AI **pilot-scale** checkpoint and documented AI API, and (iii) the frozen **D032**
-conventional baseline config (retuned only on dev seeds <10 000). No final DNN comparison or
-Gate V claim is made before these. Pilot-window selection (first moving GNSS epoch, 300 s window,
-60 s burn-in) and all pre-registered thresholds in Section 10 are frozen before results; any
-change after results requires a dated change-log entry and orchestrator approval.
+**Gate V waits for:** (i) Gate A certification (not yet certified as of this draft; the Gate A
+report and checkpoint must be reviewed by the orchestrator), (ii) critic creation and Gate C
+acceptance with no unresolved critical findings, (iii) the frozen AI **pilot-scale** checkpoint
+and documented AI API (`docs/ai_api.md` exists; the selected checkpoint hash is recorded after
+Gate A), and (iv) the frozen **D032** conventional baseline (now frozen; hash in §4.1). No final
+DNN comparison or Gate V claim is made before these. Pilot-window selection (first moving GNSS
+epoch, 300 s window, 60 s burn-in) and all pre-registered thresholds in Section 10 are frozen
+before results; any change after results requires a dated change-log entry and orchestrator
+approval.
 
 1. Data-only pre-work (this phase): downloads, manifest/checksums, audit, causal streaming,
    prep scripts/tests, protocol draft. No final DNN outage comparisons.
@@ -630,11 +703,16 @@ fully-aided gate is tracking/no-divergence/no-drift only.
 
 ## 11. Open items to freeze before final runs
 
-- [ ] Final conventional baseline config SHA-256 and Q/R/P0 after the D032 re-tuning (Gate C).
-- [ ] Pilot-scale primary 31-D learned checkpoint path/SHA-256 and optional 30-D ablation; AI
-      config hash; eval-mode parity and CPU float64 check; critic training-sufficiency audit.
+- [x] D032 conventional baseline frozen: `configs/nav_conventional.yaml` SHA-256
+      `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; evidence
+      `artifacts/logs/nav_baseline_regrid_{prereg,tuning,validation,frozen}.json`.
+- [ ] Gate A certification and Gate C acceptance; record the Gate A report and checkpoint hash.
+- [ ] Pilot-scale primary 31-D learned checkpoint path/SHA-256 (planned
+      `artifacts/checkpoints/ai/pilot_31d/best.pt`); optional 30-D ablation (prepared, not run);
+      AI config hash; eval-mode parity and CPU float64 check; critic training-sufficiency audit.
 - [ ] Confirm the pilot-scale claim separation ("implementation verified" vs "paper's
-      learned-gain claim tested") in the final report.
+      learned-gain claim tested") and the D035 distribution-mismatch statement in the final
+      report.
 - [ ] Real-data `FilterConfig` override values (R, lever arm) and final pilot windows recorded
       in the artifact; freeze the exact command lines.
 - [ ] Decide whether the real pilot's optional outage/held-out analysis is run after the
@@ -653,9 +731,15 @@ fully-aided gate is tracking/no-divergence/no-drift only.
 | 2026-12-20 | v0.1 | Initial data-only draft; D029 section marked pending | Gate N addendum in progress |
 | 2026-12-20 | v0.2 | D029 certified: final generator distribution and seed streams recorded; D030 six-sequence mirror subset and D031 R (full within-epoch p–v cross-covariance) recorded; moved to first moving-GNSS pilot start; added qualification thresholds, real-pilot thresholds, plotting contract and NIS/NEES criteria | Orchestrator/lead confirmations (D029/D030/D031); critic review pending |
 | 2026-12-20 | v0.3 | Lead decisions: use AI **pilot-scale** checkpoint and separate "implementation verified" from "paper's learned-gain claim tested" (critic audits training sufficiency); official calibration obtained (missing-calibration caveat resolved); D032 baseline regrid in progress, dev seeds only, freeze before Gate C | Orchestrator relay of lead decisions |
-| 2026-12-20 | v0.4 | Orchestrator data-gate acceptance; explicit primary-independence statement (simulation is the independent fully-aided/no-drift evidence; five qualified real sequences have a correlated-reference caveat); building00 stress sequence descriptive only (not gated); exact usable window counts table (1,800 s pilot / 1,440 s scored / qualified 1,500 s / stress 300 s; no extrapolation to 2 h/9 h); D031 R and sensitivities retained; Gate V preconditions (Gate C, AI pilot-scale checkpoint/API, frozen D032) and frozen-window/threshold rule | Orchestrator/lead clarifications (2026-12-20) |
+| 2026-12-20 | v0.4 | Orchestrator data-gate acceptance; explicit primary-independence statement (simulation is the independent fully-aided/no-drift evidence; five qualified real sequences have a correlated-reference caveat); building00 stress sequence descriptive only (not gated); exact usable window counts table (1,800 s pilot / 1,440 s scored / qualified 1,500 s / stress 300 s; no extrapolation to 2 h/9 h); D031 R and sensitivities retained; Gate V preconditions (Gate C, AI pilot-scale checkpoint/API, frozen D032) and frozen-window/threshold rule. **Accepted by orchestrator; SHA-256 ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a; snapshot verification/protocol_history/protocol_v0.4.md** | Orchestrator/lead clarifications (2026-12-20) |
+| 2026-12-20 | v0.5 | D032 baseline frozen hash recorded (SHA-256 62ef439f...; incumbent retained); D035 training/verification distribution-mismatch section added (exact training vs verification init/length/outage/stride, OOD risks, interpretation limits, data-only alignment evidence); Gate A not yet certified / Gate C not yet created status; v0.4 hash history retained. No seed/window/threshold changed. | Orchestrator/lead requirements (D032 freeze, D035, gate status) |
+
+**Version hashes.** Accepted v0.4 = `ca084b6d82b47dc3e97ecb2efe1068184bb5a4137a611cc954a8d1bfc4fba72a`
+(snapshot `verification/protocol_history/protocol_v0.4.md`). The v0.5 hash of this live file is
+recorded in `verification/protocol_history/README.md` after the edit. No threshold, seed or window
+changed between v0.4 and v0.5.
 
 ---
 
 *This protocol is a pre-registration, not a results document. Results will follow only after
-Gate C and the frozen checkpoints/configs are recorded.*
+Gate A certification, Gate C acceptance and the frozen checkpoints/configs are recorded.*

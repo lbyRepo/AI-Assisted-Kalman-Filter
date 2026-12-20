@@ -270,3 +270,19 @@ training/verification distribution mismatch. 30-D ablation not launched; AI to s
 after Gate A. Gate A certification requires an independent orchestrator test rerun and pilot
 checkpoint/report review; then the lead creates the critic. D032 baseline SHA
 `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb` and decision are Gate C evidence.
+
+
+## Protocol v0.5 and batch runner (2026-12-20)
+
+Verification protocol v0.5 accepted (SHA-256
+`66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8`; v0.4 snapshot preserved
+under verification/protocol_history). No seed, window or threshold changed. v0.5 records the
+D032 frozen baseline hash/evidence, a D035 training/verification distribution-mismatch section
+(pilot trains on 100×60 s t=0 windows, 1.67 h, 80 epochs; verification uses 300 s trajectories
+with a 60 s outage at 120-180 s; 5× horizon, 2-6× outage duration, unseen later manoeuvres, hidden
+extrapolation, stride/timing mismatch; data-only alignment throughout and mid-trajectory windows
+dropped with failed-alignment evidence, not rescued with truth), and Gate A/C preconditions.
+Verification tests: 22 passed. A batch runner (per-geometry B=10) was cross-checked against the
+single-trial path on dev seeds (<10,000) with a labelled in-progress pilot snapshot; equivalence
+at machine precision, no performance interpretation. Final equivalence must be repeated with the
+frozen Gate A checkpoint. No final DNN runs yet.

@@ -1,0 +1,68 @@
+# Batched vs single-trial simulation runner cross-check
+
+Date: 2026-12-20. Owner: verification-engineer. Scope: **runner-equivalence check on dev seeds
+only** (<10 000); this is not a Gate V result and must not be interpreted as a learned-filter
+performance result.
+
+## What was checked
+
+`verification/scripts/run_sim_verification.py` can either run one trial per call (`--batch-size 1`)
+or stack trials that share the same IMU/GNSS time grids, reference frame and data-only init
+epoch and run both filters with the nav drivers' leading batch dimension (default
+`--batch-size 10`, exactly one geometry's 10 trial seeds per batch). Batching is a runtime
+optimisation only. `verification/scripts/check_batch_equivalence.py` compares the per-trial
+metrics CSV and the per-trial figure-data NPZ arrays from two runs of the same pairs.
+
+Commands (all dev seeds, no verification seeds):
+
+```bash
+PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
+  --mode fully_aided --policy zero --dev-pairs 9001:9301,9001:9302,9002:9303 \
+  --batch-size 3 --outdir artifacts/verification/batch_smoke_b3
+PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
+  --mode fully_aided --policy zero --dev-pairs 9001:9301,9001:9302,9002:9303 \
+  --batch-size 1 --outdir artifacts/verification/batch_smoke_b1
+# same for --mode outage -> batch_smoke_b3_outage / batch_smoke_b1_outage
+# pilot checkpoint snapshot for architecture/LSTM batch equivalence (in-progress, NOT frozen):
+PYTHONPATH=src python3 verification/scripts/run_sim_verification.py \
+  --mode fully_aided --policy checkpoint \
+  --checkpoint artifacts/checkpoints/ai/pilot_31d/best.pt \
+  --dev-pairs 9001:9301,9002:9302 --batch-size 2 --outdir artifacts/verification/batch_ckpt_b2
+# same with --batch-size 1 and --mode outage
+python3 verification/scripts/check_batch_equivalence.py --dir-a ... --dir-b ... --out ...
+```
+
+## Results
+
+| Run | Batch | Trials | Max numeric diff (metrics CSV) | Max abs diff (figure-data arrays) | Result |
+|---|---:|---:|---:|---:|---|
+| zero policy, fully-aided | 3 vs 1 | 3 dev pairs | 0.0 | 0.0 | bit-identical |
+| zero policy, outage | 3 vs 1 | 3 dev pairs | 0.0 | 0.0 | bit-identical |
+| pilot checkpoint, fully-aided | 2 vs 1 | 2 dev pairs | 1.55e-14 | 3.55e-15 | floating-point equivalent |
+| pilot checkpoint, outage | 2 vs 1 | 2 dev pairs | 3.73e-14 | 1.95e-14 | floating-point equivalent |
+
+The pilot-checkpoint snapshot used for this check was
+`artifacts/checkpoints/ai/pilot_31d/best.pt` SHA-256
+`303272274a87eefa3047d870047c3df9aebf2f062d1fce9d4712a337952c8461` (an **in-progress**
+training snapshot at the time of the check; training was still running, Gate A has not been
+certified and the checkpoint is not frozen). The check will be repeated with the frozen Gate A
+checkpoint before the final 50-trial runs. No verification seeds (10 000–10 004 / 20 000–20 049)
+were used.
+
+Run artifacts: `artifacts/verification/batch_smoke_b{3,1}*`,
+`artifacts/verification/batch_ckpt_b{2,1}*`, and comparison JSONs under
+`artifacts/verification/batch_crosscheck/`.
+
+## Runtime observation
+
+Per-trial wall time is dominated by the Python loop over 15 001 IMU epochs. On the dev pairs:
+zero-policy fully-aided 3 trials ≈ 34 s batched vs ≈ 104 s single; outage 3 trials ≈ 30 s vs
+≈ 88 s; pilot-checkpoint fully-aided 2 trials ≈ 31 s batched vs ≈ 59 s single; outage ≈ 33 s vs
+≈ 65 s. The planned final batched runs use batch size 10 (one geometry per batch); the
+single-trial path remains available as the reference.
+
+## Conclusion
+
+Batching does not change per-trial results beyond floating-point round-off and is safe for the
+50-trial runs. Final runs remain blocked on Gate A certification, critic creation/Gate C
+acceptance and the frozen AI pilot-scale checkpoint hash.

@@ -1,0 +1,114 @@
+{
+  "dir_a": "artifacts/verification/batch_smoke_b3",
+  "dir_b": "artifacts/verification/batch_smoke_b1",
+  "modes": {
+    "fully_aided": {
+      "ok": true,
+      "max_numeric_abs_diff": 0.0,
+      "max_figdata_abs_diff": 0.0,
+      "columns": {
+        "mse_2d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "rms_2d_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "mse_3d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "rms_3d_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "velocity_mse_3d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "velocity_rms_m_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "attitude_mse": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "attitude_rms_rad": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "max_2d_error_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "peak_2d_error_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "half1_2d_rms_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "half2_2d_rms_m": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "half1_mse_2d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "half2_mse_2d": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "slope_n_m_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "slope_e_m_s": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "filter": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "trial_index": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "trial_seed": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "geometry_seed": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "dataset_sha256": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "init_sha256": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "policy_calls": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        },
+        "policy_calls_inside_outage": {
+          "ok": true,
+          "max_abs_diff": 0.0
+        }
+      },
+      "figdata_ok": true,
+      "figdata_issues": {},
+      "n_trials_a": 6,
+      "n_trials_b": 6
+    }
+  },
+  "pass": true
+}
