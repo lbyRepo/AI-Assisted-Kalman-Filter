@@ -111,14 +111,17 @@ Discrepancies / adaptations (each recorded in `docs/decisions.md`):
   retiming. All data alignment uses the declared timestamps only.
 - **Lever arm:** GNSS antenna/measurement point relative to the IMU centre is `l_b` in body FRD.
   Position correction: `p_imu = p_antenna − R_nb l_b`. Velocity correction:
-  `v_imu = v_antenna − R_nb (ω_ib^b × l_b)`, with `ω_ib^b` from corrected gyro (or truth) as
-  appropriate. It is applied to both filters identically. `l_b` defaults to zero unless metadata
-  provides it; nonzero-lever-arm runs and zero-lever-arm sensitivity are reported. The
-  measurement Jacobian includes the lever-arm attitude blocks when `l_b ≠ 0`:
-  `H_p,δψ = −[R_hat l_b]×`, `H_v,δψ = −[R_hat (ω_hat × l_b)]×`, `H_v,δb_g = −R_hat [l_b]×` (the
-  last block exists only in the 15-state filter), with `ω_hat` the bias-corrected body rate used
-  in the correction. These blocks must be finite-difference tested. `H = [I6 0]` is the special
-  case `l_b = 0` (the paper's stated case).
+  `v_imu = v_antenna − R_nb (ω_eb^b × l_b)`, where the velocity is Earth-referenced and
+  `ω_eb^b = ω_ib^b − R_bn ω_ie^n` is the body rate relative to Earth (from corrected gyro or truth).
+  Using `ω_ib` would give a stationary body a spurious antenna velocity from Earth rotation.
+  It is applied to both filters identically and truth generation uses the same relation. `l_b`
+  defaults to zero unless metadata provides it; nonzero-lever-arm runs and zero-lever-arm
+  sensitivity are reported. The measurement Jacobian includes the lever-arm attitude blocks when
+  `l_b ≠ 0`: `H_p,δψ = −[R_hat l_b]×`, `H_v,δψ = −[R_hat (ω_hat_eb × l_b)]×`,
+  `H_v,δb_g = +R_hat [l_b]×` (the last block exists only in the 15-state filter), with
+  `ω_hat_eb` the bias-corrected Earth-relative body rate used in the correction. These blocks
+  must be finite-difference tested. `H = [I6 0]` is the special case `l_b = 0` (the paper's
+  stated case).
 - **Gravity, Earth/transport, Coriolis:** included in both truth generation and mechanization.
 - **Initial state:** production/training/verification runs use the data-only alignment
   `align_gnss_aided` (first valid GNSS position/velocity, static/kinematic attitude alignment,
@@ -288,8 +291,10 @@ is documented in the AI report.
   the paper (0–80 km/h) and robot/vehicle realism. Seeds select geometry and error realizations.
 - **Industrial primary profile (ADIS16465-class):** use documented values and sources. Starting
   point (nav-engineer must verify/record exact source values): gyro in-run bias instability
-  2 °/h, gyro ARW 0.15 °/√h, accelerometer bias instability ≈50 mGal (≈4.9e-4 m/s²), accelerometer
-  VRW ≈0.012 m/s/√h. White noise is derived from ARW/VRW at the configured sample rate. Bias
+  2 °/h, gyro ARW 0.15 °/√h, accelerometer in-run bias stability 3.6 µg (≈3.53e-5 m/s²;
+  Analog Devices ADIS16465 product page/datasheet; an earlier third-party table value of 50 mGal
+  was rejected), accelerometer noise density ≈23 µg/√Hz (consistent with VRW ≈0.012 m/s/√h).
+  White noise is derived from ARW/VRW at the configured sample rate. Bias
   instability is simulated as a stationary first-order Gauss–Markov process in each body axis with
   a documented stationary 1σ equal to the stated BI and a documented correlation time. Constant
   turn-on bias (if used) and an **on/off step bias** in body axes (independent axes, stochastic on

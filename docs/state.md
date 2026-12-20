@@ -72,6 +72,8 @@ artifacts/verification/    verification predictions/metrics/figures
 - NED nav / FRD IMU; `q_nb` Hamilton scalar-first; `δψ` NED with `R_true=Exp(δψ)R_hat`;
   `x=true−estimate`; feedback adds and resets.
 - H = `[I6 0]` only when lever arm zero; nonzero lever arm uses exact Jacobian blocks (D004).
+  Velocity lever arm uses Earth-relative body rate `ω_eb=ω_ib−R_bn ω_ie^n`; corrected
+  `H_v,δb_g=+R_hat[l_b]×` after nav-engineer's derivation (docs updated 2026-12-20).
 - Production init is data-only `align_gnss_aided`; reference only for loss/scoring and labelled
   test-only oracles (D005).
 - 31-D LSTM primary = CNN scalar + 30-D causal features; 30-D ablation bypasses CNN (D006).
@@ -79,6 +81,9 @@ artifacts/verification/    verification predictions/metrics/figures
 - Raw windows/features to policy; AI owns normalization buffers (D009).
 - 50 Hz primary, 1 s windows, direct GNSS PV (no RF), industrial ADIS16465 primary profile (D011–
   D013).
+  Official ADIS16465 values: gyro BI 2°/h, gyro ARW 0.15°/√h, accel in-run bias stability
+  3.6 µg, accel noise density ≈23 µg/√Hz; GM τ_c=100 s is an assumption; on/off step-bias
+  parameters are nav-engineer choices to be documented/sensitivity-tested.
 - Seed ranges: training <10 000, validation 9000–9999, verification 10 000–10 004 geometry /
   20 000–20 049 trial seeds (D016).
 - Primary outage endpoint = 2D position RMS over the 60 s outage; reacquisition definition in

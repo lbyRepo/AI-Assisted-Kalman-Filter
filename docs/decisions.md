@@ -30,9 +30,14 @@ convention found in imported code; critic audits.
 ## D004 — Exact lever-arm treatment; H=[I6 0] only when l_b=0
 2026-12-20. Status: Accepted.
 The simulator generates GNSS at the antenna; filters convert antenna PV to the IMU point using
-the filter's current attitude and bias-corrected body rate. The measurement Jacobian includes
-`H_p,δψ = −[R_hat l_b]×`, `H_v,δψ = −[R_hat (ω_hat×l_b)]×`, and (15-state only)
-`H_v,δb_g = −R_hat [l_b]×`. When `l_b=0`, this reduces to the paper's `H=[I6 0]`. The paper's
+the filter's current attitude and bias-corrected Earth-relative body rate
+`ω_eb = ω_ib − R_bn ω_ie^n` (a stationary body must have zero Earth-referenced antenna velocity;
+truth uses the same relation). The measurement Jacobian includes
+`H_p,δψ = −[R_hat l_b]×`, `H_v,δψ = −[R_hat (ω_hat_eb×l_b)]×`, and (15-state only)
+`H_v,δb_g = +R_hat [l_b]×`. The bias sign was corrected on 2026-12-20 after nav-engineer's
+derivation/finite-difference counterexample: with `y_corr=y_ant−R_hat(ω_hat×l_b)`,
+`ω_hat=raw−b_hat`, and `ω_true=ω_hat−δb_g`, the residual contribution is
+`+R_hat(l_b×δb_g)=+R_hat[l_b]×δb_g`. When `l_b=0`, this reduces to the paper's `H=[I6 0]`. The paper's
 loose-coupling equations show `H=[I6 0]`; the lever-arm extension is required by the approved
 plan and documented. Nav-engineer finite-difference tests all blocks and reports nonzero-lever-arm
 sensitivity.
@@ -104,8 +109,10 @@ sensitivity/paper-parity checks only if resources allow; scale is reported. `M=5
 2026-12-20. Status: Accepted.
 Primary = ADIS16465-class industrial (paper's own real sensor was BNO055; public i2Nav-Robot uses
 ADIS16465). Starting datasheet values (to be source-verified in `docs/nav_imu_profiles.md`): gyro
-in-run bias instability 2 °/h, gyro ARW 0.15 °/√h; accelerometer bias instability ≈50 mGal
-(≈4.9e-4 m/s²), VRW ≈0.012 m/s/√h. Datasheet ARW/VRW are converted to white noise at 50 Hz; the
+in-run bias instability 2 °/h, gyro ARW 0.15 °/√h; accelerometer in-run bias stability 3.6 µg
+(≈3.53e-5 m/s²; Analog Devices ADIS16465 product page/datasheet; the 50 mGal third-party-table
+value in the initial draft was rejected), accelerometer noise density ≈23 µg/√Hz (≈VRW
+0.012 m/s/√h). Datasheet ARW/VRW are converted to white noise at 50 Hz; the
 stationary 1σ bias instability is modelled as a first-order Gauss–Markov process with a documented
 correlation time, plus optional constant turn-on bias and an on/off body-axis step bias. The
 BNO055-like profile is secondary and never pooled with industrial data. Rationale: approved plan;
