@@ -981,3 +981,19 @@ to finalize updated plan/addendum + default-unchanged diagnostic hook/test and s
 pre-execution review, then execute promptly. Critic to complete consolidated Gate V audit, review
 Gate M plan/execution/final claims. Final report to be synthesized after Gate M + critic review
 and routed to lead.
+
+
+## Critic Gate V audit PASS / recommend acceptance; m-14 report-only (2026-12-21 ~01:31)
+
+Critic probe artifacts/critic/probe_gate_v_audit.py: 85/85 checks pass on commit 93bee84; report
+SHA e0950417…, gate_v_summary SHA 355a67a4…; all summary hashes match; no post-hoc/tuning;
+D049-ordered runs; primary preserved. Verified: MC metadata/two-step gate/50 pairs/30-D/D032/
+v0.6/D039; fully-aided gates + independent aggregate/no-drift; pair fairness; 0 calls in outage;
+241 aided updates; n_outage_samples=3000; no failed/censored; paired+cluster bootstrap exact
+(+16.189; [10.564,21.873]/[9.637,22.972]; 13/50); secondary CIs; figdata recompute; all-50
+consistency windows; 18 plots/contract/no learned covariance; real primary gates (conv 4/5,
+learned 0/5 attitude), consistency 9-D NEES/NIS; D037-B not run; S1/S2 structures; m-13.
+Report-only m-14 routed to verification (no result/JSON/plot changes): PNG count 18; S2
+playground00 0.0159; §6 NIS mean/tail split + v0.5 outage NIS-tail note; qualified-five real
+consistency aggregate; optional historical labels. Critic to deliver consolidated Gate V audit
+and close m-14; Gate M pre-review next. Task-5 frozen.
