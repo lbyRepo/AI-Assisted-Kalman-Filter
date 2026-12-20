@@ -1,0 +1,107 @@
+{
+  "artifact": "Gate M D050 mechanism assessment, hypotheses and proposed claim/limit wording",
+  "cause_ranking": [
+    {
+      "cause": "9-state learned shell without bias states; trained gain/correction effectively static and unable to cancel per-run D029 total IMU bias",
+      "rank": 1,
+      "status": "supported; primary structural cause"
+    },
+    {
+      "cause": "Pilot training adequacy and objective/selection: 1.667 h / 80 epochs / 60 s t=0 / 10-30 s outages vs paper-scale 8 h / 500 epochs; unweighted position-dominated selection and tiny/near-zero attitude learning",
+      "rank": 2,
+      "status": "supported as major contributor; cannot be separated fully from structural effects without retraining (not authorised)"
+    },
+    {
+      "cause": "D035 OOD: 300 s horizon, 60 s outage, late manoeuvres outside 60 s / 10-30 s training distribution",
+      "rank": 3,
+      "status": "supported as amplifier of an in-distribution gap, not sole cause"
+    },
+    {
+      "cause": "Held outage correction / learned correction",
+      "rank": 4,
+      "status": "not supported as primary cause; effects small and mixed (slight position help, slight attitude harm)"
+    },
+    {
+      "cause": "Known conventional-baseline deficiency (D032 NEES failure, high bias Q)",
+      "rank": 5,
+      "status": "context only; not a cause of the learned loss; baseline still outperforms"
+    },
+    {
+      "cause": "Implementation or leakage defect",
+      "rank": 6,
+      "status": "not supported; excluded by reproduction, hook checks, seed/hash isolation and tests"
+    }
+  ],
+  "created_utc": "2026-12-20T17:48:08Z",
+  "data_sufficiency": "The 50-pair simulation is adequate for the frozen primary negative result and the six-pair diagnostic matrix is adequate for mechanism ranking, not statistical claims. Paper-scale data (8 h/500 epochs, proprietary 42 h, BNO055 real stream) was not available/run; public real data support only a pilot. The six diagnostic seeds are AI validation seeds and are unpowered; optional secondary 9004-9008 was pre-declared but not run. No paper-scale or real-world claim is made.",
+  "diagnostic_not_gate_v": true,
+  "fully_aided_worse_explanation": [
+    "The 9-state shell has no bias states; even K_init (same shell, initial gain, zero correction) is 0.692 m vs conventional 0.215 m, and training closes only to 0.640 m.",
+    "The trained policy is effectively static: learned gain time std ~1e-6, attitude gain rows near zero, correction time std ~5e-7 and magnitude far below true total bias; the learned gyro residual leaves attitude to drift.",
+    "Conventional has an early 0-60 s attitude transient (0.036 rad) outside the 60-300 s Gate V scoring window, then converges and stays flat (~0.004 rad); learned starts with better early attitude (0.0045 rad) but grows to 0.0277 rad in the 240-300 s window. Its early 2D is already worse (0.636 vs 0.272 m).",
+    "Training/selection: position-dominated unweighted total loss and tiny attitude loss/underweighting; training barely improves fully-aided tracking over K_init.",
+    "Horizon OOD (60 s training vs 300 s verification) compounds late attitude drift but is not the sole cause; the deficit is present early and in-distribution."
+  ],
+  "hypotheses": [
+    {
+      "evidence": "1.667 h / 80 epochs / 60 s t=0 / 10-30 s outages; learned 120 s/30 s 9.43 m to 300 s/60 s 40.85 m on same seeds; Gate V 36.14 m; late attitude growth; but learned is already worse in-distribution (8.72 vs 6.13 m mean) and structurally worse under full aid.",
+      "id": "H1",
+      "statement": "Pilot-scale training adequacy and D035 OOD drive the negative result.",
+      "verdict": "Partially supported / major contributor, not sole cause."
+    },
+    {
+      "evidence": "Learned correction RMS 0.00145 m/s2 accel and 2.8e-5 rad/s gyro vs true bias 0.0229 m/s2 and 2.35e-4 rad/s in outage; residual/true 1.025 and 1.066 vs conventional 0.639 and 0.804; correction effectively static (std ~5e-7); conventional reduces bias residual substantially.",
+      "id": "H2",
+      "statement": "The learned 9-state shell lacks bias states and its policy cannot cancel the per-run D029 IMU bias.",
+      "verdict": "Supported."
+    },
+    {
+      "evidence": "Gain time std ~1e-6; attitude blocks ~0.00021/0.00675; correction time std ~5e-7; fully-aided attitude grows 0.0104 -> 0.0199 -> 0.0277 rad while conventional stays ~0.004; epoch 69 not an attitude/outage component optimum; attitude loss 4.48e-5 vs position 0.791.",
+      "id": "H3",
+      "statement": "Weak/static learned gain and attitude tracking, plus position-dominated selection/objective, contribute to the deficit.",
+      "verdict": "Supported."
+    },
+    {
+      "evidence": "Normal minus zero_held outage 2D mean -0.32 m (median -0.68; range -1.37 to +1.27); normal helps position slightly and hurts attitude slightly (+0.0003 rad); removing held correction does not close the ~13.5 m paired gap to conventional.",
+      "id": "H4",
+      "statement": "The held outage correction causes the outage loss.",
+      "verdict": "Not supported."
+    },
+    {
+      "evidence": "Normal vs zero_correction aided 2D 0.63967 vs 0.63969 m; mean attitude 0.01617 vs 0.01469 rad; freeze_gain (K_init gain + learned correction) not better than K_init and has worse attitude. Learned gain alone helps versus K_init (0.692 -> 0.640 m).",
+      "id": "H5",
+      "statement": "The learned policy correction helps during fully aided tracking.",
+      "verdict": "Not supported; neutral for 2D and slightly adverse for attitude."
+    },
+    {
+      "evidence": "D032 NIS 6.55 consistent but NEES 43.67/tail 0.412 fails with high bias Q; D038 failed; D032 remains final and still has lower errors (26.29 vs 39.76 m outage mean; 0.215 vs 0.640 m aided).",
+      "id": "H6",
+      "statement": "Known D032 baseline deficiency explains the learned loss.",
+      "verdict": "Not supported as a cause."
+    },
+    {
+      "evidence": "Default no-hook reproduction exact for 300/60 and 120/30 and within 1.3e-5 for fully aided; 0 policy calls in outage; hidden freeze; hook zeroed counts 3000/1500 at exact bounds; correction resumption passed; 116 full tests pass; code signatures/seed isolation verified.",
+      "id": "H7",
+      "statement": "Implementation or leakage defect explains the negative result.",
+      "verdict": "Refuted / not supported."
+    }
+  ],
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "proposed_final_claim_limit_wording": "In the frozen 50-pair Gate V simulation (300 s horizon, 60 s GNSS outage at 120-180 s), the pilot-scale 30-D learned filter did not outperform the D032 conventional 15-state MBKF: mean 2D outage RMS 36.14 m vs 19.96 m (paired learned-conventional +16.19 m; trial 95% CI [10.56, 21.87]; cluster [9.64, 22.97]; 13/50 learned wins), and it was also worse under full aid (0.638 vs 0.223 m; attitude 0.0280 vs 0.00456 rad). This is an honest negative for this pilot-scale model under this OOD protocol, not a refutation of the paper's paper-scale claim. Diagnostic interventions on six dev seeds attribute the negative result primarily to a 9-state learned shell without bias states whose trained gain and IMU correction are effectively static and far too small to cancel the simulated D029 bias, with pilot-scale training (1.667 h, 80 epochs, 60 s t=0 windows, 10-30 s outages) and the 300 s/60 s OOD protocol amplifying an already-present in-distribution gap; the conventional baseline is itself NEES-inconsistent and uses high bias Q, yet still outperforms. The held outage correction is not the primary cause, learned gain helps over K_init but does not close the gap, and no implementation or leakage defect was found. No retraining or scale follow-up was performed; any such work requires a separate lead-approved, pre-registered protocol after Gate M. The six-seed mechanism comparisons are descriptive and unpowered; the 50-pair Gate V primary remains authoritative. Real-pilot results stand as reported (learned 0/5 qualified tracking; conventional 4/5; no gate-qualified real outage). No paper-scale, real-world or BNO055-based claim is made.",
+  "scope": "Task-6 Gate M diagnostic evidence; six primary dev/validation pairs; primary Gate V and real-pilot results frozen; no retraining/tuning/31-D/50-pair/verification seeds.",
+  "supported_refuted_summary": {
+    "not_supported": [
+      "H4 held correction as primary cause",
+      "H5 learned correction helpful in full aid",
+      "H6 baseline deficiency as cause"
+    ],
+    "refuted_excluded": [
+      "H7 implementation/leakage defect"
+    ],
+    "supported": [
+      "H2 no-bias/static correction limitation",
+      "H3 weak/static gain and attitude tracking + selection/objective",
+      "H1 partially: OOD/pilot training as major contributor"
+    ]
+  }
+}

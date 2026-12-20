@@ -1,0 +1,125 @@
+{
+  "artifact": "Gate M reproduction gate: normalized per-seed convention check",
+  "comparisons": [
+    {
+      "ai_burnin_per_run_pos2d_rms_m": [
+        20.192709088988686,
+        20.17901114226949,
+        33.684192630498444,
+        29.53580051672498,
+        26.910546873258316,
+        38.20447308117896
+      ],
+      "max_relative_difference_after_normalization": 1.85984173698797e-16,
+      "protocol": "300_outage",
+      "this_work_per_seed_per_axis_rms_m": [
+        20.192709088988682,
+        20.179011142269488,
+        33.684192630498444,
+        29.53580051672498,
+        26.910546873258316,
+        38.20447308117895
+      ],
+      "this_work_per_seed_total_2d_rms_m": [
+        28.55680305470226,
+        28.537431232675313,
+        47.63664205563876,
+        41.76992966629874,
+        38.0572603590388,
+        54.02928397472111
+      ],
+      "variant": "learned_normal"
+    },
+    {
+      "ai_burnin_per_run_pos2d_rms_m": [
+        0.46163597632558007,
+        0.4396366060219799,
+        0.4398823832320206,
+        0.4639256174429429,
+        0.4505214706160731,
+        0.4576137142477868
+      ],
+      "max_relative_difference_after_normalization": 5.236051377299604e-05,
+      "protocol": "300_fully_aided",
+      "this_work_per_seed_per_axis_rms_m": [
+        0.4616434563273138,
+        0.43964641804028826,
+        0.4398936087381579,
+        0.46394483613229326,
+        0.4504978810804059,
+        0.45762148215643933
+      ],
+      "this_work_per_seed_total_2d_rms_m": [
+        0.6528624369188788,
+        0.621753927041327,
+        0.6221035074787468,
+        0.6561170794512523,
+        0.6371002132442518,
+        0.6471745064989138
+      ],
+      "variant": "learned_normal"
+    },
+    {
+      "ai_burnin_per_run_pos2d_rms_m": [
+        157.33563771746705,
+        107.27872721637138,
+        57.10098857361499,
+        89.59340135081052,
+        164.1324586064964,
+        171.84911702596975
+      ],
+      "max_relative_difference_after_normalization": 1.6538757907094126e-16,
+      "protocol": "300_outage",
+      "this_work_per_seed_per_axis_rms_m": [
+        157.33563771746705,
+        107.27872721637137,
+        57.10098857361499,
+        89.59340135081051,
+        164.1324586064964,
+        171.84911702596972
+      ],
+      "this_work_per_seed_total_2d_rms_m": [
+        222.5061927046618,
+        151.71503098351607,
+        80.75299246571745,
+        126.70420328945221,
+        232.11834898694786,
+        243.03135197996755
+      ],
+      "variant": "K_init"
+    },
+    {
+      "ai_burnin_per_run_pos2d_rms_m": [
+        0.49874609308764906,
+        0.47783677522164736,
+        0.4742012982076716,
+        0.497926145201351,
+        0.48701030320349276,
+        0.4992535105735315
+      ],
+      "max_relative_difference_after_normalization": 4.831753576703319e-05,
+      "protocol": "300_fully_aided",
+      "this_work_per_seed_per_axis_rms_m": [
+        0.4987558647318169,
+        0.4778487755495569,
+        0.47421259083017064,
+        0.49794618151675624,
+        0.4869867720657488,
+        0.4992626826457433
+      ],
+      "this_work_per_seed_total_2d_rms_m": [
+        0.7053473082168563,
+        0.6757802191455604,
+        0.6706378774001106,
+        0.7042022432328917,
+        0.6887032977516772,
+        0.7060640569843847
+      ],
+      "variant": "K_init"
+    }
+  ],
+  "created_utc": "2026-12-20T17:42:24Z",
+  "diagnostic_not_gate_v": true,
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "note": "AI burnin per_run_pos2d_rms_m values use per-axis RMS sqrt(mean over the two horizontal axes and time), which is 1/sqrt(2) of the aggregate total-2D-RMS convention used for the 40.85/186.21 anchors and for the per-seed metrics in this work. Dividing this work's per-seed total-2D-RMS by sqrt(2) gives the values below. This is a reporting-convention normalization only; the frozen runner and raw outputs are unchanged."
+}

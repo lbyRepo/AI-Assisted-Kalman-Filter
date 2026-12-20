@@ -1,0 +1,14 @@
+[run] primary 300_outage learned_normal: calls=241 time=10.30s raw=primary__300_outage__learned_normal.npz
+[run] primary 300_outage K_init: calls=241 time=10.28s raw=primary__300_outage__K_init.npz
+[run] primary 300_fully_aided learned_normal: calls=301 time=10.73s raw=primary__300_fully_aided__learned_normal.npz
+[run] primary 300_fully_aided K_init: calls=301 time=10.83s raw=primary__300_fully_aided__K_init.npz
+[run] primary 120_outage learned_normal: calls=91 time=4.13s raw=primary__120_outage__learned_normal.npz
+[run] primary 120_outage K_init: calls=91 time=4.26s raw=primary__120_outage__K_init.npz
+[reproduce] all_pass=True -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_gate_m/reproduction_gate.json
+  learned_normal 300_outage       got=40.848034 exp=40.848034 rel=0.0000% pass=True
+  learned_normal 300_fully_aided  got=0.639667 exp=0.639659 rel=0.0012% pass=True
+  learned_normal 120_outage       got=9.432443 exp=9.432443 rel=0.0000% pass=True
+  K_init         300_outage       got=186.209838 exp=186.209838 rel=0.0000% pass=True
+  K_init         300_fully_aided  got=0.691940 exp=0.691931 rel=0.0013% pass=True
+  K_init         120_outage       got=29.273426 exp=29.273426 rel=0.0000% pass=True
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_gate_m/run_manifest.json

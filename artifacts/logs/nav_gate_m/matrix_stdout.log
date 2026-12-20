@@ -1,0 +1,16 @@
+[run] primary 300_fully_aided freeze_gain: calls=301 time=10.55s raw=primary__300_fully_aided__freeze_gain.npz
+[run] primary 300_fully_aided zero_correction: calls=301 time=10.78s raw=primary__300_fully_aided__zero_correction.npz
+[run] primary 300_fully_aided zero_policy: calls=301 time=9.83s raw=primary__300_fully_aided__zero_policy.npz
+[run] primary 300_fully_aided conventional: calls=0 time=19.53s raw=primary__300_fully_aided__conventional.npz
+[run] primary 300_outage freeze_gain: calls=241 time=10.41s raw=primary__300_outage__freeze_gain.npz
+[run] primary 300_outage zero_correction: calls=241 time=10.43s raw=primary__300_outage__zero_correction.npz
+[run] primary 300_outage zero_held_correction_at_outage: calls=241 time=10.43s raw=primary__300_outage__zero_held_correction_at_outage.npz
+[run] primary 300_outage zero_policy: calls=241 time=9.85s raw=primary__300_outage__zero_policy.npz
+[run] primary 300_outage conventional: calls=0 time=19.44s raw=primary__300_outage__conventional.npz
+[run] primary 120_outage freeze_gain: calls=91 time=4.18s raw=primary__120_outage__freeze_gain.npz
+[run] primary 120_outage zero_correction: calls=91 time=4.14s raw=primary__120_outage__zero_correction.npz
+[run] primary 120_outage zero_held_correction_at_outage: calls=91 time=4.21s raw=primary__120_outage__zero_held_correction_at_outage.npz
+[run] primary 120_outage zero_policy: calls=91 time=4.04s raw=primary__120_outage__zero_policy.npz
+[run] primary 120_outage conventional: calls=0 time=7.82s raw=primary__120_outage__conventional.npz
+[matrix] completed 20 runs for seed_set=primary
+wrote /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_gate_m/run_manifest.json

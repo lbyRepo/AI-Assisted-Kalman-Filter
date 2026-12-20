@@ -1,0 +1,39 @@
+{
+  "dataset_sha256": "cbc1f41643f459e8f94444a81905a4e928c49a874da5235dcfba7b98eb0f7bff",
+  "diagnostic_not_gate_v": true,
+  "init_sha256": "e81384512af0142c0363829b960fe69a9d579fba9b08c00c8d6202bbe7d4b083",
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "pairs": [
+    {
+      "geometry_seed": 9601,
+      "trial_seed": 9701
+    },
+    {
+      "geometry_seed": 9602,
+      "trial_seed": 9702
+    },
+    {
+      "geometry_seed": 9603,
+      "trial_seed": 9703
+    },
+    {
+      "geometry_seed": 9604,
+      "trial_seed": 9704
+    },
+    {
+      "geometry_seed": 9605,
+      "trial_seed": 9705
+    },
+    {
+      "geometry_seed": 9606,
+      "trial_seed": 9706
+    }
+  ],
+  "protocol": "300_fully_aided",
+  "reference_origins_deg": [
+    52.00000000000001,
+    9.95,
+    100.0
+  ],
+  "spec_signature": "dbe1485caf992f5113fb84cffd6583c2bfd241a985acc5bbf0efce8d5678ed9a"
+}

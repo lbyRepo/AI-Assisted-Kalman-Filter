@@ -1,0 +1,466 @@
+{
+  "artifact": "Gate M task-6 final manifest (code scope, datasets, raw runs, analyses, report, tests)",
+  "authorization": "D051/D052/D054; lead task-6 assignment and execution authorization; critic pre-execution approval of addendum v2 e82f17c4... and hook/tests; critic final pre-execution approval.",
+  "code_scope_commit": "fae7ccc",
+  "code_scope_commit_note": "Hook, tests, addendum v2, protocol hash record, policy/metrics/run/selftest scripts committed at fae7ccc before first official Gate M run. Analysis script/report/evidence were produced afterwards; no hook/addendum/definition edits after first run.",
+  "created_utc": "2026-12-20T17:48:37Z",
+  "diagnostic_not_gate_v": true,
+  "files": {
+    "artifacts/checkpoints/ai/pilot_30d/best.pt": {
+      "bytes": 17235785,
+      "sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779"
+    },
+    "artifacts/checkpoints/ai/pilot_30d/initial.pt": {
+      "bytes": 17236149,
+      "sha256": "39938e6ea54b0058b12b85a8f6e7193fd88d0bc1002022a80a50a3290a5701a5"
+    },
+    "artifacts/logs/nav_gate_m/datasets__120_outage.meta.json": {
+      "bytes": 864,
+      "sha256": "ffcfae99b84101efdfb4d779a27eb7b3042faab64d28a2c163eea47be5111d93"
+    },
+    "artifacts/logs/nav_gate_m/datasets__120_outage.npz": {
+      "bytes": 7408380,
+      "sha256": "7065c00b66de7a7b92b1834ff4259e8e4583980fde235f91f6b69196e4844d0d"
+    },
+    "artifacts/logs/nav_gate_m/datasets__300_fully_aided.meta.json": {
+      "bytes": 869,
+      "sha256": "6fa34e1c33518a49ac3693ccd41215c4ad64365f6f1785e5050e31e7df8168b1"
+    },
+    "artifacts/logs/nav_gate_m/datasets__300_fully_aided.npz": {
+      "bytes": 18368870,
+      "sha256": "cbc1f41643f459e8f94444a81905a4e928c49a874da5235dcfba7b98eb0f7bff"
+    },
+    "artifacts/logs/nav_gate_m/datasets__300_outage.meta.json": {
+      "bytes": 864,
+      "sha256": "d5eeaefa8f233b1e6fec7bf17874d98be746b3109136b314f8b4a60d37bae5c8"
+    },
+    "artifacts/logs/nav_gate_m/datasets__300_outage.npz": {
+      "bytes": 18352378,
+      "sha256": "401d8b4f7005abbcaa13afab59d48928d077998bbd4e0c991c88be0ab144c4d6"
+    },
+    "artifacts/logs/nav_gate_m/full_pytest.log": {
+      "bytes": 191,
+      "sha256": "fcdf719b8ad4f0fb7dca57d609d66650b047871f01dace3e51f09ecb2f7ca3f9"
+    },
+    "artifacts/logs/nav_gate_m/inits__120_outage.npz": {
+      "bytes": 2589,
+      "sha256": "ce2e08b50f3351f3b3cc1f8580551179ab294b22834d66ad73871b2bd39675df"
+    },
+    "artifacts/logs/nav_gate_m/inits__300_fully_aided.npz": {
+      "bytes": 2589,
+      "sha256": "e81384512af0142c0363829b960fe69a9d579fba9b08c00c8d6202bbe7d4b083"
+    },
+    "artifacts/logs/nav_gate_m/inits__300_outage.npz": {
+      "bytes": 2589,
+      "sha256": "e81384512af0142c0363829b960fe69a9d579fba9b08c00c8d6202bbe7d4b083"
+    },
+    "artifacts/logs/nav_gate_m/matrix_stdout.log": {
+      "bytes": 1695,
+      "sha256": "5a59b52c467f8ba6ad1052f778a8a13cb33de5352c90c6736818942ac2cc6d56"
+    },
+    "artifacts/logs/nav_gate_m/mechanism_evidence.json": {
+      "bytes": 1829291,
+      "sha256": "53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449"
+    },
+    "artifacts/logs/nav_gate_m/mechanism_verdicts.json": {
+      "bytes": 8802,
+      "sha256": "9c3275ecde4e55222179adeeb3d20acf8f3928a13a8714cf82d4e8e8bc552f68"
+    },
+    "artifacts/logs/nav_gate_m/pre_execution_manifest.json": {
+      "bytes": 6338,
+      "sha256": "b90f2f755d9a8794c323058cdc1f1cc9409c31ba24a3dfe3b67b819a0259b3fd"
+    },
+    "artifacts/logs/nav_gate_m/protocol_addendum.sha256": {
+      "bytes": 104,
+      "sha256": "3548da86eb26090b20684bff8538808788a485351f0801b9c0697c3d934a8563"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__K_init.json": {
+      "bytes": 33550,
+      "sha256": "e9af319ea588eb26470cc45e3a5cf2d7d329c32ec5866599a98f193b8d4e8b86"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__K_init.npz": {
+      "bytes": 2391260,
+      "sha256": "7007fa9f1544b8ec303dd64a27c7d7348c3c69f8752b142445785586c216c0ef"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__conventional.json": {
+      "bytes": 32959,
+      "sha256": "9af2d3c1874d8ce1686bdf6ca789e22727f5453752f0f71d68686c9169f9a662"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__conventional.npz": {
+      "bytes": 2755906,
+      "sha256": "bf88311a23ab20e56665f89a93d70d0dc2dca9aa956e0e3d38157ca82e0cd969"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__freeze_gain.json": {
+      "bytes": 33469,
+      "sha256": "5e4537542e1f7981254ee5f4e2c8298fd8ea2dce86dc5ea4b5d52a548287ccaf"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__freeze_gain.npz": {
+      "bytes": 2570339,
+      "sha256": "5cc90e6ddbd594548b6b435a43d5d96ea6019b4f4c34974364cb19406d61903f"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__learned_normal.json": {
+      "bytes": 33557,
+      "sha256": "479c52fc0f4f070dc39cfd283eb41711f5f989d112a65f03c7912522549d17b2"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__learned_normal.npz": {
+      "bytes": 2713139,
+      "sha256": "6badfa21017a04d9da79c16f9d063d99ea82f45174ded5d06ce99c29ca59a0de"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__zero_correction.json": {
+      "bytes": 33538,
+      "sha256": "3876f9a0173641f7333020f523701d67943536196d9bac92f4e0737c29df6ed7"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__zero_correction.npz": {
+      "bytes": 2695366,
+      "sha256": "09bb0e1a1aa868f985b0ee6f92cbaee3fdd1cff7598693efbc813dd25e8cc35d"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__zero_held_correction_at_outage.json": {
+      "bytes": 34243,
+      "sha256": "9cd7ec68f86392c7c40c68a7185595dd9da69358854a46164decdea088a16076"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__zero_held_correction_at_outage.npz": {
+      "bytes": 2715673,
+      "sha256": "7cf7769cabcbd219be6f688d0f6f53a10e1cb400199014bd23d8994a5f60450b"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__zero_policy.json": {
+      "bytes": 33104,
+      "sha256": "b7376aad8f65fd4efddffcddbd1e98e4ec310cfa2ac0a2da402e7c07c68b2457"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__120_outage__zero_policy.npz": {
+      "bytes": 2409235,
+      "sha256": "6781d96f9f2a5a60a9b6320b982bbfa0382507e8f2ce6035ed3ad744df3448b4"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__K_init.json": {
+      "bytes": 24032,
+      "sha256": "056e73894571aaa6c14ba065d8c33e31a8902c79da9dd60dbf4102dd0320a559"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__K_init.npz": {
+      "bytes": 5854512,
+      "sha256": "41450624d7ebe37fe5ace1cb70d33015ce5651ea8ec51421872c1e7272f0d969"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__conventional.json": {
+      "bytes": 23853,
+      "sha256": "bb75d6084e8e1da1ac9cd2744b4447e82f679f91063dcf1a31debdd698065488"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__conventional.npz": {
+      "bytes": 7071000,
+      "sha256": "1314a560743cda1f000cbce0a7e0986d8a2f034609c3a80ab13a37ba398e7c58"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__freeze_gain.json": {
+      "bytes": 23945,
+      "sha256": "a46dc6ac497fafcb226102727ab1f6d9536a3b25f71313032ad57d7d3c9839f5"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__freeze_gain.npz": {
+      "bytes": 6439276,
+      "sha256": "0e3e84c3cb62811de3e115209fe791fd2d4f8e6c6517df25d5f7c0ebdf5dac8f"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__learned_normal.json": {
+      "bytes": 23991,
+      "sha256": "108d5c2410ed1267751ad43ee8c3752d001f3044ce2c96746458f79786d5e824"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__learned_normal.npz": {
+      "bytes": 6916894,
+      "sha256": "e1b040ca6de95096fee041759e3107886696f74f39deef07ad3fca267c2b2ede"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__zero_correction.json": {
+      "bytes": 24009,
+      "sha256": "4694730fcf66794e7412b3a2b539e304ae858a89deb5ae0b99fb3fa3540a12b7"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__zero_correction.npz": {
+      "bytes": 6860141,
+      "sha256": "e42dad3bff0380917652a70dcd7bbce05177e5279d87577426b2133d32cbd2c2"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__zero_policy.json": {
+      "bytes": 23656,
+      "sha256": "28fa54e95e1273ed1cf8e1b014ab1273613fda79e9ee672521882e99fab6dae2"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_fully_aided__zero_policy.npz": {
+      "bytes": 5950576,
+      "sha256": "9f1007f44f27804dde5f71cc73abb395dac383f51ad4fb083b7d523c2a3189a0"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__K_init.json": {
+      "bytes": 33557,
+      "sha256": "f6226e3b901e5553b2a5ed379d104011803adb9e1990141a03b878b1e62e0089"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__K_init.npz": {
+      "bytes": 5886540,
+      "sha256": "fd0247b6800bd043e4692da23f5ba56a2ec7d9a5571f66d7a2d4f66cac465c00"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__conventional.json": {
+      "bytes": 33023,
+      "sha256": "ef1a9600d000ac1e6efb0d9ad6f05ed1b215ec8f03d5a707b161485a8ea28900"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__conventional.npz": {
+      "bytes": 6844806,
+      "sha256": "1147cf33a7da69b6ee981f69fafb944f1ce45f2b07a994696f38ac0f1c5567bf"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__freeze_gain.json": {
+      "bytes": 33493,
+      "sha256": "09463094dccfbe8ce5ca529a6a5879c5eabcece6bacc548319b880fb9eff94dd"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__freeze_gain.npz": {
+      "bytes": 6358399,
+      "sha256": "ef53da5d68203a611c505dc64a0f7f177f50481c212d7adc241b65d3f0ac3c81"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__learned_normal.json": {
+      "bytes": 33562,
+      "sha256": "8a656a4ff13f05fdcfa099f896a9599f5e07abb4f2a0ccc19d1bba3620004367"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__learned_normal.npz": {
+      "bytes": 6731999,
+      "sha256": "80e0e57e26274bb9c789bc2f090195b347fa5fe83a2ff4898f9ec705a313d8b2"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__zero_correction.json": {
+      "bytes": 33541,
+      "sha256": "0725c85089755d76fdec6e9679464bdd671f4ca460fe5cb7bd0dc22f6e576079"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__zero_correction.npz": {
+      "bytes": 6685021,
+      "sha256": "69fdbf0ceb5f741944002010393957aa369722d12837c1e6975eba64b3057769"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__zero_held_correction_at_outage.json": {
+      "bytes": 34266,
+      "sha256": "ca71ef42d04b9a6d7456aca853f3b266d2bd4bf129cff86756ed1cfa85148dc8"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__zero_held_correction_at_outage.npz": {
+      "bytes": 6736963,
+      "sha256": "caeebc62590b12ef1d893465efba8d7abef887d1d7141996d31b4fd7a2c105cb"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__zero_policy.json": {
+      "bytes": 33134,
+      "sha256": "7a8038830a43209427575565d9753f3909d3ac735596508d327993e32659c616"
+    },
+    "artifacts/logs/nav_gate_m/raw/primary__300_outage__zero_policy.npz": {
+      "bytes": 5949960,
+      "sha256": "6d9887ef9c2d25badfc45230cfd2a6fff45070e0e397af5c63892c8837233296"
+    },
+    "artifacts/logs/nav_gate_m/reproduce_stdout.log": {
+      "bytes": 1346,
+      "sha256": "ff3e551b517239ce36329f4c1c7f949cc8fde4f8073cea53e8152688dc46575b"
+    },
+    "artifacts/logs/nav_gate_m/reproduction_gate.json": {
+      "bytes": 6764,
+      "sha256": "79e8cee9b1b2780e276fcb35b80ffc44dda2aff754a04511ebbee3ca59cabae7"
+    },
+    "artifacts/logs/nav_gate_m/reproduction_gate_normalized.json": {
+      "bytes": 3893,
+      "sha256": "ac33d8e2658ee11e42fe64c326ea3d06da9cc6fad7828b1ed04372fe928ef482"
+    },
+    "artifacts/logs/nav_gate_m/run_manifest.json": {
+      "bytes": 14542,
+      "sha256": "82ecfeb89f252daee059c1c8fe693ceaab49ede40a8b19524fa32ebea74da79f"
+    },
+    "artifacts/logs/nav_gate_m/selftest.json": {
+      "bytes": 2138,
+      "sha256": "20f4bbc984117a97567db962ec139ac3015101e4abe16c557b7dd3ef47b5c273"
+    },
+    "artifacts/logs/nav_gate_m/selftest.log": {
+      "bytes": 767,
+      "sha256": "9849db39fcd195ca1a1d19d8d414c12ea8389bb14b1bb4b9c168205667692eb7"
+    },
+    "artifacts/logs/nav_gate_m_frozen_analysis.json": {
+      "bytes": 27624,
+      "sha256": "d9ab16c6eb00b54c35f7cde14cdae693dc08345fc4e20f93dd192abb8fed36e7"
+    },
+    "artifacts/logs/nav_gate_m_tests.log": {
+      "bytes": 190,
+      "sha256": "ef4ac124fa61fdf438468f196c08ce9d330f745bdacba9010d368f00e0216e59"
+    },
+    "configs/ai_pilot_30d.yaml": {
+      "bytes": 2165,
+      "sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c"
+    },
+    "configs/nav_conventional.yaml": {
+      "bytes": 2389,
+      "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb"
+    },
+    "configs/nav_learned.yaml": {
+      "bytes": 1011,
+      "sha256": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+    },
+    "configs/sim_mixed.yaml": {
+      "bytes": 733,
+      "sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948"
+    },
+    "docs/nav_gate_m_mechanism.md": {
+      "bytes": 30988,
+      "sha256": "5a81489e968b7feebe4020ef2d5aab3b4937c69bcc2d28ce52c37511d33ba540"
+    },
+    "docs/nav_gate_m_plan.md": {
+      "bytes": 14991,
+      "sha256": "fb1c3150ed4ef3f383ae201d1b54ad1af31fe7f3d065cdc8bbe320a0c0b10c5f"
+    },
+    "docs/nav_gate_m_task6_protocol_addendum.md": {
+      "bytes": 16326,
+      "sha256": "e82f17c449cf291ee121f61031504a8048b14b48922825796ba2eb863f2752d0"
+    },
+    "scripts/nav_gate_m_analyze.py": {
+      "bytes": 51975,
+      "sha256": "4cbfa8f42984d9dc47551220a4f9f215b390e863174c0844b71239c607bc8e2c"
+    },
+    "scripts/nav_gate_m_frozen_analysis.py": {
+      "bytes": 28496,
+      "sha256": "3d343bc6d7fdefda9bcca6acb79936358560b77c3d21a32c4578973f4c3a6076"
+    },
+    "scripts/nav_gate_m_metrics.py": {
+      "bytes": 5228,
+      "sha256": "b9f46ab62aad0075263501a697426ab040533881d2c71b97b8ad669b4412fe2e"
+    },
+    "scripts/nav_gate_m_policies.py": {
+      "bytes": 9546,
+      "sha256": "3eb094688657d455ba138bd69329f5776545f9d3ceb11d2c03588b3094da19cb"
+    },
+    "scripts/nav_gate_m_run.py": {
+      "bytes": 44747,
+      "sha256": "f8ac10ce0135226be7ee65984aa86c72263681b3c3d8e15870f355b512a735a9"
+    },
+    "scripts/nav_gate_m_selftest.py": {
+      "bytes": 11053,
+      "sha256": "6f192091e714cd786b3db009160bef5a781317340a1f28876fe6f63b6e7c7021"
+    },
+    "src/dlkf/nav/runners.py": {
+      "bytes": 27266,
+      "sha256": "39adf1c11bcda3920dc2fe2f2d463e6dee9662895f79e03295e0b0d2772cdf2d"
+    },
+    "tests/test_nav_learned.py": {
+      "bytes": 26034,
+      "sha256": "78fa140178ecaa1d3cff5dabaaed886f92f075173319582183bb1e6ca1baf79b"
+    }
+  },
+  "frozen_primary_preserved": {
+    "conventional_mean_outage_2d_rms_m": 19.95542582570917,
+    "learned_mean_outage_2d_rms_m": 36.14474539330523,
+    "learned_wins": 13,
+    "n_pairs": 50,
+    "note": "Gate V primary and real-pilot evidence were not rerun or modified.",
+    "paired_mean_difference_m": 16.18931956759607
+  },
+  "git_head_at_manifest_creation": "7ca5dd7f920640b7b6546eb874849dbb0963cf54",
+  "git_status_short": [
+    "?? artifacts/logs/nav_gate_m/datasets__120_outage.meta.json",
+    "?? artifacts/logs/nav_gate_m/datasets__120_outage.npz",
+    "?? artifacts/logs/nav_gate_m/datasets__300_fully_aided.meta.json",
+    "?? artifacts/logs/nav_gate_m/datasets__300_fully_aided.npz",
+    "?? artifacts/logs/nav_gate_m/datasets__300_outage.meta.json",
+    "?? artifacts/logs/nav_gate_m/datasets__300_outage.npz",
+    "?? artifacts/logs/nav_gate_m/final_manifest.json",
+    "?? artifacts/logs/nav_gate_m/full_pytest.log",
+    "?? artifacts/logs/nav_gate_m/inits__120_outage.npz",
+    "?? artifacts/logs/nav_gate_m/inits__300_fully_aided.npz",
+    "?? artifacts/logs/nav_gate_m/inits__300_outage.npz",
+    "?? artifacts/logs/nav_gate_m/matrix_stdout.log",
+    "?? artifacts/logs/nav_gate_m/mechanism_evidence.json",
+    "?? artifacts/logs/nav_gate_m/mechanism_verdicts.json",
+    "?? artifacts/logs/nav_gate_m/raw/",
+    "?? artifacts/logs/nav_gate_m/reproduce_stdout.log",
+    "?? artifacts/logs/nav_gate_m/reproduction_gate.json",
+    "?? artifacts/logs/nav_gate_m/reproduction_gate_normalized.json",
+    "?? artifacts/logs/nav_gate_m/run_manifest.json",
+    "?? docs/nav_gate_m_mechanism.md",
+    "?? scripts/nav_gate_m_analyze.py"
+  ],
+  "hashes_of_key_files": {
+    "artifacts/logs/nav_gate_m/mechanism_evidence.json": "53dab75b6b1733cd8278c5db72f9902eea1ef6ba96b1e5594d769c50fc3b0449",
+    "artifacts/logs/nav_gate_m/mechanism_verdicts.json": "9c3275ecde4e55222179adeeb3d20acf8f3928a13a8714cf82d4e8e8bc552f68",
+    "artifacts/logs/nav_gate_m/pre_execution_manifest.json": "b90f2f755d9a8794c323058cdc1f1cc9409c31ba24a3dfe3b67b819a0259b3fd",
+    "artifacts/logs/nav_gate_m/reproduction_gate.json": "79e8cee9b1b2780e276fcb35b80ffc44dda2aff754a04511ebbee3ca59cabae7",
+    "artifacts/logs/nav_gate_m/reproduction_gate_normalized.json": "ac33d8e2658ee11e42fe64c326ea3d06da9cc6fad7828b1ed04372fe928ef482",
+    "docs/nav_gate_m_mechanism.md": "5a81489e968b7feebe4020ef2d5aab3b4937c69bcc2d28ce52c37511d33ba540",
+    "docs/nav_gate_m_plan.md": "fb1c3150ed4ef3f383ae201d1b54ad1af31fe7f3d065cdc8bbe320a0c0b10c5f",
+    "docs/nav_gate_m_task6_protocol_addendum.md": "e82f17c449cf291ee121f61031504a8048b14b48922825796ba2eb863f2752d0",
+    "src/dlkf/nav/runners.py": "39adf1c11bcda3920dc2fe2f2d463e6dee9662895f79e03295e0b0d2772cdf2d",
+    "tests/test_nav_learned.py": "78fa140178ecaa1d3cff5dabaaed886f92f075173319582183bb1e6ca1baf79b"
+  },
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "no_retraining_tuning_architecture_31d_50pair_rerun_verification_seeds": true,
+  "outputs_root": "artifacts/logs/nav_gate_m/",
+  "protocol_summary": {
+    "120_outage": {
+      "hook_zeroed_count": 1500,
+      "length_s": 120.0,
+      "outage": [
+        60.0,
+        90.0
+      ]
+    },
+    "300_fully_aided": {
+      "length_s": 300.0,
+      "outage": null
+    },
+    "300_outage": {
+      "hook_zeroed_count": 3000,
+      "length_s": 300.0,
+      "outage": [
+        120.0,
+        180.0
+      ]
+    }
+  },
+  "seed_policy": {
+    "optional_secondary_predeclared_not_run": [
+      {
+        "geometry_seed": 9004,
+        "trial_seed": 9304
+      },
+      {
+        "geometry_seed": 9005,
+        "trial_seed": 9305
+      },
+      {
+        "geometry_seed": 9006,
+        "trial_seed": 9306
+      },
+      {
+        "geometry_seed": 9007,
+        "trial_seed": 9307
+      },
+      {
+        "geometry_seed": 9008,
+        "trial_seed": 9308
+      }
+    ],
+    "primary_used": [
+      {
+        "geometry_seed": 9601,
+        "trial_seed": 9701
+      },
+      {
+        "geometry_seed": 9602,
+        "trial_seed": 9702
+      },
+      {
+        "geometry_seed": 9603,
+        "trial_seed": 9703
+      },
+      {
+        "geometry_seed": 9604,
+        "trial_seed": 9704
+      },
+      {
+        "geometry_seed": 9605,
+        "trial_seed": 9705
+      },
+      {
+        "geometry_seed": 9606,
+        "trial_seed": 9706
+      }
+    ],
+    "verification_seeds_used": []
+  },
+  "task": "task-6 Gate M mechanism investigation",
+  "test_evidence": {
+    "full_pytest": "116 passed in 69.47s (0:01:09)",
+    "nav_tests": "73 passed in 62.43s (0:01:02)",
+    "reproduction_all_pass": true,
+    "selftest_all_pass": true
+  },
+  "variants": [
+    "learned_normal",
+    "K_init",
+    "freeze_gain",
+    "zero_correction",
+    "zero_held_correction_at_outage",
+    "zero_policy",
+    "conventional"
+  ]
+}

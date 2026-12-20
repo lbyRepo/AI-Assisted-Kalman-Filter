@@ -1,0 +1,208 @@
+{
+  "all_pass": true,
+  "artifact": "Gate M reproduction gate (same primary six validation pairs; no-hook learned_normal path)",
+  "baseline_files": {
+    "ai_best_120": {
+      "path": "artifacts/logs/ai/pilot_30d/best_validation_120s.json",
+      "sha256": "c2017516bc419ef1e655bc0a22ab32129b499dd57d69d13d580933336b5240d9"
+    },
+    "ai_burnin": {
+      "path": "artifacts/logs/ai/pilot_30d/burnin_validation.json",
+      "sha256": "4541211ff0f9597e71eab5ef8b305626a0682ca32b6352219b94901475c3f451"
+    },
+    "ai_initial_120": {
+      "path": "artifacts/logs/ai/pilot_30d/initial_validation_120s.json",
+      "sha256": "0fb33a3a9bc51f17bb58b06c2c375305e9a035c1f0eeb11391f8ac932af9dddb"
+    },
+    "ai_summary": {
+      "path": "artifacts/logs/ai/pilot_30d/summary.json",
+      "sha256": "c80c1c3c26bd36770443795004dfcfd246b9ed2440cebf07aad53ae5d316d092"
+    }
+  },
+  "code_signature": "462a5004a299dd3c518ddc631c8c999aca51cc9e0fdb2e086e162c830b6568eb",
+  "comparisons": [
+    {
+      "baseline_source": "artifacts/logs/ai/pilot_30d/burnin_validation.json:policies.best.validation_300s_outage_120_180.outage.pos2d_rms_m",
+      "expected_2d_rms_m": 40.84803395021201,
+      "observed_2d_rms_m": 40.84803395021201,
+      "pass": true,
+      "per_seed_comparison": {
+        "expected": [
+          20.192709088988686,
+          20.17901114226949,
+          33.684192630498444,
+          29.53580051672498,
+          26.910546873258316,
+          38.20447308117896
+        ],
+        "max_abs_diff": 15.82481089354215,
+        "max_rel_diff": 0.41421356237309515,
+        "observed": [
+          28.55680305470226,
+          28.537431232675313,
+          47.63664205563876,
+          41.76992966629874,
+          38.0572603590388,
+          54.02928397472111
+        ]
+      },
+      "protocol": "300_outage",
+      "relative_difference": 0.0,
+      "tolerance_relative": 0.02,
+      "variant": "learned_normal"
+    },
+    {
+      "baseline_source": "artifacts/logs/ai/pilot_30d/burnin_validation.json:policies.best.validation_300s_fully_aided.aggregate_pos2d_rms_m",
+      "expected_2d_rms_m": 0.6396591583398197,
+      "observed_2d_rms_m": 0.6396667396483308,
+      "pass": true,
+      "per_seed_comparison": {
+        "expected": [
+          0.46163597632558007,
+          0.4396366060219799,
+          0.4398823832320206,
+          0.4639256174429429,
+          0.4505214706160731,
+          0.4576137142477868
+        ],
+        "max_abs_diff": 0.1921914620083094,
+        "max_rel_diff": 0.4142721479094578,
+        "observed": [
+          0.6528624369188788,
+          0.621753927041327,
+          0.6221035074787468,
+          0.6561170794512523,
+          0.6371002132442518,
+          0.6471745064989138
+        ]
+      },
+      "protocol": "300_fully_aided",
+      "relative_difference": 1.1852106566817443e-05,
+      "tolerance_relative": 0.02,
+      "variant": "learned_normal"
+    },
+    {
+      "baseline_source": "artifacts/logs/ai/pilot_30d/best_validation_120s.json:metrics.outage.pos2d_rms_m",
+      "expected_2d_rms_m": 9.432443424556645,
+      "observed_2d_rms_m": 9.432443424556645,
+      "pass": true,
+      "per_seed_comparison": null,
+      "protocol": "120_outage",
+      "relative_difference": 0.0,
+      "tolerance_relative": 0.02,
+      "variant": "learned_normal"
+    },
+    {
+      "baseline_source": "artifacts/logs/ai/pilot_30d/burnin_validation.json:policies.initial.validation_300s_outage_120_180.outage.pos2d_rms_m",
+      "expected_2d_rms_m": 186.20983832013897,
+      "observed_2d_rms_m": 186.20983832013897,
+      "pass": true,
+      "per_seed_comparison": {
+        "expected": [
+          157.33563771746705,
+          107.27872721637138,
+          57.10098857361499,
+          89.59340135081052,
+          164.1324586064964,
+          171.84911702596975
+        ],
+        "max_abs_diff": 71.1822349539978,
+        "max_rel_diff": 0.4142135623730952,
+        "observed": [
+          222.5061927046618,
+          151.71503098351607,
+          80.75299246571745,
+          126.70420328945221,
+          232.11834898694786,
+          243.03135197996755
+        ]
+      },
+      "protocol": "300_outage",
+      "relative_difference": 0.0,
+      "tolerance_relative": 0.02,
+      "variant": "K_init"
+    },
+    {
+      "baseline_source": "artifacts/logs/ai/pilot_30d/burnin_validation.json:policies.initial.validation_300s_fully_aided.aggregate_pos2d_rms_m",
+      "expected_2d_rms_m": 0.6919311308860365,
+      "observed_2d_rms_m": 0.6919403125359914,
+      "pass": true,
+      "per_seed_comparison": {
+        "expected": [
+          0.49874609308764906,
+          0.47783677522164736,
+          0.4742012982076716,
+          0.497926145201351,
+          0.48701030320349276,
+          0.4992535105735315
+        ],
+        "max_abs_diff": 0.20681054641085317,
+        "max_rel_diff": 0.4142704696659923,
+        "observed": [
+          0.7053473082168563,
+          0.6757802191455604,
+          0.6706378774001106,
+          0.7042022432328917,
+          0.6887032977516772,
+          0.7060640569843847
+        ]
+      },
+      "protocol": "300_fully_aided",
+      "relative_difference": 1.3269600896746914e-05,
+      "tolerance_relative": 0.02,
+      "variant": "K_init"
+    },
+    {
+      "baseline_source": "artifacts/logs/ai/pilot_30d/initial_validation_120s.json:metrics.outage.pos2d_rms_m",
+      "expected_2d_rms_m": 29.27342609469282,
+      "observed_2d_rms_m": 29.27342609469282,
+      "pass": true,
+      "per_seed_comparison": null,
+      "protocol": "120_outage",
+      "relative_difference": 0.0,
+      "tolerance_relative": 0.02,
+      "variant": "K_init"
+    }
+  ],
+  "default_no_hook_note": "learned_normal runs use the default run_learned path (hook argument omitted/None); they are compared against pre-hook frozen AI analog records, closing the default-path reproduction check.",
+  "diagnostic_not_gate_v": true,
+  "git": {
+    "commit": "5431a608fab208cf33ac77c26cf14a98f6cf9cb8",
+    "dirty": true
+  },
+  "label": "DIAGNOSTIC \u2014 NOT GATE V",
+  "note": "DIAGNOSTIC \u2014 NOT GATE V. Gate V primary 50-pair evidence is frozen and untouched.",
+  "ordering_checks": {
+    "K_init_120_outage_gt_learned_120_outage": true,
+    "K_init_300_fa_gt_learned_300_fa": true,
+    "K_init_300_outage_gt_learned_300_outage": true
+  },
+  "pairs": [
+    {
+      "geometry_seed": 9601,
+      "trial_seed": 9701
+    },
+    {
+      "geometry_seed": 9602,
+      "trial_seed": 9702
+    },
+    {
+      "geometry_seed": 9603,
+      "trial_seed": 9703
+    },
+    {
+      "geometry_seed": 9604,
+      "trial_seed": 9704
+    },
+    {
+      "geometry_seed": 9605,
+      "trial_seed": 9705
+    },
+    {
+      "geometry_seed": 9606,
+      "trial_seed": 9706
+    }
+  ],
+  "seed_set": "primary",
+  "tolerance_relative": 0.02
+}
