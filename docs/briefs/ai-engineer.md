@@ -98,8 +98,9 @@ contracts:
 Compute honesty: local M4/24 GB; MPS lacks float64; full 8 h×500-epoch training is GPU-class.
 Benchmark and then execute the largest paper-faithful run feasible. A reduced pilot is required as
 a valid end-to-end result; never present it as paper-scale. Report achieved hours, epochs, steps,
-batch size, wall time, device. If the 30-D ablation cannot be fully trained, deliver at least a
-documented pilot for it; primary = 31-D.
+batch size, wall time, device. Both variants were trained under the controlled pilot. Per D040 the
+paper-consistent 30-D model is primary; the 31-D extension is an ablation/sensitivity only, with
+no separate 50-pair run (D006 superseded).
 
 ### Tests (Gate A)
 

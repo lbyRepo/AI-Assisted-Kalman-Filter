@@ -543,3 +543,26 @@ Frozen v0.6 target 1c4f8064… confirmed correct/no numeric sign and unchanged; 
 unchanged. Other critic probes so far green. Critic dev-smoke 300 s outage (pair 9001:9301, not
 Gate V): conv 2D 3.980 m vs learned 41.45 m, 0 policy calls inside outage; report as OOD/dev-smoke
 context only. See D042.
+
+
+## Gate C findings batch 2 (2026-12-21, routed; open)
+
+Major (routed to verification-engineer; non-frozen scripts, no target edit):
+- M-2 `--mode both` bypasses the fully-aided gate guard for final-like runs in
+  `run_sim_verification.py` (only `--mode outage` checks `--confirm-aided-gate` + passing gate
+  JSON). Fix: refuse `--mode both` for final-like runs or run the gate check between phases; add
+  test; critic re-audit. Low effort; close before Gate V (and preferably before Gate C acceptance).
+- M-3 D031/protocol §6 real-pilot sensitivities S1 (diagonal R), S2 (velocity-inflated/position-
+  only conventional; learned interface unchanged), S3 (optional quality-screened) are not
+  implemented/scheduled in `run_real_pilot.py`/`final_run_plan.md`. Routing: implement S1/S2 and
+  schedule; S3 if feasible or lead-approved not-run rationale. Not a Gate C blocker per critic if
+  fixed/recorded before Gate V; lead confirmation requested.
+Minor (routed): m-1 stale D038-pending metadata in verification non-frozen code; m-5 add explicit
+conventional-P PD/min-eigenvalue check to simulation gate; m-6 hardcoded `/50` caption; m-2 stale
+D040 comments in AI configs and ai-engineer brief (brief fixed); m-3 final report counts/target
+wording (fixed); m-4 frozen target historical status lines (D041/acceptance metadata; no target
+edit); m-7 nav IMU doc arithmetic (nav-engineer); m-8 AI signed-error audit (M-1 scope).
+M-1 scope expanded: `float32_vs_float64_check.py` signed error vectors also estimate−truth; AI to
+correct/relabel, preserve originals, update hashes/docs. Internal `losses.py` estimate−truth is
+sign-invariant squared/SmoothL1 loss only; no production/training change.
+

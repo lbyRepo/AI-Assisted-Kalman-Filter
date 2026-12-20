@@ -12,7 +12,7 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
 ## 0. Answers to the four required questions (to be finalized after Gate V)
 
 1. **Does the implementation work?** PENDING final Gate C/V confirmation. Evidence already in
-   place: 114 navigation+AI tests pass, 47 verification tests pass, frame/mechanism/Jacobian
+   place: 114 navigation+AI tests pass, 50 verification tests pass, frame/mechanism/Jacobian
    finite-difference checks, ideal-replay tests, data-only initialization tests, no-policy-call
    and hidden-freeze tests, deterministic training/resume, checkpoint API/parity, and accepted
    data gate (i2Nav mirror subset).
@@ -122,9 +122,10 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
   trajectories), paired learned − conventional; 3D RMS, final/peak error, velocity, geodesic
   attitude, reacquisition time, paired bootstrap CIs, trajectory-clustered sensitivity, win rate.
 - **Fully-aided gate:** tracking/no-divergence/no-secular-drift for both filters; conventional
-  NIS/NEES remain mandatory diagnostics (the original stronger NIS/NEES gate failed on D032 due
-  to the unmodelled on/off steps; D038 could not fix it without degrading outage fairness, so
-  the v0.6 fallback advertises it as diagnostics — pending critic/lead acceptance). The learned
+  NIS/NEES remain mandatory conventional-MBKF diagnostics (the original stronger NIS/NEES gate
+  failed on D032 due to the unmodelled on/off steps; D038 could not fix it without degrading
+  outage fairness, so the v0.6 fallback records them as mandatory diagnostics — pending
+  critic/lead acceptance). The learned
   filter has no covariance claim.
 - **Plots:** grey individual runs, blue empirical 1σ across 50 runs, red claimed 1σ
   `sqrt(diag(P))` only for the conventional MBKF; learned filter grey+blue only and explicitly
@@ -135,9 +136,9 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
   descriptive independent-truth/degraded-GNSS stress sequence; five other sequences share the
   OEM7 receiver with their GNSS/INS truth. The primary independent fully-aided evidence is the
   simulation.
-- **Protocols:** live v0.5 (`verification/protocol.md`, SHA-256 `66a56262...`); v0.6 diagnostic-
-  gate fallback and D037/D039 proposals await critic/lead acceptance; v0.6 target hash to be
-  frozen. D039 (no-drift equivalence test) is inactive.
+- **Protocols:** live v0.5 (`verification/protocol.md`, SHA-256 `66a56262...`); v0.6 diagnostic-gate
+  fallback and D037/D039 proposals await critic/lead acceptance; the v0.6 target is frozen at
+  SHA-256 1c4f8064… (D041). D039 (no-drift equivalence test) is inactive.
 - **Baseline:** D032 frozen config `configs/nav_conventional.yaml`, SHA-256
   `62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb`; D038 was a failed
   pre-registered tuning attempt (no validation, no candidate met NIS+NEES; preserved as

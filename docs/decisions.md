@@ -686,3 +686,12 @@ learned E-axis gate result are unchanged; under proposed D039 §4.12 equivalence
 contain no positive 3.96e-4 value; they are unchanged. AI-engineer must correct scripts, saved
 summaries, plots and docs, preserve original evidence with hashes and an explicit errata, and
 audit all AI-derived slope/error artifacts; critic re-audits. No final runs.
+
+
+**D042 scope addendum (2026-12-21).** The M-1 sign audit also covers
+`artifacts/logs/ai/float32_vs_float64_check.py`, whose signed `final_position_error_ned_m` /
+`initial_position_error_ned_m` vectors (reported in docs/ai_api.md and the Gate A report) were
+estimate−truth; AI-engineer is correcting/relabelling them, preserving originals and updating
+hashes/docs (MSE/float32 conclusions unchanged). Internal `src/dlkf/nn/losses.py` uses
+estimate−truth for sign-invariant smooth-L1/squared losses; it produces no signed slope/error
+claim and is not changed.
