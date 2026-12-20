@@ -808,3 +808,16 @@ records ACTIVATION_RECORD 3b15510c…, V06 2a92858a…, D039 671960ef…, D037B 
 passed + 1 state-aware skip; 114 nav+AI tests. Gate V/task-5 authorized; verification may
 claim/start task-5 once task-4 is completed by critic. No final runs occurred before this record.
 Gate V follows final_run_plan.md under activated v0.6 + D039 equivalence; no tuning.
+
+
+## Lead final Gate C acceptance and Gate V authorization (2026-12-21 ~01:10)
+
+Lead final Gate C acceptance recorded with D049 (commit 11999f0): critic report SHA 591bdb55… +
+activation addendum SHA 6ed8e622…; all Critical/Major closed; m-3/m-9 closed; activation re-audit
+55/55; live v0.6 byte-identical target 1c4f8064…; D039 active; ordering event documented process
+deviation. Task-4 completion requested from critic; once completed, verification claims/starts
+task-5 immediately under Gate V conditions (30-D primary + D032 final; v0.6+D039; two-step gate;
+50 pairs; S1/S2; S3 omitted D044; no tuning/31-D 50-pair/post-hoc changes; D037-B only conditional
+after Gate V primary; original v0.5 results and NIS/NEES diagnostics reported; config/approval
+hashes recorded). No final-like runs occurred before D049 (critic confirmed). No further lead
+approval needed for Gate V execution.
