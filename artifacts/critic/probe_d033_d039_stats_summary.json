@@ -1,0 +1,246 @@
+{
+  "checks": {
+    "d033_float32_diverges_from_float64": {
+      "pass": true,
+      "detail": "zero MSE 64=1.326 vs 32=51.614; K_init MSE 64=0.193 vs 32=2.466"
+    },
+    "d033_signed_errors_in_frozen_convention": {
+      "pass": true,
+      "detail": "float64 final=[-2.255, -0.616, 3.489] float32 final=[-29.719, 0.542, 3.719] (true-estimate)"
+    },
+    "training_rejects_float32_and_mps": {
+      "pass": true,
+      "detail": ""
+    },
+    "d039_equivalence_power_at_observed_slope": {
+      "pass": true,
+      "detail": "true mean=4e-4: equv pass=1.000, v0.5 pass=0.049"
+    },
+    "d039_equivalence_false_failure_at_zero_low": {
+      "pass": true,
+      "detail": "true mean=0: equv pass=1.000"
+    },
+    "d039_both_fail_at_2p5e-3": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "numbers": {
+    "d033": {
+      "zero_float64": {
+        "mean_squared_position_error_m2": 1.325723085480696,
+        "final_position_error_ned_m": [
+          -2.254921561806384,
+          -0.6155563914249725,
+          3.4887395839148247
+        ],
+        "initial_position_error_ned_m": [
+          0.23276358840395575,
+          0.5145956233131339,
+          0.4763081686948908
+        ],
+        "finite": true
+      },
+      "zero_float32": {
+        "mean_squared_position_error_m2": 51.614173889160156,
+        "final_position_error_ned_m": [
+          -29.719009399414062,
+          0.5416271090507507,
+          3.7190475463867188
+        ],
+        "initial_position_error_ned_m": [
+          0.1259598731994629,
+          0.5356766581535339,
+          0.09841065108776093
+        ],
+        "finite": true
+      },
+      "kinit_float64": {
+        "mean_squared_position_error_m2": 0.19343204473911377,
+        "final_position_error_ned_m": [
+          -0.13429441923764784,
+          -0.17804416225609312,
+          -0.09937517917592718
+        ],
+        "initial_position_error_ned_m": [
+          0.23276358858420626,
+          0.5145956234620015,
+          0.4763081676538526
+        ],
+        "finite": true
+      },
+      "kinit_float32": {
+        "mean_squared_position_error_m2": 2.4663305282592773,
+        "final_position_error_ned_m": [
+          -0.3804473876953125,
+          -0.18867409229278564,
+          -0.6430512070655823
+        ],
+        "initial_position_error_ned_m": [
+          0.2232280969619751,
+          0.49895113706588745,
+          0.808914065361023
+        ],
+        "finite": true
+      }
+    },
+    "d039_operating_characteristics": {
+      "assumptions": {
+        "total_slope_sd_m_s": 0.00049,
+        "decompositions": {
+          "trial_only": {
+            "sigma_trial_m_s": 0.00049,
+            "sigma_cluster_m_s": 0.0
+          },
+          "balanced": {
+            "sigma_trial_m_s": 0.00034648232278140827,
+            "sigma_cluster_m_s": 0.00034648232278140827
+          },
+          "cluster_heavy": {
+            "sigma_trial_m_s": 0.0001715,
+            "sigma_cluster_m_s": 0.00045900735288228225
+          }
+        },
+        "n_trials": 50,
+        "n_clusters": 5,
+        "replicates": 20000,
+        "note": "normal-approximation CIs; formal gate uses percentile bootstrap. Trial-only bootstrap ignores trajectory clustering and undercovers when cluster effects are material; the D039 rule also requires the cluster CI."
+      },
+      "rows": {
+        "trial_only": [
+          {
+            "true_mean_m_s": 0.0,
+            "v05_pass_prob": 0.9459,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0002,
+            "v05_pass_prob": 0.1793,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0004,
+            "v05_pass_prob": 0.00015,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0008,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0012,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0016,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.99945
+          },
+          {
+            "true_mean_m_s": 0.002,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.02115
+          },
+          {
+            "true_mean_m_s": 0.0025,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.0
+          }
+        ],
+        "balanced": [
+          {
+            "true_mean_m_s": 0.0,
+            "v05_pass_prob": 0.5642,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0002,
+            "v05_pass_prob": 0.30695,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0004,
+            "v05_pass_prob": 0.049,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0008,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0012,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.99435
+          },
+          {
+            "true_mean_m_s": 0.0016,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.70365
+          },
+          {
+            "true_mean_m_s": 0.002,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.06155
+          },
+          {
+            "true_mean_m_s": 0.0025,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.0
+          }
+        ],
+        "cluster_heavy": [
+          {
+            "true_mean_m_s": 0.0,
+            "v05_pass_prob": 0.43275,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0002,
+            "v05_pass_prob": 0.28525,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0004,
+            "v05_pass_prob": 0.08535,
+            "equivalence_pass_prob": 1.0
+          },
+          {
+            "true_mean_m_s": 0.0008,
+            "v05_pass_prob": 0.0007,
+            "equivalence_pass_prob": 0.9995
+          },
+          {
+            "true_mean_m_s": 0.0012,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.95335
+          },
+          {
+            "true_mean_m_s": 0.0016,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.5423
+          },
+          {
+            "true_mean_m_s": 0.002,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 0.0597
+          },
+          {
+            "true_mean_m_s": 0.0025,
+            "v05_pass_prob": 0.0,
+            "equivalence_pass_prob": 5e-05
+          }
+        ]
+      }
+    },
+    "d039_practical": {
+      "bound_m_s": 0.002,
+      "drift_over_240s_m": 0.48,
+      "drift_over_60s_m": 0.12,
+      "aided_2d_floor_m_30d_6seed": 0.64,
+      "aided_2d_threshold_m": 1.0
+    }
+  }
+}

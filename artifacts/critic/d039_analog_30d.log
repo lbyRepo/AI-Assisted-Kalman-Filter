@@ -1,0 +1,8 @@
+{"mode": "fully_aided", "n_trials": 6, "batch_size": 6, "policy": "checkpoint"}
+trial 00 fully_aided seed=9701 geom=9601 conv2D=0.233 learn2D=0.653
+trial 01 fully_aided seed=9702 geom=9602 conv2D=0.196 learn2D=0.622
+trial 02 fully_aided seed=9703 geom=9603 conv2D=0.224 learn2D=0.622
+trial 03 fully_aided seed=9704 geom=9604 conv2D=0.218 learn2D=0.656
+trial 04 fully_aided seed=9705 geom=9605 conv2D=0.212 learn2D=0.637
+trial 05 fully_aided seed=9706 geom=9606 conv2D=0.205 learn2D=0.647
+wrote artifacts/critic/d039_analog_30d/fully_aided_summary

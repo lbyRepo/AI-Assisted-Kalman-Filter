@@ -1,0 +1,47 @@
+PASS d032_config_sha :: 62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb
+PASS sha_nav_baseline_regrid_prereg.json :: 21ff8a6962c4434a
+PASS sha_nav_baseline_regrid_tuning.json :: 8b5b6e3dd5347b21
+PASS sha_nav_baseline_regrid_validation.json :: 8b09e2d9a31a476a
+PASS sha_nav_baseline_regrid_frozen.json :: 358ed1f979605bbe
+PASS sha_nav_d038_prereg.json :: 0ca9f2e31b0786e2
+PASS sha_nav_d038_tuning.json :: 3b86440786cd245c
+PASS sha_nav_d038_result.json :: 2a673a62a557ee0e
+PASS sha_nav_nees_nis_evidence.json :: 91a576d34be28c04
+PASS sha_nav_nees_diagnostic_frozen.json :: e9e5c128a66f17df
+PASS sha_nav_nees_diagnostic_ablation.json :: f74535c97ae9fa24
+PASS sha_nav_nees_diagnostic_white_matched.json :: 187fb8f734235b33
+PASS d038_no_validation_artifact
+PASS d032_prereg_sidecar
+PASS d038_prereg_sidecar
+PASS sidecar_nav_baseline_regrid_prereg.sha256 :: file=21ff8a6962c4434a
+PASS sidecar_nav_d038_prereg.sha256 :: file=0ca9f2e31b0786e2
+PASS d038_grid_hash :: c288bb626889e6d7
+PASS d038_prereg_created_before_tuning :: 2026-12-20T16:11:49Z < 2026-12-20T16:19:50Z < 2026-12-20T16:21:39Z
+PASS d038_dev_seeds_only :: tuning=[[9001, 9301], [9002, 9302]] validation=[[9004, 9304], [9005, 9305], [9006, 9306], [9007, 9307], [9008, 9308]]
+PASS d038_12_candidates_15state
+PASS d038_prereg_rules_present
+PASS d038_pool_recompute_all
+PASS d038_no_candidate_eligible :: recomputed_eligible=[]
+PASS d038_pd_and_finite_all_rows
+PASS d038_no_validation_and_d032_preserved
+PASS d038_ablation_numbers_preserved
+PASS d038_outage_means_quoted :: inc=14.693 a15g3=16.447 x10=21.529 x30=27.559
+PASS d038_git_order_approval_before_failure
+PASS d038_script_no_verification_seed_use
+PASS d032_grid_hash :: 2e72f9338e6a4435
+PASS d032_timestamps_order :: 2026-12-20T15:26:38Z < 2026-12-20T15:32:30Z < 2026-12-20T15:35:22Z < 2026-12-20T15:36:14Z
+PASS d032_dev_seeds_only :: tuning=[[9001, 9301], [9002, 9302]] validation=[[9004, 9304], [9005, 9305], [9006, 9306], [9007, 9307], [9008, 9308]]
+PASS d032_eligible_matches :: recomputed=['p0_x0p25', 'p0_x4', 'q_a1e4_g10', 'q_a1e4_g100', 'q_a3e3_g100', 'q_a3e3_g30', 'q_a3e4_g100', 'q_a3e4_g30', 'q_incumbent_a1e4_g30'] json=['q_incumbent_a1e4_g30', 'q_a3e3_g30', 'q_a3e4_g30', 'q_a1e4_g10', 'q_a1e4_g100', 'q_a3e3_g100', 'q_a3e4_g100', 'p0_x4', 'p0_x0p25']
+PASS d032_p0x4_tuning_selection :: m_star=11.882 p0_x4=11.882 incumbent=14.693 top=['p0_x4']
+PASS d032_validation_confirmation_failed :: checks={'validation_mean_2d_outage_lower': False, 'at_least_4_of_5_seeds_2d_outage_lower': False, 'validation_nis_mean_in_5_to_7': True, 'validation_mean_3d_outage_lower': False} final=q_incumbent_a1e4_g30
+PASS d032_validation_numbers_quoted :: p0_x4=24.544 inc=23.525
+PASS d032_frozen_config_unchanged
+PASS d032_script_no_verification_seed_use
+PASS nees_120s_9601_method_reconciled :: 160-sample NEES=15.499 (nav 15.50); 161-sample=15.668 (verif 15.67); NIS(all 121)=5.688
+PASS nees_300s_9601_matches_D038 :: NEES15=41.397 NEES9=17.225 NIS=6.336
+PASS nees_300s_9004_matches_D038 :: NEES15=62.209 NEES9=28.598 NIS=7.261
+PASS nees_300s_9005_matches_D038 :: NEES15=31.445 NEES9=14.020 NIS=6.513
+PASS nees_all_PD
+PASS nav_nees_json_matches_recompute :: nav9601=41.397 recomp=41.397
+
+SUMMARY: 45 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_d032_d038_summary.json

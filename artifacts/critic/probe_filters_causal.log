@@ -1,0 +1,35 @@
+PASS D005_init_unchanged_when_truth_nan
+PASS D005_learned_inputs_unchanged_when_truth_nan :: calls=9
+PASS D005_both_filters_reference_free
+PASS D005_production_alignment_has_no_truth_param
+PASS D005_same_init_state_for_both
+PASS D005_truth_used_in_loss_only :: e1=0.309 e2=nan
+PASS D029_shared_realization_present
+PASS oracle_init_only_in_alignment_module_or_tests :: mentions=['src/dlkf/nav/alignment.py', 'src/dlkf/nav/__init__.py'] call_sites=[]
+PASS D007_policy_inputs_at_k_do_not_use_xpost_k
+PASS D007_xpost_k_feeds_next_update_only
+PASS D007_first_event_history_zero
+PASS D007_current_xpost_absent_from_current_inputs
+PASS D007_future_gnss_imu_do_not_change_earlier_inputs :: inputs_equal=True state_equal=True
+PASS outage_no_policy_call :: calls=13 in_outage=0
+PASS outage_correction_held_no_gain_update
+PASS outage_hidden_frozen_across_gap
+PASS hidden_carried_across_active_updates
+PASS outage_correction_held_matches_replication :: max position difference over 249 steps = 2.354e-09 m
+PASS correction_sign_subtracted :: dv after 1 s = [-0.05, -0.0, 0.0]
+PASS correction_not_applied_at_update_epoch
+PASS gnss_mapping_exact_1hz_grid :: [0, 50, 100, 150, 200, 250]...
+PASS measurement_innovation_uses_mapped_epoch_state :: max |innov - (y - pred)| = 0.00e+00
+PASS y_equals_gnss_measurement_zero_lever
+PASS conventional_first_innovation_pre_update :: |diff|=0.00e+00
+PASS shared_core_identical_propagation_no_updates
+PASS no_duplicate_mechanization_symbols
+PASS conventional_api_has_no_policy_parameter
+PASS shared_driver_rejects_policy_in_conventional_mode
+PASS gating_disabled_for_both
+PASS same_p0_leading_9_block
+PASS verification_disables_learned_covariance
+PASS verification_same_mask_for_both
+PASS learned_gain_independent_of_R
+
+SUMMARY: 33 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_filters_causal_summary.json

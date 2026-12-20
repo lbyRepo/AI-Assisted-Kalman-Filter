@@ -1,0 +1,205 @@
+{
+  "run_info": {
+    "created_local": "2026-12-21T01:00:21+08:00",
+    "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --mode fully_aided --policy zero --sequences street00 --dry-run --outdir /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/real_sens_reaudit_primary",
+    "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+    "git": {
+      "commit": "cb58a1865275f717fd6717d3cf00727da2e430c6",
+      "dirty": true,
+      "status_lines": [
+        "?? artifacts/critic/",
+        "?? docs/critic_report.md"
+      ]
+    },
+    "environment": {
+      "python": "3.13.9",
+      "torch": "2.10.0",
+      "numpy": "2.3.5",
+      "torch_threads": 4,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "mode": "fully_aided",
+    "dry_run": true,
+    "analysis_status": "dry_run",
+    "sensitivity": "none",
+    "sensitivity_label": "primary (D031 full 6x6 R, both filters)",
+    "learned_filter_run": false,
+    "primary_claim": false,
+    "conventional_only": false,
+    "s2_velocity_variance_inflation_factor": null,
+    "scheduled_d031_sensitivities": [
+      "s1_diag_r",
+      "s2_pos_only"
+    ],
+    "s3_quality_screened_gnss": "omitted_per_D044",
+    "s3_omission_rationale": "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044: raw GNSS remains the primary stream; S3 is optional and would introduce a new causal, reference-free quality-screening rule and scope. D031-required sensitivities are S1 diagonal R and S2 conventional-only position-only/velocity-inflated; S1/S2 are implemented/scheduled for Gate V.",
+    "primary_model_context_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "ai_config_hash_trace": {
+      "primary_30d": {
+        "path": "configs/ai_pilot_30d.yaml",
+        "run_recorded_sha256": "c220cb951c28fa0e16085e3080b706d57177aabad88053dc7deb4c7071115d04",
+        "current_file_sha256": "fe054418ba6af5de5e1b0e49c85ed4719be12d0af2c8eff96cf851b54089cd5c",
+        "current_file_equals_run_recorded": false,
+        "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+        "checkpoint_sha256_authoritative": true,
+        "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+      },
+      "ablation_31d": {
+        "path": "configs/ai_pilot_31d.yaml",
+        "run_recorded_sha256": "7e6d3717e3bb90ef62bf3d8c0e3738a9f16e223c38f42f957978ee1fe1297b7f",
+        "current_file_sha256": "9f66056c903fc27c3adf2e5b29db5fcf6bf8ef4c6004f2e07e23364c47df8413",
+        "current_file_equals_run_recorded": false,
+        "checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+        "checkpoint_sha256_authoritative": true,
+        "note": "current file hash may differ from the run-recorded config hash because of comment-only edits; YAML values are equal. Do not refuse a run on this difference; the checkpoint SHA-256 is authoritative. Frozen v0.6 target lists the run-recorded hashes."
+      }
+    },
+    "zero_policy_smoke": false,
+    "gate_qualified_real_pilot_outage_under_current_protocol": false,
+    "exploratory_d037_b": false,
+    "d038_baseline_consistency_status": "D038 failed/closed at pre-registered tuning (no validation); D032 remains final",
+    "d038_result_sha256": "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab",
+    "sequences": [
+      "street00"
+    ],
+    "qualified_sequences": [
+      "building02",
+      "playground00",
+      "street00",
+      "street01",
+      "street02"
+    ],
+    "stress_sequence": "building00",
+    "pilot_duration_s": 300.0,
+    "burnin_s": 60.0,
+    "protocol_version": "v0.5",
+    "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+    "config_hashes": {
+      "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+    },
+    "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "policy": {
+      "policy_mode": "dry_run",
+      "learned_filter_run": false
+    },
+    "learned_config_overrides": {
+      "track_covariance": false
+    },
+    "notes": [
+      "Real pilot is secondary/limited; the 50-run simulation is the primary claim.",
+      "Qualified five use the same OEM7 receiver for test GNSS and reference truth (correlated-reference caveat).",
+      "building00 is descriptive stress-only; not part of the pass/fail gate.",
+      "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
+      "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
+      "No final run before Gate C, frozen primary 30-D pilot checkpoint, frozen D032 baseline, and v0.6 acceptance/approval as applicable; D038 failed/closed, D032 final.",
+      "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified).",
+      "D031/M-3 sensitivities: S1 diagonal R (R_pv=0) and S2 conventional-only position-only/velocity-inflated (R_vv x1e6, R_pp/R_pv retained) are scheduled for Gate V; learned 9x6 interface unchanged and learned filter not run for S1/S2.",
+      "S3 quality-screened real GNSS sensitivity omitted per lead-approved D044 (raw GNSS remains primary; optional causal screening would add a new rule/scope)."
+    ]
+  },
+  "prepared": [
+    {
+      "sequence": "street00",
+      "truth_type": "GNSS/INS",
+      "qualified": true,
+      "pilot_start_abs_sow_s": 96825.0,
+      "pilot_window_s": [
+        32.31910599999537,
+        332.3191059999954
+      ],
+      "gnss_epochs_pilot": 300,
+      "gnss_valid_pilot": 300,
+      "imu_epochs_trimmed": 15102,
+      "init_yaw_source": "gnss_velocity_heading",
+      "init_gnss_index": 0,
+      "init_imu_index": 99,
+      "scoring_window": [
+        92.31910599999537,
+        332.3191059999954
+      ],
+      "sensitivity": "none",
+      "sensitivity_label": "primary (D031 full 6x6 R, both filters)",
+      "R": [
+        [
+          0.0036996806250000004,
+          0.0,
+          0.0,
+          0.0036996806250000004,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.003005232400000001,
+          0.0,
+          0.0,
+          0.003005232400000001,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.016787089225000003,
+          0.0,
+          0.0,
+          0.016787089225000003
+        ],
+        [
+          0.0036996806250000004,
+          0.0,
+          0.0,
+          0.007399361250000001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.003005232400000001,
+          0.0,
+          0.0,
+          0.006010464800000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.016787089225000003,
+          0.0,
+          0.0,
+          0.033574178450000006
+        ]
+      ],
+      "R_construction": "R_pp=diag(sigma^2), R_pv=diag(sigma^2)/dt, R_vv=2*diag(sigma^2)/dt^2",
+      "R_sigma_pos_ned_m": [
+        0.060825000000000004,
+        0.05482000000000001,
+        0.129565
+      ],
+      "R_sigma_vel_ned_m_s": [
+        0.08601953993134352,
+        0.07752718748929309,
+        0.1832325802088701
+      ],
+      "R_min_eigenvalue": 0.0011478966327075817,
+      "window_counts": {
+        "pilot_start_abs_sow_s": 96825.0,
+        "pilot_end_abs_sow_s": 97125.0,
+        "pilot_window_duration_s": 300.0,
+        "n_gnss_in_pilot_window": 300,
+        "n_gnss_used_in_pilot_window": 300,
+        "n_truth_in_pilot_window": 60267,
+        "scoring_window_duration_s": 240.0,
+        "n_imu_50hz_scored": 12002,
+        "n_gnss_scored": 240,
+        "n_truth_200hz_scored": 48227,
+        "truth_covers_scored_window": true,
+        "n_gnss_total": 1401,
+        "n_truth_total": 277082,
+        "n_imu50_total": 70074,
+        "full_common_overlap_s": 1372.991399999999
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "mode": "fully_aided",
+  "n_trials": 0,
+  "dev_smoke": false,
+  "checkpoint_role": "primary_30d",
+  "primary_model_label": "30-D primary (D040)",
+  "primary_model_frozen": true,
+  "primary_model_checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+  "ablation_model_checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+  "no_separate_31d_50pair_run": true,
+  "admissibility_rule": "v0.5",
+  "v06_acceptance": null,
+  "v06_reviewed_draft_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "conventional_consistency_gate_required": true,
+  "no_drift_rule": "v0.5",
+  "no_drift_approval": null,
+  "d039_reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+  "config_hashes": {
+    "configs/sim_mixed.yaml": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "policy": {
+    "policy_mode": "checkpoint",
+    "checkpoint": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/checkpoints/ai/pilot_30d/best.pt",
+    "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "checkpoint_created_utc": "2026-12-20T16:22:44Z",
+    "training": {
+      "epoch": 69,
+      "global_step": 140,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "selection_metric": "validation_total_unweighted_loss",
+    "best_epoch": 69,
+    "best_metric": 0.82877302934576,
+    "run_config_name": "ai_pilot_30d",
+    "model_config": {
+      "input_mode": "30",
+      "window_samples": 50,
+      "cnn_in_channels": 15,
+      "cnn_channels": [
+        32,
+        1
+      ],
+      "cnn_kernel_sizes": [
+        3,
+        3
+      ],
+      "cnn_pool": "global_avg",
+      "feature_dim": 30,
+      "lstm_hidden": 256,
+      "lstm_layers": 4,
+      "lstm_dropout": 0.0,
+      "fc_sizes": [
+        512,
+        256
+      ],
+      "dropout": 0.5,
+      "leaky_relu_slope": 0.01,
+      "normalize_cnn": true,
+      "normalize_features": true,
+      "norm_eps": 1e-06
+    }
+  },
+  "batch_size": 1,
+  "filters": {
+    "conventional": {
+      "n": 0,
+      "mean_primary_2d_rms_m": NaN,
+      "median_primary_2d_rms_m": NaN,
+      "gate": {
+        "thresholds": {
+          "aggregate_2d_rms_m": 1.0,
+          "aggregate_3d_rms_m": 1.5,
+          "aggregate_velocity_rms_m_s": 0.2,
+          "aggregate_attitude_rms_rad": 0.03,
+          "per_run_2d_rms_m": 2.0,
+          "max_2d_error_m": 5.0,
+          "drift_half_split_factor": 1.5,
+          "drift_half_split_margin_m": 0.1,
+          "drift_mean_slope_abs_m_s": 0.002,
+          "drift_mean_slope_ci_contains_zero": true
+        },
+        "per_run": {},
+        "pass": false,
+        "aggregate_position_2d": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "aggregate_position_3d": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "aggregate_velocity_3d": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "aggregate_attitude": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "drift_half_split": {
+          "half1_aggregate_2d_rms_m": NaN,
+          "half2_aggregate_2d_rms_m": NaN,
+          "threshold": NaN,
+          "pass": false
+        },
+        "drift_slopes": {
+          "rule": "v0.5",
+          "mean_slope_n_m_s": NaN,
+          "mean_slope_e_m_s": NaN,
+          "ci_n": {},
+          "ci_e": {},
+          "threshold_abs": 0.002,
+          "pass": false,
+          "original_v05_pass": false,
+          "proposed_equivalence_pass": false,
+          "d_axis_diagnostic": null,
+          "no_drift_diagnostics": {
+            "n": 0,
+            "input_n": 0,
+            "bound_m_s": 0.002,
+            "trial_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261220,
+              "unit": "trial"
+            },
+            "cluster_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261221,
+              "unit": "geometry cluster"
+            },
+            "note": "the equivalence criterion is a proposed D039 pre-data amendment; the v0.5 criterion remains in force unless approved",
+            "n_axis": {},
+            "e_axis": {},
+            "original_v05_pass": false,
+            "proposed_equivalence_pass": false
+          },
+          "note": "the equivalence result is reported always; the gate uses it only if the D039 v0.6 amendment is approved and no_drift_rule='equivalence'"
+        },
+        "per_run_checks": {
+          "all_finite": true,
+          "max_per_run_2d_rms_m": NaN,
+          "max_2d_error_m": NaN,
+          "pass_rms": false,
+          "pass_max_error": false
+        },
+        "checks": {
+          "aggregate_2d_rms": false,
+          "aggregate_3d_rms": false,
+          "aggregate_velocity_rms": false,
+          "aggregate_attitude_rms": false,
+          "per_run_rms": false,
+          "max_error": false,
+          "all_finite": true,
+          "drift_half_split": false,
+          "drift_slopes": false
+        }
+      }
+    },
+    "learned": {
+      "n": 0,
+      "mean_primary_2d_rms_m": NaN,
+      "median_primary_2d_rms_m": NaN,
+      "gate": {
+        "thresholds": {
+          "aggregate_2d_rms_m": 1.0,
+          "aggregate_3d_rms_m": 1.5,
+          "aggregate_velocity_rms_m_s": 0.2,
+          "aggregate_attitude_rms_rad": 0.03,
+          "per_run_2d_rms_m": 2.0,
+          "max_2d_error_m": 5.0,
+          "drift_half_split_factor": 1.5,
+          "drift_half_split_margin_m": 0.1,
+          "drift_mean_slope_abs_m_s": 0.002,
+          "drift_mean_slope_ci_contains_zero": true
+        },
+        "per_run": {},
+        "pass": false,
+        "aggregate_position_2d": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "aggregate_position_3d": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "aggregate_velocity_3d": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "aggregate_attitude": {
+          "n": 0,
+          "per_run_rms": [],
+          "aggregate_rms": NaN
+        },
+        "drift_half_split": {
+          "half1_aggregate_2d_rms_m": NaN,
+          "half2_aggregate_2d_rms_m": NaN,
+          "threshold": NaN,
+          "pass": false
+        },
+        "drift_slopes": {
+          "rule": "v0.5",
+          "mean_slope_n_m_s": NaN,
+          "mean_slope_e_m_s": NaN,
+          "ci_n": {},
+          "ci_e": {},
+          "threshold_abs": 0.002,
+          "pass": false,
+          "original_v05_pass": false,
+          "proposed_equivalence_pass": false,
+          "d_axis_diagnostic": null,
+          "no_drift_diagnostics": {
+            "n": 0,
+            "input_n": 0,
+            "bound_m_s": 0.002,
+            "trial_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261220,
+              "unit": "trial"
+            },
+            "cluster_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261221,
+              "unit": "geometry cluster"
+            },
+            "note": "the equivalence criterion is a proposed D039 pre-data amendment; the v0.5 criterion remains in force unless approved",
+            "n_axis": {},
+            "e_axis": {},
+            "original_v05_pass": false,
+            "proposed_equivalence_pass": false
+          },
+          "note": "the equivalence result is reported always; the gate uses it only if the D039 v0.6 amendment is approved and no_drift_rule='equivalence'"
+        },
+        "per_run_checks": {
+          "all_finite": true,
+          "max_per_run_2d_rms_m": NaN,
+          "max_2d_error_m": NaN,
+          "pass_rms": false,
+          "pass_max_error": false
+        },
+        "checks": {
+          "aggregate_2d_rms": false,
+          "aggregate_3d_rms": false,
+          "aggregate_velocity_rms": false,
+          "aggregate_attitude_rms": false,
+          "per_run_rms": false,
+          "max_error": false,
+          "all_finite": true,
+          "drift_half_split": false,
+          "drift_slopes": false
+        }
+      }
+    }
+  },
+  "conventional_consistency": {},
+  "interface_checks": {
+    "policy_calls_inside_outage_total": 0
+  }
+}

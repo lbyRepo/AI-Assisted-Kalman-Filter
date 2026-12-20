@@ -1,0 +1,169 @@
+{
+  "checks": {
+    "D005_init_unchanged_when_truth_nan": {
+      "pass": true,
+      "detail": ""
+    },
+    "D005_learned_inputs_unchanged_when_truth_nan": {
+      "pass": true,
+      "detail": "calls=9"
+    },
+    "D005_both_filters_reference_free": {
+      "pass": true,
+      "detail": ""
+    },
+    "D005_production_alignment_has_no_truth_param": {
+      "pass": true,
+      "detail": ""
+    },
+    "D005_same_init_state_for_both": {
+      "pass": true,
+      "detail": ""
+    },
+    "D005_truth_used_in_loss_only": {
+      "pass": true,
+      "detail": "e1=0.309 e2=nan"
+    },
+    "D029_shared_realization_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "oracle_init_only_in_alignment_module_or_tests": {
+      "pass": true,
+      "detail": "mentions=['src/dlkf/nav/alignment.py', 'src/dlkf/nav/__init__.py'] call_sites=[]"
+    },
+    "D007_policy_inputs_at_k_do_not_use_xpost_k": {
+      "pass": true,
+      "detail": ""
+    },
+    "D007_xpost_k_feeds_next_update_only": {
+      "pass": true,
+      "detail": ""
+    },
+    "D007_first_event_history_zero": {
+      "pass": true,
+      "detail": ""
+    },
+    "D007_current_xpost_absent_from_current_inputs": {
+      "pass": true,
+      "detail": ""
+    },
+    "D007_future_gnss_imu_do_not_change_earlier_inputs": {
+      "pass": true,
+      "detail": "inputs_equal=True state_equal=True"
+    },
+    "outage_no_policy_call": {
+      "pass": true,
+      "detail": "calls=13 in_outage=0"
+    },
+    "outage_correction_held_no_gain_update": {
+      "pass": true,
+      "detail": ""
+    },
+    "outage_hidden_frozen_across_gap": {
+      "pass": true,
+      "detail": ""
+    },
+    "hidden_carried_across_active_updates": {
+      "pass": true,
+      "detail": ""
+    },
+    "outage_correction_held_matches_replication": {
+      "pass": true,
+      "detail": "max position difference over 249 steps = 2.354e-09 m"
+    },
+    "correction_sign_subtracted": {
+      "pass": true,
+      "detail": "dv after 1 s = [-0.05, -0.0, 0.0]"
+    },
+    "correction_not_applied_at_update_epoch": {
+      "pass": true,
+      "detail": ""
+    },
+    "gnss_mapping_exact_1hz_grid": {
+      "pass": true,
+      "detail": "[0, 50, 100, 150, 200, 250]..."
+    },
+    "measurement_innovation_uses_mapped_epoch_state": {
+      "pass": true,
+      "detail": "max |innov - (y - pred)| = 0.00e+00"
+    },
+    "y_equals_gnss_measurement_zero_lever": {
+      "pass": true,
+      "detail": ""
+    },
+    "conventional_first_innovation_pre_update": {
+      "pass": true,
+      "detail": "|diff|=0.00e+00"
+    },
+    "shared_core_identical_propagation_no_updates": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_duplicate_mechanization_symbols": {
+      "pass": true,
+      "detail": ""
+    },
+    "conventional_api_has_no_policy_parameter": {
+      "pass": true,
+      "detail": ""
+    },
+    "shared_driver_rejects_policy_in_conventional_mode": {
+      "pass": true,
+      "detail": ""
+    },
+    "gating_disabled_for_both": {
+      "pass": true,
+      "detail": ""
+    },
+    "same_p0_leading_9_block": {
+      "pass": true,
+      "detail": ""
+    },
+    "verification_disables_learned_covariance": {
+      "pass": true,
+      "detail": ""
+    },
+    "verification_same_mask_for_both": {
+      "pass": true,
+      "detail": ""
+    },
+    "learned_gain_independent_of_R": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "numbers": {
+    "align_oracle_truth_source_mentions": [
+      "src/dlkf/nav/alignment.py",
+      "src/dlkf/nav/__init__.py"
+    ],
+    "align_oracle_truth_call_sites": [],
+    "D005_policy_calls": 9,
+    "D007_prefix_events_equal": true,
+    "D007_event3_features_differ": true,
+    "outage_probe": {
+      "calls_total": 13,
+      "outage": [
+        8.0,
+        12.0
+      ],
+      "last_pre_time": 7.0,
+      "first_post_time": 12.0,
+      "held_corr": [
+        -0.0008006322182580398,
+        -0.0005572813749601172,
+        0.0010783426321283518,
+        -2.0460889938773313e-06,
+        -1.4018980627802837e-05,
+        2.440060328713666e-05
+      ],
+      "held_corr_replication_max_diff_m": 2.354355314184702e-09
+    },
+    "correction_sign_dv_m_s": [
+      -0.049999973847143164,
+      -7.002706346771748e-07,
+      3.6250608480905677e-05
+    ]
+  }
+}

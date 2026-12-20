@@ -1,0 +1,164 @@
+{
+  "checks": {
+    "manifest_mirror_provenance": {
+      "pass": true,
+      "detail": ""
+    },
+    "manifest_official_portal_limitation": {
+      "pass": true,
+      "detail": ""
+    },
+    "manifest_six_sequences": {
+      "pass": true,
+      "detail": ""
+    },
+    "manifest_not_downloaded": {
+      "pass": true,
+      "detail": ""
+    },
+    "manifest_raw_checksums_verified": {
+      "pass": true,
+      "detail": "checked=24 bad=[]"
+    },
+    "raw_data_gitignored_not_redistributed": {
+      "pass": true,
+      "detail": "tracked_raw=''"
+    },
+    "manifests_committed": {
+      "pass": true,
+      "detail": ""
+    },
+    "raw_data_present_for_audit": {
+      "pass": true,
+      "detail": "n_data_files=18"
+    },
+    "six_sequence_duration_9377s": {
+      "pass": true,
+      "detail": "total=9377 s = 2.60 h"
+    },
+    "six_pilots_prepared": {
+      "pass": true,
+      "detail": ""
+    },
+    "qualified_five_and_stress": {
+      "pass": true,
+      "detail": ""
+    },
+    "protocol_R_sigma_values_match_metadata": {
+      "pass": true,
+      "detail": ""
+    },
+    "R_full_within_epoch_pv": {
+      "pass": true,
+      "detail": ""
+    },
+    "R_diagonal_sensitivity_zero_cross": {
+      "pass": true,
+      "detail": ""
+    },
+    "R_cross_time_limitation_documented": {
+      "pass": true,
+      "detail": ""
+    },
+    "build_gnss_stream_has_no_truth_argument": {
+      "pass": true,
+      "detail": ""
+    },
+    "build_gnss_stream_docstring_no_future": {
+      "pass": true,
+      "detail": ""
+    },
+    "gnss_epoch0_invalid_no_velocity": {
+      "pass": true,
+      "detail": ""
+    },
+    "gnss_position_and_causal_velocity_recomputed": {
+      "pass": true,
+      "detail": ""
+    },
+    "gnss_velocity_causal_under_future_truncation": {
+      "pass": true,
+      "detail": ""
+    },
+    "velocity_noise_from_differencing": {
+      "pass": true,
+      "detail": ""
+    },
+    "imu_decimation_200_to_50": {
+      "pass": true,
+      "detail": ""
+    },
+    "pilot_start_first_moving_epoch": {
+      "pass": true,
+      "detail": ""
+    },
+    "pilot_window_and_counts": {
+      "pass": true,
+      "detail": "gnss_used=300 scored_imu=12002"
+    },
+    "lever_arm_sign_and_axes_supported": {
+      "pass": true,
+      "detail": "cal=-0.010 zero=-0.376 neg=-0.742 m"
+    },
+    "lever_arm_config_value": {
+      "pass": true,
+      "detail": ""
+    },
+    "d036_smoke_tracking_numbers_reproduced": {
+      "pass": true,
+      "detail": "2D=0.1191 3D=0.2032 vel=0.0431 att=0.0325"
+    },
+    "d036_smoke_consistency_failure_reproduced": {
+      "pass": true,
+      "detail": "NIS=2.9449 NEES9=112.815 tail999=0.861"
+    },
+    "d036_smoke_labelled_not_gate_v": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_smoke_learned_zero_policy_diverged_not_learned_result": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_smoke_split_gates": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_smoke_uses_d031_R_lever_and_d032_baseline": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_run_info_d037_labels": {
+      "pass": true,
+      "detail": ""
+    },
+    "protocol_real_caveats": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_runner_same_stream_init": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_runner_R_lever_override_identical": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_runner_no_reference_velocity_in_stream": {
+      "pass": true,
+      "detail": ""
+    },
+    "real_runner_learned_6D_interface_unchanged": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "numbers": {
+    "manifest_files_checked": 24,
+    "lever_arm_median_down_residual_m": {
+      "calibrated": -0.010044083109552515,
+      "zero": -0.37595691670135645,
+      "negated": -0.7420324496203243
+    }
+  }
+}

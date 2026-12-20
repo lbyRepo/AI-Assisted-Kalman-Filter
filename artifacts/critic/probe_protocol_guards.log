@@ -1,0 +1,63 @@
+PASS live_v05_hash :: 66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8
+PASS v05_snapshot_identical
+PASS v06_target_hash :: 1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c
+PASS v06_old_archive_hash
+PASS d039_archive_hash
+PASS history_records_hashes
+PASS no_approval_records
+PASS templates_false_and_consistent
+PASS v06_keeps_v05_seeds_windows_thresholds :: missing_v05=[] missing_v06=[]
+PASS v06_header_scope
+PASS v05_has_no_v06_equivalence_gate
+PASS v06_4_12_sign_and_requires_approval
+PASS v06_4_13_diagnostic_gate
+PASS v06_target_has_no_6seed_numeric_sign
+PASS v06_d040_30d_primary
+PASS v06_changelog_has_d040
+PASS guard_refuses_unapproved_v06_and_d039
+PASS cli_refuses_unapproved_v06 :: refusing --admissibility-rule v0.6: v0.6 protocol approval flag is not set; accepted v0.5 protocol and stronger gate rem
+PASS cli_refuses_unapproved_d039 :: refusing --no-drift-rule equivalence: D039 equivalence flag is not set; accepted v0.5 criterion remains the gate
+PASS cli_refuses_31d_final_50pair :: refusing final 50-pair run: D040 requires the frozen primary 30-D checkpoint (SHA-256 611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779); got che
+PASS cli_refuses_outage_without_aided_confirm :: refusing final outage run: run --mode fully_aided first, review the gate, then pass --confirm-aided-gate
+PASS M2_final_like_mode_both_refused :: refusing final --mode both: final 50-pair runs must use the two-step plan: run --mode fully_aided first, review the gate, then --mode outage --confirm-aided-gat
+PASS M2_final_outage_requires_confirm
+PASS M2_final_outage_requires_gate_summary :: refusing final outage run: /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/guard_probe/outage_no_gate/fully_aided_sim_summary.json does n
+PASS M2_dev_pair_seed_guard_10000:9301 :: refusing dev pair '10000:9301': dev geometry/trial seeds must both be <10000 (verification seeds 10000-10004/20000-20049 must never be used 
+PASS M2_dev_pair_seed_guard_9001:20000 :: refusing dev pair '9001:20000': dev geometry/trial seeds must both be <10000 (verification seeds 10000-10004/20000-20049 must never be used 
+PASS M2_dev_pair_seed_guard_20000:10000 :: refusing dev pair '20000:10000': dev geometry/trial seeds must both be <10000 (verification seeds 10000-10004/20000-20049 must never be used
+PASS M2_zero_policy_without_dev_refused :: refusing --policy zero without --dev-pair/--dev-pairs: the zero dummy policy is a dev-seed smoke/cross-check only; final runs require the frozen primary 30-D ch
+PASS real_outage_refused_without_flags :: refusing --mode outage: pass --confirm-full-aided-pass after reviewing the qualifying fully-aided summary
+PASS real_outage_refused_without_exploratory_approval :: refusing --mode outage: D037 B exploratory real-pilot outage requires Gate C and critic approval; pass --confirm-explora
+PASS real_outage_refused_without_passing_learned_gate :: refusing --mode outage: /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/guard_probe/real/real_fully_aided_summary.json does not exist; ru
+PASS no_drift_zeros_pass_both
+PASS no_drift_tiny_splits_rules
+PASS no_drift_over_bound_fails_both
+PASS no_drift_near_bound_wide_ci_fails_equiv
+PASS no_drift_cluster_ci_can_bind
+PASS tost_ci_consistency
+PASS d_axis_not_gated
+PASS six_seed_analog_gate_reproduction :: learned E mean=-3.966e-04 v05=False equiv=True
+PASS plot_script_refuses_learned_claimed_sigma
+PASS plot_script_has_no_covariance_annotation
+PASS plot_script_conventional_claim_label
+PASS plot_script_citation
+PASS figdata_conventional_has_claimed_sigma
+PASS figdata_learned_has_no_claimed_sigma
+PASS smoke_plots_include_both_filters :: n_plots=18
+PASS no_learned_consistency_plot_path
+PASS M3_sensitivity_dry_run_s1_diag_r :: {"returncode": 0, "R_construction": "diagonal R (R_pv=0; same per-axis R_pp and R_vv as primary); S1 conventional-only diagonal-R sensitivity", "learned_filter_run": false, "s3": "omitted_per_D044"}
+PASS M3_sensitivity_dry_run_s2_pos_only :: {"returncode": 0, "R_construction": "primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity", "learned_filter_run": false, "s3": "omitted_per_D044"}
+PASS M3_S2_primary_R_reference
+PASS M3_S2_R_structure
+PASS M3_S1_R_diagonal
+PASS M3_sensitivity_outage_refused :: --sensitivity is conventional-only and fully-aided only; refusing --mode outage with a sensitivity
+PASS M3_S3_omission_explicit_everywhere :: missing=[]
+PASS m5_covariance_pd_gate
+PASS m6_reacquisition_caption_dynamic
+PASS m1_no_stale_D038_pending_after_fix :: n=0
+PASS m10_ai_config_hash_trace
+PASS activation_readiness_dry_no_writes :: ready=False errors=['v0.6 approval record absent: /Users/leeboonyao/Documents/AI Assisted Kalman Filter/verification/protocol_approvals/V06_protocol_acceptance.json']
+PASS activation_refused_without_lead_confirm :: refusing activation without --confirm-lead-approval
+PASS no_stale_D038_pending_in_working_code :: n=0
+
+SUMMARY: 61 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_protocol_guards_summary.json

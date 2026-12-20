@@ -1,0 +1,40 @@
+PASS manifest_mirror_provenance
+PASS manifest_official_portal_limitation
+PASS manifest_six_sequences
+PASS manifest_not_downloaded
+PASS manifest_raw_checksums_verified :: checked=24 bad=[]
+PASS raw_data_gitignored_not_redistributed :: tracked_raw=''
+PASS manifests_committed
+PASS raw_data_present_for_audit :: n_data_files=18
+PASS six_sequence_duration_9377s :: total=9377 s = 2.60 h
+PASS six_pilots_prepared
+PASS qualified_five_and_stress
+PASS protocol_R_sigma_values_match_metadata
+PASS R_full_within_epoch_pv
+PASS R_diagonal_sensitivity_zero_cross
+PASS R_cross_time_limitation_documented
+PASS build_gnss_stream_has_no_truth_argument
+PASS build_gnss_stream_docstring_no_future
+PASS gnss_epoch0_invalid_no_velocity
+PASS gnss_position_and_causal_velocity_recomputed
+PASS gnss_velocity_causal_under_future_truncation
+PASS velocity_noise_from_differencing
+PASS imu_decimation_200_to_50
+PASS pilot_start_first_moving_epoch
+PASS pilot_window_and_counts :: gnss_used=300 scored_imu=12002
+PASS lever_arm_sign_and_axes_supported :: cal=-0.010 zero=-0.376 neg=-0.742 m
+PASS lever_arm_config_value
+PASS d036_smoke_tracking_numbers_reproduced :: 2D=0.1191 3D=0.2032 vel=0.0431 att=0.0325
+PASS d036_smoke_consistency_failure_reproduced :: NIS=2.9449 NEES9=112.815 tail999=0.861
+PASS d036_smoke_labelled_not_gate_v
+PASS real_smoke_learned_zero_policy_diverged_not_learned_result
+PASS real_smoke_split_gates
+PASS real_smoke_uses_d031_R_lever_and_d032_baseline
+PASS real_run_info_d037_labels
+PASS protocol_real_caveats
+PASS real_runner_same_stream_init
+PASS real_runner_R_lever_override_identical
+PASS real_runner_no_reference_velocity_in_stream
+PASS real_runner_learned_6D_interface_unchanged
+
+SUMMARY: 38 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_data_d024_summary.json

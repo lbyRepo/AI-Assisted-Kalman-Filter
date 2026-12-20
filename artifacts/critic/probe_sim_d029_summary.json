@@ -1,0 +1,234 @@
+{
+  "checks": {
+    "adis_gyro_noise_density": {
+      "pass": true,
+      "detail": "4.363323e-05"
+    },
+    "adis_gyro_arw_equiv": {
+      "pass": true,
+      "detail": "0.150000 deg/sqrt(hr)"
+    },
+    "adis_gyro_bias_instability": {
+      "pass": true,
+      "detail": "9.696274e-06 rad/s"
+    },
+    "adis_accel_noise_density": {
+      "pass": true,
+      "detail": "2.255529e-04 m/s2/sqrtHz"
+    },
+    "adis_accel_bias_instability": {
+      "pass": true,
+      "detail": "3.530394e-05 m/s2"
+    },
+    "d029_bounds_profile": {
+      "pass": true,
+      "detail": ""
+    },
+    "gm_tau_assumption_100s": {
+      "pass": true,
+      "detail": ""
+    },
+    "step_amplitudes": {
+      "pass": true,
+      "detail": ""
+    },
+    "bno055_secondary_separate_no_d029": {
+      "pass": true,
+      "detail": ""
+    },
+    "gm_driving_psd_values": {
+      "pass": true,
+      "detail": "accel=2.4927e-11 gyro=1.8804e-12"
+    },
+    "d029_deterministic": {
+      "pass": true,
+      "detail": ""
+    },
+    "d029_geometry_independent": {
+      "pass": true,
+      "detail": ""
+    },
+    "d029_metadata_and_sample_api": {
+      "pass": true,
+      "detail": ""
+    },
+    "d029_bounds_accel": {
+      "pass": true,
+      "detail": "min=-0.02000 max=0.02000"
+    },
+    "d029_bounds_gyro": {
+      "pass": true,
+      "detail": "min=-0.00020 max=0.00020"
+    },
+    "d029_zero_mean": {
+      "pass": true,
+      "detail": "means=[np.float64(6e-05), np.float64(3e-05), np.float64(-5e-05), np.float64(-0.0), np.float64(-0.0), np.float64(-0.0)]"
+    },
+    "d029_uniform_accel": {
+      "pass": true,
+      "detail": "KS D=0.0077 (crit~0.018)"
+    },
+    "d029_uniform_gyro": {
+      "pass": true,
+      "detail": "KS D=0.0116"
+    },
+    "d029_axes_and_sensors_independent": {
+      "pass": true,
+      "detail": "max |corr|=0.0219"
+    },
+    "d029_stream_independence_gm_step": {
+      "pass": true,
+      "detail": ""
+    },
+    "d029_zero_when_disabled": {
+      "pass": true,
+      "detail": ""
+    },
+    "white_std_accel": {
+      "pass": true,
+      "detail": "emp=1.5976e-03 cfg=1.5949e-03"
+    },
+    "white_std_gyro": {
+      "pass": true,
+      "detail": "emp=3.0855e-04 cfg=3.0853e-04"
+    },
+    "gm_stationary_std_accel": {
+      "pass": true,
+      "detail": "emp=3.5286e-05 cfg=3.5304e-05"
+    },
+    "gm_stationary_std_gyro": {
+      "pass": true,
+      "detail": "emp=9.1958e-06 cfg=9.6963e-06"
+    },
+    "gm_acf_decay_tau": {
+      "pass": true,
+      "detail": "accel acf(20s)=0.822 acf(100s)=0.359; gyro acf(20s)=0.802 acf(100s)=0.314 (expected 0.819, 0.368)"
+    },
+    "step_process_present": {
+      "pass": true,
+      "detail": "on_frac=0.13 changes=2 max|step|=0.0186 gyro_max=0.00012"
+    },
+    "allan_arw_accel": {
+      "pass": true,
+      "detail": "est=2.2607e-04 cfg=2.2555e-04"
+    },
+    "allan_arw_gyro": {
+      "pass": true,
+      "detail": "est=4.3763e-05 cfg=4.3633e-05"
+    },
+    "allan_bi_accel": {
+      "pass": true,
+      "detail": "est=3.3919e-05 cfg=3.5304e-05"
+    },
+    "allan_bi_gyro": {
+      "pass": true,
+      "detail": "est=8.9950e-06 cfg=9.6963e-06"
+    },
+    "recorded_allan_summary_exists_and_consistent": {
+      "pass": true,
+      "detail": ""
+    },
+    "trajectory_3d_diversity": {
+      "pass": true,
+      "detail": "speed=[0.00,18.43] m/s; yaw range=6.94 rad; alt range=12.9 m; roll range=0.140; pitch range=0.139"
+    },
+    "gnss_truth_antenna_lever_arm": {
+      "pass": true,
+      "detail": ""
+    },
+    "truth_antenna_velocity_consistent_with_position_derivative": {
+      "pass": true,
+      "detail": "median |v - dp/dt|=1.268e-04 m/s, p95=4.800e-04 over 30 s at 100 Hz"
+    },
+    "gnss_white_noise_stats": {
+      "pass": true,
+      "detail": "pos std=0.490 m, vel std=0.0503 m/s"
+    },
+    "outage_mask_and_nan": {
+      "pass": true,
+      "detail": "invalid epochs=60 [120,179] s"
+    },
+    "training_verification_generator_match": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "numbers": {
+    "profile": {
+      "gyro_noise_density_rad_s_sqrtHz": 4.363323129985824e-05,
+      "gyro_arw_deg_sqrthr": 0.15000000000000002,
+      "gyro_bi_deg_hr": 2.0,
+      "accel_noise_density_m_s2_sqrtHz": 0.00022555294999999996,
+      "accel_bi_ug": 3.5999999999999996,
+      "accel_vrw_m_s_sqrthr": 0.013533176999999997,
+      "gm_driving_psd_accel": 2.4927363590471992e-11,
+      "gm_driving_psd_gyro": 1.8803544431278306e-12,
+      "n0_gyro_rad_sqrt_s": 4.363323129985824e-05,
+      "n0_accel_m_s_sqrt_s": 0.00022555294999999996
+    },
+    "d029": {
+      "n_draws": 8000,
+      "accel_mean": [
+        6.004327877816575e-05,
+        2.9596172681276754e-05,
+        -4.6015264791951636e-05
+      ],
+      "accel_std_uniform": [
+        0.011561361274801117,
+        0.011462300796290755,
+        0.011627252737367779
+      ],
+      "gyro_mean": [
+        -4.798658474157178e-07,
+        -1.3752734545561458e-06,
+        -8.783681792013409e-07
+      ],
+      "gyro_std_uniform": [
+        0.00011666103926788782,
+        0.00011523588551093906,
+        0.00011480373805577081
+      ],
+      "ks_accel": 0.007687292250582234,
+      "ks_gyro": 0.01161479173125457,
+      "max_corr": 0.021944682430028922,
+      "step_on_fraction_300s": 0.13446666666666668,
+      "gm_acf20s_accel": 0.822456933555732,
+      "gm_acf100s_accel": 0.359356174623788,
+      "gm_acf20s_gyro": 0.802018194095258,
+      "gm_acf100s_gyro": 0.31410798884611363
+    },
+    "allan": {
+      "hours": 12.0,
+      "n": 2160000,
+      "taus_head": [
+        0.04,
+        0.08,
+        0.1,
+        0.16,
+        0.22
+      ],
+      "taus_tail": [
+        5242.88,
+        7414.54,
+        10485.76
+      ],
+      "arw_accel": 0.0002260679600056843,
+      "arw_accel_cfg": 0.00022555294999999996,
+      "arw_gyro": 4.376273625707862e-05,
+      "arw_gyro_cfg": 4.363323129985824e-05,
+      "bi_accel": 3.3918809577868065e-05,
+      "bi_accel_cfg": 3.5303939999999995e-05,
+      "bi_gyro": 8.99499062603624e-06,
+      "bi_gyro_cfg": 9.69627362219072e-06
+    },
+    "trajectory": {
+      "speed_min": 6.224192936970093e-30,
+      "speed_max": 18.430232062032417,
+      "yaw_range_rad": 6.940322465672621,
+      "alt_range_m": 12.942758176475763,
+      "roll_range_rad": 0.14033029997672503,
+      "pitch_range_rad": 0.13857741071557622,
+      "truth_antenna_velocity_fd_median_m_s": 0.0001268137328697389
+    }
+  }
+}

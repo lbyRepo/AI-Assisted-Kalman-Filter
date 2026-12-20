@@ -709,3 +709,24 @@ current fe054…/9f66…; checkpoint authoritative), activation_procedure.md +
 activate_protocol.py (--check/--snapshot/--activate --confirm-lead-approval; not run) +
 pre-activation snapshot + state-aware tests. AI m-12 fixed/committed 253a541. Sent to critic for
 final re-audit/full Gate C report/v0.6-D039 recommendations. No final runs.
+
+
+## Critic Gate C report delivered (2026-12-21)
+
+`docs/critic_report.md` (903 lines, SHA-256 591bdb555c8ee4cdeab2ad33a1b290e3aef4116deedaa701bc78959ad3716c7f;
+evidence artifacts/critic/, 46 files) delivered on committed tree verification 71b74ce, AI 253a541,
+target 1c4f8064… unchanged, live v0.5, flags false, no approvals/activation/final runs.
+Status: NO Critical findings; NO Major findings remain open (M-1/M-2/M-3 CLOSED after re-audit);
+Gate C recommended for ACCEPT subject only to (a) m-3 draft test-count line in docs/final_report.md
+(fixed: 66 verification tests) and (b) activation re-audit if v0.6/D039 activated before Gate C
+acceptance. Re-audit results: M-1 closed (errata 19 entries, hashes; 87/87 probe; 114 tests);
+M-2 closed (61/61 probe; 66 tests; guards); M-3 closed (S1/S2 conventional-only, learned 9×6
+untouched; independent dry-runs; S3 omission explicit; 66 tests). Probe totals: nav 39/39,
+filters 33/33, sim/D029 38/38, AI/D040/M-1 87/87, D032/D038/NEES 45/45, D024/D030/D031/D036 38/38,
+protocol/guards/M-2/M-3/plot 61/61, D033/D039 stats 6/6; 114 nav+AI + 66 verification tests; no
+final-like seed use. Recommendations for lead: APPROVE v0.6 (incl. §4.13 D038 fallback), APPROVE
+D039 §4.12 equivalence for pre-data activation (conditions: records/flags before formal data;
+original v0.5 result/magnitude always reported; D-axis descriptive; frozen sign convention; no
+post-hoc activation), APPROVE D037 exploratory (B) conditionally. m-3 fixed; awaiting lead
+approvals, then verification activation, critic activation re-audit, Gate C acceptance, Gate V.
+No final runs.

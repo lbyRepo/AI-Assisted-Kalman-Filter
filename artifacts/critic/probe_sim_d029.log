@@ -1,0 +1,40 @@
+PASS adis_gyro_noise_density :: 4.363323e-05
+PASS adis_gyro_arw_equiv :: 0.150000 deg/sqrt(hr)
+PASS adis_gyro_bias_instability :: 9.696274e-06 rad/s
+PASS adis_accel_noise_density :: 2.255529e-04 m/s2/sqrtHz
+PASS adis_accel_bias_instability :: 3.530394e-05 m/s2
+PASS d029_bounds_profile
+PASS gm_tau_assumption_100s
+PASS step_amplitudes
+PASS bno055_secondary_separate_no_d029
+PASS gm_driving_psd_values :: accel=2.4927e-11 gyro=1.8804e-12
+PASS d029_deterministic
+PASS d029_geometry_independent
+PASS d029_metadata_and_sample_api
+PASS d029_bounds_accel :: min=-0.02000 max=0.02000
+PASS d029_bounds_gyro :: min=-0.00020 max=0.00020
+PASS d029_zero_mean :: means=[np.float64(6e-05), np.float64(3e-05), np.float64(-5e-05), np.float64(-0.0), np.float64(-0.0), np.float64(-0.0)]
+PASS d029_uniform_accel :: KS D=0.0077 (crit~0.018)
+PASS d029_uniform_gyro :: KS D=0.0116
+PASS d029_axes_and_sensors_independent :: max |corr|=0.0219
+PASS d029_stream_independence_gm_step
+PASS d029_zero_when_disabled
+PASS white_std_accel :: emp=1.5976e-03 cfg=1.5949e-03
+PASS white_std_gyro :: emp=3.0855e-04 cfg=3.0853e-04
+PASS gm_stationary_std_accel :: emp=3.5286e-05 cfg=3.5304e-05
+PASS gm_stationary_std_gyro :: emp=9.1958e-06 cfg=9.6963e-06
+PASS gm_acf_decay_tau :: accel acf(20s)=0.822 acf(100s)=0.359; gyro acf(20s)=0.802 acf(100s)=0.314 (expected 0.819, 0.368)
+PASS step_process_present :: on_frac=0.13 changes=2 max|step|=0.0186 gyro_max=0.00012
+PASS allan_arw_accel :: est=2.2607e-04 cfg=2.2555e-04
+PASS allan_arw_gyro :: est=4.3763e-05 cfg=4.3633e-05
+PASS allan_bi_accel :: est=3.3919e-05 cfg=3.5304e-05
+PASS allan_bi_gyro :: est=8.9950e-06 cfg=9.6963e-06
+PASS recorded_allan_summary_exists_and_consistent
+PASS trajectory_3d_diversity :: speed=[0.00,18.43] m/s; yaw range=6.94 rad; alt range=12.9 m; roll range=0.140; pitch range=0.139
+PASS gnss_truth_antenna_lever_arm
+PASS truth_antenna_velocity_consistent_with_position_derivative :: median |v - dp/dt|=1.268e-04 m/s, p95=4.800e-04 over 30 s at 100 Hz
+PASS gnss_white_noise_stats :: pos std=0.490 m, vel std=0.0503 m/s
+PASS outage_mask_and_nan :: invalid epochs=60 [120,179] s
+PASS training_verification_generator_match
+
+SUMMARY: 38 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_sim_d029_summary.json

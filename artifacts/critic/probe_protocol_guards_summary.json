@@ -1,0 +1,295 @@
+{
+  "checks": {
+    "live_v05_hash": {
+      "pass": true,
+      "detail": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8"
+    },
+    "v05_snapshot_identical": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_target_hash": {
+      "pass": true,
+      "detail": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c"
+    },
+    "v06_old_archive_hash": {
+      "pass": true,
+      "detail": ""
+    },
+    "d039_archive_hash": {
+      "pass": true,
+      "detail": ""
+    },
+    "history_records_hashes": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_approval_records": {
+      "pass": true,
+      "detail": ""
+    },
+    "templates_false_and_consistent": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_keeps_v05_seeds_windows_thresholds": {
+      "pass": true,
+      "detail": "missing_v05=[] missing_v06=[]"
+    },
+    "v06_header_scope": {
+      "pass": true,
+      "detail": ""
+    },
+    "v05_has_no_v06_equivalence_gate": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_4_12_sign_and_requires_approval": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_4_13_diagnostic_gate": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_target_has_no_6seed_numeric_sign": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_d040_30d_primary": {
+      "pass": true,
+      "detail": ""
+    },
+    "v06_changelog_has_d040": {
+      "pass": true,
+      "detail": ""
+    },
+    "guard_refuses_unapproved_v06_and_d039": {
+      "pass": true,
+      "detail": ""
+    },
+    "cli_refuses_unapproved_v06": {
+      "pass": true,
+      "detail": "refusing --admissibility-rule v0.6: v0.6 protocol approval flag is not set; accepted v0.5 protocol and stronger gate rem"
+    },
+    "cli_refuses_unapproved_d039": {
+      "pass": true,
+      "detail": "refusing --no-drift-rule equivalence: D039 equivalence flag is not set; accepted v0.5 criterion remains the gate"
+    },
+    "cli_refuses_31d_final_50pair": {
+      "pass": true,
+      "detail": "refusing final 50-pair run: D040 requires the frozen primary 30-D checkpoint (SHA-256 611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779); got che"
+    },
+    "cli_refuses_outage_without_aided_confirm": {
+      "pass": true,
+      "detail": "refusing final outage run: run --mode fully_aided first, review the gate, then pass --confirm-aided-gate"
+    },
+    "M2_final_like_mode_both_refused": {
+      "pass": true,
+      "detail": "refusing final --mode both: final 50-pair runs must use the two-step plan: run --mode fully_aided first, review the gate, then --mode outage --confirm-aided-gat"
+    },
+    "M2_final_outage_requires_confirm": {
+      "pass": true,
+      "detail": ""
+    },
+    "M2_final_outage_requires_gate_summary": {
+      "pass": true,
+      "detail": "refusing final outage run: /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/guard_probe/outage_no_gate/fully_aided_sim_summary.json does n"
+    },
+    "M2_dev_pair_seed_guard_10000:9301": {
+      "pass": true,
+      "detail": "refusing dev pair '10000:9301': dev geometry/trial seeds must both be <10000 (verification seeds 10000-10004/20000-20049 must never be used "
+    },
+    "M2_dev_pair_seed_guard_9001:20000": {
+      "pass": true,
+      "detail": "refusing dev pair '9001:20000': dev geometry/trial seeds must both be <10000 (verification seeds 10000-10004/20000-20049 must never be used "
+    },
+    "M2_dev_pair_seed_guard_20000:10000": {
+      "pass": true,
+      "detail": "refusing dev pair '20000:10000': dev geometry/trial seeds must both be <10000 (verification seeds 10000-10004/20000-20049 must never be used"
+    },
+    "M2_zero_policy_without_dev_refused": {
+      "pass": true,
+      "detail": "refusing --policy zero without --dev-pair/--dev-pairs: the zero dummy policy is a dev-seed smoke/cross-check only; final runs require the frozen primary 30-D ch"
+    },
+    "real_outage_refused_without_flags": {
+      "pass": true,
+      "detail": "refusing --mode outage: pass --confirm-full-aided-pass after reviewing the qualifying fully-aided summary"
+    },
+    "real_outage_refused_without_exploratory_approval": {
+      "pass": true,
+      "detail": "refusing --mode outage: D037 B exploratory real-pilot outage requires Gate C and critic approval; pass --confirm-explora"
+    },
+    "real_outage_refused_without_passing_learned_gate": {
+      "pass": true,
+      "detail": "refusing --mode outage: /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/guard_probe/real/real_fully_aided_summary.json does not exist; ru"
+    },
+    "no_drift_zeros_pass_both": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_drift_tiny_splits_rules": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_drift_over_bound_fails_both": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_drift_near_bound_wide_ci_fails_equiv": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_drift_cluster_ci_can_bind": {
+      "pass": true,
+      "detail": ""
+    },
+    "tost_ci_consistency": {
+      "pass": true,
+      "detail": ""
+    },
+    "d_axis_not_gated": {
+      "pass": true,
+      "detail": ""
+    },
+    "six_seed_analog_gate_reproduction": {
+      "pass": true,
+      "detail": "learned E mean=-3.966e-04 v05=False equiv=True"
+    },
+    "plot_script_refuses_learned_claimed_sigma": {
+      "pass": true,
+      "detail": ""
+    },
+    "plot_script_has_no_covariance_annotation": {
+      "pass": true,
+      "detail": ""
+    },
+    "plot_script_conventional_claim_label": {
+      "pass": true,
+      "detail": ""
+    },
+    "plot_script_citation": {
+      "pass": true,
+      "detail": ""
+    },
+    "figdata_conventional_has_claimed_sigma": {
+      "pass": true,
+      "detail": ""
+    },
+    "figdata_learned_has_no_claimed_sigma": {
+      "pass": true,
+      "detail": ""
+    },
+    "smoke_plots_include_both_filters": {
+      "pass": true,
+      "detail": "n_plots=18"
+    },
+    "no_learned_consistency_plot_path": {
+      "pass": true,
+      "detail": ""
+    },
+    "M3_sensitivity_dry_run_s1_diag_r": {
+      "pass": true,
+      "detail": "{\"returncode\": 0, \"R_construction\": \"diagonal R (R_pv=0; same per-axis R_pp and R_vv as primary); S1 conventional-only diagonal-R sensitivity\", \"learned_filter_run\": false, \"s3\": \"omitted_per_D044\"}"
+    },
+    "M3_sensitivity_dry_run_s2_pos_only": {
+      "pass": true,
+      "detail": "{\"returncode\": 0, \"R_construction\": \"primary full 6x6 R with velocity variance block R_vv multiplied by 1e+06; R_pp and R_pv retained; S2 conventional-only position-only/velocity-inflated sensitivity\", \"learned_filter_run\": false, \"s3\": \"omitted_per_D044\"}"
+    },
+    "M3_S2_primary_R_reference": {
+      "pass": true,
+      "detail": ""
+    },
+    "M3_S2_R_structure": {
+      "pass": true,
+      "detail": ""
+    },
+    "M3_S1_R_diagonal": {
+      "pass": true,
+      "detail": ""
+    },
+    "M3_sensitivity_outage_refused": {
+      "pass": true,
+      "detail": "--sensitivity is conventional-only and fully-aided only; refusing --mode outage with a sensitivity"
+    },
+    "M3_S3_omission_explicit_everywhere": {
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    "m5_covariance_pd_gate": {
+      "pass": true,
+      "detail": ""
+    },
+    "m6_reacquisition_caption_dynamic": {
+      "pass": true,
+      "detail": ""
+    },
+    "m1_no_stale_D038_pending_after_fix": {
+      "pass": true,
+      "detail": "n=0"
+    },
+    "m10_ai_config_hash_trace": {
+      "pass": true,
+      "detail": ""
+    },
+    "activation_readiness_dry_no_writes": {
+      "pass": true,
+      "detail": "ready=False errors=['v0.6 approval record absent: /Users/leeboonyao/Documents/AI Assisted Kalman Filter/verification/protocol_approvals/V06_protocol_acceptance.json']"
+    },
+    "activation_refused_without_lead_confirm": {
+      "pass": true,
+      "detail": "refusing activation without --confirm-lead-approval"
+    },
+    "no_stale_D038_pending_in_working_code": {
+      "pass": true,
+      "detail": "n=0"
+    }
+  },
+  "numbers": {
+    "cluster_effect": {
+      "mean": 0.0008012431493342479,
+      "ci_trial": {
+        "n": 10000,
+        "mean": 0.0008012431493342479,
+        "ci95_low": 0.0003948090150105893,
+        "ci95_high": 0.001280557490448175
+      },
+      "ci_cluster": {
+        "n": 10000,
+        "mean": 0.0008012431493342479,
+        "ci95_low": -1.0945937878227217e-05,
+        "ci95_high": 0.002409666025401916
+      },
+      "within_trial": true,
+      "within_cluster": false,
+      "equiv_pass": false
+    },
+    "no_drift_practical": {
+      "bound_m_s": 0.002,
+      "drift_over_240s_m": 0.48,
+      "drift_over_60s_m": 0.12,
+      "six_seed_E_verification_convention": {
+        "mean": -0.0003965795,
+        "trial_ci": [
+          -0.0007699712,
+          -7.125193e-05
+        ],
+        "cluster_ci": [
+          -0.0007731972,
+          -6.845935e-05
+        ],
+        "v05_pass": false,
+        "equiv_pass": true
+      }
+    },
+    "stale_d038_pending_lines_reaudit": [],
+    "stale_d038_pending_lines": [],
+    "v06_historical_status_lines": [
+      "awaits certification",
+      "Gate C has not yet been created"
+    ],
+    "final_report_stale_items": [
+      "47 verification tests"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "created_local": "2026-12-21T00:44:46+08:00",
+  "command": "/opt/anaconda3/bin/python3 verification/scripts/run_real_pilot.py --mode fully_aided --policy zero --sequences street00 --outdir artifacts/critic/real_smoke_street00",
+  "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter",
+  "git": {
+    "commit": "d94719f55bc203875a9c0551c026a9d58aa18ac4",
+    "dirty": true,
+    "status_lines": [
+      "?? artifacts/critic/"
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "torch": "2.10.0",
+    "numpy": "2.3.5",
+    "torch_threads": 4,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "mode": "fully_aided",
+  "dry_run": false,
+  "analysis_status": "zero_policy_smoke_NOT_A_GATE_V_RESULT",
+  "zero_policy_smoke": true,
+  "gate_qualified_real_pilot_outage_under_current_protocol": false,
+  "exploratory_d037_b": false,
+  "d038_baseline_consistency_status": "pending",
+  "sequences": [
+    "street00"
+  ],
+  "qualified_sequences": [
+    "building02",
+    "playground00",
+    "street00",
+    "street01",
+    "street02"
+  ],
+  "stress_sequence": "building00",
+  "pilot_duration_s": 300.0,
+  "burnin_s": 60.0,
+  "protocol_version": "v0.5",
+  "protocol_sha256": "66a56262517b552aecb8ece8ee811e3df780cbd67e686d42e8b592f10909ffd8",
+  "config_hashes": {
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "conventional_baseline_d032_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+  "policy": {
+    "policy_mode": "zero_dummy_smoke",
+    "checkpoint": null
+  },
+  "learned_config_overrides": {
+    "track_covariance": false
+  },
+  "notes": [
+    "Real pilot is secondary/limited; the 50-run simulation is the primary claim.",
+    "Qualified five use the same OEM7 receiver for test GNSS and reference truth (correlated-reference caveat).",
+    "building00 is descriptive stress-only; not part of the pass/fail gate.",
+    "No real-data training or real-data normalization; zero-shot simulation-trained pilot checkpoint.",
+    "Learned filter has no covariance/NIS/NEES claim; diagnostic covariance disabled.",
+    "No final run before Gate C, frozen pilot checkpoint, frozen D032 baseline and D038 baseline-consistency resolution.",
+    "D037: no gate-qualified real-pilot outage under the current protocol; any real-pilot outage is exploratory B (not Gate V-qualified)."
+  ]
+}

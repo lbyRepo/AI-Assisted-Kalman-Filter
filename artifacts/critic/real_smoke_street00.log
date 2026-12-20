@@ -1,0 +1,6 @@
+street00 fully_aided conventional: 2D=0.119 m 3D=0.203 m
+street00 fully_aided learned: 2D=16540.720 m 3D=16568.499 m
+qualified learned gate pass: False
+qualified conventional gate pass: True
+conventional consistency pass: False
+wrote artifacts/critic/real_smoke_street00/real_fully_aided_metrics.csv

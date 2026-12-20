@@ -1,0 +1,617 @@
+{
+  "mode": "fully_aided",
+  "n_trials": 6,
+  "dev_smoke": true,
+  "checkpoint_role": "primary_30d",
+  "primary_model_label": "30-D primary (D040)",
+  "primary_model_frozen": true,
+  "primary_model_checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+  "ablation_model_checkpoint_sha256": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757",
+  "no_separate_31d_50pair_run": true,
+  "admissibility_rule": "v0.5",
+  "v06_acceptance": null,
+  "v06_reviewed_draft_sha256": "1c4f80642419962712630ae07924052cc4d0564eef689b55433b0ac192bac51c",
+  "conventional_consistency_gate_required": true,
+  "no_drift_rule": "v0.5",
+  "no_drift_approval": null,
+  "d039_reviewed_draft_sha256": "ae26d1df39b76ff6f4f2a2b0629eeffae996238a12989050cdea998cda2d7b46",
+  "config_hashes": {
+    "configs/sim_mixed.yaml": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+    "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "configs/nav_learned.yaml": "2e92cc282f6e47edc8bda2b2f8be01d8b479995bec6fd0ca36636c1dbf234bf0"
+  },
+  "policy": {
+    "policy_mode": "checkpoint",
+    "checkpoint": "artifacts/checkpoints/ai/pilot_30d/best.pt",
+    "checkpoint_sha256": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779",
+    "checkpoint_created_utc": "2026-12-20T16:22:44Z",
+    "training": {
+      "epoch": 69,
+      "global_step": 140,
+      "device": "cpu",
+      "dtype": "float64"
+    },
+    "selection_metric": "validation_total_unweighted_loss",
+    "best_epoch": 69,
+    "best_metric": 0.82877302934576,
+    "run_config_name": "ai_pilot_30d",
+    "model_config": {
+      "input_mode": "30",
+      "window_samples": 50,
+      "cnn_in_channels": 15,
+      "cnn_channels": [
+        32,
+        1
+      ],
+      "cnn_kernel_sizes": [
+        3,
+        3
+      ],
+      "cnn_pool": "global_avg",
+      "feature_dim": 30,
+      "lstm_hidden": 256,
+      "lstm_layers": 4,
+      "lstm_dropout": 0.0,
+      "fc_sizes": [
+        512,
+        256
+      ],
+      "dropout": 0.5,
+      "leaky_relu_slope": 0.01,
+      "normalize_cnn": true,
+      "normalize_features": true,
+      "norm_eps": 1e-06
+    }
+  },
+  "batch_size": 6,
+  "filters": {
+    "conventional": {
+      "n": 6,
+      "mean_primary_2d_rms_m": 0.21465961617011764,
+      "median_primary_2d_rms_m": 0.21527499956785345,
+      "gate": {
+        "thresholds": {
+          "aggregate_2d_rms_m": 1.0,
+          "aggregate_3d_rms_m": 1.5,
+          "aggregate_velocity_rms_m_s": 0.2,
+          "aggregate_attitude_rms_rad": 0.03,
+          "per_run_2d_rms_m": 2.0,
+          "max_2d_error_m": 5.0,
+          "drift_half_split_factor": 1.5,
+          "drift_half_split_margin_m": 0.1,
+          "drift_mean_slope_abs_m_s": 0.002,
+          "drift_mean_slope_ci_contains_zero": true
+        },
+        "per_run": {},
+        "pass": true,
+        "aggregate_position_2d": {
+          "n": 6,
+          "per_run_rms": [
+            0.2332488228231878,
+            0.19555098373723687,
+            0.22378341956454217,
+            0.21805405952382015,
+            0.21249593961188673,
+            0.20482447176003213
+          ],
+          "aggregate_rms": 0.21501138765157546,
+          "mean_per_run_rms": 0.21465961617011764,
+          "p95_per_run_rms": 0.23088247200852638,
+          "max_per_run_rms": 0.2332488228231878
+        },
+        "aggregate_position_3d": {
+          "n": 6,
+          "per_run_rms": [
+            0.27459470376138206,
+            0.2480649189894747,
+            0.28122444338127683,
+            0.24999225086117208,
+            0.28089552326299944,
+            0.2569513845368331
+          ],
+          "aggregate_rms": 0.2656589534903067,
+          "mean_per_run_rms": 0.2652872041321897,
+          "p95_per_run_rms": 0.28114221335170747,
+          "max_per_run_rms": 0.28122444338127683
+        },
+        "aggregate_velocity_3d": {
+          "n": 6,
+          "per_run_rms": [
+            0.06541772837378644,
+            0.054391506331660934,
+            0.055720987608658804,
+            0.056475350696692635,
+            0.05414349494714823,
+            0.05206867406827644
+          ],
+          "aggregate_rms": 0.056531515852269835,
+          "mean_per_run_rms": 0.05636962367103724,
+          "p95_per_run_rms": 0.06318213395451298,
+          "max_per_run_rms": 0.06541772837378644
+        },
+        "aggregate_attitude": {
+          "n": 6,
+          "per_run_rms": [
+            0.005374714702384368,
+            0.003373097024961581,
+            0.003801968727607715,
+            0.0049353388908093265,
+            0.003982136562063943,
+            0.003541141771818657
+          ],
+          "aggregate_rms": 0.004232315648509667,
+          "mean_per_run_rms": 0.0041680662799409305,
+          "p95_per_run_rms": 0.005264870749490607,
+          "max_per_run_rms": 0.005374714702384368
+        },
+        "drift_half_split": {
+          "half1_aggregate_2d_rms_m": 0.21332518544843404,
+          "half2_aggregate_2d_rms_m": 0.21668446850917428,
+          "threshold": 0.4199877781726511,
+          "pass": true
+        },
+        "drift_slopes": {
+          "rule": "v0.5",
+          "mean_slope_n_m_s": -3.895989660211725e-05,
+          "mean_slope_e_m_s": -0.00032251246909426653,
+          "ci_n": {
+            "n": 10000,
+            "mean": -3.895989660211725e-05,
+            "ci95_low": -0.0004272149954786052,
+            "ci95_high": 0.00036289237647055327
+          },
+          "ci_e": {
+            "n": 10000,
+            "mean": -0.00032251246909426653,
+            "ci95_low": -0.0008577550616947922,
+            "ci95_high": 0.00016210930394392332
+          },
+          "threshold_abs": 0.002,
+          "pass": true,
+          "original_v05_pass": true,
+          "proposed_equivalence_pass": true,
+          "d_axis_diagnostic": {
+            "note": "D-axis diagnostic only; not part of the no-drift gate",
+            "n": 6,
+            "mean": -4.563083813125424e-05,
+            "ci_trial": {
+              "n": 10000,
+              "mean": -4.563083813125424e-05,
+              "ci95_low": -0.0003126609167430338,
+              "ci95_high": 0.0002194388261159649
+            },
+            "ci_cluster": {
+              "n": 10000,
+              "mean": -4.563083813125424e-05,
+              "ci95_low": -0.0003126609167430338,
+              "ci95_high": 0.00021943882611596488
+            },
+            "original_ci_trial_contains_zero": true,
+            "magnitude_within_bound": true
+          },
+          "no_drift_diagnostics": {
+            "n": 6,
+            "input_n": 6,
+            "bound_m_s": 0.002,
+            "trial_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261220,
+              "unit": "trial"
+            },
+            "cluster_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261221,
+              "unit": "geometry cluster"
+            },
+            "note": "the equivalence criterion is a proposed D039 pre-data amendment; the v0.5 criterion remains in force unless approved",
+            "n_axis": {
+              "mean": -3.895989660211725e-05,
+              "original_v05": {
+                "mean": -3.895989660211725e-05,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": -3.895989660211725e-05,
+                  "ci95_low": -0.0004272149954786052,
+                  "ci95_high": 0.00036289237647055327
+                },
+                "ci_trial_contains_zero": true,
+                "magnitude_pass": true,
+                "pass": true
+              },
+              "proposed_equivalence": {
+                "mean": -3.895989660211725e-05,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": -3.895989660211725e-05,
+                  "ci95_low": -0.0004272149954786052,
+                  "ci95_high": 0.00036289237647055327
+                },
+                "ci_cluster": {
+                  "n": 10000,
+                  "mean": -3.895989660211725e-05,
+                  "ci95_low": -0.00042270864660224234,
+                  "ci95_high": 0.00036288709246832916
+                },
+                "trial_within_bounds": true,
+                "cluster_within_bounds": true,
+                "tost_p_low_trial": 9.999000099990002e-05,
+                "tost_p_high_trial": 9.999000099990002e-05,
+                "tost_p_low_cluster": 9.999000099990002e-05,
+                "tost_p_high_cluster": 9.999000099990002e-05,
+                "magnitude_pass": true,
+                "tost_alpha_one_sided": 0.025,
+                "pass": true
+              }
+            },
+            "e_axis": {
+              "mean": -0.00032251246909426653,
+              "original_v05": {
+                "mean": -0.00032251246909426653,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": -0.00032251246909426653,
+                  "ci95_low": -0.0008577550616947922,
+                  "ci95_high": 0.00016210930394392332
+                },
+                "ci_trial_contains_zero": true,
+                "magnitude_pass": true,
+                "pass": true
+              },
+              "proposed_equivalence": {
+                "mean": -0.00032251246909426653,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": -0.00032251246909426653,
+                  "ci95_low": -0.0008577550616947922,
+                  "ci95_high": 0.00016210930394392332
+                },
+                "ci_cluster": {
+                  "n": 10000,
+                  "mean": -0.00032251246909426653,
+                  "ci95_low": -0.0008632826425265203,
+                  "ci95_high": 0.0001621093039439233
+                },
+                "trial_within_bounds": true,
+                "cluster_within_bounds": true,
+                "tost_p_low_trial": 9.999000099990002e-05,
+                "tost_p_high_trial": 9.999000099990002e-05,
+                "tost_p_low_cluster": 9.999000099990002e-05,
+                "tost_p_high_cluster": 9.999000099990002e-05,
+                "magnitude_pass": true,
+                "tost_alpha_one_sided": 0.025,
+                "pass": true
+              }
+            },
+            "original_v05_pass": true,
+            "proposed_equivalence_pass": true,
+            "d_axis_diagnostic": {
+              "note": "D-axis diagnostic only; not part of the no-drift gate",
+              "n": 6,
+              "mean": -4.563083813125424e-05,
+              "ci_trial": {
+                "n": 10000,
+                "mean": -4.563083813125424e-05,
+                "ci95_low": -0.0003126609167430338,
+                "ci95_high": 0.0002194388261159649
+              },
+              "ci_cluster": {
+                "n": 10000,
+                "mean": -4.563083813125424e-05,
+                "ci95_low": -0.0003126609167430338,
+                "ci95_high": 0.00021943882611596488
+              },
+              "original_ci_trial_contains_zero": true,
+              "magnitude_within_bound": true
+            }
+          },
+          "note": "the equivalence result is reported always; the gate uses it only if the D039 v0.6 amendment is approved and no_drift_rule='equivalence'"
+        },
+        "per_run_checks": {
+          "all_finite": true,
+          "max_per_run_2d_rms_m": 0.2332488228231878,
+          "max_2d_error_m": 0.5692227006919478,
+          "pass_rms": true,
+          "pass_max_error": true
+        },
+        "checks": {
+          "aggregate_2d_rms": true,
+          "aggregate_3d_rms": true,
+          "aggregate_velocity_rms": true,
+          "aggregate_attitude_rms": true,
+          "per_run_rms": true,
+          "max_error": true,
+          "all_finite": true,
+          "drift_half_split": true,
+          "drift_slopes": true
+        }
+      }
+    },
+    "learned": {
+      "n": 6,
+      "mean_primary_2d_rms_m": 0.6395186117722284,
+      "median_primary_2d_rms_m": 0.6421373598715828,
+      "gate": {
+        "thresholds": {
+          "aggregate_2d_rms_m": 1.0,
+          "aggregate_3d_rms_m": 1.5,
+          "aggregate_velocity_rms_m_s": 0.2,
+          "aggregate_attitude_rms_rad": 0.03,
+          "per_run_2d_rms_m": 2.0,
+          "max_2d_error_m": 5.0,
+          "drift_half_split_factor": 1.5,
+          "drift_half_split_margin_m": 0.1,
+          "drift_mean_slope_abs_m_s": 0.002,
+          "drift_mean_slope_ci_contains_zero": true
+        },
+        "per_run": {},
+        "pass": false,
+        "aggregate_position_2d": {
+          "n": 6,
+          "per_run_rms": [
+            0.6528624369188788,
+            0.621753927041327,
+            0.6221035074787468,
+            0.6561170794512523,
+            0.6371002132442518,
+            0.6471745064989138
+          ],
+          "aggregate_rms": 0.6396667396483309,
+          "mean_per_run_rms": 0.6395186117722284,
+          "p95_per_run_rms": 0.6553034188181589,
+          "max_per_run_rms": 0.6561170794512523
+        },
+        "aggregate_position_3d": {
+          "n": 6,
+          "per_run_rms": [
+            0.7804680753645064,
+            0.7607124392810193,
+            0.7518394963770476,
+            0.7928241475683033,
+            0.7675024234628147,
+            0.7989374660893782
+          ],
+          "aggregate_rms": 0.77556513093814,
+          "mean_per_run_rms": 0.7753806746905116,
+          "p95_per_run_rms": 0.7974091364591095,
+          "max_per_run_rms": 0.7989374660893782
+        },
+        "aggregate_velocity_3d": {
+          "n": 6,
+          "per_run_rms": [
+            0.08983668102068616,
+            0.08745835494545516,
+            0.0866002683395792,
+            0.08905114555914564,
+            0.09623565706470531,
+            0.08866421768224185
+          ],
+          "aggregate_rms": 0.08969573688897793,
+          "mean_per_run_rms": 0.08964105410196888,
+          "p95_per_run_rms": 0.09463591305370053,
+          "max_per_run_rms": 0.09623565706470531
+        },
+        "aggregate_attitude": {
+          "n": 6,
+          "per_run_rms": [
+            0.022541045002592214,
+            0.011409324343958438,
+            0.009731385510010277,
+            0.004665529738702515,
+            0.041049205625072784,
+            0.007617276452577915
+          ],
+          "aggregate_rms": 0.020403425392509424,
+          "mean_per_run_rms": 0.016168961112152356,
+          "p95_per_run_rms": 0.03642216546945264,
+          "max_per_run_rms": 0.041049205625072784
+        },
+        "drift_half_split": {
+          "half1_aggregate_2d_rms_m": 0.6403617158169062,
+          "half2_aggregate_2d_rms_m": 0.6389710075900773,
+          "threshold": 1.0605425737253593,
+          "pass": true
+        },
+        "drift_slopes": {
+          "rule": "v0.5",
+          "mean_slope_n_m_s": 8.717337330117693e-05,
+          "mean_slope_e_m_s": -0.00039657964572274886,
+          "ci_n": {
+            "n": 10000,
+            "mean": 8.717337330117693e-05,
+            "ci95_low": -0.0001963356855208188,
+            "ci95_high": 0.0003567606742404562
+          },
+          "ci_e": {
+            "n": 10000,
+            "mean": -0.00039657964572274886,
+            "ci95_low": -0.000769971184861459,
+            "ci95_high": -7.125192861359219e-05
+          },
+          "threshold_abs": 0.002,
+          "pass": false,
+          "original_v05_pass": false,
+          "proposed_equivalence_pass": true,
+          "d_axis_diagnostic": {
+            "note": "D-axis diagnostic only; not part of the no-drift gate",
+            "n": 6,
+            "mean": -0.00018439305322877535,
+            "ci_trial": {
+              "n": 10000,
+              "mean": -0.00018439305322877535,
+              "ci95_low": -0.00046399932126939985,
+              "ci95_high": 8.015765506375537e-05
+            },
+            "ci_cluster": {
+              "n": 10000,
+              "mean": -0.00018439305322877535,
+              "ci95_low": -0.00046399932126939985,
+              "ci95_high": 7.969914849752157e-05
+            },
+            "original_ci_trial_contains_zero": true,
+            "magnitude_within_bound": true
+          },
+          "no_drift_diagnostics": {
+            "n": 6,
+            "input_n": 6,
+            "bound_m_s": 0.002,
+            "trial_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261220,
+              "unit": "trial"
+            },
+            "cluster_bootstrap": {
+              "resamples": 10000,
+              "seed": 20261221,
+              "unit": "geometry cluster"
+            },
+            "note": "the equivalence criterion is a proposed D039 pre-data amendment; the v0.5 criterion remains in force unless approved",
+            "n_axis": {
+              "mean": 8.717337330117693e-05,
+              "original_v05": {
+                "mean": 8.717337330117693e-05,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": 8.717337330117693e-05,
+                  "ci95_low": -0.0001963356855208188,
+                  "ci95_high": 0.0003567606742404562
+                },
+                "ci_trial_contains_zero": true,
+                "magnitude_pass": true,
+                "pass": true
+              },
+              "proposed_equivalence": {
+                "mean": 8.717337330117693e-05,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": 8.717337330117693e-05,
+                  "ci95_low": -0.0001963356855208188,
+                  "ci95_high": 0.0003567606742404562
+                },
+                "ci_cluster": {
+                  "n": 10000,
+                  "mean": 8.717337330117693e-05,
+                  "ci95_low": -0.00020427432555722194,
+                  "ci95_high": 0.00036785785540285415
+                },
+                "trial_within_bounds": true,
+                "cluster_within_bounds": true,
+                "tost_p_low_trial": 9.999000099990002e-05,
+                "tost_p_high_trial": 9.999000099990002e-05,
+                "tost_p_low_cluster": 9.999000099990002e-05,
+                "tost_p_high_cluster": 9.999000099990002e-05,
+                "magnitude_pass": true,
+                "tost_alpha_one_sided": 0.025,
+                "pass": true
+              }
+            },
+            "e_axis": {
+              "mean": -0.00039657964572274886,
+              "original_v05": {
+                "mean": -0.00039657964572274886,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": -0.00039657964572274886,
+                  "ci95_low": -0.000769971184861459,
+                  "ci95_high": -7.125192861359219e-05
+                },
+                "ci_trial_contains_zero": false,
+                "magnitude_pass": true,
+                "pass": false
+              },
+              "proposed_equivalence": {
+                "mean": -0.00039657964572274886,
+                "ci_trial": {
+                  "n": 10000,
+                  "mean": -0.00039657964572274886,
+                  "ci95_low": -0.000769971184861459,
+                  "ci95_high": -7.125192861359219e-05
+                },
+                "ci_cluster": {
+                  "n": 10000,
+                  "mean": -0.00039657964572274886,
+                  "ci95_low": -0.0007731971533143216,
+                  "ci95_high": -6.845934658411457e-05
+                },
+                "trial_within_bounds": true,
+                "cluster_within_bounds": true,
+                "tost_p_low_trial": 9.999000099990002e-05,
+                "tost_p_high_trial": 9.999000099990002e-05,
+                "tost_p_low_cluster": 9.999000099990002e-05,
+                "tost_p_high_cluster": 9.999000099990002e-05,
+                "magnitude_pass": true,
+                "tost_alpha_one_sided": 0.025,
+                "pass": true
+              }
+            },
+            "original_v05_pass": false,
+            "proposed_equivalence_pass": true,
+            "d_axis_diagnostic": {
+              "note": "D-axis diagnostic only; not part of the no-drift gate",
+              "n": 6,
+              "mean": -0.00018439305322877535,
+              "ci_trial": {
+                "n": 10000,
+                "mean": -0.00018439305322877535,
+                "ci95_low": -0.00046399932126939985,
+                "ci95_high": 8.015765506375537e-05
+              },
+              "ci_cluster": {
+                "n": 10000,
+                "mean": -0.00018439305322877535,
+                "ci95_low": -0.00046399932126939985,
+                "ci95_high": 7.969914849752157e-05
+              },
+              "original_ci_trial_contains_zero": true,
+              "magnitude_within_bound": true
+            }
+          },
+          "note": "the equivalence result is reported always; the gate uses it only if the D039 v0.6 amendment is approved and no_drift_rule='equivalence'"
+        },
+        "per_run_checks": {
+          "all_finite": true,
+          "max_per_run_2d_rms_m": 0.6561170794512523,
+          "max_2d_error_m": 1.578799071435424,
+          "pass_rms": true,
+          "pass_max_error": true
+        },
+        "checks": {
+          "aggregate_2d_rms": true,
+          "aggregate_3d_rms": true,
+          "aggregate_velocity_rms": true,
+          "aggregate_attitude_rms": true,
+          "per_run_rms": true,
+          "max_error": true,
+          "all_finite": true,
+          "drift_half_split": true,
+          "drift_slopes": false
+        }
+      }
+    }
+  },
+  "conventional_consistency": {
+    "nis_n": 1446,
+    "nis_mean": 6.634468985746596,
+    "nis_fraction_above_0p95": 0.07607192254495158,
+    "nis_fraction_above_0p999": 0.004840940525587829,
+    "nis_mean_range": [
+      4.5,
+      7.5
+    ],
+    "nis_pass_mean": true,
+    "nis_pass_tail": true,
+    "nees_n": 72006,
+    "nees_mean": 49.39207562261782,
+    "nees_fraction_above_0p999": 0.4084798489014804,
+    "nees_fraction_within_0p95": 0.40507735466488903,
+    "nees_dim": 15,
+    "nees_mean_range": [
+      11.25,
+      18.75
+    ],
+    "nees_pass_mean": false,
+    "nees_pass_tail": false
+  },
+  "interface_checks": {
+    "policy_calls_inside_outage_total": 0
+  }
+}

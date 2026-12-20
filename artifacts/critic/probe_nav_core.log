@@ -1,0 +1,41 @@
+PASS wgs84_equator :: [6378137.0, 0.0, 0.0]
+PASS wgs84_pole_z :: z=6356752.314245
+PASS geodetic_ecef_roundtrip :: max |dlat|=0.00e+00 dh=0.00e+00
+PASS ned_geodetic_roundtrip :: max err 1.07e-09 m
+PASS yaw90_body_x_to_east :: R x = [2.220446049250313e-16, 1.0, 0.0]
+PASS roll90_body_y_to_down :: R y = [0.0, 6.123233995736766e-17, 1.0]
+PASS pitch90_nose_up
+PASS euler_dcm_roundtrip
+PASS dcm_quat_roundtrip
+PASS dcm_orthonormal
+PASS euler_rates_match_numeric :: w=[0.31256792284800855, -0.2677558992353816, 0.497580746841452] numeric=[0.3125679305864917, -0.267755894330316, 0.4975807487777294]
+PASS earth_rate_known
+PASS transport_rate_formula
+PASS gravity_known_values :: eq=9.7803253359 pole=9.8321849379
+PASS gravity_derivatives :: dlat fd=5.037319e-02 an=5.037319e-02; dh fd=-3.084644e-06 an=-3.084824e-06
+PASS so3_exp_log_roundtrip
+PASS lever_arm_position
+PASS lever_arm_velocity
+PASS lever_arm_inverse
+PASS lever_arm_stationary_earth_relative :: |dv|=0.00e+00
+PASS lever_arm_wrong_omega_ib_spurious :: |dv with omega_ib|=1.60e-05 m/s
+PASS ideal_imu_replay_60s :: pos=1.5820e-03 m vel=1.019e-04 m/s att=4.706e-07 rad
+PASS ideal_imu_replay_300s :: pos=1.0468e-01 m vel=5.421e-04 m/s att=1.019e-06 rad
+PASS earth_terms_active :: full=1.582e-03 noearth=1.482e+01 nograv=1.766e+04 m over 60 s
+PASS Phi_consistency_conventional :: max rel residual=1.333e-04 (dt=0.02, second order)
+PASS F_consistency_conventional :: max abs residual 3.221e-07 on scale 2.406e-03 (rel 1.34e-04)
+PASS F_position_velocity_block_conventional
+PASS Phi_consistency_learned :: max rel residual=2.889e-05 (dt=0.02, second order)
+PASS F_consistency_learned :: max abs residual 3.079e-07 on scale 2.371e-03 (rel 1.30e-04)
+PASS F_position_velocity_block_learned
+PASS H_consistency_conventional :: max |innov - H dx|=7.3860e-05 (rel 1.84e-04)
+PASS H_consistency_learned :: max |innov - H dx|=7.3860e-05 (rel 1.84e-04)
+PASS H_zero_lever_reduces_I6_0
+PASS Q_psd :: min eig=3.391e-14
+PASS Q_units_dt_terms
+PASS Q_learned_is_pva_block
+PASS inject_state_error_roundtrip_conventional :: max err 1.51e-05 (dp err 1.51e-05 m)
+PASS inject_state_error_roundtrip_learned :: max err 1.05e-06 (dp err 1.05e-06 m)
+PASS R_diag_and_pd
+
+SUMMARY: 39 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_nav_core_summary.json

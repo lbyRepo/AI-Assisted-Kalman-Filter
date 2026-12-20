@@ -1,0 +1,8 @@
+PASS d033_float32_diverges_from_float64 :: zero MSE 64=1.326 vs 32=51.614; K_init MSE 64=0.193 vs 32=2.466
+PASS d033_signed_errors_in_frozen_convention :: float64 final=[-2.255, -0.616, 3.489] float32 final=[-29.719, 0.542, 3.719] (true-estimate)
+PASS training_rejects_float32_and_mps
+PASS d039_equivalence_power_at_observed_slope :: true mean=4e-4: equv pass=1.000, v0.5 pass=0.049
+PASS d039_equivalence_false_failure_at_zero_low :: true mean=0: equv pass=1.000
+PASS d039_both_fail_at_2p5e-3
+
+SUMMARY: 6 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_d033_d039_stats_summary.json

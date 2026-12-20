@@ -1,0 +1,89 @@
+PASS primary_checkpoint_sha :: 611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779
+PASS ablation_checkpoint_sha :: 1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757
+PASS primary_30d_no_cnn
+PASS ablation_31d_has_cnn
+PASS param_counts :: 30d=2152252 31d=2154845 delta=2593
+PASS eval_mode_cpu_float64
+PASS forward_shapes_finite
+PASS 30d_bypasses_cnn_window
+PASS 31d_uses_cnn_window
+PASS eval_deterministic
+PASS dropout_active_in_train_only
+PASS hidden_affects_output_and_updates
+PASS batch_independent
+PASS no_batchnorm_or_batchnorm_like :: modules=['CNNEncoder', 'CNNLSTMPolicy', 'Conv1d', 'Dropout', 'LSTM', 'LeakyReLU', 'Linear', 'ModuleList']
+PASS normalization_buffers_present
+PASS normalization_identical_30_31
+PASS checkpoint_normalization_tamper_rejected
+PASS checkpoint_metadata_epochs :: 30d epoch=69 best_epoch=69; 31d epoch=79 best_epoch=79
+PASS checkpoint_has_seeds_and_config
+PASS initial_head_weights_zero_30d
+PASS learning_moved_head_params_30d :: moved tensors=26
+PASS initial_head_weights_zero_31d
+PASS learning_moved_head_params_31d :: moved tensors=30
+PASS initial_policies_identical_gain_correction
+PASS config_hash_stable_pilot_30d :: c220cb951c28 c220cb951c28 c220cb951c28
+PASS checkpoint_run_config_matches_pilot_30d :: checkpoint run_config == frozen config
+PASS best_epoch_is_argmin_validation_pilot_30d :: argmin epoch=69 metric=0.828773
+PASS scale_claims_match_logs_pilot_30d
+PASS epochs_outage_schedule_pilot_30d
+PASS finite_losses_grads_pilot_30d :: max grad=100.15
+PASS seed_policy_pilot_30d
+PASS checkpoint_seeds_match_pilot_30d
+PASS normalization_counts_pilot_30d
+PASS config_hash_stable_pilot_31d :: 7e6d3717e3bb 7e6d3717e3bb 7e6d3717e3bb
+PASS checkpoint_run_config_matches_pilot_31d :: checkpoint run_config == frozen config
+PASS best_epoch_is_argmin_validation_pilot_31d :: argmin epoch=79 metric=0.828322
+PASS scale_claims_match_logs_pilot_31d
+PASS epochs_outage_schedule_pilot_31d
+PASS finite_losses_grads_pilot_31d :: max grad=100.48
+PASS seed_policy_pilot_31d
+PASS checkpoint_seeds_match_pilot_31d
+PASS normalization_counts_pilot_31d
+PASS pilot_pair_reproduced_loss_total_unweighted :: mean=-0.000451257 CI=[-0.0783287,0.0604114] 31better=3/6
+PASS pilot_pair_reproduced_outage_pos2d_rms_m :: mean=-0.00266216 CI=[-0.839822,0.763518] 31better=3/6
+PASS pilot_pair_reproduced_aided_pos2d_rms_m :: mean=-0.0029104 CI=[-0.0152279,0.00583463] 31better=2/6
+PASS pilot_300s_pair_reproduced_300s_best_aided_pos2d_rms_m :: mean diff 31-30 = -0.00103859
+PASS pilot_300s_pair_reproduced_300s_best_outage_pos2d_rms_m :: mean diff 31-30 = -0.846282
+PASS d040_decision_recorded
+PASS d040_delta_params_2593
+PASS d040_paper_scale_false
+PASS pilot_configs_identical_except_input_mode_runid :: [('.model.input_mode', '30', '31'), ('.name', 'ai_pilot_30d', 'ai_pilot_31d'), ('.run_id', 'pilot_30d', 'pilot_31d')]
+PASS 6seed_E_slope_reported_30d_frozen_convention :: mean=[8.717337330117693e-05, -0.0003965796457227487] CI={'E': [-0.0007699711848614587, -7.125192861359214e-05], 'N': [-0.0001963356855208188, 0.0003567606742404562]}
+PASS 6seed_N_slope_30d_frozen_convention :: N mean=8.7173e-05 CI=[-0.0001963356855208188, 0.0003567606742404562]
+PASS 6seed_E_slope_reported_31d_frozen_convention :: mean=[8.812221697473693e-05, -0.0003958536499850419] CI={'E': [-0.0007696371968574823, -6.954044361365268e-05], 'N': [-0.00019586383790972924, 0.0003572832430932759]}
+PASS no_verification_seeds_in_ai_training_validation_or_ckpts :: structured=0 text=0 config=0
+PASS M1_m12_docs_examples_use_dev_seeds :: []
+PASS structured_seed_lists_clean_pilot_30d :: n_used=212 max=9706
+PASS data_manifest_clean_pilot_30d
+PASS structured_seed_lists_clean_pilot_31d :: n_used=212 max=9706
+PASS data_manifest_clean_pilot_31d
+PASS no_final_50pair_artifact_yet :: exists=False
+PASS policy_dev_rollout_finite_no_overflow_pilot_30d :: max|z_cnn|=3.61 max|z_feat|=2.54 max|gain|=0.963 max|corr|=0.0011
+PASS model_eval_after_rollout_pilot_30d
+PASS policy_dev_rollout_finite_no_overflow_pilot_31d :: max|z_cnn|=3.61 max|z_feat|=2.54 max|gain|=0.957 max|corr|=0.0016
+PASS model_eval_after_rollout_pilot_31d
+PASS D040_relabel_docs_clean :: hits=0
+PASS D040_30d_primary_31d_ablation_stated
+PASS key_ai_numbers_traceable_in_docs :: missing=[]
+PASS paper_scale_not_claimed
+PASS aided_outage_120s_numbers_match :: 30d aided=0.67627 outage=9.43244; 31d aided=0.67301 outage=9.11361
+PASS kinit_loss_2p3709 :: 2.370884502218155
+PASS final_report_kinit_outage_claim :: k_init post-burnin outage 2D=29.273 m
+PASS M1_no_estimate_minus_truth_in_ai_scripts :: []
+PASS M1_corrected_truth_minus_estimate_sites :: ['artifacts/logs/ai/pilot_30d/analyze_pilot.py', 'artifacts/logs/ai/pilot_31d/analyze_pilot.py', 'artifacts/logs/ai/compare_pilots.py', 'artifacts/logs/ai/float32_vs_float64_check.py']
+PASS M1_burnin_30d_corrected
+PASS M1_burnin_31d_corrected
+PASS M1_float32_corrected_vectors
+PASS M1_errata_manifest_hashes_match :: n=19 bad=[]
+PASS M1_errata_manifest_sha_recorded
+PASS M1_final_artifact_hashes_match :: mismatches=[]
+PASS M1_final_artifact_hashes_lists_errata_manifest
+PASS M1_old_positive_values_only_labelled_history :: total=5 unlabelled=0
+PASS M1_losses_unchanged_sign_invariant
+PASS M1_m2_yaml_equal_ai_pilot_30d
+PASS M1_m2_yaml_equal_ai_pilot_31d
+PASS M1_m2_AI_docs_configs_clean :: []
+PASS M1_m8_diagnostics_no_signed_truth_error
+
+SUMMARY: 87 passed, 0 failed -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/critic/probe_ai_d040_summary.json

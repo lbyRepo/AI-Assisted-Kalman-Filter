@@ -1,0 +1,223 @@
+{
+  "checks": {
+    "wgs84_equator": {
+      "pass": true,
+      "detail": "[6378137.0, 0.0, 0.0]"
+    },
+    "wgs84_pole_z": {
+      "pass": true,
+      "detail": "z=6356752.314245"
+    },
+    "geodetic_ecef_roundtrip": {
+      "pass": true,
+      "detail": "max |dlat|=0.00e+00 dh=0.00e+00"
+    },
+    "ned_geodetic_roundtrip": {
+      "pass": true,
+      "detail": "max err 1.07e-09 m"
+    },
+    "yaw90_body_x_to_east": {
+      "pass": true,
+      "detail": "R x = [2.220446049250313e-16, 1.0, 0.0]"
+    },
+    "roll90_body_y_to_down": {
+      "pass": true,
+      "detail": "R y = [0.0, 6.123233995736766e-17, 1.0]"
+    },
+    "pitch90_nose_up": {
+      "pass": true,
+      "detail": ""
+    },
+    "euler_dcm_roundtrip": {
+      "pass": true,
+      "detail": ""
+    },
+    "dcm_quat_roundtrip": {
+      "pass": true,
+      "detail": ""
+    },
+    "dcm_orthonormal": {
+      "pass": true,
+      "detail": ""
+    },
+    "euler_rates_match_numeric": {
+      "pass": true,
+      "detail": "w=[0.31256792284800855, -0.2677558992353816, 0.497580746841452] numeric=[0.3125679305864917, -0.267755894330316, 0.4975807487777294]"
+    },
+    "earth_rate_known": {
+      "pass": true,
+      "detail": ""
+    },
+    "transport_rate_formula": {
+      "pass": true,
+      "detail": ""
+    },
+    "gravity_known_values": {
+      "pass": true,
+      "detail": "eq=9.7803253359 pole=9.8321849379"
+    },
+    "gravity_derivatives": {
+      "pass": true,
+      "detail": "dlat fd=5.037319e-02 an=5.037319e-02; dh fd=-3.084644e-06 an=-3.084824e-06"
+    },
+    "so3_exp_log_roundtrip": {
+      "pass": true,
+      "detail": ""
+    },
+    "lever_arm_position": {
+      "pass": true,
+      "detail": ""
+    },
+    "lever_arm_velocity": {
+      "pass": true,
+      "detail": ""
+    },
+    "lever_arm_inverse": {
+      "pass": true,
+      "detail": ""
+    },
+    "lever_arm_stationary_earth_relative": {
+      "pass": true,
+      "detail": "|dv|=0.00e+00"
+    },
+    "lever_arm_wrong_omega_ib_spurious": {
+      "pass": true,
+      "detail": "|dv with omega_ib|=1.60e-05 m/s"
+    },
+    "ideal_imu_replay_60s": {
+      "pass": true,
+      "detail": "pos=1.5820e-03 m vel=1.019e-04 m/s att=4.706e-07 rad"
+    },
+    "ideal_imu_replay_300s": {
+      "pass": true,
+      "detail": "pos=1.0468e-01 m vel=5.421e-04 m/s att=1.019e-06 rad"
+    },
+    "earth_terms_active": {
+      "pass": true,
+      "detail": "full=1.582e-03 noearth=1.482e+01 nograv=1.766e+04 m over 60 s"
+    },
+    "Phi_consistency_conventional": {
+      "pass": true,
+      "detail": "max rel residual=1.333e-04 (dt=0.02, second order)"
+    },
+    "F_consistency_conventional": {
+      "pass": true,
+      "detail": "max abs residual 3.221e-07 on scale 2.406e-03 (rel 1.34e-04)"
+    },
+    "F_position_velocity_block_conventional": {
+      "pass": true,
+      "detail": ""
+    },
+    "Phi_consistency_learned": {
+      "pass": true,
+      "detail": "max rel residual=2.889e-05 (dt=0.02, second order)"
+    },
+    "F_consistency_learned": {
+      "pass": true,
+      "detail": "max abs residual 3.079e-07 on scale 2.371e-03 (rel 1.30e-04)"
+    },
+    "F_position_velocity_block_learned": {
+      "pass": true,
+      "detail": ""
+    },
+    "H_consistency_conventional": {
+      "pass": true,
+      "detail": "max |innov - H dx|=7.3860e-05 (rel 1.84e-04)"
+    },
+    "H_consistency_learned": {
+      "pass": true,
+      "detail": "max |innov - H dx|=7.3860e-05 (rel 1.84e-04)"
+    },
+    "H_zero_lever_reduces_I6_0": {
+      "pass": true,
+      "detail": ""
+    },
+    "Q_psd": {
+      "pass": true,
+      "detail": "min eig=3.391e-14"
+    },
+    "Q_units_dt_terms": {
+      "pass": true,
+      "detail": ""
+    },
+    "Q_learned_is_pva_block": {
+      "pass": true,
+      "detail": ""
+    },
+    "inject_state_error_roundtrip_conventional": {
+      "pass": true,
+      "detail": "max err 1.51e-05 (dp err 1.51e-05 m)"
+    },
+    "inject_state_error_roundtrip_learned": {
+      "pass": true,
+      "detail": "max err 1.05e-06 (dp err 1.05e-06 m)"
+    },
+    "R_diag_and_pd": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "numbers": {
+    "lever_arm_wrong_omega_ib_stationary_dv_m_s": 1.6036615117557808e-05,
+    "truth_replay": {
+      "seed": 9301,
+      "geometry_seed": 9001,
+      "duration_s": 300.0,
+      "pos_err_60s_m": 0.0015820216417426168,
+      "vel_err_60s_m_s": 0.00010193415439474789,
+      "att_err_60s_rad": 4.7061156277021463e-07,
+      "pos_err_300s_m": 0.10468108880903217,
+      "vel_err_300s_m_s": 0.0005420947102473949,
+      "att_err_300s_rad": 1.0193566736110697e-06
+    },
+    "earth_gravity_active": {
+      "replay_pos_err_full_m": 0.0015820216417426168,
+      "replay_pos_err_no_earth_m": 14.81651390329362,
+      "replay_pos_err_no_gravity_m": 17661.885501069937
+    },
+    "Phi_conventional": {
+      "max_abs_residual": 1.592405509732997e-05,
+      "max_rel_to_state": 0.00013325768168904027,
+      "max_abs_dx": 0.11949821500338796,
+      "dx_next_minus_phi_dx_over_dt_norm": 0.0008552726882223963
+    },
+    "F_conventional": {
+      "max_abs_err": 3.220856936817797e-07,
+      "scale": 0.002406420898227834,
+      "rel_err_fd": 0.0001338442888020853,
+      "F_at_midpoint_minus_F_at_state_max": 0.0032545784302113745
+    },
+    "Phi_learned": {
+      "max_abs_residual": 1.559185051433487e-05,
+      "max_rel_to_state": 2.8886962406794287e-05,
+      "max_abs_dx": 0.5376858189140328,
+      "dx_next_minus_phi_dx_over_dt_norm": 0.0011789328436081444
+    },
+    "F_learned": {
+      "max_abs_err": 3.0791917984346806e-07,
+      "scale": 0.0023708959431996413,
+      "rel_err_fd": 0.00012987460741440887,
+      "F_at_midpoint_minus_F_at_state_max": 0.003273456819760545
+    },
+    "H_conventional_detail": {
+      "pos_residual_m": 7.386027310024579e-05,
+      "vel_residual_m_s": 5.017959627678925e-06,
+      "predicted_second_order_pos_m": 0.00011298212247962065,
+      "neglected_omega_ie_attitude_term_m_s": 6.682538110424389e-07
+    },
+    "H_conventional": {
+      "max_abs_residual": 7.386027310024579e-05,
+      "max_rel_residual": 0.00018442132539472024
+    },
+    "H_learned_detail": {
+      "pos_residual_m": 7.386027310024579e-05,
+      "vel_residual_m_s": 5.256563598066144e-06,
+      "predicted_second_order_pos_m": 0.00011298212247962065,
+      "neglected_omega_ie_attitude_term_m_s": 6.682538110424389e-07
+    },
+    "H_learned": {
+      "max_abs_residual": 7.386027310024579e-05,
+      "max_rel_residual": 0.00018442132539472024
+    }
+  }
+}

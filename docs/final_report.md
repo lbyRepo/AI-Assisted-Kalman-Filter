@@ -11,8 +11,8 @@ DOI 10.33012/navi.787 (local `shuoli_2026.pdf`).
 
 ## 0. Answers to the four required questions (to be finalized after Gate V)
 
-1. **Does the implementation work?** PENDING final Gate C/V confirmation. Evidence already in
-   place: 114 navigation+AI tests pass, 50 verification tests pass, frame/mechanism/Jacobian
+1. **Does the implementation work?** PENDING final Gate C acceptance/Gate V confirmation; the critic report recommends Gate C acceptance. Evidence already in
+   place: 114 navigation+AI tests pass, 66 verification tests pass, frame/mechanism/Jacobian
    finite-difference checks, ideal-replay tests, data-only initialization tests, no-policy-call
    and hidden-freeze tests, deterministic training/resume, checkpoint API/parity, and accepted
    data gate (i2Nav mirror subset).
@@ -151,8 +151,13 @@ M-1 errata D042); D039 equivalence wording is separate and inactive pending crit
 ### 5.1 Gate evidence
 
 - Gate N: 67 tests; D029 addendum: 71 tests; Gate A: 114 tests (independent rerun).
-- Data gate: 18→47 verification tests; six-sequence mirror manifest/audit.
-- Gate C: PENDING.
+- Data gate: 18 verification tests at data acceptance; final verification suite: 66 passed
+  (protocol/guards/M-2/M-3/plot/activation suites); six-sequence mirror manifest/audit.
+- Gate C: independent audit report delivered (`docs/critic_report.md`, SHA-256 `591bdb55…`);
+  no Critical findings, no Major findings remain open (M-1/M-2/M-3 closed after re-audit);
+  recommendation: ACCEPT, subject to activation re-audit if v0.6/D039 are activated before Gate C
+  acceptance (and the m-3 draft test-count line, fixed here). Gate C acceptance pending lead
+  approvals/activation re-audit.
 - Gate V: PENDING (50-pair fully aided + outage; real pilot).
 
 ### 5.2 50-paired-trial outage experiment

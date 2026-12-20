@@ -1,0 +1,499 @@
+{
+  "checks": {
+    "primary_checkpoint_sha": {
+      "pass": true,
+      "detail": "611d1e982285fa6009aeb40299c48a23baebc7339c4bbbc1ef0fa192c49f9779"
+    },
+    "ablation_checkpoint_sha": {
+      "pass": true,
+      "detail": "1042e59d0b129d37ec15e67648e3310ad446f3c2073075d68a094fe92f6ea757"
+    },
+    "primary_30d_no_cnn": {
+      "pass": true,
+      "detail": ""
+    },
+    "ablation_31d_has_cnn": {
+      "pass": true,
+      "detail": ""
+    },
+    "param_counts": {
+      "pass": true,
+      "detail": "30d=2152252 31d=2154845 delta=2593"
+    },
+    "eval_mode_cpu_float64": {
+      "pass": true,
+      "detail": ""
+    },
+    "forward_shapes_finite": {
+      "pass": true,
+      "detail": ""
+    },
+    "30d_bypasses_cnn_window": {
+      "pass": true,
+      "detail": ""
+    },
+    "31d_uses_cnn_window": {
+      "pass": true,
+      "detail": ""
+    },
+    "eval_deterministic": {
+      "pass": true,
+      "detail": ""
+    },
+    "dropout_active_in_train_only": {
+      "pass": true,
+      "detail": ""
+    },
+    "hidden_affects_output_and_updates": {
+      "pass": true,
+      "detail": ""
+    },
+    "batch_independent": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_batchnorm_or_batchnorm_like": {
+      "pass": true,
+      "detail": "modules=['CNNEncoder', 'CNNLSTMPolicy', 'Conv1d', 'Dropout', 'LSTM', 'LeakyReLU', 'Linear', 'ModuleList']"
+    },
+    "normalization_buffers_present": {
+      "pass": true,
+      "detail": ""
+    },
+    "normalization_identical_30_31": {
+      "pass": true,
+      "detail": ""
+    },
+    "checkpoint_normalization_tamper_rejected": {
+      "pass": true,
+      "detail": ""
+    },
+    "checkpoint_metadata_epochs": {
+      "pass": true,
+      "detail": "30d epoch=69 best_epoch=69; 31d epoch=79 best_epoch=79"
+    },
+    "checkpoint_has_seeds_and_config": {
+      "pass": true,
+      "detail": ""
+    },
+    "initial_head_weights_zero_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "learning_moved_head_params_30d": {
+      "pass": true,
+      "detail": "moved tensors=26"
+    },
+    "initial_head_weights_zero_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "learning_moved_head_params_31d": {
+      "pass": true,
+      "detail": "moved tensors=30"
+    },
+    "initial_policies_identical_gain_correction": {
+      "pass": true,
+      "detail": ""
+    },
+    "config_hash_stable_pilot_30d": {
+      "pass": true,
+      "detail": "c220cb951c28 c220cb951c28 c220cb951c28"
+    },
+    "checkpoint_run_config_matches_pilot_30d": {
+      "pass": true,
+      "detail": "checkpoint run_config == frozen config"
+    },
+    "best_epoch_is_argmin_validation_pilot_30d": {
+      "pass": true,
+      "detail": "argmin epoch=69 metric=0.828773"
+    },
+    "scale_claims_match_logs_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "epochs_outage_schedule_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "finite_losses_grads_pilot_30d": {
+      "pass": true,
+      "detail": "max grad=100.15"
+    },
+    "seed_policy_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "checkpoint_seeds_match_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "normalization_counts_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "config_hash_stable_pilot_31d": {
+      "pass": true,
+      "detail": "7e6d3717e3bb 7e6d3717e3bb 7e6d3717e3bb"
+    },
+    "checkpoint_run_config_matches_pilot_31d": {
+      "pass": true,
+      "detail": "checkpoint run_config == frozen config"
+    },
+    "best_epoch_is_argmin_validation_pilot_31d": {
+      "pass": true,
+      "detail": "argmin epoch=79 metric=0.828322"
+    },
+    "scale_claims_match_logs_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "epochs_outage_schedule_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "finite_losses_grads_pilot_31d": {
+      "pass": true,
+      "detail": "max grad=100.48"
+    },
+    "seed_policy_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "checkpoint_seeds_match_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "normalization_counts_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "pilot_pair_reproduced_loss_total_unweighted": {
+      "pass": true,
+      "detail": "mean=-0.000451257 CI=[-0.0783287,0.0604114] 31better=3/6"
+    },
+    "pilot_pair_reproduced_outage_pos2d_rms_m": {
+      "pass": true,
+      "detail": "mean=-0.00266216 CI=[-0.839822,0.763518] 31better=3/6"
+    },
+    "pilot_pair_reproduced_aided_pos2d_rms_m": {
+      "pass": true,
+      "detail": "mean=-0.0029104 CI=[-0.0152279,0.00583463] 31better=2/6"
+    },
+    "pilot_300s_pair_reproduced_300s_best_aided_pos2d_rms_m": {
+      "pass": true,
+      "detail": "mean diff 31-30 = -0.00103859"
+    },
+    "pilot_300s_pair_reproduced_300s_best_outage_pos2d_rms_m": {
+      "pass": true,
+      "detail": "mean diff 31-30 = -0.846282"
+    },
+    "d040_decision_recorded": {
+      "pass": true,
+      "detail": ""
+    },
+    "d040_delta_params_2593": {
+      "pass": true,
+      "detail": ""
+    },
+    "d040_paper_scale_false": {
+      "pass": true,
+      "detail": ""
+    },
+    "pilot_configs_identical_except_input_mode_runid": {
+      "pass": true,
+      "detail": "[('.model.input_mode', '30', '31'), ('.name', 'ai_pilot_30d', 'ai_pilot_31d'), ('.run_id', 'pilot_30d', 'pilot_31d')]"
+    },
+    "6seed_E_slope_reported_30d_frozen_convention": {
+      "pass": true,
+      "detail": "mean=[8.717337330117693e-05, -0.0003965796457227487] CI={'E': [-0.0007699711848614587, -7.125192861359214e-05], 'N': [-0.0001963356855208188, 0.0003567606742404562]}"
+    },
+    "6seed_N_slope_30d_frozen_convention": {
+      "pass": true,
+      "detail": "N mean=8.7173e-05 CI=[-0.0001963356855208188, 0.0003567606742404562]"
+    },
+    "6seed_E_slope_reported_31d_frozen_convention": {
+      "pass": true,
+      "detail": "mean=[8.812221697473693e-05, -0.0003958536499850419] CI={'E': [-0.0007696371968574823, -6.954044361365268e-05], 'N': [-0.00019586383790972924, 0.0003572832430932759]}"
+    },
+    "no_verification_seeds_in_ai_training_validation_or_ckpts": {
+      "pass": true,
+      "detail": "structured=0 text=0 config=0"
+    },
+    "M1_m12_docs_examples_use_dev_seeds": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "structured_seed_lists_clean_pilot_30d": {
+      "pass": true,
+      "detail": "n_used=212 max=9706"
+    },
+    "data_manifest_clean_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "structured_seed_lists_clean_pilot_31d": {
+      "pass": true,
+      "detail": "n_used=212 max=9706"
+    },
+    "data_manifest_clean_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "no_final_50pair_artifact_yet": {
+      "pass": true,
+      "detail": "exists=False"
+    },
+    "policy_dev_rollout_finite_no_overflow_pilot_30d": {
+      "pass": true,
+      "detail": "max|z_cnn|=3.61 max|z_feat|=2.54 max|gain|=0.963 max|corr|=0.0011"
+    },
+    "model_eval_after_rollout_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "policy_dev_rollout_finite_no_overflow_pilot_31d": {
+      "pass": true,
+      "detail": "max|z_cnn|=3.61 max|z_feat|=2.54 max|gain|=0.957 max|corr|=0.0016"
+    },
+    "model_eval_after_rollout_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "D040_relabel_docs_clean": {
+      "pass": true,
+      "detail": "hits=0"
+    },
+    "D040_30d_primary_31d_ablation_stated": {
+      "pass": true,
+      "detail": ""
+    },
+    "key_ai_numbers_traceable_in_docs": {
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    "paper_scale_not_claimed": {
+      "pass": true,
+      "detail": ""
+    },
+    "aided_outage_120s_numbers_match": {
+      "pass": true,
+      "detail": "30d aided=0.67627 outage=9.43244; 31d aided=0.67301 outage=9.11361"
+    },
+    "kinit_loss_2p3709": {
+      "pass": true,
+      "detail": "2.370884502218155"
+    },
+    "final_report_kinit_outage_claim": {
+      "pass": true,
+      "detail": "k_init post-burnin outage 2D=29.273 m"
+    },
+    "M1_no_estimate_minus_truth_in_ai_scripts": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "M1_corrected_truth_minus_estimate_sites": {
+      "pass": true,
+      "detail": "['artifacts/logs/ai/pilot_30d/analyze_pilot.py', 'artifacts/logs/ai/pilot_31d/analyze_pilot.py', 'artifacts/logs/ai/compare_pilots.py', 'artifacts/logs/ai/float32_vs_float64_check.py']"
+    },
+    "M1_burnin_30d_corrected": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_burnin_31d_corrected": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_float32_corrected_vectors": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_errata_manifest_hashes_match": {
+      "pass": true,
+      "detail": "n=19 bad=[]"
+    },
+    "M1_errata_manifest_sha_recorded": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_final_artifact_hashes_match": {
+      "pass": true,
+      "detail": "mismatches=[]"
+    },
+    "M1_final_artifact_hashes_lists_errata_manifest": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_old_positive_values_only_labelled_history": {
+      "pass": true,
+      "detail": "total=5 unlabelled=0"
+    },
+    "M1_losses_unchanged_sign_invariant": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_m2_yaml_equal_ai_pilot_30d": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_m2_yaml_equal_ai_pilot_31d": {
+      "pass": true,
+      "detail": ""
+    },
+    "M1_m2_AI_docs_configs_clean": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "M1_m8_diagnostics_no_signed_truth_error": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "numbers": {
+    "checkpoints": {
+      "params_30d": 2152252,
+      "params_31d": 2154845,
+      "best_epoch_30d": 69,
+      "best_epoch_31d": 79,
+      "best_metric_30d": 0.82877302934576,
+      "best_metric_31d": 0.8283217631476677,
+      "created_utc_30d": "2026-12-20T16:22:44Z",
+      "created_utc_31d": "2026-12-20T15:57:37Z",
+      "initial_gain_bias_max": 0.9900990099009901,
+      "best_gain_head_weight_max": 0.03558043046288291,
+      "best_corr_head_weight_max": 0.014272125482515255
+    },
+    "run_pilot_30d": {
+      "wall_s": 1355.5473091602325,
+      "best_epoch": 69,
+      "best_metric": 0.82877302934576,
+      "active_updates_norm": 1375
+    },
+    "run_pilot_31d": {
+      "wall_s": 1171.4381427764893,
+      "best_epoch": 79,
+      "best_metric": 0.8283217631476677,
+      "active_updates_norm": 1375
+    },
+    "pilot_config_diffs": [
+      [
+        ".model.input_mode",
+        "30",
+        "31"
+      ],
+      [
+        ".name",
+        "ai_pilot_30d",
+        "ai_pilot_31d"
+      ],
+      [
+        ".run_id",
+        "pilot_30d",
+        "pilot_31d"
+      ]
+    ],
+    "6seed_analog_30d": {
+      "bootstrap_ci95_m_s": {
+        "E": [
+          -0.0007699711848614587,
+          -7.125192861359214e-05
+        ],
+        "N": [
+          -0.0001963356855208188,
+          0.0003567606742404562
+        ]
+      },
+      "first_half_pos2d_rms_m": 0.6403617158169062,
+      "half_split_bound_m": 1.0605425737253593,
+      "mean_slopes_m_s": [
+        8.717337330117693e-05,
+        -0.0003965796457227487
+      ],
+      "second_half_pos2d_rms_m": 0.6389710075900773
+    },
+    "6seed_analog_31d": {
+      "bootstrap_ci95_m_s": {
+        "E": [
+          -0.0007696371968574823,
+          -6.954044361365268e-05
+        ],
+        "N": [
+          -0.00019586383790972924,
+          0.0003572832430932759
+        ]
+      },
+      "first_half_pos2d_rms_m": 0.6389203068095437,
+      "half_split_bound_m": 1.0583804602143156,
+      "mean_slopes_m_s": [
+        8.812221697473693e-05,
+        -0.0003958536499850419
+      ],
+      "second_half_pos2d_rms_m": 0.6374777934751409
+    },
+    "verification_seed_structured_uses": [],
+    "verification_seed_json_non_seed_hits": [],
+    "verification_seed_text_hits": [],
+    "verification_seed_config_uses": [],
+    "doc_verification_seed_examples": [],
+    "31d_mc_artifacts": [],
+    "ood_pilot_30d": {
+      "window_s": 30.0,
+      "calls": 31,
+      "cnn_max_abs_z": 3.6084318873458976,
+      "feat_max_abs_z": 2.5428159970384194,
+      "feat_p999_abs_z": 2.361703466444483,
+      "cnn_p999_abs_z": 3.6084318873458976,
+      "gain_abs_max": 0.9634239036711175,
+      "gain_abs_p50": 0.003060507931258706,
+      "corr_abs_max": 0.0010787777598184267,
+      "finite": true
+    },
+    "ood_pilot_31d": {
+      "window_s": 30.0,
+      "calls": 31,
+      "cnn_max_abs_z": 3.6084318873458976,
+      "feat_max_abs_z": 2.5428159970384194,
+      "feat_p999_abs_z": 2.361703466444483,
+      "cnn_p999_abs_z": 3.6084318873458976,
+      "gain_abs_max": 0.9565795085163351,
+      "gain_abs_p50": 0.00424462212199923,
+      "corr_abs_max": 0.0016009886834256598,
+      "finite": true
+    },
+    "relabel_stale_hits_docs": [],
+    "relabel_stale_hits_configs_brief": [
+      {
+        "file": "configs/ai_pilot_30d.yaml",
+        "line": 3,
+        "pattern": "D006",
+        "context": "Same data/seed/training protocol as configs/ai_pilot_31d.yaml; # NOT paper scale.  D040 (supersedes D006) designates this 30-D model as the # primary verification candidate; 31-D is the reported ablat"
+      },
+      {
+        "file": "configs/ai_train_30d.yaml",
+        "line": 5,
+        "pattern": "D006",
+        "context": "he D035 pilot deviations (60 s windows, t=0-only starts), # so NOT paper-faithful.  D040 supersedes D006: 30-D is primary; 31-D is the # reported ablation/sensitivity only.  Neither reduced run is pap"
+      },
+      {
+        "file": "configs/ai_pilot_31d.yaml",
+        "line": 2,
+        "pattern": "D006",
+        "context": "# Reduced 31-D CNN-scalar ablation/sensitivity pilot (D040; NOT paper scale; # D006 superseded; 30-D is the paper-consistent primary). # 100 simulated 1-min windows = 1.67 h simulated"
+      },
+      {
+        "file": "configs/ai_train_31d.yaml",
+        "line": 2,
+        "pattern": "D006",
+        "context": "# Full-scale 31-D CNN-scalar ablation/sensitivity candidate (unexecuted; D040; # D006 superseded): 8 h simulated data at 60 s windows, batch 50, 500-epoch # cosine schedule.  Retains th"
+      },
+      {
+        "file": "docs/briefs/ai-engineer.md",
+        "line": 103,
+        "pattern": "D006",
+        "context": "model is primary; the 31-D extension is an ablation/sensitivity only, with no separate 50-pair run (D006 superseded).  ### Tests (Gate A)  - Shapes/forward for 31 and 30; hidden carry/freeze invariant"
+      }
+    ],
+    "M1_old_positive_hits": 5,
+    "M1_unlabelled_old_positive_hits": []
+  }
+}

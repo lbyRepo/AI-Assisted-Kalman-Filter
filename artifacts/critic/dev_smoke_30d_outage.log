@@ -1,0 +1,3 @@
+{"mode": "outage", "n_trials": 1, "batch_size": 1, "policy": "checkpoint"}
+trial 00 outage      seed=9301 geom=9001 conv2D=3.980 learn2D=41.448
+wrote artifacts/critic/dev_smoke_30d_outage/outage_summary
