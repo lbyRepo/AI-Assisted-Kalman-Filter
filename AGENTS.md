@@ -91,8 +91,18 @@ through the orchestrator and implemented by the owner; no agent patches another 
 - Records exact architecture choices not specified by the paper (kernels, pooling, dropout
   placement, loss weighting, clipping, normalization buffers) and achieved training scale.
   A reduced run is reported as reduced, never as the paper-scale result.
+- **Overfitting diagnostics are required for every trained model.** Produce training-vs-validation
+  loss curves on directly comparable total and P/V/attitude definitions from the saved logs, with
+  the epoch axis aligned, warm-up/length-curriculum/outage-phase changes and the selected best
+  checkpoint marked. Quantify the training-validation gap, best-vs-final validation loss, and
+  whether validation deteriorates while training improves. Distinguish classic overfitting from
+  underfitting, a plateau, or a training/validation protocol-distribution mismatch; never infer
+  overfitting from a single endpoint or use verification seeds. Save the figure, curve data,
+  commands, and a concise verdict under `artifacts/logs/ai/<run>/overfit_check/` and report it to
+  the lead; these are diagnostics and must not change frozen results without approval.
 - Delivers reproducible training, inference integration through the nav runner, and Gate A
-  evidence. Does not edit nav, verification, critic, or orchestrator-owned files.
+  evidence, including overfitting diagnostics. Does not edit nav, verification, critic, or
+  orchestrator-owned files.
 
 ### `critic` — independent audit
 
