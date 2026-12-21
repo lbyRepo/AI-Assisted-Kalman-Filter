@@ -1248,3 +1248,17 @@ removing steps 92.61% of full peak variance; blue invariant 31.581–31.583; no 
 seeds; no discrepancy. D038 fully-aided numbers await nav report. Nav final report
 (docs/nav_consistency_investigation.md) still pending; task-9 in_progress. No frozen artifacts/
 reruns/tuning.
+
+
+## Task-9 verification FINAL cross-check; citation update pending (2026-12-21 ~10:54)
+
+Verification final commit 94b417d; report SHA f323f68e…; evidence JSON 8faeb95d…, CSV 97bec54e…,
+diagnostic PNG 3edf5e57…, nav_dev_crosscheck 65f734ae…; scripts bd05fbe3…/9f039ba5…. Nav
+evidence hashes verified (doc c3ef92f6…, frozen 82027fc4…, dev aggregate 166ad127…, script
+848f1331…, PNG b5877685…; D038 2a673a62…/3b864407…/35c0c183…/f74535c9…/187fb8f7…). All nav dev
+aggregate numbers independently reproduce (full-P identity; group NEES; 8 modes; 96.96%
+step-only excess; 92.61% variance removed by no-step; blue invariant); D038/white-matched/closure
+verified (fully-aided full 41.397/step_only 41.105/no_step 7.151/white 6.890; white-matched NEES
+16.543/NIS 5.701/pos 2.697; D038 failed at tuning, no validation; D032 final); no verification
+seeds; no discrepancies. Nav updating report citations to f323f68e/65f734ae/9f039ba5 and marking
+task-9 complete; then user-facing synthesis. Frozen final artifacts unchanged.
