@@ -3,9 +3,9 @@
 **Author:** `critic` (independent; read-only on frozen evidence and released artifacts).
 **Date:** 2026-12-21. **Scope:** task-8 supplemental figures (`fig1_trial23_trajectory_comparison`,
 `fig2_50run_horizontal_error`) derived from frozen Gate V 50-pair primary evidence.
-**Status:** **PASS — no Critical/Major findings; one optional documentation-wording minor
-(m-17).** Frozen Gate V results, released final report, README and historical Gate V plots are
-unchanged.
+**Status:** **PASS — no Critical/Major findings; m-17 CLOSED** (text-only clarification committed
+as `1e53ca6`; figures byte-identical). Frozen Gate V results, released final report, README and
+historical Gate V plots are unchanged.
 
 ## Audited artifacts
 
@@ -13,12 +13,13 @@ unchanged.
   the team board. Frozen evidence: Gate V commit `93bee84`; final report SHA-256
   `b8b0f9a825c2d3b62aaf127629ed6876d7408d0aa99f178ed4c21cd0c43fba38`; Gate V report
   `727975f1…`; `gate_v_summary.json` `355a67a4…`; Gate V plots 18/18 hashes unchanged.
-- Delivery commit `5beaa55` (only post-release files added):
+- Delivery commits `5beaa55` (figures/initial text) and `1e53ca6` (m-17 text-only clarification):
   `verification/scripts/plot_post_release_comparison.py`,
   `artifacts/verification/post_release_comparison/{fig1_trial23_trajectory_comparison.{png,pdf},
   fig2_50run_horizontal_error.{png,pdf},captions.md,README.md,provenance.json}`.
   Output hashes: fig1 PNG `56028978…`, PDF `5a2e8b8b…`; fig2 PNG `3294fbe7…`, PDF `2c9b4dce…`;
-  captions `1c807d8b…`; README `bec14d72…`; provenance `f19407a0…`.
+  captions `19ac9700…`; README `6fa45855…`; provenance `d05ff471…`; script `3713bcdd…`
+  (figures unchanged from `5beaa55`).
 - Critic evidence: `artifacts/critic/post_release_figures_audit.json`.
 
 ## Independent verification
@@ -71,7 +72,7 @@ unchanged.
 ## Findings
 
 - **Critical/Major:** none.
-- **m-17 (minor; documentation wording only; no figure data change):** the opening sentence in
+- **m-17 (minor; CLOSED; documentation wording only; no figure data change):** the opening sentence in
   `captions.md` (and the README/provenance color-mapping note) says “These two figures use the
   post-release colour mapping (grey = runs, red = empirical 1σ, blue = model-claimed 1σ)”. That
   mapping is correct for **Figure 2** (the 50-run error plot), but Figure 1 has no run/1σ series
@@ -82,6 +83,13 @@ unchanged.
   legend colors; optionally align the AGENTS wording (“for the 50-run error figure”). This is
   text-only (no figure regeneration required); if captions/README/provenance are edited, update
   their hashes and README table. No impact on data, results or the released final report.
+  **Closure (`1e53ca6`):** captions/README/provenance/script now explicitly scope the grey/red/blue
+  run/1σ mapping to Figure 2, define Figure 1's colours (black truth, blue MBKF, orange DLKF,
+  thick grey outage truth path; no run/1σ series), and keep the historical Gate V mapping note.
+  Figures are byte-identical (`56028978…`/`5a2e8b8b…`/`3294fbe7…`/`2c9b4dce…`); provenance
+  `outputs` match README `6fa45855…`, captions `19ac9700…`, figures, and provenance `d05ff471…`;
+  README table captions hash updated; only the four text/script files changed; frozen final
+  report/Gate V/Gate V plots unchanged; no reruns/new seeds. **m-17 closed.**
 - **Observation (no action):** trial 23 vs seed 20033 tie (0.543171 m from median) is disclosed;
   trial 23 is explicitly pre-declared in task-8, and no reselection occurred. The absence of a
   separate decision-entry for the post-release task (spec is in AGENTS commit `fced123`, task-8
@@ -89,9 +97,9 @@ unchanged.
 
 ## Verdict
 
-**Task-8 supplemental figures PASS.** They are accurate, traceable, deterministic, correctly
+**Task-8 supplemental figures PASS; m-17 closed.** They are accurate, traceable, deterministic, correctly
 scoped to frozen Gate V evidence, and compliant with the user-requested specification and the
-no-fabricated-DLKF-covariance rule. m-17 is an optional caption/README wording clarification; no
-Critical/Major issue exists. Frozen Gate V results and the released final report are unchanged.
+no-fabricated-DLKF-covariance rule. No Critical/Major issue exists. Frozen Gate V results and the
+released final report are unchanged.
 
 *End of post-release figures audit.*

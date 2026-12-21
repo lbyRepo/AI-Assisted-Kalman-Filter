@@ -2,7 +2,7 @@
   "artifact": "Critic independent audit \u2014 task-8 post-release supplemental comparison figures",
   "date": "2026-12-21",
   "auditor": "critic",
-  "commit": "5beaa55",
+  "commit": "1e53ca6",
   "spec_commit": "fced123",
   "frozen": {
     "final_report_sha256": "b8b0f9a825c2d3b62aaf127629ed6876d7408d0aa99f178ed4c21cd0c43fba38",
@@ -12,12 +12,13 @@
     "gate_v_plots_count": 18
   },
   "sources": {
-    "provenance_sha256": "f19407a015ebf45aff3195b7011ffed967ecc0814eb054f4b6295c6775a6afae",
-    "captions_sha256": "1c807d8b873249e9a61b902a7906b25bb06e28e1283404a09276562b1051af7e",
-    "readme_sha256": "bec14d72f6103e98182ddc15efece1132174c7ea3772debdc0aae7e92002ae64",
+    "provenance_sha256": "d05ff4711b399bffdf33a87605ef24b7ee8709014ad2ea84c911f618cf0ebd45",
+    "captions_sha256": "19ac97000b69881e2f4322767d2471ec1f3dbbfdaee003c4a826a7d4d2948014",
+    "readme_sha256": "6fa4585530aa01c6f48a88f2e804235af65a760ef49f7d0cea991cd571d45f08",
     "source_hash_mismatches": 0,
     "figdata_manifest_count": 100,
-    "figdata_manifest_mismatches": 0
+    "figdata_manifest_mismatches": 0,
+    "script_sha256": "3713bcdd795268d2def7adf7ee643ac1ed53ac4b4edc2355611249845e1f0042"
   },
   "outputs": {
     "fig1_trial23_trajectory_comparison.png": "56028978618cbccecda1e0d657511e5f19dd9e9c48dcaeef88820d58ad338656",
@@ -96,5 +97,24 @@
     ],
     "observation": "trial 23 and seed 20033 tie at 0.5432 m from median; trial 23 explicitly named in pre-registered task-8 spec and tie disclosed; no reselection"
   },
-  "verdict": "PASS \u2014 task-8 supplemental figures validated; no Critical/Major; m-17 optional text-only clarification; frozen results/final report unchanged"
+  "verdict": "PASS \u2014 task-8 supplemental figures validated; m-17 closed (text-only, figures byte-identical); no Critical/Major; frozen results/final report unchanged",
+  "delivery_commits": [
+    "5beaa55",
+    "1e53ca6"
+  ],
+  "m17": {
+    "id": "m-17",
+    "status": "closed",
+    "commit": "1e53ca6",
+    "type": "text-only clarification; figures byte-identical",
+    "changes": "captions/README/provenance/script now scope grey/red/blue run/1\u03c3 mapping to Figure 2; Figure 1 legend colours defined; historical Gate V mapping unchanged",
+    "new_hashes": {
+      "readme": "6fa4585530aa01c6f48a88f2e804235af65a760ef49f7d0cea991cd571d45f08",
+      "captions": "19ac97000b69881e2f4322767d2471ec1f3dbbfdaee003c4a826a7d4d2948014",
+      "provenance": "d05ff4711b399bffdf33a87605ef24b7ee8709014ad2ea84c911f618cf0ebd45",
+      "script": "3713bcdd795268d2def7adf7ee643ac1ed53ac4b4edc2355611249845e1f0042"
+    },
+    "figures_unchanged": true,
+    "frozen_unchanged": true
+  }
 }
