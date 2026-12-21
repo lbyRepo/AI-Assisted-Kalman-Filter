@@ -1266,8 +1266,9 @@ task-9 complete; then user-facing synthesis. Frozen final artifacts unchanged.
 
 ## Task-9 COMPLETE: blue/red consistency investigation delivered (2026-12-21 ~10:58)
 
-Nav deliverable committed (382135b, 27f44f1; report docs/nav_consistency_investigation.md SHA
-4ef79d46…; manifest 01b70556…; evidence frozen_fig2_decomposition 82027fc4…, dev_outage_ablation
+Nav deliverable committed (382135b, 27f44f1; final report after verification-citation update
+06197be: docs/nav_consistency_investigation.md SHA fd1fdfcb…, manifest d2e0662c…; evidence
+frozen_fig2_decomposition 82027fc4…, dev_outage_ablation
 166ad127…, mode JSON/NPZ, diagnostic PNG b5877685…, scripts 848f1331…/920977ce…). Verification
 final report f323f68e… and cross-check (commit 94b417d; nav_dev_crosscheck 65f734ae…) reproduced
 all nav dev/D038/white-matched numbers; no discrepancy. Root cause: Figure 2 blue/red gap is
