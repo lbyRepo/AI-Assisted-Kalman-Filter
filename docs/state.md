@@ -1262,3 +1262,22 @@ verified (fully-aided full 41.397/step_only 41.105/no_step 7.151/white 6.890; wh
 16.543/NIS 5.701/pos 2.697; D038 failed at tuning, no validation; D032 final); no verification
 seeds; no discrepancies. Nav updating report citations to f323f68e/65f734ae/9f039ba5 and marking
 task-9 complete; then user-facing synthesis. Frozen final artifacts unchanged.
+
+
+## Task-9 COMPLETE: blue/red consistency investigation delivered (2026-12-21 ~10:58)
+
+Nav deliverable committed (382135b, 27f44f1; report docs/nav_consistency_investigation.md SHA
+4ef79d46…; manifest 01b70556…; evidence frozen_fig2_decomposition 82027fc4…, dev_outage_ablation
+166ad127…, mode JSON/NPZ, diagnostic PNG b5877685…, scripts 848f1331…/920977ce…). Verification
+final report f323f68e… and cross-check (commit 94b417d; nav_dev_crosscheck 65f734ae…) reproduced
+all nav dev/D038/white-matched numbers; no discrepancy. Root cause: Figure 2 blue/red gap is
+genuine D032 outage position-covariance underestimation (~3.17× variance; red²/meanP=3.166;
+consistent expected red ≈31.56 m; 99.97% covariance / 0.032% Jensen; ddof=1 unbiased; geometry
+between-share 5.04%; P CV 2.65%; no plotting/unit bug), outage-specific (aided/post 0.988/1.001).
+Dev full-P n=11: full red 69.09/blue 31.58/NEESout 53.67; step_only 68.12/53.43; no_step
+18.79/5.70; white_only 18.88/5.64; constant_only 18.86/5.63; no_constant 69.22/53.71; no_gm
+67.98/53.39; removing steps removes 92.6% of full peak variance; step-only 96.96% of excess over
+white; D029 constant/GM negligible; P_blue invariant ~31.58. D038 no eligible replacement;
+white-matched NEES 16.54/NIS 5.70. Correctly specified/consistent filter would show blue≈red;
+D032 cannot via simple Q/R/P0 (D038). No tuning/fix/reruns; frozen artifacts/final report
+unchanged. Task-9 complete; verification cross-check complete.
