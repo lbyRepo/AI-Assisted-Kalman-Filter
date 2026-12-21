@@ -245,8 +245,11 @@ change would require separate approval and a new pre-registered evaluation.
   `artifacts/verification/consistency_investigation/blue_red_consistency_check.json`
   (SHA-256 `8faeb95d…`), `blue_red_curve_decomposition.csv` (`97bec54e…`),
   `blue_red_consistency_diagnostic.png` (`3edf5e57…`),
-  `nav_dev_crosscheck.json` (`954d4792…`); scripts `check_mbkf_consistency.py` and
-  `check_nav_dev_crosscheck.py`; this report.
+  `nav_dev_crosscheck.json` (`65f734ae…`); scripts `check_mbkf_consistency.py` and
+  `check_nav_dev_crosscheck.py`; this report. Cross-checked nav evidence at the time of writing:
+  `docs/nav_consistency_investigation.md` (SHA `bad212f3…`), `artifacts/logs/nav_consistency_investigation/`
+  (frozen JSON `82027fc4…`, dev aggregate `166ad127…`, script `848f1331…`, PNG `b5877685…`), D038
+  files `f74535c9…` / `187fb8f7…` / `2a673a62…` / `3b864407…` / script `35c0c183…`.
 - Root-cause decomposition (Q/R/P0/bias/GM/on-off/D029, dev/validation diagnostics, D038
   assessment): **nav-engineer** — evidence under `artifacts/logs/nav_consistency_investigation/`
   and `docs/nav_consistency_investigation.md` (not produced by verification-engineer).
@@ -277,12 +280,32 @@ change would require separate approval and a new pre-registered evaluation.
     of full peak error variance; step-only accounts for **96.96%** of full excess variance over
     the white-only baseline; D029-constant removal changes peak variance by −0.38% (negligible);
     GM ablation removes ~3.2%; blue stays 31.581–31.583 m across modes.
+  - **D038 fully-aided ablation / white-matched / D038 closure (cross-checked read-only):**
+    pre-existing nav evidence (all dev seeds, no verification seeds, files read-only):
+    `artifacts/logs/nav_nees_diagnostic_ablation.json` (SHA `f74535c9…`; seed 9601
+    fully-aided): full NEES15 **41.397**, step_only **41.105**, no_step **7.151**, white_only
+    **6.890**, constant_only **6.899**, no_constant **41.387**, no_gm **41.114**; position
+    group 2.469, velocity 6.276, attitude 5.263, accel_bias 14.991, bias 21.846; all modes PD
+    (P_min≈4.2e-10), `full == group full`, `NEES9 == PVA`; matches nav's stated numbers to
+    rounding. `artifacts/logs/nav_nees_diagnostic_white_matched.json` (SHA `187fb8f7…`; seed
+    9601, in-memory overrides q_bias_mult=0/q_accel_bias_mult=0/q_gyro_bias_mult=0,
+    p0_bias_mult=0.01, q_pva/p0/r=1; **not** a frozen config change): NEES15 **16.543**,
+    NEES9 **7.192**, NIS **5.701**, position group **2.697** (P_min 7.5e-12 > 0), labelled
+    white-only diagnostic. D038 closure files verified: `nav_d038_result.json` SHA `2a673a62…`
+    status `FAILED_CONSISTENCY_AT_TUNING; lead-confirmed fallback option (2); D032 remains
+    frozen`, `validation_run=false`, no verification seeds/real-pilot/DNN/50-run results;
+    `nav_d038_tuning.json` SHA `3b864407…` base config D032 `62ef439f…`, tuning seeds
+    9001:9301/9002:9302 (dev), prereg `0ca9f2e3…`. Verification did not rerun or alter any
+    D038/config file.
   - Interpretation supported by this cross-check: the on/off step-bias process is the dominant
     source of the outage position-covariance misspecification for D032; D029 constant/GM/white
-    do not explain the gap. This is a dev-only attribution diagnostic, not a change to frozen
-    results or a retuning proposal. nav's D038 fully-aided ablation figures were not in the
-    delivered outage NPZs; verification will cross-check them from nav's final report/evidence
-    when delivered. No discrepancy was found in the delivered dev aggregate.
+    do not explain the gap. The same step-bias ablation drives the **fully-aided** NEES failure
+    (41.40 full vs 41.11 step-only; no-step 7.15, white-only 6.89), whereas the aided 2D
+    position group is consistent (2.47); the white-matched Q diagnostic reaches NEES15 16.54 /
+    NIS 5.70 but was a diagnostic only—D038 found no consistent + outage-fair replacement and was
+    closed, D032 remains final. This is a dev-only attribution diagnostic, not a change to
+    frozen results or a retuning proposal. No discrepancy was found in the delivered dev
+    aggregate, D038/white-matched evidence, or D038 closure records.
 - **Cross-check with nav-engineer (frozen numbers):** nav-engineer independently reconstructed
   the same frozen quantities: peak red 56.1616 m / blue 31.5539 m / ratio 1.7799; RMS about zero
   55.9289 m; pooled blue 31.5647 m; Jensen 1.000688; ddof 50/49; mean error

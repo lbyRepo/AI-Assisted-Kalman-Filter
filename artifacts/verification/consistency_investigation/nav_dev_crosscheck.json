@@ -2,7 +2,7 @@
   "task": "task-9 independent cross-check of nav-engineer dev/validation outage aggregate",
   "checker": "verification-engineer (independent checker)",
   "producer_of_inputs": "nav-engineer (artifacts/logs/nav_consistency_investigation/, scripts/nav_consistency_fig2.py)",
-  "generated_local": "2026-12-21T10:52:12+08:00",
+  "generated_local": "2026-12-21T10:53:49+08:00",
   "script": "verification/scripts/check_nav_dev_crosscheck.py",
   "command": "python3 verification/scripts/check_nav_dev_crosscheck.py",
   "nav_inputs": {
@@ -27,7 +27,8 @@
     "artifacts/logs/nav_consistency_investigation/fig2_consistency_diagnostic.png": "b58776853798d09b65c9fde2b9424947534b7af4f26c48981d82c0788ea16786",
     "artifacts/logs/nav_consistency_investigation/frozen_blue_red_curves.npz": "290538bc6cc020766561b23b24cffaacba2278dd1036f7cd6633d0f8f18cbda7",
     "artifacts/logs/nav_consistency_investigation/frozen_fig2_decomposition.json": "82027fc4d2218554941543e00ed1abc9c73a9cf25591e7ae43069b73285c5735",
-    "artifacts/logs/nav_consistency_investigation/frozen_stage_stdout.log": "0a514a740dc67fea7294a0d3f7997b4b377d3cbf182d0421f46b81f73f28bfcc"
+    "artifacts/logs/nav_consistency_investigation/frozen_stage_stdout.log": "0a514a740dc67fea7294a0d3f7997b4b377d3cbf182d0421f46b81f73f28bfcc",
+    "artifacts/logs/nav_consistency_investigation/manifest.json": "0a89d0e2362e1200c4b97abc02e565ad45c4317b605f4c6aa7c67d678af941a5"
   },
   "frozen_reference": {
     "artifacts/verification/consistency_investigation/blue_red_curve_decomposition.csv": "97bec54e256b00da2c71e6454c038e6b5d78e846d81a88614e96be5cbb520bca"
@@ -460,11 +461,142 @@
       "max_abs_diff_red": 4.99937757858504e-10
     }
   },
+  "d038_crosscheck": {
+    "hashes": {
+      "artifacts/logs/nav_nees_diagnostic_ablation.json": "f74535c97ae9fa249c3149f166b8d9aabc25fd3d34be6ced85051967ff0f77cf",
+      "artifacts/logs/nav_nees_diagnostic_white_matched.json": "187fb8f734235b33c931e8dec093876213974bce279d128331f9a44a4bae8d75",
+      "artifacts/logs/nav_d038_result.json": "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab",
+      "artifacts/logs/nav_d038_tuning.json": "3b86440786cd245cdd21e000e713c6ba50fa7f3c0f3793ee513b86da7f59d334",
+      "scripts/nav_nees_diagnose.py": "35c0c1837b42df322895565a7dd57054f19948aae69e6230a55e1d16fbc4b92f"
+    },
+    "ablation": {
+      "artifact": "artifacts/logs/nav_nees_diagnostic_ablation.json",
+      "geometry_seed": 9601,
+      "trial_seed": 9601,
+      "config_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "sim_config_sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948",
+      "checks": {
+        "all_n_p_hist_matches_n_imu": true,
+        "all_P_positive_definite": true,
+        "all_core_metrics_finite": true
+      },
+      "modes": {
+        "white_only": {
+          "recomputed_nees15_mean": 6.889726253943059,
+          "expected_rounded": 6.8897,
+          "matches": true
+        },
+        "step_only": {
+          "recomputed_nees15_mean": 41.10514182505425,
+          "expected_rounded": 41.1051,
+          "matches": true
+        },
+        "constant_only": {
+          "recomputed_nees15_mean": 6.899476846451781,
+          "expected_rounded": 6.8995,
+          "matches": true
+        },
+        "no_constant": {
+          "recomputed_nees15_mean": 41.38690558429221,
+          "expected_rounded": 41.3869,
+          "matches": true
+        },
+        "no_step": {
+          "recomputed_nees15_mean": 7.151464201730343,
+          "expected_rounded": 7.1515,
+          "matches": true
+        },
+        "no_gm": {
+          "recomputed_nees15_mean": 41.11365879309001,
+          "expected_rounded": 41.1137,
+          "matches": true
+        },
+        "full": {
+          "recomputed_nees15_mean": 41.39691435220148,
+          "expected_rounded": 41.3969,
+          "matches": true
+        }
+      },
+      "all_expected_values_match": true,
+      "full_nees15_equals_group_full": true,
+      "nees9_equals_pva_group": true,
+      "position_group_full": 2.4691687803939426,
+      "velocity_group_full": 6.275553729466526,
+      "attitude_group_full": 5.2627988425604775,
+      "accel_bias_group_full": 14.991244166094363,
+      "bias_group_full": 21.846434088011545,
+      "seed_is_dev_9601": true,
+      "all_dev_seeds": true
+    },
+    "white_matched": {
+      "artifact": "artifacts/logs/nav_nees_diagnostic_white_matched.json",
+      "geometry_seed": 9601,
+      "trial_seed": 9601,
+      "filter_overrides": {
+        "q_bias_mult": 0.0,
+        "q_accel_bias_mult": 0.0,
+        "q_gyro_bias_mult": 0.0,
+        "q_pva_mult": 1.0,
+        "p0_mult": 1.0,
+        "p0_bias_mult": 0.01,
+        "r_cov_mult": 1.0,
+        "in_memory_only": true
+      },
+      "in_memory_only": true,
+      "config_sha256_unchanged_d032": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "nees15_mean": 16.5430965421122,
+      "nees9_mean": 7.191791210456277,
+      "nis_mean": 5.700606023026017,
+      "position_group_mean": 2.697197069427542,
+      "P_min_eigenvalue": 7.496176728450618e-12,
+      "matches_nav_claim": true,
+      "label": "in-memory white-only diagnostic; NOT a frozen config change or retune; D032 remains final"
+    },
+    "d038_closure": {
+      "status": "FAILED_CONSISTENCY_AT_TUNING; lead-confirmed fallback option (2); D032 remains frozen",
+      "decision": "D038",
+      "validation_run": false,
+      "verification_seeds_used": false,
+      "real_pilot_or_dnn_used": false,
+      "fifty_run_outage_results_used": false,
+      "final_baseline": {
+        "decision": "Lead confirmed fallback option (2): D032 remains the frozen final conventional baseline; no further Q/R/P0 regrids.",
+        "config_path": "configs/nav_conventional.yaml",
+        "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+        "changed": false,
+        "D032_evidence_preserved": true,
+        "D032_label": "current frozen baseline; not superseded by D038"
+      },
+      "tuning_seeds": [
+        [
+          9001,
+          9301
+        ],
+        [
+          9002,
+          9302
+        ]
+      ],
+      "tuning_base_config_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+      "tuning_prereg_sha256": "0ca9f2e31b0786e2c5475cff24843ed57848fecd4ca941e5081329fbaec37bc9",
+      "tuning_seeds_are_dev": true,
+      "tuning_base_is_d032": true,
+      "status_is_failed_consistency": true,
+      "no_validation_run": true,
+      "no_verification_seeds": true,
+      "no_real_pilot_or_dnn": true,
+      "no_fifty_run_outage_results": true
+    },
+    "no_config_edited_by_checker": {
+      "configs/nav_conventional.yaml": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb"
+    }
+  },
   "verdict": {
     "all_checks_pass": true,
+    "d038_checks_pass": true,
     "headline_confirmed": true,
     "definition_note": "nav `peak_rho_centered` uses centered population variance (ddof=0) over pooled P; under the corrected ddof=1 sample-variance convention rho_red = red^2/meanP = 4.7790 (dev peak). nav `rho_about`=4.3915, Jensen=1.001597, boosted consistent expected red=model_rms=31.606 m; variance gap shares covariance=99.96%, Jensen=0.04%. This is the same ddof convention point already corrected in the frozen report; nav's mode/headline numbers are unaffected.",
-    "d038_fully_aided_note": "The delivered outage NPZs cover the dev outage ablation; nav's D038 fully-aided ablation numbers (step vs no-step etc.) are not in these NPZ files; verification will cross-check from nav's final report/evidence when delivered.",
+    "d038_fully_aided_note": "D038 fully-aided ablation, white-matched diagnostic and D038 closure/tuning hashes/status are cross-checked from nav's pre-existing D038 evidence (seed 9601 dev fully-aided; tuning seeds 9001/9002 dev; D038 failed at tuning, validation_run false, D032 final; white-matched is an in-memory diagnostic, not a config change).",
     "conclusion": "nav-engineer's dev-only outage aggregate and component-mode numbers reproduce independently from the delivered NPZs: full-P identity exact, peak red 69.0936 / blue 31.5808 (ratio 2.1878) / NEESout 53.6693; all 8 modes match to 1e-9; step-only explains 97.0% of excess over white; removing steps removes 92.6% of peak variance; D029 constant removal ~0%; GM ~3.2%; blue invariant 31.581-31.583 m. No discrepancy found."
   }
 }
