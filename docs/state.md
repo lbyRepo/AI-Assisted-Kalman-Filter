@@ -1205,3 +1205,15 @@ constant-only/no-step/no-constant/no-GM; no verification seeds); ETA ~10–15 mi
 docs/nav_consistency_investigation.md + artifacts/logs/nav_consistency_investigation/. Then
 verification cross-check and user-facing synthesis. No tuning/retraining/primary reruns/frozen
 edits.
+
+
+## Task-9 precision correction (verification, commit bcab30e; 2026-12-21 ~10:46)
+
+Corrected ddof/consistency decomposition per nav-engineer: ddof=1 is the unbiased sample-variance
+convention; consistent zero-mean filter E[red²] = mean_i(P_NN+P_EE) = 31.5647², so expected red
+≈31.5–31.6 m (not 31.885 m). Superseding evidence: report SHA 0176fc51…; JSON 8faeb95d…; CSV
+97bec54e…; PNG 3edf5e57…; script bd05fbe3…. Corrected split: ρ_red = red²/meanP = 3.1657 at
+peak; variance gap 99.97% covariance / 0.032% Jensen; windows ρ_red aided 0.980, outage 2.562
+(max 3.166), post 1.008; ddof=0 still 1.76×. Verdict unchanged: no plotting bug; genuine D032
+outage covariance inflation; NIS/NEES/78%-tail evidence unchanged. Awaiting nav dev aggregate for
+independent cross-check; no new runs/seeds/frozen edits.
