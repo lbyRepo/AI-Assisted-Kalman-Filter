@@ -1,0 +1,7 @@
+[mode=white_only] runtime=19.2s peak_red=18.877 peak_blue=31.583 ratio=0.598 NEES_out=5.635 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_white_only.json
+[mode=gm_only] runtime=19.1s peak_red=18.786 peak_blue=31.583 ratio=0.595 NEES_out=5.712 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_gm_only.json
+[mode=step_only] runtime=19.0s peak_red=68.116 peak_blue=31.581 ratio=2.157 NEES_out=53.435 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_step_only.json
+[mode=constant_only] runtime=19.1s peak_red=18.863 peak_blue=31.583 ratio=0.597 NEES_out=5.625 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_constant_only.json
+[mode=no_step] runtime=19.1s peak_red=18.785 peak_blue=31.583 ratio=0.595 NEES_out=5.703 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_step.json
+[mode=no_constant] runtime=19.1s peak_red=69.225 peak_blue=31.581 ratio=2.192 NEES_out=53.710 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_constant.json
+[mode=no_gm] runtime=18.9s peak_red=67.977 peak_blue=31.581 ratio=2.152 NEES_out=53.393 -> /Users/leeboonyao/Documents/AI Assisted Kalman Filter/artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_gm.json

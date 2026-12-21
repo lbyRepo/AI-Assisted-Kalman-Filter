@@ -1,0 +1,314 @@
+{
+  "commands": [
+    "PYTHONPATH=src python3 scripts/nav_consistency_fig2.py --stage frozen",
+    "PYTHONPATH=src python3 scripts/nav_consistency_fig2.py --stage dev --modes full white_only gm_only step_only constant_only no_step no_constant no_gm",
+    "PYTHONPATH=src python3 scripts/nav_consistency_fig2.py --stage aggregate",
+    "MPLCONFIGDIR=.cache/mpl PYTHONPATH=src python3 scripts/nav_consistency_plot.py"
+  ],
+  "created_utc": "2026-12-21T02:53:40Z",
+  "crosscheck_status": {
+    "d038_and_white_matched_paths_sent_to_verification_engineer": "pending final confirmation at manifest time",
+    "dev_outage_aggregate_full_p_group_nees_all_8_modes": "confirmed independently by verification-engineer (commit 536117e; nav_dev_crosscheck.json); no discrepancy",
+    "frozen_curves_and_definitions": "confirmed independently by verification-engineer (no discrepancy; corrected ddof/consistent-expectation note agreed)"
+  },
+  "dev_diagnostic": {
+    "all_seeds_lt_10000": true,
+    "filter_config_sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb",
+    "modes": [
+      "full",
+      "white_only",
+      "gm_only",
+      "step_only",
+      "constant_only",
+      "no_step",
+      "no_constant",
+      "no_gm"
+    ],
+    "n_runs": 88,
+    "overlap_verification_seeds": false,
+    "protocol": "300 s, outage [120,180), frozen D032 config (gate disabled), data-only init, full 15x15 P; simulator error components ablated in memory only",
+    "seed_order": "geometry_seed:trial_seed",
+    "seeds": [
+      [
+        9004,
+        9304
+      ],
+      [
+        9005,
+        9305
+      ],
+      [
+        9006,
+        9306
+      ],
+      [
+        9007,
+        9307
+      ],
+      [
+        9008,
+        9308
+      ],
+      [
+        9601,
+        9701
+      ],
+      [
+        9602,
+        9702
+      ],
+      [
+        9603,
+        9703
+      ],
+      [
+        9604,
+        9704
+      ],
+      [
+        9605,
+        9705
+      ],
+      [
+        9606,
+        9706
+      ]
+    ]
+  },
+  "diagnostic": true,
+  "frozen_data": {
+    "figdata_aggregate_sha256": "298064db71ee5123fb63bab0b6d336d6d2b10f5555d559224841c294e194d9b9",
+    "figdata_dir": "artifacts/verification/mc/figdata/outage",
+    "geometries": "10000-10004 (10 trials each)",
+    "n_conventional_files": 50,
+    "seeds": "20000-20049"
+  },
+  "independent_checker": "verification-engineer",
+  "inputs": {
+    "artifacts/logs/nav_d038_result.json": {
+      "exists": true,
+      "sha256": "2a673a62a557ee0e7c40a4ee8f6db7a58ca8553a63fb00a82ea080c0d743aaab"
+    },
+    "artifacts/logs/nav_d038_tuning.json": {
+      "exists": true,
+      "sha256": "3b86440786cd245cdd21e000e713c6ba50fa7f3c0f3793ee513b86da7f59d334"
+    },
+    "artifacts/logs/nav_nees_diagnostic_ablation.json": {
+      "exists": true,
+      "sha256": "f74535c97ae9fa249c3149f166b8d9aabc25fd3d34be6ced85051967ff0f77cf"
+    },
+    "artifacts/logs/nav_nees_diagnostic_white_matched.json": {
+      "exists": true,
+      "sha256": "187fb8f734235b33c931e8dec093876213974bce279d128331f9a44a4bae8d75"
+    },
+    "artifacts/verification/mc/consistency_windows_fully_aided.json": {
+      "exists": true,
+      "sha256": "b351f8facf9cb77247311285e79e01590682a36e14161a389564518882075b80"
+    },
+    "artifacts/verification/mc/consistency_windows_outage.json": {
+      "exists": true,
+      "sha256": "b21b8a351b4120c45dac98e73c596569678d170fccc2f862afc25f68b8e9bb92"
+    },
+    "artifacts/verification/mc/fully_aided_sim_summary.json": {
+      "exists": true,
+      "sha256": "7fd58c1492d36dffd214ed438c2c82236543240cc88b6ec640a4199fe07f6ec6"
+    },
+    "artifacts/verification/mc/mc_outage_summary.json": {
+      "exists": true,
+      "sha256": "5135b0d56051313f52e1e2520134184d8080ae73576c6d9cdb9138008fa119b0"
+    },
+    "artifacts/verification/mc/mc_paired_trials.csv": {
+      "exists": true,
+      "sha256": "2194c1e620c70c0a5e6c54451756f1f4022b84751adce42bbeffd454ff4931ea"
+    },
+    "artifacts/verification/post_release_comparison/README.md": {
+      "exists": true,
+      "sha256": "6fa4585530aa01c6f48a88f2e804235af65a760ef49f7d0cea991cd571d45f08"
+    },
+    "artifacts/verification/post_release_comparison/captions.md": {
+      "exists": true,
+      "sha256": "19ac97000b69881e2f4322767d2471ec1f3dbbfdaee003c4a826a7d4d2948014"
+    },
+    "artifacts/verification/post_release_comparison/provenance.json": {
+      "exists": true,
+      "sha256": "d05ff4711b399bffdf33a87605ef24b7ee8709014ad2ea84c911f618cf0ebd45"
+    },
+    "configs/nav_conventional.yaml": {
+      "exists": true,
+      "sha256": "62ef439f0ce5394cdac83393c679372b7a3decea8a188f291f7801850ddee2bb"
+    },
+    "configs/sim_mixed.yaml": {
+      "exists": true,
+      "sha256": "f73f13ac9976910891e3f3d658662516031158026e4bb8eefde23428759bc948"
+    },
+    "figdata_outage_conventional_50_files": {
+      "aggregate_sha256": "298064db71ee5123fb63bab0b6d336d6d2b10f5555d559224841c294e194d9b9",
+      "count": 50,
+      "note": "sha256 over sorted \"<filename> <sha256>\\n\" lines"
+    },
+    "scripts/nav_nees_diagnose.py": {
+      "exists": true,
+      "sha256": "35c0c1837b42df322895565a7dd57054f19948aae69e6230a55e1d16fbc4b92f"
+    },
+    "verification/scripts/plot_post_release_comparison.py": {
+      "exists": true,
+      "sha256": "3713bcdd795268d2def7adf7ee643ac1ed53ac4b4edc2355611249845e1f0042"
+    }
+  },
+  "not_gate_v": true,
+  "notes": [
+    "All hashes are SHA-256; output hashes are of final files as of manifest creation.",
+    "Verification-engineer files are listed for cross-reference only; they are owned/written by verification-engineer, not nav-engineer.",
+    "The nav report cites verification-engineer report SHA 89ca125a...; if verification-engineer updates it with the D038 cross-check, the cited hash may advance; crosscheck JSON hash 954d4792... is recorded here.",
+    "No fix/tuning/model change is proposed or applied; D032 remains frozen and D038 remains FAILED_CONSISTENCY_AT_TUNING."
+  ],
+  "outputs": {
+    "artifacts/logs/nav_consistency_investigation/dev_modes_stdout.log": {
+      "bytes": 1569,
+      "sha256": "66d755e842352784a370b94d1788349649014f0d5da9aee3b4be178f302a90c4"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_ablation.json": {
+      "bytes": 27718,
+      "sha256": "166ad127bb97a550d1935facc4a0b6fd0b019b620718ea95f1e1963a6fc7e5fc"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_constant_only.json": {
+      "bytes": 22353,
+      "sha256": "426e411b4ffd66b30c1da056f7c8160031df37ad465c6e572b4deff2b0c215ea"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_constant_only.npz": {
+      "bytes": 42873213,
+      "sha256": "dbb1231445ba0705823d9e9aea054b612513aff5a2296462db6d22edc022bad0"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_full.json": {
+      "bytes": 23550,
+      "sha256": "de8ceed5b8e82a7b4aee004bba2d3b67f55f9a778feb65c484001dba222dc47c"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_full.npz": {
+      "bytes": 42873966,
+      "sha256": "c57f06466a70a34ddf4a232ed6cfa6b5ac0bffc73ef11bca1177f2f9e3e98655"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_gm_only.json": {
+      "bytes": 22354,
+      "sha256": "5ebe2ee35043ba88f32eff7ca81fa46ceac4d881693be52f1700a06e8da6b487"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_gm_only.npz": {
+      "bytes": 42874678,
+      "sha256": "361782ea93d84ab7ed24bc5fc3c4c925ffceda09ff1301b491fc7e51d96b7290"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_constant.json": {
+      "bytes": 23203,
+      "sha256": "cd1bede2af79682e32aa4ffd3c1188545df9deb3877ff26684e3ad3a6d68763c"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_constant.npz": {
+      "bytes": 42875090,
+      "sha256": "553509694af482adf5e4003a7a9efb4e2bca542b6c05504ae82fe0f1c79df0d1"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_gm.json": {
+      "bytes": 23156,
+      "sha256": "228b63a28fb065f9e61714822031d627feef5500531fec566b3e2208be8bc62a"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_gm.npz": {
+      "bytes": 42872841,
+      "sha256": "3948eec93f21bf182d55d1195b4bc46bd1c2e9c8bf25f8e410be28784f52dd38"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_step.json": {
+      "bytes": 22771,
+      "sha256": "74e0df64fbb75f6247d7f1a2c040ff38570d060d3f170dad13e175407ab9fdaa"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_step.npz": {
+      "bytes": 42874176,
+      "sha256": "be60266b0859e1af570ea6905ad6d75fbf60ee1339c095ca067911dc01e9215e"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_step_only.json": {
+      "bytes": 22772,
+      "sha256": "07bf319636a8df38fc09600a6eab41307e3db5d8b3c7d31e03449b24617966cd"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_step_only.npz": {
+      "bytes": 42872637,
+      "sha256": "d6a2c4129d1bdfae14bcbcffec22a695df6e056eccbfca7ec8839eb65709ae0c"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_white_only.json": {
+      "bytes": 21492,
+      "sha256": "bf9de9c971134d0d89e6c56c51ea8bb800ec34fa7f322c786568f26ccc57282d"
+    },
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_white_only.npz": {
+      "bytes": 42870782,
+      "sha256": "099133aef9edceb1e63624a0a251f75e71ca1da961ded686e031d2f823148104"
+    },
+    "artifacts/logs/nav_consistency_investigation/fig2_consistency_diagnostic.png": {
+      "bytes": 328927,
+      "sha256": "b58776853798d09b65c9fde2b9424947534b7af4f26c48981d82c0788ea16786"
+    },
+    "artifacts/logs/nav_consistency_investigation/frozen_blue_red_curves.npz": {
+      "bytes": 122237,
+      "sha256": "290538bc6cc020766561b23b24cffaacba2278dd1036f7cd6633d0f8f18cbda7"
+    },
+    "artifacts/logs/nav_consistency_investigation/frozen_fig2_decomposition.json": {
+      "bytes": 18046,
+      "sha256": "82027fc4d2218554941543e00ed1abc9c73a9cf25591e7ae43069b73285c5735"
+    },
+    "artifacts/logs/nav_consistency_investigation/frozen_stage_stdout.log": {
+      "bytes": 302,
+      "sha256": "0a514a740dc67fea7294a0d3f7997b4b377d3cbf182d0421f46b81f73f28bfcc"
+    },
+    "docs/nav_consistency_investigation.md": {
+      "bytes": 31070,
+      "sha256": "c3ef92f6c6dcc8c58c39e002d3a8421eed9acf82495f01e66a59ee82a9443bf7"
+    },
+    "scripts/nav_consistency_fig2.py": {
+      "bytes": 50265,
+      "sha256": "848f13315ad577f9165049b9c75ae46e0a8d1d6a8d3d801cfaabd60e117ebf0c"
+    },
+    "scripts/nav_consistency_plot.py": {
+      "bytes": 5147,
+      "sha256": "920977ceff19e48246ee0753b61e481ef69dd30f1bcf3ca07e8d09e9e57f0d77"
+    }
+  },
+  "owner": "nav-engineer",
+  "post_release_diagnostic": true,
+  "report": {
+    "path": "docs/nav_consistency_investigation.md",
+    "sha256": "c3ef92f6c6dcc8c58c39e002d3a8421eed9acf82495f01e66a59ee82a9443bf7"
+  },
+  "scope_and_constraints": {
+    "filter_rerun_or_tuning_or_retraining": false,
+    "frozen_artifacts_final_report_configs_checkpoints_modified": false,
+    "frozen_data_and_dev_validation_seeds_only": true,
+    "nav_write_scope": [
+      "artifacts/logs/nav_consistency_investigation/",
+      "docs/nav_consistency_investigation.md",
+      "scripts/nav_consistency_fig2.py",
+      "scripts/nav_consistency_plot.py"
+    ],
+    "new_diagnostics_labeled_diagnostic": true,
+    "primary_50_pair_rerun": false,
+    "verification_seeds_used": false,
+    "verification_write_scope_respected": true
+  },
+  "task": "task-9 MBKF blue/red consistency investigation",
+  "verification_engineer_evidence": {
+    "commit": "536117e (plus 5312d17 record); corrected report prior commit bcab30e; independent frozen audit a3566ee",
+    "crosscheck_json": {
+      "path": "artifacts/verification/consistency_investigation/nav_dev_crosscheck.json",
+      "sha256": "954d4792dd0aba8fcb4059ad7987dd5af8e3d0fcfec38480a719ee6aad2bfbc2"
+    },
+    "crosscheck_script": {
+      "path": "verification/scripts/check_nav_dev_crosscheck.py",
+      "sha256": "56d3018efc8cfc5bfc50d732e169f7c5cc10211e84e151001d026c59dcf53573"
+    },
+    "independent_frozen_evidence": {
+      "csv": "artifacts/verification/consistency_investigation/blue_red_curve_decomposition.csv",
+      "csv_sha256": "97bec54e256b00da2c71e6454c038e6b5d78e846d81a88614e96be5cbb520bca",
+      "json": "artifacts/verification/consistency_investigation/blue_red_consistency_check.json",
+      "json_sha256": "8faeb95d73585093cb5c06820974035871aad8871c60ac08bceaf49b9867b4a9",
+      "png": "artifacts/verification/consistency_investigation/blue_red_consistency_diagnostic.png",
+      "png_sha256": "3edf5e57bfaa153e44a1a7bc366132f01d1960baac454291ff0d8c36ad5b570d",
+      "script": "verification/scripts/check_mbkf_consistency.py",
+      "script_sha256": "bd05fbe305e09ad7c8a320449a1e402fdae822db1ed6b0f2d79cc731c08c58e2"
+    },
+    "report": {
+      "path": "verification/reports/blue_red_consistency_check.md",
+      "sha256": "89ca125ab54c00ac31e292f677b8c4781564c3ad0ef25e9df9afc44e5cd0b29f"
+    }
+  }
+}
