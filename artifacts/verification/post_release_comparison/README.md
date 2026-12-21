@@ -13,7 +13,7 @@ released final report were not modified.
 | `fig1_trial23_trajectory_comparison.pdf` | Same figure (vector PDF) | `5a2e8b8b509588015b4143b24664c056be696124204e1ffbbbc0ed380ff87ce1` |
 | `fig2_50run_horizontal_error.png` | 2×1 DLKF (top) / MBKF (bottom) 50-run horizontal error, empirical 1σ, MBKF model-claimed 1σ (PNG, 180 dpi) | `3294fbe7ca84044389965e7fd8314b1dbe76ff9d342183e10f9df88d68589412` |
 | `fig2_50run_horizontal_error.pdf` | Same figure (vector PDF) | `2c9b4dce711607d899000c006f2445516dfc2926aed0a6d2b0f139ed12ce375d` |
-| `captions.md` | Captions, formulas, definitions and reconstruction caveats | `1c807d8b873249e9a61b902a7906b25bb06e28e1283404a09276562b1051af7e` |
+| `captions.md` | Captions, formulas, definitions and reconstruction caveats | `19ac97000b69881e2f4322767d2471ec1f3dbbfdaee003c4a826a7d4d2948014` |
 | `provenance.json` | Source/output hashes, commands, self-checks, selection rule, array definitions | self-referential hash reported in final message (see `provenance.json` for hashes of all other files) |
 
 Regenerate (deterministic; output directory is the only write target):
@@ -31,6 +31,15 @@ PYTHONPATH=src python3 verification/scripts/plot_post_release_comparison.py \
 - **MBKF model-claimed 2-D 1σ maximum (mean over runs):** 31.55 m at `t=179.9 s`.
 - **Per-run horizontal error maxima (grey):** MBKF 122.23 m; DLKF 182.84 m.
 - **Shared y-axis** used for both Figure 2 panels: 0–190.1 m.
+
+## Colour mapping
+
+- **Figure 2 (50-run horizontal-error figure):** grey = individual runs; red = empirical 2-D 1σ;
+  blue = MBKF model-claimed 2-D 1σ (MBKF panel only). This is the post-release mapping.
+- **Figure 1 (trial-23 trajectory map):** black = deterministic truth; blue = MBKF; orange = DLKF;
+  thick grey = truth path during the outage; gold star / × markers = truth/estimates at the 10 Hz
+  outage peak. Figure 1 has no per-run/1σ series, so the grey/red/blue mapping does not apply to it.
+- Historical Gate V figures keep their earlier red-claimed/blue-empirical mapping and are unchanged.
 
 ## Reconstruction caveat
 

@@ -1,6 +1,6 @@
 {
   "task": "task-8 \u2014 user-requested post-release supplemental comparison figures",
-  "generated_local": "2026-12-21T10:33:07+08:00",
+  "generated_local": "2026-12-21T10:35:57+08:00",
   "script": "verification/scripts/plot_post_release_comparison.py",
   "command": "PYTHONPATH=src python3 verification/scripts/plot_post_release_comparison.py --outdir artifacts/verification/post_release_comparison",
   "environment": {
@@ -10,11 +10,12 @@
     "cwd": "/Users/leeboonyao/Documents/AI Assisted Kalman Filter"
   },
   "git": {
-    "commit": "fced1238220e4c2a5378f4187353cc0cc3c407cf",
+    "commit": "5beaa553fe52638814a34fa9e77a347155526e75",
     "dirty": true,
     "status_lines": [
-      "?? artifacts/verification/post_release_comparison/",
-      "?? verification/scripts/plot_post_release_comparison.py"
+      "M verification/scripts/plot_post_release_comparison.py",
+      "?? artifacts/critic/post_release_figures_audit.json",
+      "?? docs/critic_report_post_release_figures.md"
     ]
   },
   "frozen_gate_v_commit": "93bee84",
@@ -259,7 +260,8 @@
     "error_definition": "e = truth - estimate (frozen convention); dp_fig = true - estimate",
     "max_outage_error_definition": "maximum horizontal error sqrt(dp_N^2+dp_E^2) for t in [120,180) s",
     "outage_end_error_definition": "frozen final_2d_error_m: horizontal error at last IMU sample before first post-outage GNSS update (t=179.98 s, 50 Hz)",
-    "trajectory_sampling": "10 Hz frozen figdata (every 5th 50 Hz sample); peaks/outage-end exact values from frozen 50 Hz CSV"
+    "trajectory_sampling": "10 Hz frozen figdata (every 5th 50 Hz sample); peaks/outage-end exact values from frozen 50 Hz CSV",
+    "color_mapping": "black = deterministic truth; blue = MBKF; orange = DLKF; thick grey = truth outage path; gold star / x = truth/estimates at 10 Hz outage peak. No per-run/1-sigma series; post-release grey/red/blue run/1-sigma mapping applies to Figure 2 only."
   },
   "figure2": {
     "outputs": {
@@ -355,9 +357,10 @@
       "10002": 10,
       "10003": 10,
       "10004": 10
-    }
+    },
+    "color_mapping": "grey = individual runs; red = empirical 2-D 1-sigma; blue = MBKF model-claimed 2-D 1-sigma (MBKF panel only). Post-release mapping; historical Gate V figures unchanged."
   },
-  "color_mapping_note": "Post-release figures: grey = runs; red = empirical 1-sigma; blue = model-claimed 1-sigma. Historical Gate V figures keep their earlier red-claimed/blue-empirical mapping and are unchanged.",
+  "color_mapping_note": "Figure 2 (50-run error figure): grey = runs; red = empirical 1-sigma; blue = MBKF model-claimed 1-sigma. Figure 1 (trajectory map) uses its own legend colours (black truth, blue MBKF, orange DLKF, thick grey outage truth path) and has no per-run/1-sigma series. Historical Gate V figures keep their earlier red-claimed/blue-empirical mapping and are unchanged.",
   "no_frozen_artifacts_modified": true,
   "no_final_report_or_readme_or_agents_modified": true,
   "outputs": {
@@ -365,7 +368,7 @@
     "fig1_pdf": "5a2e8b8b509588015b4143b24664c056be696124204e1ffbbbc0ed380ff87ce1",
     "fig2_png": "3294fbe7ca84044389965e7fd8314b1dbe76ff9d342183e10f9df88d68589412",
     "fig2_pdf": "2c9b4dce711607d899000c006f2445516dfc2926aed0a6d2b0f139ed12ce375d",
-    "captions": "1c807d8b873249e9a61b902a7906b25bb06e28e1283404a09276562b1051af7e",
-    "readme": "bec14d72f6103e98182ddc15efece1132174c7ea3772debdc0aae7e92002ae64"
+    "captions": "19ac97000b69881e2f4322767d2471ec1f3dbbfdaee003c4a826a7d4d2948014",
+    "readme": "6fa4585530aa01c6f48a88f2e804235af65a760ef49f7d0cea991cd571d45f08"
   }
 }
