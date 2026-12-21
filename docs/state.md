@@ -1192,3 +1192,16 @@ tuned consistent filter would show red≈blue within ~1–2%. Frozen artifacts/f
 unchanged; no reruns. nav-engineer root-cause (dev-only full-P/component ablations, D032
 Q/R/P0/bias/D038) still running; task-9 in_progress; verification will cross-check nav aggregate.
 Answer to user's question to be synthesized after nav completes.
+
+
+## Task-9 nav root-cause status/ETA (2026-12-21 ~10:44)
+
+nav-engineer frozen blue/red reconstruction/decomposition done and matches verification
+independently (blue 31.5539, red 56.1616, ratio 1.7799; ddof+Jensen ~1% of variance; aided/post
+2D position consistent ~0.99–1.00; outage 2.5–3.1× centered variance; geometry between-share ~5%;
+78% runs exceed model 1σ). Running dev/validation outage component-ablation + full-P/NEES group
+decomposition (11 dev/validation pairs; frozen D032; modes full/white-only/GM-only/step-only/
+constant-only/no-step/no-constant/no-GM; no verification seeds); ETA ~10–15 min for
+docs/nav_consistency_investigation.md + artifacts/logs/nav_consistency_investigation/. Then
+verification cross-check and user-facing synthesis. No tuning/retraining/primary reruns/frozen
+edits.
