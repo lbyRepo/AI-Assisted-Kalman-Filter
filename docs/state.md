@@ -1234,3 +1234,17 @@ fully-aided step/no-step evidence. Evidence under artifacts/logs/nav_consistency
 fig2_consistency_diagnostic.png); script scripts/nav_consistency_fig2.py. Nav drafting
 docs/nav_consistency_investigation.md; verification cross-check requested. No verification
 seeds/tuning/retraining/primary reruns/frozen edits. Task-9 in_progress.
+
+
+## Task-9 verification cross-check of nav dev aggregate (2026-12-21 ~10:58)
+
+Verification cross-check complete (commit 536117e; evidence
+artifacts/verification/consistency_investigation/nav_dev_crosscheck.json SHA 954d4792…;
+script verification/scripts/check_nav_dev_crosscheck.py; report updated SHA 89ca125a…).
+Independently verified from delivered NPZs: full-P symmetric/PD, Pdiag=diag(P), min eig
+4.213e-10; blue 31.5808 / red 69.0936 / NEESout 53.6693; group NEES pos 9.5149, vel 12.7996,
+att 10.1358, pva 29.9459; all 8 modes match to 1e-9; step-only 96.96% of excess over white;
+removing steps 92.61% of full peak variance; blue invariant 31.581–31.583; no verification
+seeds; no discrepancy. D038 fully-aided numbers await nav report. Nav final report
+(docs/nav_consistency_investigation.md) still pending; task-9 in_progress. No frozen artifacts/
+reruns/tuning.
