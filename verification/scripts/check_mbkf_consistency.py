@@ -164,7 +164,8 @@ def window_stats(d: Dict[str, Any], a: float, b: float) -> Dict[str, Any]:
     red0_t = np.sqrt(N.var(axis=0, ddof=0) + E.var(axis=0, ddof=0))
     err_rms_t = np.sqrt((N ** 2).mean(axis=0) + (E ** 2).mean(axis=0))
     ddof = N_RUNS / (N_RUNS - 1)
-    rho_centered_t = (red_t ** 2 / ddof) / model_rms_t ** 2
+    # red^2 / mean(P_NN+P_EE): under a consistent zero-mean filter E[ddof=1 sample variance] = mean P.
+    rho_red_t = red_t ** 2 / model_rms_t ** 2
     rho_about_t = err_rms_t ** 2 / model_rms_t ** 2
     jensen_t = model_rms_t ** 2 / blue_t ** 2
     ratio_t = red_t / blue_t
@@ -200,13 +201,16 @@ def window_stats(d: Dict[str, Any], a: float, b: float) -> Dict[str, Any]:
                                "at_end_t_179p9": float(err_rms_t[-1])},
         "ratio_red_over_blue": {"max": float(ratio_t.max()), "mean": float(ratio_t.mean()),
                                 "at_end_t_179p9": float(ratio_t[-1])},
-        "rho_centered": {"max": float(rho_centered_t.max()), "mean": float(rho_centered_t.mean()),
-                         "at_end_t_179p9": float(rho_centered_t[-1])},
+        "rho_consistency_red": {"max": float(rho_red_t.max()), "mean": float(rho_red_t.mean()),
+                                "at_end_t_179p9": float(rho_red_t[-1])},
         "rho_about_zero": {"max": float(rho_about_t.max()), "mean": float(rho_about_t.mean()),
                            "at_end_t_179p9": float(rho_about_t[-1])},
         "jensen_variance_factor": {"max": float(jensen_t.max()), "mean": float(jensen_t.mean()),
                                    "at_end_t_179p9": float(jensen_t[-1])},
-        "ddof_variance_factor": float(ddof),
+        "ddof_variance_factor_algebra_only": float(ddof),
+        "ddof_note": ("ddof=1 sample variance is the unbiased convention when the sample mean is used; under a "
+                      "consistent zero-mean filter E[red^2] = mean_i(P_NN+P_EE) = model_rms^2. ddof=0 is biased low "
+                      "by ~2% and is shown for reference only; it is not definitional inflation."),
         "nis": ({"n": int(nis_vals.size), "mean": float(nis_vals.mean()),
                  "tail_above_999pct_chi2": float((nis_vals > chi_nis).mean()),
                  "chi2_6_999": chi_nis, "pass_mean_4p5_7p5": bool(4.5 <= nis_vals.mean() <= 7.5),
@@ -250,18 +254,19 @@ def peak_decomposition(d: Dict[str, Any]) -> Dict[str, Any]:
     red0 = float(np.sqrt(N.var(ddof=0) + E.var(ddof=0)))
     err_rms = float(np.sqrt((N ** 2).mean() + (E ** 2).mean()))
     ddof = N_RUNS / (N_RUNS - 1)
-    rho_centered = (red ** 2 / ddof) / model_rms ** 2
+    # Under consistency, E[ddof=1 sample variance across runs] = mean_i(P_NN+P_EE) = model_rms^2.
+    rho_red = red ** 2 / model_rms ** 2
     rho_about = err_rms ** 2 / model_rms ** 2
     jensen = model_rms ** 2 / blue ** 2
     mean_offset = (N.mean() ** 2 + E.mean() ** 2) / model_rms ** 2
-    expected_red_consistent = blue * np.sqrt(ddof * jensen)
+    expected_red_consistent = model_rms  # sqrt(E[red^2]); finite-sample E[red] slightly lower by sqrt concavity
     ratio2 = (red / blue) ** 2
     var_gap = red ** 2 - blue ** 2
-    cov_add = red ** 2 - expected_red_consistent ** 2
-    def_add = expected_red_consistent ** 2 - blue ** 2
-    # Per-axis ratios (centered population variance / mean P diag).
-    rho_N = float(N.var(ddof=0) / (sN ** 2).mean())
-    rho_E = float(E.var(ddof=0) / (sE ** 2).mean())
+    cov_add = red ** 2 - model_rms ** 2
+    def_add = model_rms ** 2 - blue ** 2
+    # Per-axis sample-variance ratios (ddof=1) and about-zero ratios.
+    rho_N = float(N.var(ddof=1) / (sN ** 2).mean())
+    rho_E = float(E.var(ddof=1) / (sE ** 2).mean())
     # Geometry ANOVA at peak (centered SS across runs).
     geom = d["geom"]
     gmeans = []
@@ -290,11 +295,11 @@ def peak_decomposition(d: Dict[str, Any]) -> Dict[str, Any]:
         "ratio_red_over_blue": float(red / blue), "ratio_squared": float(ratio2),
         "mean_error_N_m": float(N.mean()), "mean_error_E_m": float(E.mean()),
         "mean_error_magnitude_m": float(np.hypot(N.mean(), E.mean())),
-        "ddof_variance_factor": float(ddof),
+        "ddof_variance_factor_algebra_only": float(ddof),
         "jensen_variance_factor": float(jensen),
-        "rho_centered": float(rho_centered), "rho_about_zero": float(rho_about),
+        "rho_consistency_red": float(rho_red), "rho_about_zero": float(rho_about),
         "mean_offset_variance_ratio": float(mean_offset),
-        "rho_N_centered": rho_N, "rho_E_centered": rho_E,
+        "rho_N_red_ddof1": rho_N, "rho_E_red_ddof1": rho_E,
         "mean_error_D_m": float(D.mean()),
         "rho_N_about_zero": float((N ** 2).mean() / (sN ** 2).mean()),
         "rho_E_about_zero": float((E ** 2).mean() / (sE ** 2).mean()),
@@ -312,15 +317,22 @@ def peak_decomposition(d: Dict[str, Any]) -> Dict[str, Any]:
             "h_over_model_radial_quantiles_10_25_50_75_90": [float(x) for x in np.percentile(h_over_p, [10, 25, 50, 75, 90])],
         },
         "expected_red_if_covariance_consistent": float(expected_red_consistent),
+        "consistent_expected_red_note": ("Under consistency E[red^2] = mean_i(P_NN+P_EE) = 31.5647^2; a consistent "
+                                         "filter would give red ~= 31.5-31.6 m (finite-sample sqrt concavity lowers "
+                                         "E[red] slightly; nav MC E[red]/mean_sqrtP ~=0.9974; not 31.885 m). "
+                                         "ddof=1 is the unbiased sample-variance convention, not an upward bias."),
         "variance_gap_red2_minus_blue2": float(var_gap),
         "variance_gap_share_covariance": float(cov_add / var_gap),
         "variance_gap_share_definitional_ddof_jensen": float(def_add / var_gap),
+        "variance_gap_share_definitional_jensen": float(def_add / var_gap),
         "sigma_gap_share_covariance": float((red - expected_red_consistent) / (red - blue)),
         "sigma_gap_share_definitional": float((expected_red_consistent - blue) / (red - blue)),
-        "definitional_identity": ("red^2/blue^2 = ddof(50/49) * rho_centered * jensen; "
-                                  "ddof=1 adds 2.04% variance (1.01x sigma); jensen adds "
-                                  f"{jensen - 1:.6f} variance; rho_centered={rho_centered:.4f} dominates."),
-        "peak_equality_check": float(ddof * rho_centered * jensen - ratio2),
+        "definitional_identity": ("red^2/blue^2 = rho_red * jensen, where rho_red = red^2 / mean_i(P_NN+P_EE) "
+                                  f"= {rho_red:.6f} and jensen = mean_i(P_NN+P_EE) / blue^2 = {jensen:.6f}; "
+                                  "delta in the earlier draft: ddof=1 is the unbiased sample-variance convention, so "
+                                  "under consistency E[red^2] = mean P; the 50/49 factor is not an upward bias. "
+                                  "ddof=0 gives red=55.597 m (biased low by ~2%) and is not used."),
+        "peak_equality_check": float(rho_red * jensen - ratio2),
         "geometry_anova_centered_between_share": float(between / total_centered),
         "geometry_anova_centered_within_share": float(within / total_centered),
         "mean_offset_SS_fraction_of_about_zero": float((ss_about_zero - total_centered) / ss_about_zero),
@@ -428,7 +440,7 @@ def make_diagnostic_plot(d: Dict[str, Any], peak: Dict[str, Any], out_png: pathl
     erms = np.sqrt((N ** 2).mean(axis=0) + (E ** 2).mean(axis=0))
     ddof = N_RUNS / (N_RUNS - 1)
     ratio = red / blue
-    rho_c = (red ** 2 / ddof) / model_rms ** 2
+    rho_red = red ** 2 / model_rms ** 2
     rho_about = erms ** 2 / model_rms ** 2
     fig, axes = plt.subplots(2, 1, figsize=(11.0, 7.8), sharex=True)
     ax = axes[0]
@@ -449,7 +461,7 @@ def make_diagnostic_plot(d: Dict[str, Any], peak: Dict[str, Any], out_png: pathl
     ax = axes[1]
     ax.axvspan(OUTAGE[0], OUTAGE[1], color="#f6c7a0", alpha=0.45, lw=0, zorder=0)
     ax.plot(t, rho_about, color="#2ca02c", lw=2.0, label="ρ_about-zero = (mean e_N² + mean e_E²) / mean(P_NN + P_EE)")
-    ax.plot(t, rho_c, color="#9467bd", lw=2.0, ls="--", label="ρ_centered = (Var_pop_N + Var_pop_E) / mean(P_NN + P_EE)")
+    ax.plot(t, rho_red, color="#9467bd", lw=2.0, ls="--", label="ρ_red = (sample Var_N + sample Var_E, ddof=1) / mean(P_NN + P_EE)")
     ax.axhline(1.0, color="0.25", lw=1.0, ls=":")
     ax.set_xlabel("Time since sequence start [s]")
     ax.set_ylabel("variance ratio (1 = consistent)")
@@ -459,8 +471,8 @@ def make_diagnostic_plot(d: Dict[str, Any], peak: Dict[str, Any], out_png: pathl
     ax.legend(loc="upper left", fontsize=8.3, framealpha=0.93)
     ax.text(0.985, 0.58,
             f"peak t={peak['t_peak_s']:.1f} s: red={peak['red_ddof1']:.2f} m, blue={peak['blue_mean_sqrt_P']:.2f} m,\n"
-            f"ρ_centered={peak['rho_centered']:.2f} (≈{np.sqrt(peak['rho_centered']):.2f}× σ; dominant); "
-            f"ddof+Jensen ≈{100*peak['variance_gap_share_definitional_ddof_jensen']:.1f}% of variance gap",
+            f"ρ_red={peak['rho_consistency_red']:.2f} (≈{np.sqrt(peak['rho_consistency_red']):.2f}× σ); "
+            f"Jensen ≈{100*peak['variance_gap_share_definitional_jensen']:.2f}% of variance gap",
             transform=ax.transAxes, ha="right", va="top", fontsize=8.2,
             bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="0.45", alpha=0.93))
     fig.tight_layout()
@@ -514,7 +526,7 @@ def main() -> int:
     red0_t = np.sqrt(N.var(axis=0, ddof=0) + E.var(axis=0, ddof=0))
     erms_t = np.sqrt((N ** 2).mean(axis=0) + (E ** 2).mean(axis=0))
     ddof = N_RUNS / (N_RUNS - 1)
-    rho_c_t = (red_t ** 2 / ddof) / model_rms_t ** 2
+    rho_red_t = red_t ** 2 / model_rms_t ** 2
     rho_a_t = erms_t ** 2 / model_rms_t ** 2
     jensen_t = model_rms_t ** 2 / blue_t ** 2
     csv_path = outdir / "blue_red_curve_decomposition.csv"
@@ -522,12 +534,12 @@ def main() -> int:
         w = csv.writer(f)
         w.writerow(["t_s", "in_outage", "blue_model_claimed_1sigma_m", "model_rms_sqrt_mean_trace_m",
                     "red_empirical_1sigma_ddof1_m", "red_empirical_ddof0_m", "error_rms_about_zero_m",
-                    "mean_error_N_m", "mean_error_E_m", "rho_centered", "rho_about_zero", "jensen_var_factor",
+                    "mean_error_N_m", "mean_error_E_m", "rho_consistency_red", "rho_about_zero", "jensen_var_factor",
                     "ratio_red_over_blue"])
         for i in range(t.size):
             w.writerow([f"{t[i]:.1f}", int(120.0 <= t[i] < 180.0), f"{blue_t[i]:.9f}", f"{model_rms_t[i]:.9f}",
                         f"{red_t[i]:.9f}", f"{red0_t[i]:.9f}", f"{erms_t[i]:.9f}", f"{N[:, i].mean():.9f}",
-                        f"{E[:, i].mean():.9f}", f"{rho_c_t[i]:.9f}", f"{rho_a_t[i]:.9f}", f"{jensen_t[i]:.9f}",
+                        f"{E[:, i].mean():.9f}", f"{rho_red_t[i]:.9f}", f"{rho_a_t[i]:.9f}", f"{jensen_t[i]:.9f}",
                         f"{red_t[i] / blue_t[i]:.9f}"])
     diag_png = make_diagnostic_plot(out, peak, outdir / "blue_red_consistency_diagnostic.png")
     inputs_after = {rel(p): sha256(p) for p in inputs}
@@ -550,10 +562,10 @@ def main() -> int:
         },
         "verdict": {
             "plotting_bug": False,
-            "main_cause": "genuine MBKF covariance inconsistency during the 60 s GNSS outage (P underestimates 2D position error variance; rho_centered≈3.10 at peak/2.51 mean over outage), not a plotting/aggregation/definition artifact",
-            "definitional_aggregation_share_of_variance_gap_at_peak": peak["variance_gap_share_definitional_ddof_jensen"],
+            "main_cause": "genuine MBKF covariance inconsistency during the 60 s GNSS outage (P underestimates 2D position error variance; rho_red=red^2/meanP≈3.17 at peak / 2.56 mean over outage), not a plotting/aggregation/definition artifact",
+            "definitional_aggregation_share_of_variance_gap_at_peak": peak["variance_gap_share_definitional_jensen"],
             "covariance_share_of_variance_gap_at_peak": peak["variance_gap_share_covariance"],
-            "consistent_filter_expectation": ("A covariance-consistent, unbiased filter would have E[e e^T]≈P, giving red≈blue modulo ddof/Jensen/mean-offset (~1–2%); observed aided/post mean ratios ≈0.99/1.00, but outage ratio mean 1.585 and peak 1.780 — outage-specific P under-modelling, consistent with NEES outage 65.16 and D038 failure."),
+            "consistent_filter_expectation": ("A covariance-consistent, unbiased filter would have E[e e^T]≈P; with ddof=1 unbiased sample variance E[red^2]=mean P=M_rms^2, giving red≈31.5–31.6 m (not 31.885 m) and red≈blue modulo Jensen ~0.03% and mean-offset handling; observed aided/post mean ratios ≈0.99/1.00, but outage ratio mean 1.585 and peak 1.780 — outage-specific P under-modelling, consistent with NEES outage 65.16 and D038 failure."),
             "nees_relationship": ("Fully-aided 15D NEES 43.67 (2.91×15) is not a 2D-position problem (pos2D diagonal-normalized/dof≈1.00); it is driven by velocity/attitude/bias-approx. Outage-window NEES 65.16 (4.34×15) includes position inflation (pos2D/dof≈2.54) plus velocity 4.60, attitude 2.96, residual-approx 5.18. NIS mean is in band (6.55/6.61) but NIS tail fails in outage full (0.00567) and post (0.00617); fully-aided NIS tail passes (0.0033)."),
         },
         "peak_decomposition": peak,
@@ -566,11 +578,11 @@ def main() -> int:
     json_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print("INDEPENDENT MBKF BLUE/RED CONSISTENCY AUDIT")
     print(f" peak t={peak['t_peak_s']} s: blue={peak['blue_mean_sqrt_P']:.4f} m; red={peak['red_ddof1']:.4f} m; ratio={peak['ratio_red_over_blue']:.4f}")
-    print(f" rho_centered={peak['rho_centered']:.4f}; ddof_var={peak['ddof_variance_factor']:.5f}; Jensen_var={peak['jensen_variance_factor']:.6f}; rho_about_zero={peak['rho_about_zero']:.4f}")
-    print(f" expected red if consistent={peak['expected_red_if_covariance_consistent']:.4f} m; variance gap shares: covariance={peak['variance_gap_share_covariance']:.4f}, definitional={peak['variance_gap_share_definitional_ddof_jensen']:.4f}")
+    print(f" rho_red={peak['rho_consistency_red']:.4f}; rho_about_zero={peak['rho_about_zero']:.4f}; Jensen_var={peak['jensen_variance_factor']:.6f}; ddof=1 unbiased convention (ddof=0 red={peak['red_ddof0']:.4f} m)")
+    print(f" consistent expected red^2 = meanP = {peak['expected_red_if_covariance_consistent']**2:.2f} m^2 (red ~= {peak['expected_red_if_covariance_consistent']:.4f} m); variance gap shares: covariance={peak['variance_gap_share_covariance']:.5f}, Jensen={peak['variance_gap_share_definitional_jensen']:.5f}")
     print(f" geometry between-share at peak={peak['geometry_anova_centered_between_share']:.4f}; model CV={peak['per_run_model_sigma']['cv']:.4f}; corr(model,error)={peak['corr_model_sigma_vs_error']:.3f}")
     for label, w in windows_out.items():
-        print(f" {label}: ratio mean={w['ratio_red_over_blue']['mean']:.3f} max={w['ratio_red_over_blue']['max']:.3f}; rho_centered mean={w['rho_centered']['mean']:.3f}; NEES mean={w['nees']['mean']:.3f} tail={w['nees']['tail_above_999pct_chi2']:.4f}; NIS mean={w['nis'].get('mean')} n={w['nis']['n']}")
+        print(f" {label}: ratio mean={w['ratio_red_over_blue']['mean']:.3f} max={w['ratio_red_over_blue']['max']:.3f}; rho_red mean={w['rho_consistency_red']['mean']:.3f}; NEES mean={w['nees']['mean']:.3f} tail={w['nees']['tail_above_999pct_chi2']:.4f}; NIS mean={w['nis'].get('mean')} n={w['nis']['n']}")
     print(f" plotting checks all pass: {checks['all_checks_pass']}")
     for name in ("json", "csv", "png"):
         p = {"json": json_path, "csv": csv_path, "png": diag_png}[name]

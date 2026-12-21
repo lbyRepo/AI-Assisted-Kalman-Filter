@@ -32,15 +32,21 @@ final report, README, or AGENTS.md.
    DLKF has no `claimed_sigma_fig` and no blue curve.
 3. **The divergence is real covariance inconsistency, dominated by the 60 s outage.** At the
    outage peak `t=179.9 s`: blue **31.5539 m**, red **56.1616 m**, ratio **1.7799**
-   (red²/blue² = **3.1679**). Of that variance gap, **≈99.0%** comes from the MBKF covariance
-   under-estimating the 2D position error variance (`ρ_centered = 3.1024`, i.e. actual variance
-   ≈3.10× model P, σ ≈1.761×); **≈1.0%** comes from definitions/aggregation (ddof=1 adds 2.04%
-   variance; mean-of-sqrt vs sqrt-of-mean Jensen factor adds 0.069% variance). A
-   covariance-consistent filter would give red ≈ **31.89 m** instead of 56.16 m.
+   (red²/blue² = **3.1679**). Of that variance gap, **≈99.97%** comes from the MBKF covariance
+   under-estimating the 2D position error variance (`ρ_red = red² / mean_i(P_NN+P_EE) = 3.1657`,
+   i.e. actual sample variance ≈3.17× mean model P, σ ≈1.779×); the mean-of-sqrt vs sqrt-of-mean
+   Jensen/aggregation factor contributes only **≈0.03%** of the variance gap (1.000688 in
+   variance). **ddof=1 is the unbiased sample-variance convention, not an upward bias:** under a
+   consistent zero-mean filter E[red²] = mean_i(P_NN+P_EE) = 31.5647², so a consistent filter
+   would give red ≈ **31.5–31.6 m** (finite-sample sqrt concavity lowers E[red] slightly, ~0.25%)
+   instead of 56.16 m; ddof=0 would give 55.60 m and is still ≈1.76× blue. (An earlier draft
+   multiplied by 50/49 and quoted 31.89 m / 99.0–1.0%; that treated ddof=1 as inflation and is
+   corrected here, per nav-engineer's precision point and a 50-run iid Gaussian MC check.)
 4. **The gap is outage-specific and directly related to, but not identical with, the known NEES
-   failure.** In GNSS-aided windows the 2D position covariance is consistent (ratio mean 0.988
-   before outage, 1.001 post-outage; `ρ_centered` 0.960 / 0.988), whereas during the outage the
-   ratio rises to mean 1.585 and peak 1.780 (`ρ_centered` mean 2.511). The known NEES failure is
+   failure.** In GNSS-aided windows the 2D position covariance is consistent (red/blue mean 0.988
+   before outage, 1.001 post-outage; `ρ_red` 0.980 / 1.008; `ρ_about` 0.980 / 1.004), whereas
+   during the outage the red/blue ratio rises to mean 1.585 and peak 1.780 (`ρ_red` mean 2.562,
+   peak 3.166). The known NEES failure is
    broader: fully-aided 15-D NEES is **43.67** (2.91×15) even though its 2D position block is
    consistent (~1.00/dof), because velocity, attitude and bias-related states are inconsistent;
    in the outage window NEES **65.16** (4.34×15) includes position (≈2.54/dof), velocity
@@ -100,58 +106,62 @@ the DLKF no-covariance rule. **Plotting-bug verdict: none found.**
 | Mean error (N, E) | (+5.806, −1.813) m (magnitude 6.082 m) |
 | red / blue | **1.7799** |
 | red² / blue² | **3.1679** |
-| ddof=1 variance factor (50/49) | 1.02041 |
+| Model RMS² = mean_i(P_NN+P_EE) | 996.332 m² (31.5647²) |
 | Jensen/heteroscedastic variance factor (model RMS² / blue²) | 1.000688 |
-| Covariance inflation ρ_centered = (Var_pop_N+Var_pop_E) / mean(P_NN+P_EE) | **3.1024** |
+| Covariance inflation ρ_red = red² / mean_i(P_NN+P_EE) | **3.1657** |
 | Covariance inflation about zero ρ_about = (mean e_N²+mean e_E²) / mean(P_NN+P_EE) | 3.1396 |
 | Mean-offset variance-ratio contribution | 0.0371 (1.18% of about-zero SS) |
-| Expected red if covariance were consistent (same ddof/Jensen) | **31.885 m** |
+| Consistent expected red² = mean P | **996.33 m²** → red ≈31.5–31.6 m (E[red] slightly lower by sqrt concavity) |
 | Variance gap red²−blue² | 2,158.5 m² |
-| Share of variance gap from covariance | **99.03%** |
-| Share of variance gap from ddof+Jensen | **0.97%** |
-| Share of σ gap from covariance / definitional | **98.65% / 1.35%** |
-| Axis-centered ratios ρ_N, ρ_E | 2.66, 3.61 |
+| Share of variance gap from covariance (red²−meanP) | **99.97%** |
+| Share of variance gap from Jensen (meanP−blue²) | **0.032%** |
+| Axis sample-variance ratios ρ_N, ρ_E (ddof=1) | 2.65, 3.68 |
 
-**Exact identity:** `red²/blue² = (50/49) × ρ_centered × Jensen = 1.020408 × 3.102427 ×
-1.000688 = 3.167919`. The ddof=1 convention alone would move blue 31.55 m → 31.89 m; the
-mean-of-sqrt averaging adds 0.03% in σ; neither comes close to explaining 56.16 m. The mean error
-(6.08 m) is excluded by the centered red definition and is small relative to 56 m; it would be
-included in NEES. The model-claimed 1σ is an honest, correctly computed MBKF claim; the
-empirical spread shows the state covariance is understated.
+**Exact identity:** `red²/blue² = ρ_red × Jensen = 3.165742 × 1.000688 = 3.167919`.
+Here `ρ_red = red² / mean_i(P_NN+P_EE)` is the genuine covariance-inflation factor; `Jensen =
+mean_i(P_NN+P_EE)/blue²` is the mean-of-sqrt averaging effect. Under a consistent zero-mean
+filter, the ddof=1 sample variance is unbiased for the true variance: E[red²] = mean P =
+M_rms²; the 50/49 factor is the unbiased-variance convention, not definitional inflation.
+Consequently, a consistent filter would give red ≈31.5–31.6 m (not 31.89 m); ddof=0 would give
+55.60 m (biased low by ~2%) and is still 1.76× blue. The mean error (6.08 m) is excluded by the
+centered sample-variance red formula and is small relative to 56 m; it would be included in
+NEES. The model-claimed 1σ is an honest, correctly computed MBKF claim; the empirical spread
+shows the state covariance is understated.
 
 **Systematic, not outlier-driven.** At the outage peak, 78% of runs have
 `h_i = sqrt(e_N²+e_E²) > sqrt(P_NN+P_EE)` (a consistent 2D Gaussian gives 60.7%); 50% of runs
 have `|e_N| > sqrt(P_NN)` and 58% have `|e_E| > sqrt(P_EE)` (consistent 1D Gaussian: 31.7% each);
 20% exceed 2× the model radial 1σ (expected 13.5%) and 8% exceed 3× (expected 1.1%). The
-`h_i/P_rad` quantiles (10/25/50/75/90%) are 0.63/1.06/1.44/1.86/2.68. About-zero per-axis
-variance ratios are N 2.66, E 3.61, D 8.42 (centered: N 2.60, E 3.60, D 8.01): the understatement
-is broad across runs and strongest in E (and D, not used by Figure 2).
+`h_i/P_rad` quantiles (10/25/50/75/90%) are 0.63/1.06/1.44/1.86/2.68. Per-axis sample-variance
+ratios (ddof=1 / mean P_diag) are N 2.65, E 3.68, D 8.17 (about-zero ratios: N 2.66, E 3.61,
+D 8.42), matching nav-engineer's N 2.65 / E 3.68 / D 8.17: the understatement is broad across
+runs and strongest in E (and D, not used by Figure 2).
 
 ## 4. Window pattern — outage-specific position inconsistency
 
 Outage-run Fig 2 data (10 Hz; NEES/NIS recomputed from frozen 50 Hz/1 Hz series with correct
 99.9% chi-square thresholds: χ²₆=22.458 for NIS, χ²₁₅=37.697 for NEES):
 
-| Window | red/blue mean (max) | ρ_centered mean | 15-D NEES mean (tail) | NIS mean (tail) |
+| Window | red/blue mean (max) | ρ_red mean | 15-D NEES mean (tail) | NIS mean (tail) |
 |---|---|---|---|---|
-| Aided 60–120 s | 0.988 (1.123) | 0.960 | 49.974 (0.429) | 6.751 (0.00467, pass) |
-| Outage 120–180 s | **1.585 (1.780)** | **2.511** | **65.159 (0.698)** | n=0 |
-| Post 180–300 s | 1.001 (1.227) | 0.988 | 37.288 (0.361) | 6.542 (0.00617, fail tail) |
-| Full 60–300 s | 1.144 (1.780) | 1.362 | 47.427 (0.462) | 6.612 (0.00567, fail tail) |
+| Aided 60–120 s | 0.988 (1.123) | 0.980 | 49.974 (0.429) | 6.751 (0.00467, pass) |
+| Outage 120–180 s | **1.585 (1.780)** | **2.562** | **65.159 (0.698)** | n=0 |
+| Post 180–300 s | 1.001 (1.227) | 1.008 | 37.288 (0.361) | 6.542 (0.00617, fail tail) |
+| Full 60–300 s | 1.144 (1.780) | 1.390 | 47.427 (0.462) | 6.612 (0.00567, fail tail) |
 
-Fully-aided run (no outage; same 50 seeds): full 60–300 s red/blue mean **0.999** (ρ_centered
-0.984), NEES **43.675** (tail 0.412), NIS **6.551** (tail 0.00333, pass). The 43.67 NEES
+Fully-aided run (no outage; same 50 seeds): full 60–300 s red/blue mean **0.999** (ρ_red ≈1.00),
+NEES **43.675** (tail 0.412), NIS **6.551** (tail 0.00333, pass). The 43.67 NEES
 figure therefore is the fully-aided run; the outage-run full window is 47.43 and its outage
 window is 65.16. (Inclusive-end summary counts: outage-run full NIS n=9050 mean 6.6119 tail
 0.00564; NEES n=600050 mean 47.426; the half-open values above match the window artifacts.)
 
 **Interpretation:**
-- In GNSS-aided windows, 2D position covariance is consistent (red/blue ≈1; ρ≈0.96–1.00), and
-  NIS mean is in the 4.5–7.5 band. During GNSS denial, actual horizontal error growth outpaces
-  the model P: over the outage window actual 2D variance is ≈2.5× the model mean trace, rising
-  to ≈3.1× at the end. This is exactly the condition a tuned/consistent covariance would not
-  show; a properly tuned filter would keep red ≈ blue within roughly the ~1–2% definitional
-  effects.
+- In GNSS-aided windows, 2D position covariance is consistent (red/blue ≈1; ρ_red 0.980–1.008),
+  and NIS mean is in the 4.5–7.5 band. During GNSS denial, actual horizontal error growth
+  outpaces the model P: over the outage window actual 2D variance is ≈2.56× the model mean
+  trace, rising to ≈3.17× at the end (σ ≈1.60× and ≈1.78×). This is exactly the condition a
+  tuned/consistent covariance would not show; a properly tuned filter would keep red ≈ blue
+  within roughly the ≤1% aggregation/Jensen/mean-offset effects.
 - NIS in band does not contradict this: NIS checks GNSS residual consistency against R when
   GNSS is available; it says nothing about state-covariance growth during the outage. The
   NIS-tail failure in the outage-run full/post windows is a separate, smaller symptom.
@@ -165,7 +175,7 @@ window is 65.16. (Inclusive-end summary counts: outage-run full NIS n=9050 mean 
   - the outage-window NEES 65.16 failure includes substantial 2D/3D position inflation alongside
     velocity/attitude/bias;
   - the Figure 2 blue/red gap is the **2D position manifestation of the same D032 covariance
-    inconsistency**, quantified as ρ_centered ≈3.10 at peak / 2.51 over the outage window.
+    inconsistency**, quantified as ρ_red ≈3.17 at peak / 2.56 over the outage window.
   Exact full-P/bias-block attribution requires a dev/validation-seed diagnostic (nav-engineer's
   scope); it cannot change the frozen-data conclusion here.
 
@@ -214,13 +224,13 @@ window is 65.16. (Inclusive-end summary counts: outage-run full NIS n=9050 mean 
 
 | Candidate cause | Verdict | Quantification |
 |---|---|---|
-| (a) Genuine covariance inconsistency / model mismatch | **Dominant** | ρ_centered = 3.10 at peak; 99.0% of variance gap; outage-specific (aided/post ≈1.0); consistent with NEES 65.16 and D038 failure |
-| (b) Plotting / aggregation / definition issue | **Not the cause; small ~1% effect** | ddof=1 +2.04% variance (1.01×σ); Jensen +0.07% variance; mean-of-sqrt ≠ sqrt-of-mean; geometry between-share 5%; no plotting bug; curves reproduce |
+| (a) Genuine covariance inconsistency / model mismatch | **Dominant** | ρ_red = 3.17 at peak (2.56 outage mean); 99.97% of variance gap; outage-specific (aided/post ≈0.98/1.01); consistent with NEES 65.16 and D038 failure |
+| (b) Plotting / aggregation / definition issue | **Not the cause; only ~0.03% Jensen** | Jensen 1.000688 (0.03% variance); ddof=1 is the unbiased sample-variance convention (ddof=0 still 1.76× blue); mean offset 1.18% of about-zero SS; geometry between-share 5%; no plotting bug; curves reproduce |
 | (c) Implementation / unit bug | **None found in the blue/red calculation** | Blue = mean sqrt(P_NN+P_EE) in metres from conventional P diagonal; time/filter/state ordering correct; learned no P; frozen provenance matches |
 
 **Root cause (frozen evidence):** D032's conventional MBKF position covariance growth is
 inconsistent with actual horizontal error growth during the 60 s GNSS denial
-(`P` understates 2D variance by ≈2.5× on average and ≈3.1× at outage end; ≈1.58× and ≈1.78× in
+(`P` understates 2D variance by ≈2.56× on average and ≈3.17× at outage end; ≈1.60× and ≈1.78× in
 σ). This is a genuine D032 covariance/model limitation (Q/R/P0/bias/GM/on-off/D029/trajectory-
 dependent error growth) — the same limitation that produces the NEES failure and that D038 could
 not fix without failing outage fairness. It is not caused by the Figure 2 plotting/aggregation,
@@ -233,8 +243,8 @@ change would require separate approval and a new pre-registered evaluation.
 - Independent verification evidence (this task): **verification-engineer** —
   `verification/scripts/check_mbkf_consistency.py`;
   `artifacts/verification/consistency_investigation/blue_red_consistency_check.json`
-  (SHA-256 `3ad0f823…`), `blue_red_curve_decomposition.csv` (`8a3c0611…`),
-  `blue_red_consistency_diagnostic.png` (`3283a13d…`); this report.
+  (SHA-256 `8faeb95d…`), `blue_red_curve_decomposition.csv` (`97bec54e…`),
+  `blue_red_consistency_diagnostic.png` (`3edf5e57…`); this report.
 - Root-cause decomposition (Q/R/P0/bias/GM/on-off/D029, dev/validation diagnostics, D038
   assessment): **nav-engineer** — evidence under `artifacts/logs/nav_consistency_investigation/`
   and `docs/nav_consistency_investigation.md` (not produced by verification-engineer).
@@ -242,11 +252,14 @@ change would require separate approval and a new pre-registered evaluation.
   the same frozen quantities: peak red 56.1616 m / blue 31.5539 m / ratio 1.7799; RMS about zero
   55.9289 m; pooled blue 31.5647 m; Jensen 1.000688; ddof 50/49; mean error
   (N,E,D)=(+5.806,−1.813,+3.468) m; geometry ratios 1.28/2.65/1.98/1.58/1.07; aided 0.988,
-  outage 1.585 mean/1.780 max, post 1.001; per-axis N 2.65, E 3.68; 78% of runs `h>P_rad`,
-  50%/58% of N/E exceed 1σ. These match our independent values (our D axis about-zero 8.42,
-  centered 8.01; definition noted). Our geometry ANOVA: between-geometry share 5.04%, within
-  94.96% of centered SS at peak; model σ CV 2.62%, corr(model σ, error)=0.181; per-run error
-  range 1.71–122.23 m. nav-engineer's dev-only full-P/NEES and D029/GM/on-off/white component
+  outage 1.585 mean/1.780 max, post 1.001; per-axis N 2.65, E 3.68, D 8.17; 78% of runs
+  `h>P_rad`, 50%/58% of N/E exceed 1σ. These match our independent values (our ddof=1 per-axis
+  ratios N 2.65, E 3.68, D 8.17; about-zero D 8.42). nav-engineer also correctly noted that
+  ddof=1 is the unbiased sample-variance convention, not an upward bias: under consistency
+  E[red²]=mean P=M_rms² (31.5647²), so a consistent filter gives red ≈31.5–31.6 m, not 31.89 m;
+  the corrected gap split is 99.97% covariance / 0.03% Jensen. Our report/evidence were updated
+  accordingly. Our geometry ANOVA: between-geometry share 5.04%, within 94.96% of centered SS
+  at peak; model σ CV 2.62%, corr(model σ, error)=0.181; per-run error range 1.71–122.23 m. nav-engineer's dev-only full-P/NEES and D029/GM/on-off/white component
   ablations were still running at the time of this note; verification-engineer will cross-check
   those numbers when delivered. No ablations were duplicated here.
 - Frozen Gate V artifacts/final report/checkpoints/configs were not modified; no verification
