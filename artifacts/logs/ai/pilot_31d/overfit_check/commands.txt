@@ -1,0 +1,37 @@
+# Overfitting diagnostics (task-10) — reproduction commands
+# Run from repository root: /Users/leeboonyao/Documents/AI Assisted Kalman Filter
+# Saved logs only; no training, reruns, new seeds, or verification-seed use.
+
+MPLCONFIGDIR=.cache/mpl python3 artifacts/logs/ai/overfit_check/overfit_check.py
+
+# The script writes central outputs to artifacts/logs/ai/overfit_check/ and
+# mirrors figures/data/script to artifacts/logs/ai/pilot_30d/overfit_check/ and
+# artifacts/logs/ai/pilot_31d/overfit_check/.  It exits 0 and prints per-run
+# best/final/gap/classic-signature summaries.
+
+# Determinism check used (two consecutive runs produced identical SHA-256s for
+# all generated PNG/PDF/CSV/JSON outputs):
+#   find artifacts/logs/ai/overfit_check -maxdepth 1 -type f | sort | xargs shasum -a 256
+#   MPLCONFIGDIR=.cache/mpl python3 artifacts/logs/ai/overfit_check/overfit_check.py
+#   find artifacts/logs/ai/overfit_check -maxdepth 1 -type f | sort | xargs shasum -a 256
+
+# Verify the recorded output/source hashes from repo root:
+shasum -a 256 -c artifacts/logs/ai/overfit_check/hashes.txt
+
+# Note: report/README/commands/hashes are static files copied into each run's
+# overfit_check/ directory; the script itself only generates figures, curve data
+# and the script mirror.  No existing frozen artifact or hash file was modified.
+
+# Source logs read by the script (frozen; read-only):
+#   artifacts/logs/ai/pilot_30d/{epochs.jsonl,validation.jsonl,history_summary.json,summary.json,config_used.yaml}
+#   artifacts/logs/ai/pilot_31d/{epochs.jsonl,validation.jsonl,history_summary.json,summary.json,config_used.yaml}
+#   artifacts/checkpoints/ai/pilot_30d/{best.pt,last.pt} (hash only)
+#   artifacts/checkpoints/ai/pilot_31d/{best.pt,last.pt} (hash only)
+
+# Figure/data files (central):
+#   pilot_30d_overfit_check.png/.pdf, overfit_curves_30d.csv/.json
+#   pilot_31d_overfit_supplement.png/.pdf, overfit_curves_31d.csv/.json
+# Report/verdict:
+#   artifacts/logs/ai/overfit_check/overfit_report.md
+#   artifacts/logs/ai/overfit_check/README.md
+#   docs/ai_overfit_check.md
