@@ -115,13 +115,14 @@ through the orchestrator and implemented by the owner; no agent patches another 
 
 - Owns open-data download/preparation and manifests, data sanity/frame checks, fully-aided tests,
   the 50-run Monte Carlo validation, the 60 s outage comparison, and the verification report.
-- **50-run Monte Carlo ownership:** verification-engineer owns the validation design, execution,
+- **50-run Monte Carlo ownership (Gate V, frozen):** verification-engineer owns the validation design, execution,
   analysis, and plots. Use the MIT-licensed reference
   [SensorFusionDemo Lesson 4](https://lbyrepo.github.io/SensorFusionDemo/#lesson-4) for the
   grey/red/blue Monte Carlo plotting language (source:
   [04-monte-carlo-validation.md](https://github.com/lbyrepo/SensorFusionDemo/blob/main/docs/04-monte-carlo-validation.md)):
   light-grey individual run error traces, red filter-claimed 1σ from `sqrt(diag(P))`, and blue
-  empirical 1σ across the runs. This owner records the reference and plot specification in the
+  empirical 1σ across the runs. The user-requested post-release figures below use their own
+  mapping; do not regenerate or recolor frozen Gate V figures. This owner records the reference and plot specification in the
   verification protocol/report.
 - Paired design: 50 unique frozen seeds, each giving both filters the identical IMU, GNSS, initial
   state, and outage realization; redraw the constant turn-on bias (D029), GM/noise, and on/off
@@ -142,6 +143,36 @@ through the orchestrator and implemented by the owner; no agent patches another 
 - Reports negative results and unresolved issues. Every reported number must point to a config,
   seed, command, and artifact. Records exact data versions/checksums and limitations, including
   sensor mismatch and achieved scale.
+
+#### User-requested supplemental comparison figures (post-release, 2026-12-21)
+
+Owner: `verification-engineer`. These are supplementary illustrations derived from the frozen Gate V
+50-pair primary evidence, not new verification endpoints. They must not change primary results,
+consume new/other verification seeds, modify frozen artifacts, or alter the released final report.
+Place scripts under `verification/scripts/`, outputs and captions under
+`artifacts/verification/post_release_comparison/`, and record source hashes and commands.
+
+1. **2-D horizontal trajectory comparison.** Use one representative frozen primary trial: trial 23
+   (`trial_seed=20023`, `geometry_seed=10002`; chosen by the pre-declared closest-to-median paired
+   outage-difference rule). Plot the local horizontal (N/E) truth track and the MBKF and DLKF
+   trajectories on the same map with the same axes. Mark and annotate each filter's maximum
+   horizontal error during the 60 s GNSS outage `[120, 180)` s and report the error at outage end.
+   Prefer reconstructing the positions from frozen error artifacts plus deterministic truth. If a
+   targeted visualization rerun is unavoidable, use the exact frozen seed/config/checkpoint, verify
+   the frozen trial metrics reproduce, label it as illustrative, and do not change frozen artifacts.
+2. **50-run horizontal-error plot (2 × 1 subplots).** Top `(2,1,1)` = DLKF; bottom `(2,1,2)` = MBKF.
+   Overlay the 50 frozen primary runs' horizontal position-error magnitude versus time in grey and
+   shade the outage `[120, 180)` s. The red line is the empirical 1σ across the 50 runs at each time
+   (define the 2-D radial formula explicitly in the caption, e.g. the square root of the sum of
+   sample N and E error variances). The blue line is the MBKF's model-claimed 1σ from its covariance
+   matrix (e.g. the mean over runs of `sqrt(P_NN + P_EE)`), with the formula stated in the caption.
+   Use a comparable scale across the two panels.
+
+**Color mapping for these two new figures only:** grey = individual runs; red = empirical 1σ across
+the 50 runs; blue = model-claimed 1σ. The historical Gate V figures keep their earlier
+red-claimed/blue-empirical mapping and must not be changed. The learned DLKF has no covariance
+matrix: do not fabricate a blue model-1σ line for it. Its panel shows grey+red and an explicit
+annotation that DLKF has no covariance P/model-1σ.
 
 ## Gate order and handoffs
 
