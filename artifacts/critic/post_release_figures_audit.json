@@ -1,0 +1,100 @@
+{
+  "artifact": "Critic independent audit \u2014 task-8 post-release supplemental comparison figures",
+  "date": "2026-12-21",
+  "auditor": "critic",
+  "commit": "5beaa55",
+  "spec_commit": "fced123",
+  "frozen": {
+    "final_report_sha256": "b8b0f9a825c2d3b62aaf127629ed6876d7408d0aa99f178ed4c21cd0c43fba38",
+    "gate_v_report_sha256": "727975f1dea0ef3957bf170fdefe7a63100cd6d62884a95206e408b13891f33a",
+    "gate_v_summary_sha256": "355a67a435b63adf6c1dfcc30a48daf10ec5ca5d5fb42483b7a5676a729b5c44",
+    "gate_v_plots_mismatches": 0,
+    "gate_v_plots_count": 18
+  },
+  "sources": {
+    "provenance_sha256": "f19407a015ebf45aff3195b7011ffed967ecc0814eb054f4b6295c6775a6afae",
+    "captions_sha256": "1c807d8b873249e9a61b902a7906b25bb06e28e1283404a09276562b1051af7e",
+    "readme_sha256": "bec14d72f6103e98182ddc15efece1132174c7ea3772debdc0aae7e92002ae64",
+    "source_hash_mismatches": 0,
+    "figdata_manifest_count": 100,
+    "figdata_manifest_mismatches": 0
+  },
+  "outputs": {
+    "fig1_trial23_trajectory_comparison.png": "56028978618cbccecda1e0d657511e5f19dd9e9c48dcaeef88820d58ad338656",
+    "fig1_trial23_trajectory_comparison.pdf": "5a2e8b8b509588015b4143b24664c056be696124204e1ffbbbc0ed380ff87ce1",
+    "fig2_50run_horizontal_error.png": "3294fbe7ca84044389965e7fd8314b1dbe76ff9d342183e10f9df88d68589412",
+    "fig2_50run_horizontal_error.pdf": "2c9b4dce711607d899000c006f2445516dfc2926aed0a6d2b0f139ed12ce375d"
+  },
+  "selection": {
+    "median_paired_difference_m": 15.550072717912027,
+    "trial23_difference_m": 15.006902124203663,
+    "trial23_abs_distance_m": 0.5431705937083642,
+    "tied_seed": 20033,
+    "tied_abs_distance_m": 0.5431705937083642,
+    "trial23_specified_in_spec": true
+  },
+  "trial23": {
+    "dataset_hash_match": true,
+    "init_hash_match": true,
+    "dataset_sha256": "aa7f5abcf9ebab17986423b6054c69a078f9e641f901bcb39ebf15eded0213a0",
+    "init_sha256": "96217da3e988fe9ec614475cd857c78a458eabc3e5262a23c6365eb5aa1e933c",
+    "mbkf_50hz_max_and_end_m": 34.955787271819794,
+    "dlkf_50hz_max_and_end_m": 69.24438280827735,
+    "mbkf_10hz_peak_m": 34.79684679380232,
+    "dlkf_10hz_peak_m": 68.98709206771214,
+    "t_10hz_peak_s": 179.9,
+    "mbkf_10hz_t180_m": 0.44611392836398134,
+    "dlkf_10hz_t180_m": 7.257044384924903,
+    "mbkf_reacq_s": 0.0,
+    "dlkf_reacq_s": 2.0,
+    "policy_calls_inside_outage": 0
+  },
+  "figure2": {
+    "n_runs": 50,
+    "seeds": "20000-20049",
+    "geometry_counts": {
+      "10000": 10,
+      "10001": 10,
+      "10002": 10,
+      "10003": 10,
+      "10004": 10
+    },
+    "empirical_2d_1sigma_max_mbkf_m": 56.1616333507537,
+    "empirical_2d_1sigma_max_dlkf_m": 97.23401785893722,
+    "model_claimed_2d_1sigma_max_mean_over_runs_m": 31.553877112569126,
+    "per_run_max_mbkf_m": 122.23235892067969,
+    "per_run_max_dlkf_m": 182.83633040936874,
+    "shared_ylim": [
+      0.0,
+      190.1497836257435
+    ],
+    "t_max_s": 179.9,
+    "formulas": "red=sqrt(Var_i(dp_N)+Var_i(dp_E)) ddof=1; blue=mean_i sqrt(P_NN+P_EE) MBKF only; DLKF no blue/annotation"
+  },
+  "regeneration": {
+    "figures_byte_identical": true,
+    "captions_byte_identical": true,
+    "readme_byte_identical": true,
+    "provenance_diff": "metadata-only (command/outdir/time/git); expected"
+  },
+  "script": {
+    "no_filter_rerun": true,
+    "no_new_seeds": true,
+    "writes_only_outdir": true,
+    "frozen_inputs_unchanged_before_after": true,
+    "deterministic_pdf_metadata_stripped": true
+  },
+  "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": [
+      {
+        "id": "m-17",
+        "type": "documentation wording (no figure data change)",
+        "detail": "captions opening/README/provenance color-mapping note could imply grey/red/blue applies to both figures; Fig1 uses black truth/blue MBKF/orange DLKF/thick grey outage path and has no run/1\u03c3 series; its own caption defines colors; clarify mapping scope applies to Fig2's run/1\u03c3 lines (and historical Gate V red/blue mapping distinction); optional AGENTS wording clarification"
+      }
+    ],
+    "observation": "trial 23 and seed 20033 tie at 0.5432 m from median; trial 23 explicitly named in pre-registered task-8 spec and tie disclosed; no reselection"
+  },
+  "verdict": "PASS \u2014 task-8 supplemental figures validated; no Critical/Major; m-17 optional text-only clarification; frozen results/final report unchanged"
+}
