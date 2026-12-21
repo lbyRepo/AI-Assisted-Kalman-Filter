@@ -1,0 +1,256 @@
+# Independent check — why the MBKF model-claimed 1σ (blue, 31.55 m) and empirical 1σ (red, 56.16 m) diverge in Figure 2
+
+**Task:** task-9 (shared post-release investigation; nav-engineer owns the root-cause analysis;
+verification-engineer is co-investigator and **independent checker**).
+**Author of this note/evidence:** `verification-engineer`. **Date:** 2026-12-21
+(Asia/Singapore). **Scope:** frozen Gate V 50-pair primary outage evidence only; no filter rerun,
+no new/other verification seeds, no tuning, no changes to frozen Gate V artifacts, the released
+final report, README, or AGENTS.md.
+
+**Evidence produced by verification-engineer:**
+- Script: `verification/scripts/check_mbkf_consistency.py`
+- Evidence: `artifacts/verification/consistency_investigation/blue_red_consistency_check.json`,
+  `blue_red_curve_decomposition.csv` (3,001-point 10 Hz curve table),
+  `blue_red_consistency_diagnostic.png` (independent diagnostic, not a Gate V figure).
+- This note: `verification/reports/blue_red_consistency_check.md`.
+- nav-engineer's separate root-cause evidence lives under
+  `artifacts/logs/nav_consistency_investigation/` and `docs/nav_consistency_investigation.md`
+  (not written by verification-engineer).
+
+## 1. Bottom line
+
+1. **No plotting bug and no definitional mistake in Figure 2.** The blue/red definitions match
+   the post-release specification, captions, and code; the curves reproduce independently from
+   frozen data. Time grid (3,001 samples, 0–300 s at 10 Hz), outage window `[120,180)` s (601
+   samples; t=180 excluded), 50 unique seeds `20000–20049`, 10 per geometry, both filters on the
+   same seeds, `ddof=1`, `mean` over runs of `sqrt(P_NN+P_EE)`, blue only on the MBKF panel, and
+   the shared y-axis (`0–190.1498 m`) all check out.
+2. **Blue really is the conventional MBKF's model-claimed 1σ** from its covariance diagonal:
+   `claimed_sigma_fig` (10 Hz) = `sqrt(diag(P_hist)[:9])` sampled at the figdata grid, with
+   columns 0/1 = `sqrt(P_NN)`, `sqrt(P_EE)`. No full 15×15 `P` is stored in any frozen output;
+   full `P` is used internally only for scalar NEES and covariance diagnostics. The learned
+   DLKF has no `claimed_sigma_fig` and no blue curve.
+3. **The divergence is real covariance inconsistency, dominated by the 60 s outage.** At the
+   outage peak `t=179.9 s`: blue **31.5539 m**, red **56.1616 m**, ratio **1.7799**
+   (red²/blue² = **3.1679**). Of that variance gap, **≈99.0%** comes from the MBKF covariance
+   under-estimating the 2D position error variance (`ρ_centered = 3.1024`, i.e. actual variance
+   ≈3.10× model P, σ ≈1.761×); **≈1.0%** comes from definitions/aggregation (ddof=1 adds 2.04%
+   variance; mean-of-sqrt vs sqrt-of-mean Jensen factor adds 0.069% variance). A
+   covariance-consistent filter would give red ≈ **31.89 m** instead of 56.16 m.
+4. **The gap is outage-specific and directly related to, but not identical with, the known NEES
+   failure.** In GNSS-aided windows the 2D position covariance is consistent (ratio mean 0.988
+   before outage, 1.001 post-outage; `ρ_centered` 0.960 / 0.988), whereas during the outage the
+   ratio rises to mean 1.585 and peak 1.780 (`ρ_centered` mean 2.511). The known NEES failure is
+   broader: fully-aided 15-D NEES is **43.67** (2.91×15) even though its 2D position block is
+   consistent (~1.00/dof), because velocity, attitude and bias-related states are inconsistent;
+   in the outage window NEES **65.16** (4.34×15) includes position (≈2.54/dof), velocity
+   (≈4.60/dof), attitude (≈2.96/dof) and an indicative bias residual (≈5.18/dof). NIS mean is in
+   band (6.55 aided full; 6.61 outage full), consistent with aided position/measurement
+   consistency, but NIS tail fails in the outage full window (0.00567 > 0.005) and post window
+   (0.00617); fully-aided NIS tail passes (0.0033). NIS mean in band therefore does **not**
+   validate the state covariance or outage error growth.
+5. **Would a properly tuned/consistent filter show blue ≈ red?** Yes, modulo small
+   definitional/aggregation effects: for unbiased errors with correct `P`, `E[e e^T] ≈ P`, so
+   `sqrt(Var_N+Var_E) ≈ mean sqrt(P_NN+P_EE)` (differences from ddof=1, Jensen/mean-of-sqrt,
+   mean-error offset, and geometry/run heterogeneity are ~1–2% here). D032's position
+   covariance is consistent in aided windows but too optimistic during GNSS denial; this is
+   consistent with D038 having failed to find a consistent + outage-fair replacement, and no
+   retune/fix was performed here. The detailed D032 Q/R/P0/bias mechanism is nav-engineer's
+   root-cause task; this note establishes the plotting/definitional verdict, the magnitude of
+   each contribution, and the link to NIS/NEES.
+
+## 2. Definitions audited and independent reproduction
+
+Frozen source: `artifacts/verification/mc/figdata/outage/trial{00..49}_{20000..20049}_{conventional,learned}.npz`.
+- **Grey:** per-run `h_i(t) = sqrt(dp_N,i(t)^2 + dp_E,i(t)^2)`, where `dp_fig = true − estimate`
+  (frozen error convention); 50 grey lines per panel.
+- **Red (empirical 2-D 1σ):**
+  `σ_emp(t) = sqrt( Var_i(dp_N,i(t)) + Var_i(dp_E,i(t)) )`, sample variance across the 50 runs
+  (`ddof=1`) at each time.
+- **Blue (MBKF model-claimed 2-D 1σ, MBKF panel only):**
+  `σ_model(t) = mean_i sqrt( P_NN,i(t) + P_EE,i(t) )`, where
+  `P_NN,i = claimed_sigma_fig[i,:,0]^2`, `P_EE,i = claimed_sigma_fig[i,:,1]^2`.
+- **DLKF panel:** grey runs + red empirical 1σ only; no covariance P, no blue line, explicit
+  annotation.
+
+Independent reproduction (50 runs, all frozen):
+- Red max = **56.161633 m** at t=179.9 s (MBKF); learned red max = **97.234018 m**.
+- Blue max = **31.553877 m** at t=179.9 s; model RMS `sqrt(mean_i(P_NN+P_EE))` max =
+  **31.564724 m**; per-run error maxima = **122.232 m** (MBKF) / **182.836 m** (DLKF); shared
+  y-limit `[0, 190.1498] m`.
+- All of these match `artifacts/verification/post_release_comparison/provenance.json` and the
+  frozen Figure 2 values (`empirical_2d_1sigma_max` 56.1616/97.2340; model max 31.5539;
+  per-run maxima 122.232/182.836; ylim 190.1498).
+
+**Checks (all pass):** 3,001-point uniform 10 Hz grid 0–300 s; outage mask `(t>=120)&(t<180)`
+with 601 samples; t=180 excluded and error drops at t=180 (MBKF 34.80 m at 179.9 s → 0.446 m at
+180.0 s); 50 unique seeds, both filters; 10 runs per geometry `10000–10004`; blue only MBKF;
+learned has no covariance; shared y-axis set on both panels; captions state both formulas and
+the DLKF no-covariance rule. **Plotting-bug verdict: none found.**
+
+## 3. Peak decomposition (t = 179.9 s, 50 frozen runs)
+
+| Quantity | Value |
+|---|---|
+| Blue = mean_i sqrt(P_NN,i + P_EE,i) | **31.5539 m** |
+| Model RMS = sqrt(mean_i(P_NN,i + P_EE,i)) | 31.5647 m |
+| Red = sqrt(sample Var_N + sample Var_E), ddof=1 | **56.1616 m** |
+| Red with ddof=0 (reference) | 55.5972 m |
+| Error RMS about zero = sqrt(mean e_N² + mean e_E²) | 55.9289 m |
+| Mean error (N, E) | (+5.806, −1.813) m (magnitude 6.082 m) |
+| red / blue | **1.7799** |
+| red² / blue² | **3.1679** |
+| ddof=1 variance factor (50/49) | 1.02041 |
+| Jensen/heteroscedastic variance factor (model RMS² / blue²) | 1.000688 |
+| Covariance inflation ρ_centered = (Var_pop_N+Var_pop_E) / mean(P_NN+P_EE) | **3.1024** |
+| Covariance inflation about zero ρ_about = (mean e_N²+mean e_E²) / mean(P_NN+P_EE) | 3.1396 |
+| Mean-offset variance-ratio contribution | 0.0371 (1.18% of about-zero SS) |
+| Expected red if covariance were consistent (same ddof/Jensen) | **31.885 m** |
+| Variance gap red²−blue² | 2,158.5 m² |
+| Share of variance gap from covariance | **99.03%** |
+| Share of variance gap from ddof+Jensen | **0.97%** |
+| Share of σ gap from covariance / definitional | **98.65% / 1.35%** |
+| Axis-centered ratios ρ_N, ρ_E | 2.66, 3.61 |
+
+**Exact identity:** `red²/blue² = (50/49) × ρ_centered × Jensen = 1.020408 × 3.102427 ×
+1.000688 = 3.167919`. The ddof=1 convention alone would move blue 31.55 m → 31.89 m; the
+mean-of-sqrt averaging adds 0.03% in σ; neither comes close to explaining 56.16 m. The mean error
+(6.08 m) is excluded by the centered red definition and is small relative to 56 m; it would be
+included in NEES. The model-claimed 1σ is an honest, correctly computed MBKF claim; the
+empirical spread shows the state covariance is understated.
+
+**Systematic, not outlier-driven.** At the outage peak, 78% of runs have
+`h_i = sqrt(e_N²+e_E²) > sqrt(P_NN+P_EE)` (a consistent 2D Gaussian gives 60.7%); 50% of runs
+have `|e_N| > sqrt(P_NN)` and 58% have `|e_E| > sqrt(P_EE)` (consistent 1D Gaussian: 31.7% each);
+20% exceed 2× the model radial 1σ (expected 13.5%) and 8% exceed 3× (expected 1.1%). The
+`h_i/P_rad` quantiles (10/25/50/75/90%) are 0.63/1.06/1.44/1.86/2.68. About-zero per-axis
+variance ratios are N 2.66, E 3.61, D 8.42 (centered: N 2.60, E 3.60, D 8.01): the understatement
+is broad across runs and strongest in E (and D, not used by Figure 2).
+
+## 4. Window pattern — outage-specific position inconsistency
+
+Outage-run Fig 2 data (10 Hz; NEES/NIS recomputed from frozen 50 Hz/1 Hz series with correct
+99.9% chi-square thresholds: χ²₆=22.458 for NIS, χ²₁₅=37.697 for NEES):
+
+| Window | red/blue mean (max) | ρ_centered mean | 15-D NEES mean (tail) | NIS mean (tail) |
+|---|---|---|---|---|
+| Aided 60–120 s | 0.988 (1.123) | 0.960 | 49.974 (0.429) | 6.751 (0.00467, pass) |
+| Outage 120–180 s | **1.585 (1.780)** | **2.511** | **65.159 (0.698)** | n=0 |
+| Post 180–300 s | 1.001 (1.227) | 0.988 | 37.288 (0.361) | 6.542 (0.00617, fail tail) |
+| Full 60–300 s | 1.144 (1.780) | 1.362 | 47.427 (0.462) | 6.612 (0.00567, fail tail) |
+
+Fully-aided run (no outage; same 50 seeds): full 60–300 s red/blue mean **0.999** (ρ_centered
+0.984), NEES **43.675** (tail 0.412), NIS **6.551** (tail 0.00333, pass). The 43.67 NEES
+figure therefore is the fully-aided run; the outage-run full window is 47.43 and its outage
+window is 65.16. (Inclusive-end summary counts: outage-run full NIS n=9050 mean 6.6119 tail
+0.00564; NEES n=600050 mean 47.426; the half-open values above match the window artifacts.)
+
+**Interpretation:**
+- In GNSS-aided windows, 2D position covariance is consistent (red/blue ≈1; ρ≈0.96–1.00), and
+  NIS mean is in the 4.5–7.5 band. During GNSS denial, actual horizontal error growth outpaces
+  the model P: over the outage window actual 2D variance is ≈2.5× the model mean trace, rising
+  to ≈3.1× at the end. This is exactly the condition a tuned/consistent covariance would not
+  show; a properly tuned filter would keep red ≈ blue within roughly the ~1–2% definitional
+  effects.
+- NIS in band does not contradict this: NIS checks GNSS residual consistency against R when
+  GNSS is available; it says nothing about state-covariance growth during the outage. The
+  NIS-tail failure in the outage-run full/post windows is a separate, smaller symptom.
+- The full 15-D NEES failure is broader than the 2D position block. Approximate diagonal-
+  normalized blocks (using the frozen diagonal `claimed_sigma_fig`; **indicative only**, ignoring
+  full-P off-diagonals and bias states): fully-aided full: pos2D 1.003/dof, vel3D 2.054/dof,
+  att3D 2.877/dof, residual-approx 4.28/dof; outage window: pos2D 2.540/dof, pos3D 3.808/dof,
+  vel3D 4.598/dof, att3D 2.963/dof, residual-approx 5.18/dof. Thus:
+  - the fully-aided NEES 43.67 failure is driven mainly by velocity/attitude/bias-approx, not
+    2D position;
+  - the outage-window NEES 65.16 failure includes substantial 2D/3D position inflation alongside
+    velocity/attitude/bias;
+  - the Figure 2 blue/red gap is the **2D position manifestation of the same D032 covariance
+    inconsistency**, quantified as ρ_centered ≈3.10 at peak / 2.51 over the outage window.
+  Exact full-P/bias-block attribution requires a dev/validation-seed diagnostic (nav-engineer's
+  scope); it cannot change the frozen-data conclusion here.
+
+## 5. Heteroscedasticity / pooling / geometry / per-run checks
+
+- **Per-run model P heterogeneity is small:** at peak, per-run `sqrt(P_NN+P_EE)` is 29.88–32.23 m
+  (mean 31.55 m, CV 2.6%). The mean-of-sqrt vs sqrt-of-mean Jensen factor is only **1.000688**
+  in variance (0.034% in σ). Pooling/averaging does not explain the gap.
+- **Per-run errors are highly variable and weakly predicted by P:** at peak, per-run error
+  magnitude is 1.71–122.23 m (mean 49.45 m); correlation between per-run model σ and error is
+  **0.181**. P does not anticipate which runs/geometries accumulate the largest outage error.
+- **Geometry heterogeneity is modest in the variance decomposition:** at peak, between-geometry
+  share of centered error SS is **5.0%**; 95.0% is within-geometry run-to-run variance. Per-
+  geometry peak red/blue ratios: 10000 1.28 (40.60/31.74 m), 10001 2.65 (84.91/31.99 m), 10002
+  1.98 (63.65/32.12 m), 10003 1.58 (47.20/29.92 m), 10004 1.07 (34.22/32.00 m). Blue is nearly
+  constant (~30–32 m) across geometries, while empirical error growth varies; this is genuine
+  unmodelled error growth, not an averaging artifact.
+- **Seed/run handling:** 50 unique seeds `20000–20049`; 10 per geometry; same seeds for both
+  filters; no cross-seed pairing bugs; robust to ddof=0/1 (55.60 vs 56.16 m at peak; still
+  1.76–1.78× blue).
+- **10 Hz vs 50 Hz:** Figure 2 and the red/blue check use the frozen 10 Hz figdata; the exact
+  frozen NEES use 50 Hz. The peak is at 10 Hz t=179.9 s (last pre-GNSS sample); this is the same
+  figure convention described in the captions and matches the frozen reproduction; it is not a
+  plotting bug. Using ddof=1 vs 2.04% variance difference is documented, not an error.
+
+## 6. Blue source / no-hidden-full-P audit
+
+- Frozen conventional figdata keys: `t_fig, dp_fig, dv_fig, dpsi_fig, reacquisition_time_s,
+  reacquisition_censored, claimed_sigma_fig, t_imu_full, t_gnss, nis, nis_used, nees_fig, nees`.
+  No `P_hist` / 15×15 covariance array is stored in any frozen artifact, summary or run_info.
+- `verification/scripts/run_sim_verification.py`: `P = res.P_hist[0]` (conventional 15×15);
+  `sd = sqrt(max(diag(P)[:, :9], 0))`; `npz["claimed_sigma_fig"] = sd[fig_idx]`. Full P is used
+  internally for scalar `nees`/`nees_fig`, NIS, and `covariance_check` min-eigenvalue/all-finite.
+- `verification/scripts/plot_post_release_comparison.py`: `model = sqrt(claimed_sigma_fig[:,0]^2
+  + claimed_sigma_fig[:,1]^2)` per run; `model_mean = mean over runs`; plotted only on the MBKF
+  panel (`ax_bot`), never on DLKF (`ax_top`). Learned npz lacks `claimed_sigma_fig`; the DLKF
+  panel has no blue line and explicit no-covariance annotation.
+- For a 2D position trace, `P_NN + P_EE` uses only covariance diagonals, so `claimed_sigma_fig`
+  is sufficient and exact; no cross-covariance term is needed. **Blue is not synthetic and does
+  not come from an unrelated quantity.**
+- Optional full-P identity verification (dev-seed only, labelled diagnostic) belongs to
+  nav-engineer's root-cause work; our primary check is frozen-only. The code path plus frozen
+  keys establish the blue source without a rerun.
+
+## 7. Verdict on the three candidate causes
+
+| Candidate cause | Verdict | Quantification |
+|---|---|---|
+| (a) Genuine covariance inconsistency / model mismatch | **Dominant** | ρ_centered = 3.10 at peak; 99.0% of variance gap; outage-specific (aided/post ≈1.0); consistent with NEES 65.16 and D038 failure |
+| (b) Plotting / aggregation / definition issue | **Not the cause; small ~1% effect** | ddof=1 +2.04% variance (1.01×σ); Jensen +0.07% variance; mean-of-sqrt ≠ sqrt-of-mean; geometry between-share 5%; no plotting bug; curves reproduce |
+| (c) Implementation / unit bug | **None found in the blue/red calculation** | Blue = mean sqrt(P_NN+P_EE) in metres from conventional P diagonal; time/filter/state ordering correct; learned no P; frozen provenance matches |
+
+**Root cause (frozen evidence):** D032's conventional MBKF position covariance growth is
+inconsistent with actual horizontal error growth during the 60 s GNSS denial
+(`P` understates 2D variance by ≈2.5× on average and ≈3.1× at outage end; ≈1.58× and ≈1.78× in
+σ). This is a genuine D032 covariance/model limitation (Q/R/P0/bias/GM/on-off/D029/trajectory-
+dependent error growth) — the same limitation that produces the NEES failure and that D038 could
+not fix without failing outage fairness. It is not caused by the Figure 2 plotting/aggregation,
+and the blue curve should **not** be rescaled or hidden: it is the honest MBKF model claim, while
+the red empirical 1σ exposes the inconsistency. No fix or retuning is proposed here; any baseline
+change would require separate approval and a new pre-registered evaluation.
+
+## 8. Coordination and files
+
+- Independent verification evidence (this task): **verification-engineer** —
+  `verification/scripts/check_mbkf_consistency.py`;
+  `artifacts/verification/consistency_investigation/blue_red_consistency_check.json`
+  (SHA-256 `3ad0f823…`), `blue_red_curve_decomposition.csv` (`8a3c0611…`),
+  `blue_red_consistency_diagnostic.png` (`3283a13d…`); this report.
+- Root-cause decomposition (Q/R/P0/bias/GM/on-off/D029, dev/validation diagnostics, D038
+  assessment): **nav-engineer** — evidence under `artifacts/logs/nav_consistency_investigation/`
+  and `docs/nav_consistency_investigation.md` (not produced by verification-engineer).
+- **Cross-check with nav-engineer (frozen numbers):** nav-engineer independently reconstructed
+  the same frozen quantities: peak red 56.1616 m / blue 31.5539 m / ratio 1.7799; RMS about zero
+  55.9289 m; pooled blue 31.5647 m; Jensen 1.000688; ddof 50/49; mean error
+  (N,E,D)=(+5.806,−1.813,+3.468) m; geometry ratios 1.28/2.65/1.98/1.58/1.07; aided 0.988,
+  outage 1.585 mean/1.780 max, post 1.001; per-axis N 2.65, E 3.68; 78% of runs `h>P_rad`,
+  50%/58% of N/E exceed 1σ. These match our independent values (our D axis about-zero 8.42,
+  centered 8.01; definition noted). Our geometry ANOVA: between-geometry share 5.04%, within
+  94.96% of centered SS at peak; model σ CV 2.62%, corr(model σ, error)=0.181; per-run error
+  range 1.71–122.23 m. nav-engineer's dev-only full-P/NEES and D029/GM/on-off/white component
+  ablations were still running at the time of this note; verification-engineer will cross-check
+  those numbers when delivered. No ablations were duplicated here.
+- Frozen Gate V artifacts/final report/checkpoints/configs were not modified; no verification
+  seeds were consumed; no filter rerun or tuning occurred.
+
+**Reproduce:** `python3 verification/scripts/check_mbkf_consistency.py` (frozen-only; writes
+only under `artifacts/verification/consistency_investigation/`).
