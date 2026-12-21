@@ -3,8 +3,9 @@
 **Task:** shared post-release diagnostic (task-9). **Owner / lead:** `nav-engineer`.
 **Independent checker / co-investigator:** `verification-engineer` (their separate report is
 `verification/reports/blue_red_consistency_check.md`, current SHA-256
-`89ca125ab54c00ac31e292f677b8c4781564c3ad0ef25e9df9afc44e5cd0b29f`; this includes their
-independent cross-check of the nav dev outage aggregate, commit `536117e`).
+`f323f68e9471b577b0188cc2a36aff2caa1d200845507b9a41fb4df87d34c78d`; this includes their
+independent cross-check of the nav dev outage aggregate, D038 ablation/white-matched
+diagnostics and D038 closure records, commit `94b417d`).
 **Scope:** read-only diagnosis of the frozen Gate V 50-pair evidence and the post-release
 Figure 2 (`artifacts/verification/post_release_comparison/fig2_50run_horizontal_error.*`).
 No verification seeds, no filter rerun, no tuning, no retraining, no changes to frozen Gate V
@@ -246,9 +247,14 @@ replacement for the frozen 50-run Figure 2.
 - **Independent cross-check:** verification-engineer recomputed the full-P identity,
   group NEES and all eight mode aggregate numbers from the delivered NPZs and reported
   **no discrepancy** (`artifacts/verification/consistency_investigation/nav_dev_crosscheck.json`,
-  SHA-256 `954d4792dd0aba8fcb4059ad7987dd5af8e3d0fcfec38480a719ee6aad2bfbc2`; commit
-  `536117e`).  They independently obtained full outage NEES 53.66933, position group
-  9.514943, aided position 3.174947, and the same mode ordering/ratios.
+  SHA-256 `65f734ae7125c5ebfb721fc44ba7ed03df3fac5aba11c0af116a0b07ce6d40c5`; script
+  `verification/scripts/check_nav_dev_crosscheck.py`, SHA-256
+  `9f039ba5e092616be243e76169d35a096858f75c75976811aba926f2dfc17ed3`; commit `94b417d`,
+  built on their dev cross-check commit `536117e`).  They independently obtained full
+  outage NEES 53.66933, position group 9.514943, aided position 3.174947, and the same
+  mode ordering/ratios.  They also independently reproduced the D038 ablation and
+  white-matched numbers and confirmed D038 closure hashes (`2a673a62…`, `3b864407…`,
+  config SHA unchanged `62ef439f…`).
 
 ### 5.2 Full-P group NEES
 
@@ -346,7 +352,9 @@ Peak `red/blue` (n=11 dev seeds; D032 fixed; outage [120,180); 10 Hz):
   `f74535c97ae9fa249c3149f166b8d9aabc25fd3d34be6ced85051967ff0f77cf`):
   `full` NEES15 41.40, `step_only` 41.11, `no_step` 7.15, `white_only` 6.89,
   `constant_only` 6.90, `no_constant` 41.39, `no_gm` 41.11, `gm_only` 7.14.  Step bias
-  dominates fully-aided NEES too; D029 constant and GM do not.
+  dominates fully-aided NEES too; D029 constant and GM do not.  Verification-engineer
+  independently reproduced these values and the white-matched values (NEES15 16.5431,
+  NEES9 7.1918, NIS 5.7006, position 2.6972; no discrepancy; commit `94b417d`).
 
 ## 7. Would a properly tuned filter show blue ≈ red?
 
@@ -420,10 +428,10 @@ Peak `red/blue` (n=11 dev seeds; D032 fixed; outage [120,180); 10 Hz):
 - `docs/nav_consistency_investigation.md` — this report.
 
 **verification-engineer independent evidence (task-9; current as of nav report):**
-- `verification/reports/blue_red_consistency_check.md` — SHA-256 `89ca125ab54c00ac31e292f677b8c4781564c3ad0ef25e9df9afc44e5cd0b29f`
-- `artifacts/verification/consistency_investigation/nav_dev_crosscheck.json` — SHA-256 `954d4792dd0aba8fcb4059ad7987dd5af8e3d0fcfec38480a719ee6aad2bfbc2`;
-  `verification/scripts/check_nav_dev_crosscheck.py` — SHA-256 `56d3018efc8cfc5bfc50d732e169f7c5cc10211e84e151001d026c59dcf53573`;
-  cross-check commit `536117e` (no discrepancy).
+- `verification/reports/blue_red_consistency_check.md` — SHA-256 `f323f68e9471b577b0188cc2a36aff2caa1d200845507b9a41fb4df87d34c78d`
+- `artifacts/verification/consistency_investigation/nav_dev_crosscheck.json` — SHA-256 `65f734ae7125c5ebfb721fc44ba7ed03df3fac5aba11c0af116a0b07ce6d40c5`;
+  `verification/scripts/check_nav_dev_crosscheck.py` — SHA-256 `9f039ba5e092616be243e76169d35a096858f75c75976811aba926f2dfc17ed3`;
+  cross-check commits `536117e` and `94b417d` (no discrepancy; includes D038/white-matched).
 - `verification/scripts/check_mbkf_consistency.py` — SHA-256 `bd05fbe305e09ad7c8a320449a1e402fdae822db1ed6b0f2d79cc731c08c58e2`
 - `artifacts/verification/consistency_investigation/blue_red_consistency_check.json` —
   SHA-256 `8faeb95d73585093cb5c06820974035871aad8871c60ac08bceaf49b9867b4a9`;
