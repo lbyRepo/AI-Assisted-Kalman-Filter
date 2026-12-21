@@ -1217,3 +1217,20 @@ peak; variance gap 99.97% covariance / 0.032% Jensen; windows ρ_red aided 0.980
 (max 3.166), post 1.008; ddof=0 still 1.76×. Verdict unchanged: no plotting bug; genuine D032
 outage covariance inflation; NIS/NEES/78%-tail evidence unchanged. Awaiting nav dev aggregate for
 independent cross-check; no new runs/seeds/frozen edits.
+
+
+## Task-9 nav root-cause interim: on/off step bias dominates (2026-12-21 ~10:55)
+
+Frozen mismatch outage-specific 2D position covariance underestimation ~3.10–3.17× variance
+(99.97% genuine vs Jensen 0.03%; ddof unbiased; geometry between-share ~5%; P CV 2.6%). Dev (11
+validation/dev pairs, frozen D032, full P): full outage peak red 69.09 / blue 31.58 (blue matches
+frozen 31.55), NEESout 53.67. Component ablation: step_only 68.12/53.43; no_step 18.79/5.70;
+white_only 18.88/5.64; constant_only 18.86/5.63; no_constant 69.22/53.71; no_gm 67.98/53.39.
+Removing steps removes ~93% of full peak variance; step-only explains ~97% of excess over white;
+D029 constant/GM negligible; P_blue ~31.58 unchanged across modes. Aided position group NEES
+3.17 (≈3 expected) vs outage 9.51; velocity/attitude/bias inconsistent even aided. Matches D038
+fully-aided step/no-step evidence. Evidence under artifacts/logs/nav_consistency_investigation/
+(frozen_fig2_decomposition.json, dev_outage_ablation.json, dev_outage_mode_*.json, npz,
+fig2_consistency_diagnostic.png); script scripts/nav_consistency_fig2.py. Nav drafting
+docs/nav_consistency_investigation.md; verification cross-check requested. No verification
+seeds/tuning/retraining/primary reruns/frozen edits. Task-9 in_progress.
