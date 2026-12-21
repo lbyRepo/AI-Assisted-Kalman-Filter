@@ -244,10 +244,45 @@ change would require separate approval and a new pre-registered evaluation.
   `verification/scripts/check_mbkf_consistency.py`;
   `artifacts/verification/consistency_investigation/blue_red_consistency_check.json`
   (SHA-256 `8faeb95d…`), `blue_red_curve_decomposition.csv` (`97bec54e…`),
-  `blue_red_consistency_diagnostic.png` (`3edf5e57…`); this report.
+  `blue_red_consistency_diagnostic.png` (`3edf5e57…`),
+  `nav_dev_crosscheck.json` (`954d4792…`); scripts `check_mbkf_consistency.py` and
+  `check_nav_dev_crosscheck.py`; this report.
 - Root-cause decomposition (Q/R/P0/bias/GM/on-off/D029, dev/validation diagnostics, D038
   assessment): **nav-engineer** — evidence under `artifacts/logs/nav_consistency_investigation/`
   and `docs/nav_consistency_investigation.md` (not produced by verification-engineer).
+- **Independent cross-check of nav-engineer's dev-only outage aggregate (read-only; completed):**
+  evidence `artifacts/verification/consistency_investigation/nav_dev_crosscheck.json`
+  (SHA-256 `954d4792…`), script `verification/scripts/check_nav_dev_crosscheck.py`; inputs are
+  nav-owned files under `artifacts/logs/nav_consistency_investigation/`. The dev diagnostic uses
+  **11 dev/validation pairs only** (trial seeds 9304–9308, 9701–9706; geometry seeds 9004–9008,
+  9601–9606; no verification seeds) and is **not** a Gate V result. Independent recomputation
+  from the delivered NPZs confirms every headline/mode number:
+  - **Full-P identity:** `P10` shape (11,3001,15,15), symmetric (max asymmetry 0), finite,
+    `Pdiag10 == diag(P10)`, min eigenvalue 4.21316e-10 (>0); 10 Hz `blue` from
+    `sqrt(Pdiag_NN+Pdiag_EE)` equals nav's 31.5808 m; full 15-D NEES at 50 Hz outage =
+    53.6693 (10 Hz group full 53.6778). PVA/position/velocity/attitude group NEES recomputed
+    from full-P submatrices and errors match nav group10 exactly: position 9.5149, velocity
+    12.7996, attitude 10.1358, PVA 29.9459; aided position 3.1749 (≈df 3), aided velocity 8.556,
+    attitude 14.374, accel_bias 23.919, bias 34.017, full 67.503; outage accel_bias 13.154,
+    gyro_bias 8.207, bias 20.990, full 53.678. Sum of the five marginal groups (53.811) differs
+    from the joint full block (53.678) only by cross-covariances, as expected.
+  - **Dev outage peak:** blue 31.5808 m (matches frozen 31.55, +0.09%), red 69.0936 m, ratio
+    2.1878, NEES15 outage 53.6693; Jensen 1.001597; `ρ_about` 4.3915; `ρ_red` (ddof=1) 4.7790;
+    consistent expected red = model RMS 31.606 m; variance gap covariance 99.96% / Jensen 0.04%.
+    (nav's `peak_rho_centered` 4.3445 is centered population ddof=0 over pooled P; same ddof
+    convention note as above; nav's `rho_about` matches ours.)
+  - **Component modes (all independently match to 1e-9):** full 69.09/53.67; step_only
+    68.12/53.43; no_step 18.79/5.70; white_only 18.88/5.64; constant_only 18.86/5.63;
+    no_constant 69.23/53.71; no_gm 67.98/53.39 (red/NEESout). Removing steps removes **92.61%**
+    of full peak error variance; step-only accounts for **96.96%** of full excess variance over
+    the white-only baseline; D029-constant removal changes peak variance by −0.38% (negligible);
+    GM ablation removes ~3.2%; blue stays 31.581–31.583 m across modes.
+  - Interpretation supported by this cross-check: the on/off step-bias process is the dominant
+    source of the outage position-covariance misspecification for D032; D029 constant/GM/white
+    do not explain the gap. This is a dev-only attribution diagnostic, not a change to frozen
+    results or a retuning proposal. nav's D038 fully-aided ablation figures were not in the
+    delivered outage NPZs; verification will cross-check them from nav's final report/evidence
+    when delivered. No discrepancy was found in the delivered dev aggregate.
 - **Cross-check with nav-engineer (frozen numbers):** nav-engineer independently reconstructed
   the same frozen quantities: peak red 56.1616 m / blue 31.5539 m / ratio 1.7799; RMS about zero
   55.9289 m; pooled blue 31.5647 m; Jensen 1.000688; ddof 50/49; mean error

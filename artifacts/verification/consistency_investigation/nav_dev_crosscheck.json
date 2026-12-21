@@ -1,0 +1,470 @@
+{
+  "task": "task-9 independent cross-check of nav-engineer dev/validation outage aggregate",
+  "checker": "verification-engineer (independent checker)",
+  "producer_of_inputs": "nav-engineer (artifacts/logs/nav_consistency_investigation/, scripts/nav_consistency_fig2.py)",
+  "generated_local": "2026-12-21T10:52:12+08:00",
+  "script": "verification/scripts/check_nav_dev_crosscheck.py",
+  "command": "python3 verification/scripts/check_nav_dev_crosscheck.py",
+  "nav_inputs": {
+    "artifacts/logs/nav_consistency_investigation/dev_modes_stdout.log": "66d755e842352784a370b94d1788349649014f0d5da9aee3b4be178f302a90c4",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_ablation.json": "166ad127bb97a550d1935facc4a0b6fd0b019b620718ea95f1e1963a6fc7e5fc",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_constant_only.json": "426e411b4ffd66b30c1da056f7c8160031df37ad465c6e572b4deff2b0c215ea",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_constant_only.npz": "dbb1231445ba0705823d9e9aea054b612513aff5a2296462db6d22edc022bad0",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_full.json": "de8ceed5b8e82a7b4aee004bba2d3b67f55f9a778feb65c484001dba222dc47c",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_full.npz": "c57f06466a70a34ddf4a232ed6cfa6b5ac0bffc73ef11bca1177f2f9e3e98655",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_gm_only.json": "5ebe2ee35043ba88f32eff7ca81fa46ceac4d881693be52f1700a06e8da6b487",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_gm_only.npz": "361782ea93d84ab7ed24bc5fc3c4c925ffceda09ff1301b491fc7e51d96b7290",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_constant.json": "cd1bede2af79682e32aa4ffd3c1188545df9deb3877ff26684e3ad3a6d68763c",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_constant.npz": "553509694af482adf5e4003a7a9efb4e2bca542b6c05504ae82fe0f1c79df0d1",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_gm.json": "228b63a28fb065f9e61714822031d627feef5500531fec566b3e2208be8bc62a",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_gm.npz": "3948eec93f21bf182d55d1195b4bc46bd1c2e9c8bf25f8e410be28784f52dd38",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_step.json": "74e0df64fbb75f6247d7f1a2c040ff38570d060d3f170dad13e175407ab9fdaa",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_no_step.npz": "be60266b0859e1af570ea6905ad6d75fbf60ee1339c095ca067911dc01e9215e",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_step_only.json": "07bf319636a8df38fc09600a6eab41307e3db5d8b3c7d31e03449b24617966cd",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_step_only.npz": "d6a2c4129d1bdfae14bcbcffec22a695df6e056eccbfca7ec8839eb65709ae0c",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_white_only.json": "bf9de9c971134d0d89e6c56c51ea8bb800ec34fa7f322c786568f26ccc57282d",
+    "artifacts/logs/nav_consistency_investigation/dev_outage_mode_white_only.npz": "099133aef9edceb1e63624a0a251f75e71ca1da961ded686e031d2f823148104",
+    "artifacts/logs/nav_consistency_investigation/fig2_consistency_diagnostic.png": "b58776853798d09b65c9fde2b9424947534b7af4f26c48981d82c0788ea16786",
+    "artifacts/logs/nav_consistency_investigation/frozen_blue_red_curves.npz": "290538bc6cc020766561b23b24cffaacba2278dd1036f7cd6633d0f8f18cbda7",
+    "artifacts/logs/nav_consistency_investigation/frozen_fig2_decomposition.json": "82027fc4d2218554941543e00ed1abc9c73a9cf25591e7ae43069b73285c5735",
+    "artifacts/logs/nav_consistency_investigation/frozen_stage_stdout.log": "0a514a740dc67fea7294a0d3f7997b4b377d3cbf182d0421f46b81f73f28bfcc"
+  },
+  "frozen_reference": {
+    "artifacts/verification/consistency_investigation/blue_red_curve_decomposition.csv": "97bec54e256b00da2c71e6454c038e6b5d78e846d81a88614e96be5cbb520bca"
+  },
+  "seeds_diagnostic_only": true,
+  "no_verification_seeds": true,
+  "no_rerun_by_checker": true,
+  "checks": {
+    "full_P_identity": {
+      "shape": [
+        11,
+        3001,
+        15,
+        15
+      ],
+      "n_runs": 11,
+      "n_time_10hz": 3001,
+      "finite": true,
+      "max_asymmetry": 0.0,
+      "diag_matches_Pdiag10": true,
+      "min_eigenvalue_10hz": 4.213161594638781e-10,
+      "max_eigenvalue_10hz": 549.3488285180727,
+      "positive_definite": true,
+      "nav_min_eigenvalue_10hz": 4.213161594629661e-10,
+      "Pdiag_note": "Pdiag10 is diag(P) (variances), not sqrt; blue uses sqrt(Pdiag10[:,0]+Pdiag10[:,1])"
+    },
+    "group_nees_outage": {
+      "independent_recomputed": {
+        "pva": 29.94589136819732,
+        "position": 9.514943074144927,
+        "velocity": 12.799619838807255,
+        "attitude": 10.1357687482132
+      },
+      "nav_stored_group10": {
+        "position": 9.514943074144929,
+        "velocity": 12.799619838807253,
+        "attitude": 10.1357687482132,
+        "pva": 29.94589136819732,
+        "accel_bias": 13.154160916172376,
+        "gyro_bias": 8.206798083863939,
+        "bias": 20.98999293510339,
+        "full": 53.67784864650487
+      },
+      "recomputed_matches_nav": {
+        "pva": true,
+        "position": true,
+        "velocity": true,
+        "attitude": true
+      },
+      "full_15d_nees_50hz_outage": 53.66932872577006,
+      "group_full_10hz_outage": 53.67784864650487,
+      "group_sum_pos_vel_att_accb_gyrb": 53.811290661201696,
+      "note": "PVA/position/velocity/attitude groups are recomputed from full P submatrices and errors and match nav group10 exactly. accel_bias/gyro_bias/bias/full require bias-state errors not stored in NPZ; their stored group10 values and the 50 Hz full NEES are compared to nav JSON/group10. Full-to-10Hz NEES match 53.6693 vs 53.6778 (subsampling). Sum of five marginal groups (53.81) differs from joint full (53.68) due to cross-covariances (consistent)."
+    },
+    "aided_outage_blocks": {
+      "aided_position_group": 3.174946579855847,
+      "aided_velocity_group": 8.555746136860156,
+      "aided_attitude_group": 14.37405246991302,
+      "aided_accel_bias_group": 23.918684469485473,
+      "aided_bias_group": 34.01746599557478,
+      "aided_full_group_10hz": 67.50324637515052,
+      "aided_15d_nees_50hz": 67.51808653692714,
+      "outage_position_group": 9.514943074144929,
+      "outage_velocity_group": 12.799619838807253,
+      "outage_attitude_group": 10.1357687482132,
+      "outage_accel_bias_group": 13.154160916172376,
+      "outage_gyro_bias_group": 8.206798083863939,
+      "outage_bias_group": 20.98999293510339,
+      "outage_pva_group": 29.94589136819732,
+      "outage_full_group_10hz": 53.67784864650487,
+      "outage_15d_nees_50hz": 53.66932872577006,
+      "matches_nav_ablation": true
+    },
+    "seeds": {
+      "trial_seeds": [
+        9304,
+        9305,
+        9306,
+        9307,
+        9308,
+        9701,
+        9702,
+        9703,
+        9704,
+        9705,
+        9706
+      ],
+      "geometry_seeds": [
+        9004,
+        9005,
+        9006,
+        9007,
+        9008,
+        9601,
+        9602,
+        9603,
+        9604,
+        9605,
+        9606
+      ],
+      "n_pairs": 11,
+      "all_lt_10000": true,
+      "overlap_verification_trial_seeds": [],
+      "overlap_verification_geometry_seeds": [],
+      "no_verification_seeds": true
+    },
+    "component_ablation": {
+      "modes": {
+        "full": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.58081758475315,
+            "model_rms": 31.606026545969748,
+            "red_ddof1": 69.09363544381148,
+            "red_ddof0": 65.87819655064753,
+            "rms_about_zero": 66.2330683592195,
+            "ratio": 2.187835551071011,
+            "variance_ratio": 4.7866243985301935,
+            "rho_red_ddof1": 4.778991822057881,
+            "rho_about_zero": 4.391470288871617,
+            "jensen": 1.001597110176478,
+            "rho_centered_pop_ddof0": 4.34453802005262,
+            "consistent_expected_red_m": 31.606026545969748,
+            "covariance_share_of_variance_gap": 0.9995782232383286,
+            "jensen_share_of_variance_gap": 0.00042177676167139014,
+            "nees15_outage_mean_50hz": 53.66932872577006
+          },
+          "nav": {
+            "peak_blue_m": 31.58081758475315,
+            "peak_red_m": 69.09363544381148,
+            "peak_ratio": 2.187835551071011,
+            "nees15_outage_mean": 53.669328725770065
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "white_only": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.58293212983101,
+            "model_rms": 31.60829517678435,
+            "red_ddof1": 18.87681784064671,
+            "red_ddof0": 17.9983396150604,
+            "rms_about_zero": 18.426358531944693,
+            "ratio": 0.5976904792451806,
+            "variance_ratio": 0.35723390898033364,
+            "rho_red_ddof1": 0.3566608375642153,
+            "rho_about_zero": 0.33984187380127534,
+            "jensen": 1.0016067685480472,
+            "rho_centered_pop_ddof0": 0.32423712505837743,
+            "consistent_expected_red_m": 31.60829517678435,
+            "covariance_share_of_variance_gap": 1.0024997717995643,
+            "jensen_share_of_variance_gap": -0.0024997717995643453,
+            "nees15_outage_mean_50hz": 5.635157391338396
+          },
+          "nav": {
+            "peak_blue_m": 31.58293212983101,
+            "peak_red_m": 18.87681784064671,
+            "peak_ratio": 0.5976904792451806,
+            "nees15_outage_mean": 5.635157391338397
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "gm_only": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.583104277550856,
+            "model_rms": 31.608499215060963,
+            "red_ddof1": 18.785697546260632,
+            "red_ddof0": 17.911459823242232,
+            "rms_about_zero": 18.371072624402366,
+            "ratio": 0.594802125249399,
+            "variance_ratio": 0.3537895682012018,
+            "rho_red_ddof1": 0.3532213125076428,
+            "rho_about_zero": 0.3378012687125205,
+            "jensen": 1.0016087808788336,
+            "rho_centered_pop_ddof0": 0.3211102840978571,
+            "consistent_expected_red_m": 31.608499215060963,
+            "covariance_share_of_variance_gap": 1.0024895619130683,
+            "jensen_share_of_variance_gap": -0.002489561913068354,
+            "nees15_outage_mean_50hz": 5.712366019268397
+          },
+          "nav": {
+            "peak_blue_m": 31.583104277550856,
+            "peak_red_m": 18.785697546260632,
+            "peak_ratio": 0.594802125249399,
+            "nees15_outage_mean": 5.712366019268397
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "step_only": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.58059993569138,
+            "model_rms": 31.60578383153518,
+            "red_ddof1": 68.11555535756597,
+            "red_ddof0": 64.94563377912633,
+            "rms_about_zero": 65.36112356547575,
+            "ratio": 2.1568797140102443,
+            "variance_ratio": 4.652130100708913,
+            "rho_red_ddof1": 4.644719299968931,
+            "rho_about_zero": 4.276671450981285,
+            "jensen": 1.0015955325308963,
+            "rho_centered_pop_ddof0": 4.222472090880847,
+            "consistent_expected_red_m": 31.60578383153518,
+            "covariance_share_of_variance_gap": 0.9995631227566109,
+            "jensen_share_of_variance_gap": 0.0004368772433891531,
+            "nees15_outage_mean_50hz": 53.43472055776967
+          },
+          "nav": {
+            "peak_blue_m": 31.58059993569138,
+            "peak_red_m": 68.11555535756597,
+            "peak_ratio": 2.1568797140102443,
+            "nees15_outage_mean": 53.43472055776967
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "constant_only": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.582986161155407,
+            "model_rms": 31.608343076092574,
+            "red_ddof1": 18.863201279290255,
+            "red_ddof0": 17.985356733212853,
+            "rms_about_zero": 18.36987250168581,
+            "ratio": 0.5972583207629211,
+            "variance_ratio": 0.35671750172054434,
+            "rho_red_ddof1": 0.35614539788241667,
+            "rho_about_zero": 0.3377604721421782,
+            "jensen": 1.0016063771749666,
+            "rho_centered_pop_ddof0": 0.3237685435294696,
+            "consistent_expected_red_m": 31.608343076092574,
+            "covariance_share_of_variance_gap": 1.0024971566601966,
+            "jensen_share_of_variance_gap": -0.002497156660196689,
+            "nees15_outage_mean_50hz": 5.625067952576261
+          },
+          "nav": {
+            "peak_blue_m": 31.582986161155407,
+            "peak_red_m": 18.863201279290255,
+            "peak_ratio": 0.5972583207629211,
+            "nees15_outage_mean": 5.625067952576261
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "no_step": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.583158410916738,
+            "model_rms": 31.608547215570148,
+            "red_ddof1": 18.785040813524425,
+            "red_ddof0": 17.910833653147126,
+            "rms_about_zero": 18.325275428913613,
+            "ratio": 0.5947803119979085,
+            "variance_ratio": 0.35376361954032937,
+            "rho_red_ddof1": 0.35319554355584715,
+            "rho_about_zero": 0.3361181394621702,
+            "jensen": 1.0016083894455832,
+            "rho_centered_pop_ddof0": 0.32108685777804286,
+            "consistent_expected_red_m": 31.608547215570148,
+            "covariance_share_of_variance_gap": 1.0024888562362257,
+            "jensen_share_of_variance_gap": -0.002488856236225853,
+            "nees15_outage_mean_50hz": 5.702928936394687
+          },
+          "nav": {
+            "peak_blue_m": 31.583158410916738,
+            "peak_red_m": 18.785040813524425,
+            "peak_ratio": 0.5947803119979085,
+            "nees15_outage_mean": 5.702928936394688
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "no_constant": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.580780891607716,
+            "model_rms": 31.60599685457831,
+            "red_ddof1": 69.22499673828779,
+            "red_ddof0": 66.00344463060554,
+            "rms_about_zero": 66.3734161554829,
+            "ratio": 2.1919976258941607,
+            "variance_ratio": 4.804853591925637,
+            "rho_red_ddof1": 4.797189813488777,
+            "rho_about_zero": 4.410109334221645,
+            "jensen": 1.0015975558055488,
+            "rho_centered_pop_ddof0": 4.361081648626159,
+            "consistent_expected_red_m": 31.60599685457831,
+            "covariance_share_of_variance_gap": 0.9995801268650812,
+            "jensen_share_of_variance_gap": 0.0004198731349187872,
+            "nees15_outage_mean_50hz": 53.70989565027098
+          },
+          "nav": {
+            "peak_blue_m": 31.58078089160772,
+            "peak_red_m": 69.22499673828779,
+            "peak_ratio": 2.1919976258941603,
+            "nees15_outage_mean": 53.70989565027098
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        },
+        "no_gm": {
+          "independent": {
+            "t_peak_s": 179.9,
+            "blue": 31.580636513292617,
+            "model_rms": 31.60581340414148,
+            "red_ddof1": 67.97711384388079,
+            "red_ddof0": 64.81363497502898,
+            "rms_about_zero": 65.21416192672221,
+            "ratio": 2.152493469068254,
+            "variance_ratio": 4.633228134381485,
+            "rho_red_ddof1": 4.6258495033509295,
+            "rho_about_zero": 4.257453285910104,
+            "jensen": 1.0015950867024987,
+            "rho_centered_pop_ddof0": 4.2053177303190274,
+            "consistent_expected_red_m": 31.60581340414148,
+            "covariance_share_of_variance_gap": 0.9995609725997097,
+            "jensen_share_of_variance_gap": 0.0004390274002902376,
+            "nees15_outage_mean_50hz": 53.39319242479319
+          },
+          "nav": {
+            "peak_blue_m": 31.58063651329261,
+            "peak_red_m": 67.97711384388079,
+            "peak_ratio": 2.1524934690682542,
+            "nees15_outage_mean": 53.39319242479319
+          },
+          "matches": {
+            "blue": true,
+            "red": true,
+            "ratio": true,
+            "nees15_outage": true
+          }
+        }
+      },
+      "variance_reductions": {
+        "full": {
+          "peak_variance_fraction_removed_vs_full": 0.0,
+          "ratio_change_vs_full": 0.0,
+          "nav_fraction_removed": 0.0,
+          "matches_nav": true,
+          "note": "reference row"
+        },
+        "white_only": {
+          "peak_variance_fraction_removed_vs_full": 0.9253583069839335,
+          "ratio_change_vs_full": -1.5901450718258303,
+          "nav_fraction_removed": 0.9253583069839335,
+          "matches_nav": true
+        },
+        "gm_only": {
+          "peak_variance_fraction_removed_vs_full": 0.9260771736534341,
+          "ratio_change_vs_full": -1.593033425821612,
+          "nav_fraction_removed": 0.9260771736534341,
+          "matches_nav": true
+        },
+        "step_only": {
+          "peak_variance_fraction_removed_vs_full": 0.02811133893333506,
+          "ratio_change_vs_full": -0.030955837060766545,
+          "nav_fraction_removed": 0.02811133893333506,
+          "matches_nav": true
+        },
+        "constant_only": {
+          "peak_variance_fraction_removed_vs_full": 0.9254659518879327,
+          "ratio_change_vs_full": -1.5905772303080896,
+          "nav_fraction_removed": 0.9254659518879327,
+          "matches_nav": true
+        },
+        "no_step": {
+          "peak_variance_fraction_removed_vs_full": 0.9260823421270884,
+          "ratio_change_vs_full": -1.5930552390731023,
+          "nav_fraction_removed": 0.9260823421270885,
+          "matches_nav": true
+        },
+        "no_constant": {
+          "peak_variance_fraction_removed_vs_full": -0.0038060283303833486,
+          "ratio_change_vs_full": 0.004162074823149897,
+          "nav_fraction_removed": -0.0038060283303831266,
+          "matches_nav": true
+        },
+        "no_gm": {
+          "peak_variance_fraction_removed_vs_full": 0.03205795593752858,
+          "ratio_change_vs_full": -0.035342082002757014,
+          "nav_fraction_removed": 0.03205795593752869,
+          "matches_nav": true
+        }
+      },
+      "step_only_excess_over_white_fraction": 0.9696211308407013,
+      "blue_range_across_modes": [
+        31.58059993569138,
+        31.583158410916738
+      ],
+      "all_mode_checks_match": true
+    },
+    "frozen_curves_vs_verification": {
+      "nav_file": "artifacts/logs/nav_consistency_investigation/frozen_blue_red_curves.npz",
+      "t_match": true,
+      "blue_match": true,
+      "red_match": true,
+      "max_abs_diff_blue": 4.999741454181361e-10,
+      "max_abs_diff_red": 4.99937757858504e-10
+    }
+  },
+  "verdict": {
+    "all_checks_pass": true,
+    "headline_confirmed": true,
+    "definition_note": "nav `peak_rho_centered` uses centered population variance (ddof=0) over pooled P; under the corrected ddof=1 sample-variance convention rho_red = red^2/meanP = 4.7790 (dev peak). nav `rho_about`=4.3915, Jensen=1.001597, boosted consistent expected red=model_rms=31.606 m; variance gap shares covariance=99.96%, Jensen=0.04%. This is the same ddof convention point already corrected in the frozen report; nav's mode/headline numbers are unaffected.",
+    "d038_fully_aided_note": "The delivered outage NPZs cover the dev outage ablation; nav's D038 fully-aided ablation numbers (step vs no-step etc.) are not in these NPZ files; verification will cross-check from nav's final report/evidence when delivered.",
+    "conclusion": "nav-engineer's dev-only outage aggregate and component-mode numbers reproduce independently from the delivered NPZs: full-P identity exact, peak red 69.0936 / blue 31.5808 (ratio 2.1878) / NEESout 53.6693; all 8 modes match to 1e-9; step-only explains 97.0% of excess over white; removing steps removes 92.6% of peak variance; D029 constant removal ~0%; GM ~3.2%; blue invariant 31.581-31.583 m. No discrepancy found."
+  }
+}
