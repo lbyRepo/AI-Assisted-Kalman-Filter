@@ -5,7 +5,7 @@
     "PYTHONPATH=src python3 scripts/nav_consistency_fig2.py --stage aggregate",
     "MPLCONFIGDIR=.cache/mpl PYTHONPATH=src python3 scripts/nav_consistency_plot.py"
   ],
-  "created_utc": "2026-12-21T02:54:26Z",
+  "created_utc": "2026-12-21T02:54:49Z",
   "crosscheck_status": {
     "d038_ablation_white_matched_closure": "confirmed independently by verification-engineer (commit 94b417d; all values/hashes reproduce; no discrepancy)",
     "dev_outage_aggregate_full_p_group_nees_all_8_modes": "confirmed independently by verification-engineer (commits 536117e/5312d17, 94b417d; nav_dev_crosscheck.json SHA 65f734ae...); no discrepancy",
@@ -254,7 +254,7 @@
     },
     "docs/nav_consistency_investigation.md": {
       "bytes": 31745,
-      "sha256": "4ef79d462647659664157bf45ecce1a2162cd3f66fde647afaaaec84f729bbaa"
+      "sha256": "fd1fdfcb5f543a3fcf6efa6ca796c34e1172288bd28750cfabb979a99793ae9a"
     },
     "scripts/nav_consistency_fig2.py": {
       "bytes": 50265,
@@ -269,7 +269,7 @@
   "post_release_diagnostic": true,
   "report": {
     "path": "docs/nav_consistency_investigation.md",
-    "sha256": "4ef79d462647659664157bf45ecce1a2162cd3f66fde647afaaaec84f729bbaa"
+    "sha256": "fd1fdfcb5f543a3fcf6efa6ca796c34e1172288bd28750cfabb979a99793ae9a"
   },
   "scope_and_constraints": {
     "filter_rerun_or_tuning_or_retraining": false,

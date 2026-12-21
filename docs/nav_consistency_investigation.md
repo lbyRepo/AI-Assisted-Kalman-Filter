@@ -23,7 +23,7 @@ Gate V result and D050 framing.
 - This report.
 
 **Evidence produced independently by `verification-engineer`:**
-`verification/reports/blue_red_consistency_check.md` (`0176fc51…`),
+`verification/reports/blue_red_consistency_check.md` (`f323f68e…`),
 `verification/scripts/check_mbkf_consistency.py` (`bd05fbe3…`),
 `artifacts/verification/consistency_investigation/` (`blue_red_consistency_check.json`
 `8faeb95d…`, `blue_red_curve_decomposition.csv` `97bec54e…`,
