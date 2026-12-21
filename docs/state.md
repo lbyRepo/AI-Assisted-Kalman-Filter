@@ -1175,3 +1175,20 @@ updated with final links and headline. Release headline: 50-pair primary convent
 outage RMS 19.96 m vs learned 36.14 m; paired +16.19 m (trial CI [10.56,21.87], cluster
 [9.64,22.97]); 13/50 wins; negative for pilot-scale 30-D under OOD 60 s outage/300 s, not a
 paper-scale refutation; real pilot limited/negative, no real outage, D037-B not run.
+
+
+## Post-release task-9 interim: blue/red consistency independent check (2026-12-21 ~10:42)
+
+Verification-engineer independent check delivered (commit a3566ee; report
+verification/reports/blue_red_consistency_check.md SHA f3e74aa9…; evidence
+artifacts/verification/consistency_investigation/ JSON 3ad0f823…, CSV 8a3c0611…, PNG 3283a13d…;
+script d822464d…). Verdict: no plotting/definitional bug; blue = genuine MBKF
+mean_i sqrt(P_NN+P_EE); peak blue 31.5539 m vs red 56.1616 m (ratio 1.7799; red²/blue² 3.1679);
+~99.0% of variance gap genuine D032 outage covariance inflation (ρ_centered 3.1024 peak), ~1.0%
+ddof/Jensen; aided 60–120 s red/blue 0.988, post 1.001, outage mean 1.585/peak 1.780; NEES aided
+43.67, outage window 65.16; NIS mean in band but tail fails outage/post; 78% runs exceed model
+1σ; 5 geometry ratios 1.28–2.65; per-run error weakly correlated with P (r=0.181). A properly
+tuned consistent filter would show red≈blue within ~1–2%. Frozen artifacts/final report
+unchanged; no reruns. nav-engineer root-cause (dev-only full-P/component ablations, D032
+Q/R/P0/bias/D038) still running; task-9 in_progress; verification will cross-check nav aggregate.
+Answer to user's question to be synthesized after nav completes.
